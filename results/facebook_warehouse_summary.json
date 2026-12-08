@@ -1,0 +1,24 @@
+{
+  "dataset": "facebook",
+  "tag": "facebook",
+  "graph_type": "undirected",
+  "nodes": 4039,
+  "edges": 88234,
+  "max_degree": 1045,
+  "max_in_degree": null,
+  "avg_degree": 43.691,
+  "degree_quantiles": {
+    "p50": 25.0,
+    "p90": 112.0,
+    "p99": 198.0,
+    "p999": 1045.0
+  },
+  "expected": {
+    "edges": 88234,
+    "nodes": 4039
+  },
+  "ads": {
+    "degree_distribution": "data/parquet/facebook/ads/degree_distribution",
+    "top_nodes": "data/parquet/facebook/ads/top_nodes"
+  }
+}

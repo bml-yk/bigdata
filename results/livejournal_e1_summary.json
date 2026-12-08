@@ -1,0 +1,16 @@
+{
+  "dataset": "livejournal",
+  "tag": "livejournal_e1",
+  "sample_frac": 0.01,
+  "sample_mode": "edge",
+  "dedup": false,
+  "raw_lines_including_comments": 68993777,
+  "edges": 689865,
+  "nodes": 853397,
+  "min_id": 0,
+  "max_id": 4847546,
+  "ids_dense": false,
+  "max_out_degree": 216,
+  "max_in_degree": 138,
+  "avg_out_degree": 0.808
+}

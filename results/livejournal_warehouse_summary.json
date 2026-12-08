@@ -1,0 +1,24 @@
+{
+  "dataset": "livejournal",
+  "tag": "livejournal",
+  "graph_type": "directed",
+  "nodes": 4847571,
+  "edges": 68993773,
+  "max_degree": 20293,
+  "max_in_degree": 13906,
+  "avg_degree": 14.233,
+  "degree_quantiles": {
+    "p50": 5.0,
+    "p90": 39.0,
+    "p99": 144.0,
+    "p999": 20293.0
+  },
+  "expected": {
+    "edges": 68993773,
+    "nodes": 4847571
+  },
+  "ads": {
+    "degree_distribution": "data/parquet/livejournal/ads/degree_distribution",
+    "top_nodes": "data/parquet/livejournal/ads/top_nodes"
+  }
+}
