@@ -94,9 +94,10 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 
 ## 协作约定
 
-1. 每人一个分支，合并前开 PR，由技术负责人 review。
-2. 提交信息写"做了什么"，不写"update"。
-3. `data/` 和 `.venv/` 不进版本库，`.gitignore` 已配好。
-4. 指标结果统一写进 `results/`，文件名带数据集前缀。
+1. 任务在 GitHub **Issues** 里认领（7 条，见 `docs/分工与排期.md` 第三节）。
+2. 每人一个分支，合并前开 PR，由技术负责人 review。
+3. 提交信息写"做了什么"，不写"update"。
+4. `data/` 和 `.venv/` 不进版本库，`.gitignore` 已配好。
+5. 指标结果统一写进 `results/`，文件名带数据集前缀。
 
 环境问题先查 `docs/环境安装.md` 的报错对照表，查不到再发群里。
