@@ -1,0 +1,14 @@
+# 已在本机验证通过的版本组合（Python 3.11.9 / JDK 17.0.4.1 / Windows 11）
+# 装法：  .venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+pyspark==3.5.1
+pandas==3.1.2
+numpy==2.4.6
+pyarrow==26.0.1
+networkx==3.6.1
+python-louvain==0.16
+matplotlib==3.11.2
+
+# 注意：GraphFrames 不是 pip 包，是 jar。
+#   jar   : .tools/spark-jars/graphframes-0.8.3-spark3.5-s_2.12.jar
+#   下载源: https://repos.spark-packages.org/graphframes/graphframes/0.8.3-spark3.5-s_2.12/graphframes-0.8.3-spark3.5-s_2.12.jar
+#   Python 部分已复制到 .venv/Lib/site-packages/graphframes

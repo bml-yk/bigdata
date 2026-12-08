@@ -1,0 +1,16 @@
+{
+  "dataset": "facebook",
+  "tag": "facebook",
+  "sample_frac": 1.0,
+  "sample_mode": null,
+  "dedup": false,
+  "raw_lines_including_comments": 88234,
+  "edges": 88234,
+  "nodes": 4039,
+  "min_id": 0,
+  "max_id": 4038,
+  "ids_dense": true,
+  "max_out_degree": 1043,
+  "max_in_degree": 251,
+  "avg_out_degree": 21.846
+}
