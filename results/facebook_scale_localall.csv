@@ -1,0 +1,4 @@
+﻿dataset,master,frac,edges,seconds,edges_per_sec
+facebook,local[*],0.1,8755,0.7,12523
+facebook,local[*],0.5,44085,0.95,46416
+facebook,local[*],1.0,88234,0.81,108875

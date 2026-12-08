@@ -1,0 +1,17 @@
+{
+  "dataset": "facebook",
+  "nodes": 4039,
+  "directed_edges": 88234,
+  "weak": {
+    "kind": "weak",
+    "undirected_edges": 176468,
+    "count": 1,
+    "biggest": 4039,
+    "biggest_ratio": 1.0,
+    "second_biggest": 0,
+    "nodes_outside_biggest": 0
+  },
+  "strong": null,
+  "strong_over_weak": null,
+  "max_core_ratio": null
+}

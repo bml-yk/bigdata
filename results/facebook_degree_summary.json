@@ -1,0 +1,17 @@
+{
+  "dataset": "facebook",
+  "edges": 88234,
+  "nodes": 4039,
+  "avg_out_degree": 21.846,
+  "max_out_degree": 1043,
+  "max_in_degree": 251,
+  "out_degree_quantiles": {
+    "p50": 11.0,
+    "p90": 62.0,
+    "p99": 152.0,
+    "p999": 1043.0
+  },
+  "top_0.1pct_node_edge_share": 0.0118,
+  "power_law_alpha": null,
+  "power_law_ks": null
+}

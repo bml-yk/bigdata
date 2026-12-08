@@ -51,19 +51,40 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 
 | 脚本 | 作用 | 状态 |
 |---|---|---|
-| `00_smoke_test.py` | 环境体检 | 已完成 |
-| `01_load.py` | 清洗边表、抽样、存 parquet、输出体检报告 | 已完成 |
-| `02_degree.py` | 度分布、幂律拟合、Top 节点 | 待写 |
-| `03_components.py` | 强弱连通分量、k-core | 待写 |
-| `04_community.py` | 标签传播 / Louvain、ego 网络 NMI 验证 | 待写 |
-| `05_scale_test.py` | 不同规模下的耗时曲线 | 待写 |
+| `00_smoke_test.py` | 环境体检 | 已跑通 5/5 |
+| `01_load.py` | 清洗边表、抽样、存 parquet、输出体检报告 | facebook 已跑通，livejournal 待跑 |
+| `02_degree.py` | 度分布、Top 节点、头部占比 | 已跑通（facebook） |
+| `03_components.py` | 弱连通（Spark）+ 强连通（networkx） | 已跑通（facebook） |
+| `04_community.py` | Louvain + 人工圈子 NMI / 标签传播 | 已跑通（circles 任务） |
+| `05_scale_test.py` | 规模-耗时曲线 | 已跑通（facebook） |
+| `check_data.py` | 数据一致性检查 | 已跑通 |
+
+公共模块：
+
+| 文件 | 作用 |
+|---|---|
+| `common.py` | 路径、读写、数据集校验基准 |
+| `plot_style.py` | 中文字体、统一配色、300dpi 出图 |
+
+## 文档索引
+
+| 文档 | 什么时候看 |
+|---|---|
+| `docs/环境安装.md` | 装环境、排查报错 |
+| `docs/数据说明.md` | 数据长什么样、校验点 |
+| `docs/分工与排期.md` | 认领任务、看时间节点 |
+| `docs/输出规范.md` | 产出文件怎么命名、怎么写 |
+| `docs/结论台账.md` | 写报告时抄数字 |
+| `docs/报告大纲.md` | 写哪一章、写多少字 |
 
 ## 当前进度
 
 - [x] 环境底座（Spark 3.5.1 + GraphFrames 0.8.3）跑通，本机 5/5
 - [x] 数据下载：Facebook 已落地并验证（4,039 / 88,234）
+- [x] 五个分析脚本骨架 + 公共模块，Facebook 上全部跑通
+- [x] 文档六件套（安装、数据、分工、输出规范、结论台账、报告大纲）
 - [ ] LiveJournal 全量清洗（等全组装好环境后一起跑）
-- [ ] 四项分析
+- [ ] LiveJournal 上的四项分析
 - [ ] 报告与答辩
 
 ## 协作约定
