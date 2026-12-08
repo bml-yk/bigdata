@@ -1,0 +1,7 @@
+﻿dataset,master,frac,edges,seconds,edges_per_sec
+livejournal,local[*],0.01,690376,1.73,398741
+livejournal,local[*],0.05,3448574,1.8,1919317
+livejournal,local[*],0.1,6896884,2.44,2822938
+livejournal,local[*],0.25,17246671,3.08,5592385
+livejournal,local[*],0.5,34498074,4.95,6972386
+livejournal,local[*],1.0,68993773,10.26,6727100
