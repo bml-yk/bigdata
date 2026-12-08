@@ -16,7 +16,7 @@
 
 ```
 src/            分析脚本，编号即执行顺序
-docs/           环境安装、数据说明、分工排期
+docs/           上手清单、环境安装、数据说明、分工排期、输出规范、结论台账、报告大纲
 data/raw/       原始数据（不进版本库）
 data/parquet/   清洗后的中间数据（不进版本库）
 results/        指标结果 CSV / JSON（进版本库，大家看同一份数）
@@ -27,21 +27,23 @@ vendor/         graphframes 的 Python 包（随仓库分发）
 
 ## 快速开始
 
-前提：装好 JDK 17 和 Python 3.11，详见 `docs/环境安装.md`。
+前提：装好 JDK 17 和 Python 3.11，详见 `docs/上手清单.md`（一页纸，照着做两小时能跑通）和 `docs/环境安装.md`（报错排查）。
 
-```bat
-:: 1. 建虚拟环境（只需一次）
-D:\App\Python311\python.exe -m venv .venv
+```powershell
+# 1. 建虚拟环境（只需一次）
+python -m venv .venv
 
-:: 2. 装依赖
+# 2. 装依赖
 .venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
-:: 3. 环境自检，必须跑出「通过 5 / 5」
+# 3. 环境自检，必须跑出「通过 5 / 5」
 .venv\Scripts\python.exe src\00_smoke_test.py
 
-:: 4. 数据落地（先下数据，见 docs/数据说明.md）
+# 4. 下数据（先只下 facebook，约 1MB）
+.venv\Scripts\python.exe src\download_data.py --dataset facebook
+
+# 5. 清洗并体检
 .venv\Scripts\python.exe src\01_load.py --dataset facebook
-.venv\Scripts\python.exe src\01_load.py --dataset livejournal
 ```
 
 **注意**：不要自己写 `SparkSession.builder`，统一用 `src/spark_session.py` 里的 `get_spark()`。
@@ -51,6 +53,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 
 | 脚本 | 作用 | 状态 |
 |---|---|---|
+| `download_data.py` | 从 SNAP 下载数据集，支持断点续传 | 已跑通 |
 | `00_smoke_test.py` | 环境体检 | 已跑通 5/5 |
 | `01_load.py` | 清洗边表、抽样、存 parquet、输出体检报告 | facebook 已跑通，livejournal 待跑 |
 | `02_degree.py` | 度分布、Top 节点、头部占比 | 已跑通（facebook） |
@@ -70,6 +73,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 
 | 文档 | 什么时候看 |
 |---|---|
+| `docs/上手清单.md` | **新人从第一步开始看这个** |
 | `docs/环境安装.md` | 装环境、排查报错 |
 | `docs/数据说明.md` | 数据长什么样、校验点 |
 | `docs/分工与排期.md` | 认领任务、看时间节点 |
@@ -82,7 +86,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] 环境底座（Spark 3.5.1 + GraphFrames 0.8.3）跑通，本机 5/5
 - [x] 数据下载：Facebook 已落地并验证（4,039 / 88,234）
 - [x] 五个分析脚本骨架 + 公共模块，Facebook 上全部跑通
-- [x] 文档六件套（安装、数据、分工、输出规范、结论台账、报告大纲）
+- [x] 一键数据下载脚本 + 新人上手清单
+- [x] 文档七件套（上手、安装、数据、分工、输出规范、结论台账、报告大纲）
 - [ ] LiveJournal 全量清洗（等全组装好环境后一起跑）
 - [ ] LiveJournal 上的四项分析
 - [ ] 报告与答辩
