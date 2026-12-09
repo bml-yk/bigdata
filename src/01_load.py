@@ -10,8 +10,7 @@
 产出：
     data/parquet/<名字>/edges      列 src, dst（long）
     data/parquet/<名字>/vertices   列 id（long）
-    results/<名字>_summary.json    规模与度分布体检
-    results/<名字>_top10.csv       出度/入度前 10
+    results/<名字>_summary.json    规模与度分布体检（Facebook 使用无向 degree）
 """
 import argparse
 import json
@@ -123,17 +122,31 @@ def main():
               % (time.perf_counter() - t, n_nodes, min_id, max_id, out_v))
 
     # ---------- 5. 度分布体检 ----------
+    # Facebook 是好友关系，必须按无向图统计：每条边的两个端点各得 1 度。
+    # LiveJournal 是关注关系，保留 src -> dst 的出度和入度。
     t = time.perf_counter()
-    out_deg = edges.groupBy("src").count()
-    in_deg = edges.groupBy("dst").count()
-    max_out = out_deg.agg(F.max("count")).collect()[0][0]
-    max_in = in_deg.agg(F.max("count")).collect()[0][0]
-
-    top_out = out_deg.orderBy(F.desc("count")).limit(10).toPandas()
-    top_in = in_deg.orderBy(F.desc("count")).limit(10).toPandas()
-    print("[%.1fs] 度统计完成：最大出度 %d，最大入度 %d" % (time.perf_counter() - t, max_out, max_in))
-    print("出度 Top5：")
-    print(top_out.head(5).to_string(index=False))
+    if args.dataset == "facebook":
+        degree = (
+            edges.select(F.col("src").alias("node_id"))
+            .union(edges.select(F.col("dst").alias("node_id")))
+            .groupBy("node_id")
+            .count()
+            .withColumnRenamed("count", "degree")
+        )
+        max_degree = degree.agg(F.max("degree")).collect()[0][0]
+        if n_nodes is None:
+            n_nodes = degree.count()
+        print("[%.1fs] 无向度统计完成：最大度 %d" % (time.perf_counter() - t, max_degree))
+    else:
+        out_deg = edges.groupBy("src").count()
+        in_deg = edges.groupBy("dst").count()
+        max_out = out_deg.agg(F.max("count")).collect()[0][0]
+        max_in = in_deg.agg(F.max("count")).collect()[0][0]
+        top_out = out_deg.orderBy(F.desc("count"), F.asc("src")).limit(10).toPandas()
+        print("[%.1fs] 有向度统计完成：最大出度 %d，最大入度 %d"
+              % (time.perf_counter() - t, max_out, max_in))
+        print("出度 Top5：")
+        print(top_out.head(5).to_string(index=False))
 
     # ---------- 6. 报告 ----------
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -144,6 +157,7 @@ def main():
     summary = {
         "dataset": args.dataset,
         "tag": tag,
+        "graph_type": "undirected" if args.dataset == "facebook" else "directed",
         "sample_frac": args.sample_frac,
         "sample_mode": args.sample_mode if args.sample_frac < 1.0 else None,
         "dedup": args.dedup,
@@ -153,16 +167,20 @@ def main():
         "min_id": min_id,
         "max_id": max_id,
         "ids_dense": dense,
-        "max_out_degree": max_out,
-        "max_in_degree": max_in,
-        "avg_out_degree": round(n_edges / n_nodes, 3) if n_nodes else None,
     }
+    if args.dataset == "facebook":
+        summary.update({
+            "max_degree": max_degree,
+            "avg_degree": round(2 * n_edges / n_nodes, 3) if n_nodes else None,
+        })
+    else:
+        summary.update({
+            "max_out_degree": max_out,
+            "max_in_degree": max_in,
+            "avg_out_degree": round(n_edges / n_nodes, 3) if n_nodes else None,
+        })
     with open(RESULTS / (tag + "_summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
-
-    both = top_out.rename(columns={"src": "node_id", "count": "out_degree"}).assign(kind="out").head(10)
-    both = both[["kind", "node_id", "out_degree"]]
-    both.to_csv(RESULTS / (tag + "_top10.csv"), index=False, encoding="utf-8-sig")
 
     print("\n===== 体检报告 %s =====" % tag)
     for k, v in summary.items():

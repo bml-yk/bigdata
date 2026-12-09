@@ -168,7 +168,6 @@ def main():
         "nodes": n_nodes,
         "edges": n_edges,
         "max_degree": max_degree,
-        "max_in_degree": max_in_degree,
         "avg_degree": avg_degree,
         "degree_quantiles": {
             "p50": quantiles[0],
@@ -186,6 +185,8 @@ def main():
             ).relative_to(PROJECT_ROOT).as_posix(),
         },
     }
+    if directed:
+        summary["max_in_degree"] = max_in_degree
     save_json(summary, "%s_warehouse_summary" % tag)
 
     print("\n===== 数据仓库汇总 %s =====" % tag)
