@@ -1,6 +1,7 @@
 {
   "dataset": "facebook",
   "tag": "facebook",
+  "graph_type": "undirected",
   "sample_frac": 1.0,
   "sample_mode": null,
   "dedup": false,
@@ -10,7 +11,6 @@
   "min_id": 0,
   "max_id": 4038,
   "ids_dense": true,
-  "max_out_degree": 1043,
-  "max_in_degree": 251,
-  "avg_out_degree": 21.846
+  "max_degree": 1045,
+  "avg_degree": 43.691
 }
