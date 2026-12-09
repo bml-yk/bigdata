@@ -1,2 +1,2 @@
-﻿dataset,kind,component,size
-facebook,weak,0,4039
+﻿dataset,kind,scope,component_size,component_count,node_count
+facebook,weak,full,4039,1,4039

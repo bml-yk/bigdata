@@ -1,0 +1,32 @@
+{
+  "dataset": "livejournal",
+  "tag": "livejournal",
+  "graph_type": "directed",
+  "scope": "full",
+  "sample_frac": 1.0,
+  "sample_mode": null,
+  "nodes": 4847571,
+  "input_edges": 68993773,
+  "directed_edges": 68993773,
+  "weak": {
+    "kind": "weak",
+    "edges_used": 68993773,
+    "component_mode": "weak_direction_ignored",
+    "count": 1876,
+    "biggest": 4843953,
+    "biggest_ratio": 0.999254,
+    "second_biggest": 65,
+    "nodes_outside_biggest": 3618,
+    "component_size_sum": 4847571,
+    "size_sum_matches_nodes": true,
+    "scope": "full",
+    "runtime_seconds": 193.75
+  },
+  "strong": null,
+  "strong_skip_reason": "用户通过 --skip-strong 跳过强连通",
+  "strong_over_weak": null,
+  "kcore": null,
+  "kcore_skip_reason": "用户通过 --skip-kcore 跳过 k-core",
+  "max_core_ratio": null,
+  "components_sizes_csv_layout": "按分量大小聚合：node_count = component_size * component_count"
+}
