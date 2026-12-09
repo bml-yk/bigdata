@@ -1,0 +1,190 @@
+{
+  "all_passed": true,
+  "small_graph": {
+    "checks": {
+      "out_degree": true,
+      "in_degree": true,
+      "weak_components": true,
+      "strong_components": true,
+      "core_1": true,
+      "core_2": true,
+      "max_core": true,
+      "weak_size_sum": true,
+      "strong_size_sum": true,
+      "core_number_sum": true
+    },
+    "expected": {
+      "out_degree": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "in_degree": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1
+      },
+      "weak": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "strong": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "core_1": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "core_2": [
+        0,
+        1,
+        2
+      ],
+      "max_core": 2
+    },
+    "actual": {
+      "edges": 6,
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "out_degree": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "in_degree": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1
+      },
+      "weak": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "strong": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "core_number": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "core_1": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "core_2": [
+        0,
+        1,
+        2
+      ],
+      "max_core": 2
+    }
+  },
+  "datasets": {
+    "checks": {
+      "facebook_files_exist": true,
+      "facebook_weak_sum": true,
+      "facebook_weak_count": true,
+      "facebook_weak_reported_sum": true,
+      "facebook_kcore_sum": true,
+      "facebook_kcore_reported_sum": true,
+      "livejournal_e1_files_exist": true,
+      "livejournal_e1_weak_sum": true,
+      "livejournal_e1_weak_count": true,
+      "livejournal_e1_weak_reported_sum": true,
+      "livejournal_e1_strong_sum": true,
+      "livejournal_e1_strong_count": true,
+      "livejournal_e1_strong_reported_sum": true,
+      "livejournal_e1_kcore_sum": true,
+      "livejournal_e1_kcore_reported_sum": true,
+      "livejournal_files_exist": true,
+      "livejournal_weak_sum": true,
+      "livejournal_weak_count": true,
+      "livejournal_weak_reported_sum": true
+    },
+    "details": {
+      "facebook": {
+        "nodes": 4039,
+        "scope": "full",
+        "component_node_sums": {
+          "weak": 4039
+        },
+        "component_counts": {
+          "weak": 1
+        },
+        "max_core": 115
+      },
+      "livejournal_e1": {
+        "nodes": 853397,
+        "scope": "sample",
+        "component_node_sums": {
+          "weak": 853397,
+          "strong": 853397
+        },
+        "component_counts": {
+          "weak": 220503,
+          "strong": 834343
+        },
+        "max_core": 5
+      },
+      "livejournal": {
+        "nodes": 4847571,
+        "scope": "full",
+        "component_node_sums": {
+          "weak": 4847571
+        },
+        "component_counts": {
+          "weak": 1876
+        },
+        "max_core": null
+      }
+    }
+  }
+}

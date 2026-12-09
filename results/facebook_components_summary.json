@@ -1,17 +1,43 @@
 {
   "dataset": "facebook",
+  "tag": "facebook",
+  "graph_type": "undirected",
+  "scope": "full",
+  "sample_frac": 1.0,
+  "sample_mode": null,
   "nodes": 4039,
-  "directed_edges": 88234,
+  "input_edges": 88234,
+  "directed_edges": null,
   "weak": {
     "kind": "weak",
-    "undirected_edges": 176468,
+    "edges_used": 88234,
+    "component_mode": "weak_direction_ignored",
     "count": 1,
     "biggest": 4039,
     "biggest_ratio": 1.0,
     "second_biggest": 0,
-    "nodes_outside_biggest": 0
+    "nodes_outside_biggest": 0,
+    "component_size_sum": 4039,
+    "size_sum_matches_nodes": true,
+    "scope": "full",
+    "runtime_seconds": 9.77
   },
   "strong": null,
+  "strong_skip_reason": "Facebook 是无向好友图；弱连通与无向连通等价，强连通在该口径下没有分析意义",
   "strong_over_weak": null,
-  "max_core_ratio": null
+  "kcore": {
+    "kind": "k_core",
+    "graph_projection": "undirected",
+    "max_core": 115,
+    "max_core_nodes": 158,
+    "max_core_ratio": 0.039119,
+    "engine": "networkx",
+    "nodes": 4039,
+    "core_number_sum_matches_nodes": true,
+    "scope": "full",
+    "runtime_seconds": 0.66
+  },
+  "kcore_skip_reason": null,
+  "max_core_ratio": 0.039119,
+  "components_sizes_csv_layout": "按分量大小聚合：node_count = component_size * component_count"
 }

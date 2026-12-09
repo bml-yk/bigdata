@@ -1,6 +1,7 @@
 {
   "dataset": "livejournal",
   "tag": "livejournal_e1",
+  "graph_type": "directed",
   "sample_frac": 0.01,
   "sample_mode": "edge",
   "dedup": false,
