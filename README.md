@@ -46,6 +46,33 @@ python -m venv .venv
 .venv\Scripts\python.exe src\01_load.py --dataset facebook
 ```
 
+## 数字大屏
+
+大屏入口为 `app.py`，统一由 `src/dashboard_data.py` 读取 `results/` 中其他成员生成的结果，不生成模拟数据；结果文件缺失时，对应区域显示“暂无结果”。
+
+```powershell
+# 安装依赖后启动
+.venv\Scripts\streamlit.exe run .\app.py
+```
+
+浏览器打开 <http://localhost:8501>，侧栏可切换 Facebook 和 LiveJournal。五个标签页与结果文件对应如下：
+
+| 页面 | 结果文件 |
+|---|---|
+| 总览 | `results/<dataset>_warehouse_summary.json` |
+| 度分布与 Top10 | `results/<dataset>_degree_summary.json`、`results/<dataset>_degree_dist.csv`、`results/<dataset>_top20.csv`（或 `<dataset>_warehouse_top20.csv`） |
+| 连通性 | `results/<dataset>_components_summary.json` |
+| 社区检测 | Facebook：`facebook_circles_summary.json`、`facebook_circles_nmi.csv`；LiveJournal：`livejournal_e1_lpa_summary.json`、`livejournal_e1_lpa_stability.csv` |
+| 规模性能 | `results/<dataset>_scale_localall.csv` |
+
+口径说明：
+
+- 总览的最大度、平均度取自 `<dataset>_warehouse_summary.json`；度分布页的分位数取自 `<dataset>_degree_summary.json`。两份文件由不同脚本产出，Facebook 分位数相差 1（warehouse：P90=112、P99=199；degree_summary：P90=113、P99=200），大屏按页面标注的来源分别展示，不做人工改写。
+- 度分布页的 Tab 名称沿用任务书的「度分布与 Top10」，表格实际展示 Top20（任务书第三部分要求 Top20）。
+- `results/` 中暂无 LiveJournal 的度汇总与度分布文件（`src/02_degree.py` 只跑过 Facebook），该两处在 LiveJournal 下显示「暂无结果」，不填任何模拟值。
+
+十张运行截图保存在 `docs/系统截图/`，覆盖 Facebook 五个页面与 LiveJournal 的度分布（空结果）、连通性、社区检测、规模性能。
+
 **注意**：不要自己写 `SparkSession.builder`，统一用 `src/spark_session.py` 里的 `get_spark()`。
 Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都在那里处理好了。
 
