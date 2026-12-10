@@ -20,7 +20,9 @@
 产出：
     results/facebook_circles_nmi.csv     每个 ego 网络的 modularity 与 NMI
     results/<tag>_lpa_communities.csv    社区规模分布
+    results/<tag>_lpa_stability.csv      LPA 多次独立运行记录（--repeat >= 2 时）
     figures/facebook_circles_nmi.png     NMI 柱状图
+    figures/<tag>_community_sizes.png    社区规模分布图
 
 负责人填写区：
     TODO 1  多归属圈子怎么算：现在取"第一个包含它的圈子"，改成按最大重叠算会更高，两种都试
@@ -158,7 +160,13 @@ def task_circles():
     print("  NMI 明显低于 1 说明：光靠拓扑结构还原不了人工划分的圈子")
 
 
-def task_lpa(tag, max_iter, driver_memory, partitions):
+def run_lpa_once(tag, max_iter, driver_memory, partitions):
+    """跑一次完整的 LPA（新建 SparkSession -> 加载图 -> 标签传播 -> 收回结果）。
+
+    独立成函数是为了稳定性实验能反复调用：每次都用全新的 SparkSession，
+    保证几次运行之间除了算法本身的执行过程外没有共享状态。
+    返回 (社区规模 DataFrame, 节点数, 秒表读数)。
+    """
     from spark_session import get_spark
     from graphframes import GraphFrame
     from pyspark.sql import functions as F
@@ -179,21 +187,74 @@ def task_lpa(tag, max_iter, driver_memory, partitions):
              .orderBy(F.desc("size")))
     pdf = sizes.toPandas()
     pdf.insert(0, "dataset", tag)
-    save_csv(pdf, "%s_lpa_communities" % tag)
+    elapsed = time.perf_counter() - t0
+    spark.stop()
+    return pdf, n_nodes, elapsed
 
-    largest = int(pdf["size"].iloc[0]) if len(pdf) else 0
+
+def plot_community_sizes(pdf, tag):
+    """社区规模分布图：横轴社区排名（log），纵轴社区大小（log）。"""
+    ps.setup()
+    import matplotlib.pyplot as plt
+    sizes = pdf["size"].sort_values(ascending=False)
+    fig, ax = plt.subplots()
+    ax.plot(range(1, len(sizes) + 1), sizes, marker="o", markersize=3,
+            linewidth=0, alpha=0.7, color=ps.COLORS[0])
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("社区排名（按大小）")
+    ax.set_ylabel("社区大小（节点数）")
+    ax.set_title("LPA 社区规模分布（%s）" % tag)
+    ps.savefig(fig, "%s_community_sizes.png" % tag)
+
+
+def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
+    # GraphFrames 的 labelPropagation 没有随机种子参数：初始标签固定为
+    # 顶点自身 id，迭代时取邻接最小标签，算法层面是确定性的。
+    # 所以稳定性实验只能靠多次独立运行来检验，seed 一栏如实记录 not_supported。
+    runs = []
+    pdf = None
+    n_nodes = 0
+    for run_no in range(1, repeat + 1):
+        print("===== LPA 第 %d/%d 次独立运行 =====" % (run_no, repeat))
+        pdf, n_nodes, elapsed = run_lpa_once(tag, max_iter, driver_memory, partitions)
+        save_csv(pdf, "%s_lpa_communities" % tag)
+        plot_community_sizes(pdf, tag)
+
+        largest = int(pdf["size"].iloc[0]) if len(pdf) else 0
+        runs.append({
+            "run": run_no,
+            "seed": "not_supported",
+            "max_iter": max_iter,
+            "nodes": n_nodes,
+            "communities": int(len(pdf)),
+            "largest_community": largest,
+            "largest_ratio": round(largest / n_nodes, 4) if n_nodes else None,
+            "elapsed_seconds": round(elapsed, 1),
+        })
+        print("  社区数 %d，最大社区占比 %.2f%%，耗时 %.1f 秒"
+              % (len(pdf), 100 * largest / max(n_nodes, 1), elapsed))
+
+    import pandas as pd
+    df = pd.DataFrame(runs)
+    if repeat > 1:
+        save_csv(df, "%s_lpa_stability" % tag)
+
     save_json({
         "dataset": tag,
         "max_iter": max_iter,
+        "repeat": repeat,
+        "seed": "not_supported（GraphFrames LPA 无随机种子参数，稳定性来自多次独立运行）",
+        "nodes": runs[0]["nodes"],
         "communities": int(len(pdf)),
-        "largest_community": largest,
-        "largest_ratio": round(largest / n_nodes, 4) if n_nodes else None,
+        "communities_min": min(r["communities"] for r in runs),
+        "communities_max": max(r["communities"] for r in runs),
+        "largest_community": runs[0]["largest_community"],
+        "largest_ratio": runs[0]["largest_ratio"],
+        "largest_ratio_min": min(r["largest_ratio"] for r in runs),
+        "largest_ratio_max": max(r["largest_ratio"] for r in runs),
         "note": "LPA 在有些图上会把大多数节点并进一个超大社区，这是它的已知缺陷",
     }, "%s_lpa_summary" % tag)
-
-    print("  社区数 %d，最大社区占比 %.2f%%" % (len(pdf), 100 * largest / max(n_nodes, 1)))
-    print("  总耗时 %.1f 秒" % (time.perf_counter() - t0))
-    spark.stop()
 
 
 def main():
@@ -203,12 +264,15 @@ def main():
     ap.add_argument("--max-iter", type=int, default=10)
     ap.add_argument("--driver-memory", default="6g")
     ap.add_argument("--partitions", type=int, default=400)
+    ap.add_argument("--repeat", type=int, default=1,
+                    help="LPA 独立运行次数，>=2 时额外输出 <tag>_lpa_stability.csv")
     args = ap.parse_args()
 
     if args.task == "circles":
         task_circles()
     else:
-        task_lpa(args.dataset, args.max_iter, args.driver_memory, args.partitions)
+        task_lpa(args.dataset, args.max_iter, args.driver_memory,
+                 args.partitions, repeat=args.repeat)
 
 
 if __name__ == "__main__":
