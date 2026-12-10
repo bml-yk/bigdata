@@ -8,6 +8,10 @@ networkx==3.6.1
 python-louvain==0.16
 matplotlib==3.11.2
 
+# 数字大屏
+streamlit==1.68.0
+plotly==7.2.0
+
 # 注意：GraphFrames 不是 pip 包，是 jar。
 #   jar   : .tools/spark-jars/graphframes-0.8.3-spark3.5-s_2.12.jar
 #   下载源: https://repos.spark-packages.org/graphframes/graphframes/0.8.3-spark3.5-s_2.12/graphframes-0.8.3-spark3.5-s_2.12.jar
