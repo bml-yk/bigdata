@@ -1,0 +1,15 @@
+{
+  "dataset": "livejournal_e1",
+  "max_iter": 10,
+  "repeat": 5,
+  "seed": "not_supported（GraphFrames LPA 无随机种子参数，稳定性来自多次独立运行）",
+  "nodes": 853397,
+  "communities": 545137,
+  "communities_min": 545137,
+  "communities_max": 545137,
+  "largest_community": 954,
+  "largest_ratio": 0.0011,
+  "largest_ratio_min": 0.0011,
+  "largest_ratio_max": 0.0011,
+  "note": "LPA 在有些图上会把大多数节点并进一个超大社区，这是它的已知缺陷"
+}
