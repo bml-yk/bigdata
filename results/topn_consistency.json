@@ -1,0 +1,104 @@
+{
+  "rdd_rows": 10,
+  "dataframe_rows": 10,
+  "same_nodes": true,
+  "same_degrees": true,
+  "same_ranked_pairs": true,
+  "nodes_only_in_rdd": [],
+  "nodes_only_in_dataframe": [],
+  "different_degrees": [],
+  "dataset": "facebook",
+  "graph_type": "undirected",
+  "degree_mode": "both_endpoints_count_once",
+  "topk": 10,
+  "rdd_edge_count": 88234,
+  "rdd_node_count": 4039,
+  "dataframe_edge_count": 88234,
+  "dataframe_node_count": 4039,
+  "rdd_topn": [
+    {
+      "node_id": 107,
+      "degree": 1045
+    },
+    {
+      "node_id": 1684,
+      "degree": 792
+    },
+    {
+      "node_id": 1912,
+      "degree": 755
+    },
+    {
+      "node_id": 3437,
+      "degree": 547
+    },
+    {
+      "node_id": 0,
+      "degree": 347
+    },
+    {
+      "node_id": 2543,
+      "degree": 294
+    },
+    {
+      "node_id": 2347,
+      "degree": 291
+    },
+    {
+      "node_id": 1888,
+      "degree": 254
+    },
+    {
+      "node_id": 1800,
+      "degree": 245
+    },
+    {
+      "node_id": 1663,
+      "degree": 235
+    }
+  ],
+  "dataframe_topn": [
+    {
+      "node_id": 107,
+      "degree": 1045
+    },
+    {
+      "node_id": 1684,
+      "degree": 792
+    },
+    {
+      "node_id": 1912,
+      "degree": 755
+    },
+    {
+      "node_id": 3437,
+      "degree": 547
+    },
+    {
+      "node_id": 0,
+      "degree": 347
+    },
+    {
+      "node_id": 2543,
+      "degree": 294
+    },
+    {
+      "node_id": 2347,
+      "degree": 291
+    },
+    {
+      "node_id": 1888,
+      "degree": 254
+    },
+    {
+      "node_id": 1800,
+      "degree": 245
+    },
+    {
+      "node_id": 1663,
+      "degree": 235
+    }
+  ],
+  "source_raw": "data/raw/facebook_combined.txt.gz",
+  "source_parquet": "data/parquet/facebook/edges"
+}

@@ -1,0 +1,68 @@
+{
+  "all_passed": true,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "1. Facebook 规模",
+      "status": "PASS",
+      "passed": true,
+      "detail": "4039 节点 / 88234 边（summary 与 warehouse 一致）"
+    },
+    {
+      "name": "2. LiveJournal 规模",
+      "status": "PASS",
+      "passed": true,
+      "detail": "4847571 节点 / 68993773 边（summary 与 warehouse 一致）"
+    },
+    {
+      "name": "3. Facebook 无向口径",
+      "status": "PASS",
+      "passed": true,
+      "detail": "无向图；两个端点各计 1 度；最大无向度 1045"
+    },
+    {
+      "name": "4. Top10 双实现一致",
+      "status": "PASS",
+      "passed": true,
+      "detail": "10 个节点、度数及顺序完全一致；最高度节点 107=1045"
+    },
+    {
+      "name": "5. 结果 JSON 图类型",
+      "status": "PASS",
+      "passed": true,
+      "detail": "6 个结果 JSON 的图类型正确（Facebook 无向 / LiveJournal 有向）"
+    },
+    {
+      "name": "6. 无绝对路径",
+      "status": "PASS",
+      "passed": true,
+      "detail": "扫描 33 个 JSON/CSV，未发现机器绝对路径"
+    },
+    {
+      "name": "7. 大屏引用文件存在",
+      "status": "PASS",
+      "passed": true,
+      "detail": "契约内 9 个文件均存在；大屏源码断链 0 个"
+    }
+  ],
+  "key_numbers": {
+    "facebook": {
+      "nodes": 4039,
+      "edges": 88234,
+      "graph_type": "undirected",
+      "max_degree": 1045
+    },
+    "livejournal": {
+      "nodes": 4847571,
+      "edges": 68993773,
+      "graph_type": "directed"
+    },
+    "topn": {
+      "same_nodes": true,
+      "same_degrees": true,
+      "same_ranked_pairs": true
+    }
+  },
+  "unresolved": []
+}

@@ -1,5 +1,5 @@
 # 环境与临时产物（不进版本库）
-.venv/
+.venv*/
 .env/
 .tools/
 spark-warehouse/
