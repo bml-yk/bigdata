@@ -60,7 +60,9 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `03_components.py` | 弱连通（Spark）+ 强连通（networkx） | 已跑通（facebook） |
 | `04_community.py` | Louvain + 人工圈子 NMI / 标签传播 | 已跑通（circles 任务） |
 | `05_scale_test.py` | 规模-耗时曲线 | 已跑通（facebook） |
+| `06_rdd_topn.py` | RDD 与 DataFrame 双实现 Facebook 无向度 Top10 | 已跑通并一致 |
 | `check_data.py` | 数据一致性检查 | 已跑通 |
+| `check_results.py` | 全项目结果一键验收（7 项，失败返回非零） | 7/7 PASS |
 | `warehouse.py` | 把 DWD parquet 汇总成 ADS 层 | 已跑通（facebook / livejournal） |
 | `run_pipeline.py` | 数据清洗和 ADS 汇总的统一入口 | 已跑通（facebook），LiveJournal 支持 `--skip-load` |
 
@@ -82,6 +84,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/输出规范.md` | 产出文件怎么命名、怎么写 |
 | `docs/结论台账.md` | 写报告时抄数字 |
 | `docs/报告大纲.md` | 写哪一章、写多少字 |
+| `docs/RDD与结果验收.md` | RDD Top10、双实现对照和技术说明 |
+| `docs/最终验收报告.md` | 7号交给1号的关键数字与未解决项 |
 
 ## 当前进度
 
@@ -91,6 +95,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] 一键数据下载脚本 + 新人上手清单
 - [x] 文档七件套（上手、安装、数据、分工、输出规范、结论台账、报告大纲）
 - [x] LiveJournal 全量清洗与 Spark SQL ADS 汇总
+- [x] RDD / DataFrame Top10 对照，节点、度数和排序完全一致
+- [x] 全项目 7 项一键验收，全部 PASS
 - [ ] LiveJournal 上的四项分析
 - [ ] 报告与答辩
 

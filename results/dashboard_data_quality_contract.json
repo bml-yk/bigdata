@@ -1,0 +1,59 @@
+{
+  "dataset": "facebook",
+  "panel": "data_quality",
+  "graph_type": "undirected",
+  "topn_consistent": true,
+  "top_nodes": [
+    {
+      "node_id": 107,
+      "degree": 1045
+    },
+    {
+      "node_id": 1684,
+      "degree": 792
+    },
+    {
+      "node_id": 1912,
+      "degree": 755
+    },
+    {
+      "node_id": 3437,
+      "degree": 547
+    },
+    {
+      "node_id": 0,
+      "degree": 347
+    },
+    {
+      "node_id": 2543,
+      "degree": 294
+    },
+    {
+      "node_id": 2347,
+      "degree": 291
+    },
+    {
+      "node_id": 1888,
+      "degree": 254
+    },
+    {
+      "node_id": 1800,
+      "degree": 245
+    },
+    {
+      "node_id": 1663,
+      "degree": 235
+    }
+  ],
+  "files": {
+    "rdd_top10": "results/facebook_rdd_top10.csv",
+    "dataframe_top10": "results/facebook_dataframe_top10.csv",
+    "consistency": "results/topn_consistency.json",
+    "facebook_summary": "results/facebook_summary.json",
+    "livejournal_summary": "results/livejournal_summary.json",
+    "facebook_degree_summary": "results/facebook_degree_summary.json",
+    "facebook_components_summary": "results/facebook_components_summary.json",
+    "livejournal_components_summary": "results/livejournal_components_summary.json",
+    "facebook_circles_summary": "results/facebook_circles_summary.json"
+  }
+}
