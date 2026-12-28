@@ -37,7 +37,7 @@
       "name": "6. 无绝对路径",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 33 个 JSON/CSV，未发现机器绝对路径"
+      "detail": "扫描 35 个 JSON/CSV，未发现机器绝对路径"
     },
     {
       "name": "7. 大屏引用文件存在",

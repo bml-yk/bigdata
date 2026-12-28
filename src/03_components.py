@@ -164,6 +164,7 @@ def k_core_nx(tag, n_nodes):
     # 01_load 的顶点表覆盖边表所有端点；显式加入可防止未来出现孤立点。
     vertices = pq.read_table(str(vertices_path(tag)), columns=["id"])
     graph.add_nodes_from(vertices.column("id").to_numpy())
+    self_loops_removed = nx.number_of_selfloops(graph)
     graph.remove_edges_from(nx.selfloop_edges(graph))
 
     core_number = nx.core_number(graph)
@@ -182,12 +183,20 @@ def k_core_nx(tag, n_nodes):
     stats = {
         "kind": "k_core",
         "graph_projection": "undirected",
+        "directed_or_input_edges": int(edges.num_rows),
+        "undirected_edges": int(graph.number_of_edges()),
+        "self_loops_removed": int(self_loops_removed),
+        "edge_deduplication": "nx.Graph 将反向边、重复边和自环按无向简单图口径合并；自环已删除",
         "max_core": max_core,
         "max_core_nodes": max_core_nodes,
         "max_core_ratio": round(max_core_nodes / n_nodes, 6) if n_nodes else None,
         "engine": "networkx",
         "nodes": int(n_nodes),
         "core_number_sum_matches_nodes": sum(counts.values()) == n_nodes,
+        "level_counts": [
+            {"core": int(row["core"]), "node_count": int(row["node_count"])}
+            for _, row in pdf.iterrows()
+        ],
     }
     return stats, pdf
 
@@ -295,6 +304,28 @@ def main():
         kcore_pdf.insert(1, "kind", "k_core")
         kcore_pdf.insert(2, "scope", scope["scope"])
         save_csv(kcore_pdf, "%s_kcore_sizes" % tag)
+        kcore_summary = {
+            "dataset": base,
+            "tag": tag,
+            "graph_type": "undirected_projection",
+            "scope": scope["scope"],
+            "sample_frac": scope["sample_frac"],
+            "sample_mode": scope["sample_mode"],
+            "nodes": kcore_stats["nodes"],
+            "input_edges": n_edges,
+            "undirected_edges": kcore_stats["undirected_edges"],
+            "self_loops_removed": kcore_stats["self_loops_removed"],
+            "max_core": kcore_stats["max_core"],
+            "max_core_nodes": kcore_stats["max_core_nodes"],
+            "max_core_ratio": kcore_stats["max_core_ratio"],
+            "level_counts": kcore_stats["level_counts"],
+            "sizes_csv": "results/%s_kcore_sizes.csv" % tag,
+            "engine": kcore_stats["engine"],
+            "runtime_seconds": kcore_stats["runtime_seconds"],
+            "edge_deduplication": kcore_stats["edge_deduplication"],
+            "core_number_sum_matches_nodes": kcore_stats["core_number_sum_matches_nodes"],
+        }
+        save_json(kcore_summary, "%s_kcore_summary" % tag)
         print("[%.1fs] k-core：最大 core=%d，节点 %d（%.2f%%，无向投影）"
               % (kcore_stats["runtime_seconds"], kcore_stats["max_core"],
                  kcore_stats["max_core_nodes"], kcore_stats["max_core_ratio"] * 100))
@@ -313,6 +344,9 @@ def main():
         "nodes": n_nodes,
         "input_edges": n_edges,
         "directed_edges": n_edges if base not in UNDIRECTED_DATASETS else None,
+        "undirected_projection_edges": (
+            kcore_stats["undirected_edges"] if kcore_stats else None
+        ),
         "weak": weak_stats,
         "strong": strong_stats,
         "strong_skip_reason": strong_skip_reason,

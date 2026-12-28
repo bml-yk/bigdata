@@ -8,6 +8,7 @@
   "nodes": 853397,
   "input_edges": 689865,
   "directed_edges": 689865,
+  "undirected_projection_edges": 682014,
   "weak": {
     "kind": "weak",
     "edges_used": 689865,
@@ -20,7 +21,7 @@
     "component_size_sum": 853397,
     "size_sum_matches_nodes": true,
     "scope": "sample",
-    "runtime_seconds": 29.0
+    "runtime_seconds": 56.13
   },
   "strong": {
     "kind": "strong",
@@ -33,21 +34,51 @@
     "size_sum_matches_nodes": true,
     "engine": "networkx",
     "scope": "sample",
-    "runtime_seconds": 6.83
+    "runtime_seconds": 8.74
   },
   "strong_skip_reason": null,
   "strong_over_weak": 0.0457,
   "kcore": {
     "kind": "k_core",
     "graph_projection": "undirected",
+    "directed_or_input_edges": 689865,
+    "undirected_edges": 682014,
+    "self_loops_removed": 5206,
+    "edge_deduplication": "nx.Graph 将反向边、重复边和自环按无向简单图口径合并；自环已删除",
     "max_core": 5,
     "max_core_nodes": 259,
     "max_core_ratio": 0.000303,
     "engine": "networkx",
     "nodes": 853397,
     "core_number_sum_matches_nodes": true,
+    "level_counts": [
+      {
+        "core": 0,
+        "node_count": 3154
+      },
+      {
+        "core": 1,
+        "node_count": 772267
+      },
+      {
+        "core": 2,
+        "node_count": 67294
+      },
+      {
+        "core": 3,
+        "node_count": 9188
+      },
+      {
+        "core": 4,
+        "node_count": 1235
+      },
+      {
+        "core": 5,
+        "node_count": 259
+      }
+    ],
     "scope": "sample",
-    "runtime_seconds": 5.7
+    "runtime_seconds": 6.46
   },
   "kcore_skip_reason": null,
   "max_core_ratio": 0.000303,
