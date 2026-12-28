@@ -12,7 +12,7 @@ matplotlib==3.11.2
 streamlit==1.68.0
 plotly==7.2.0
 
-# 测试
+# 测试与 CI
 pytest==9.2.0
 
 # 注意：GraphFrames 不是 pip 包，是 jar。
