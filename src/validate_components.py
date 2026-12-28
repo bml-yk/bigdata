@@ -107,13 +107,31 @@ def validate_result(tag):
         checks[f"{tag}_strong_reported_sum"] = summary["strong"]["size_sum_matches_nodes"]
 
     kcore_path = RESULTS / f"{tag}_kcore_sizes.csv"
+    kcore_summary_path = RESULTS / f"{tag}_kcore_summary.json"
     if summary["kcore"] and kcore_path.exists():
         with open(kcore_path, "r", encoding="utf-8-sig") as handle:
             kcore_rows = list(csv.DictReader(handle))
-        checks[f"{tag}_kcore_sum"] = (
-            sum(int(row["node_count"]) for row in kcore_rows) == summary["nodes"]
-        )
+        kcore_sum = sum(int(row["node_count"]) for row in kcore_rows)
+        checks[f"{tag}_kcore_sum"] = kcore_sum == summary["nodes"]
         checks[f"{tag}_kcore_reported_sum"] = summary["kcore"]["core_number_sum_matches_nodes"]
+        checks[f"{tag}_kcore_max_matches_csv"] = max(
+            int(row["core"]) for row in kcore_rows
+        ) == summary["kcore"]["max_core"]
+
+        if kcore_summary_path.exists():
+            kcore_summary = json.loads(kcore_summary_path.read_text(encoding="utf-8"))
+            level_sum = sum(item["node_count"] for item in kcore_summary.get("level_counts", []))
+            checks[f"{tag}_kcore_summary_nodes"] = kcore_summary.get("nodes") == summary["nodes"]
+            checks[f"{tag}_kcore_summary_level_sum"] = level_sum == summary["nodes"]
+            checks[f"{tag}_kcore_summary_matches_components"] = (
+                kcore_summary.get("max_core") == summary["kcore"]["max_core"]
+                and kcore_summary.get("max_core_nodes") == summary["kcore"]["max_core_nodes"]
+                and kcore_summary.get("undirected_edges")
+                == summary.get("undirected_projection_edges")
+            )
+
+    if tag == "facebook":
+        checks[f"{tag}_strong_skipped_as_undirected"] = summary.get("strong") is None
 
     details = {
         "nodes": summary["nodes"],

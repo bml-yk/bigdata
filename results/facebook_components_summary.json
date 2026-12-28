@@ -8,6 +8,7 @@
   "nodes": 4039,
   "input_edges": 88234,
   "directed_edges": null,
+  "undirected_projection_edges": 88234,
   "weak": {
     "kind": "weak",
     "edges_used": 88234,
@@ -20,7 +21,7 @@
     "component_size_sum": 4039,
     "size_sum_matches_nodes": true,
     "scope": "full",
-    "runtime_seconds": 9.77
+    "runtime_seconds": 186.35
   },
   "strong": null,
   "strong_skip_reason": "Facebook 是无向好友图；弱连通与无向连通等价，强连通在该口径下没有分析意义",
@@ -28,14 +29,404 @@
   "kcore": {
     "kind": "k_core",
     "graph_projection": "undirected",
+    "directed_or_input_edges": 88234,
+    "undirected_edges": 88234,
+    "self_loops_removed": 0,
+    "edge_deduplication": "nx.Graph 将反向边、重复边和自环按无向简单图口径合并；自环已删除",
     "max_core": 115,
     "max_core_nodes": 158,
     "max_core_ratio": 0.039119,
     "engine": "networkx",
     "nodes": 4039,
     "core_number_sum_matches_nodes": true,
+    "level_counts": [
+      {
+        "core": 1,
+        "node_count": 75
+      },
+      {
+        "core": 2,
+        "node_count": 108
+      },
+      {
+        "core": 3,
+        "node_count": 102
+      },
+      {
+        "core": 4,
+        "node_count": 120
+      },
+      {
+        "core": 5,
+        "node_count": 134
+      },
+      {
+        "core": 6,
+        "node_count": 118
+      },
+      {
+        "core": 7,
+        "node_count": 152
+      },
+      {
+        "core": 8,
+        "node_count": 117
+      },
+      {
+        "core": 9,
+        "node_count": 126
+      },
+      {
+        "core": 10,
+        "node_count": 83
+      },
+      {
+        "core": 11,
+        "node_count": 105
+      },
+      {
+        "core": 12,
+        "node_count": 132
+      },
+      {
+        "core": 13,
+        "node_count": 148
+      },
+      {
+        "core": 14,
+        "node_count": 141
+      },
+      {
+        "core": 15,
+        "node_count": 147
+      },
+      {
+        "core": 16,
+        "node_count": 170
+      },
+      {
+        "core": 17,
+        "node_count": 62
+      },
+      {
+        "core": 18,
+        "node_count": 68
+      },
+      {
+        "core": 19,
+        "node_count": 77
+      },
+      {
+        "core": 20,
+        "node_count": 56
+      },
+      {
+        "core": 21,
+        "node_count": 207
+      },
+      {
+        "core": 22,
+        "node_count": 134
+      },
+      {
+        "core": 23,
+        "node_count": 77
+      },
+      {
+        "core": 24,
+        "node_count": 14
+      },
+      {
+        "core": 25,
+        "node_count": 14
+      },
+      {
+        "core": 26,
+        "node_count": 59
+      },
+      {
+        "core": 27,
+        "node_count": 27
+      },
+      {
+        "core": 28,
+        "node_count": 19
+      },
+      {
+        "core": 29,
+        "node_count": 23
+      },
+      {
+        "core": 30,
+        "node_count": 32
+      },
+      {
+        "core": 31,
+        "node_count": 70
+      },
+      {
+        "core": 32,
+        "node_count": 16
+      },
+      {
+        "core": 33,
+        "node_count": 79
+      },
+      {
+        "core": 34,
+        "node_count": 15
+      },
+      {
+        "core": 35,
+        "node_count": 81
+      },
+      {
+        "core": 36,
+        "node_count": 18
+      },
+      {
+        "core": 37,
+        "node_count": 126
+      },
+      {
+        "core": 38,
+        "node_count": 30
+      },
+      {
+        "core": 39,
+        "node_count": 6
+      },
+      {
+        "core": 40,
+        "node_count": 7
+      },
+      {
+        "core": 41,
+        "node_count": 9
+      },
+      {
+        "core": 42,
+        "node_count": 3
+      },
+      {
+        "core": 43,
+        "node_count": 85
+      },
+      {
+        "core": 44,
+        "node_count": 4
+      },
+      {
+        "core": 45,
+        "node_count": 3
+      },
+      {
+        "core": 46,
+        "node_count": 9
+      },
+      {
+        "core": 47,
+        "node_count": 2
+      },
+      {
+        "core": 48,
+        "node_count": 6
+      },
+      {
+        "core": 49,
+        "node_count": 7
+      },
+      {
+        "core": 50,
+        "node_count": 11
+      },
+      {
+        "core": 51,
+        "node_count": 4
+      },
+      {
+        "core": 52,
+        "node_count": 2
+      },
+      {
+        "core": 53,
+        "node_count": 2
+      },
+      {
+        "core": 54,
+        "node_count": 11
+      },
+      {
+        "core": 55,
+        "node_count": 7
+      },
+      {
+        "core": 56,
+        "node_count": 3
+      },
+      {
+        "core": 57,
+        "node_count": 2
+      },
+      {
+        "core": 58,
+        "node_count": 6
+      },
+      {
+        "core": 59,
+        "node_count": 5
+      },
+      {
+        "core": 60,
+        "node_count": 2
+      },
+      {
+        "core": 61,
+        "node_count": 13
+      },
+      {
+        "core": 62,
+        "node_count": 4
+      },
+      {
+        "core": 63,
+        "node_count": 8
+      },
+      {
+        "core": 64,
+        "node_count": 7
+      },
+      {
+        "core": 65,
+        "node_count": 11
+      },
+      {
+        "core": 66,
+        "node_count": 18
+      },
+      {
+        "core": 67,
+        "node_count": 13
+      },
+      {
+        "core": 68,
+        "node_count": 7
+      },
+      {
+        "core": 69,
+        "node_count": 10
+      },
+      {
+        "core": 70,
+        "node_count": 265
+      },
+      {
+        "core": 72,
+        "node_count": 1
+      },
+      {
+        "core": 73,
+        "node_count": 1
+      },
+      {
+        "core": 75,
+        "node_count": 1
+      },
+      {
+        "core": 82,
+        "node_count": 1
+      },
+      {
+        "core": 83,
+        "node_count": 2
+      },
+      {
+        "core": 85,
+        "node_count": 1
+      },
+      {
+        "core": 87,
+        "node_count": 1
+      },
+      {
+        "core": 88,
+        "node_count": 3
+      },
+      {
+        "core": 91,
+        "node_count": 2
+      },
+      {
+        "core": 92,
+        "node_count": 1
+      },
+      {
+        "core": 93,
+        "node_count": 2
+      },
+      {
+        "core": 95,
+        "node_count": 1
+      },
+      {
+        "core": 96,
+        "node_count": 1
+      },
+      {
+        "core": 97,
+        "node_count": 1
+      },
+      {
+        "core": 98,
+        "node_count": 1
+      },
+      {
+        "core": 102,
+        "node_count": 4
+      },
+      {
+        "core": 105,
+        "node_count": 1
+      },
+      {
+        "core": 106,
+        "node_count": 2
+      },
+      {
+        "core": 107,
+        "node_count": 1
+      },
+      {
+        "core": 108,
+        "node_count": 1
+      },
+      {
+        "core": 109,
+        "node_count": 2
+      },
+      {
+        "core": 111,
+        "node_count": 4
+      },
+      {
+        "core": 112,
+        "node_count": 3
+      },
+      {
+        "core": 113,
+        "node_count": 2
+      },
+      {
+        "core": 114,
+        "node_count": 7
+      },
+      {
+        "core": 115,
+        "node_count": 158
+      }
+    ],
     "scope": "full",
-    "runtime_seconds": 0.66
+    "runtime_seconds": 1.7
   },
   "kcore_skip_reason": null,
   "max_core_ratio": 0.039119,
