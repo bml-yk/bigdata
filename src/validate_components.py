@@ -35,6 +35,92 @@ def normalized(parts):
     return sorted((sorted(part) for part in parts), key=lambda part: (len(part), part))
 
 
+def kcore_level_map(rows):
+    """把 k-core CSV 转成 {core: node_count}，并检查 core 层级是否重复。"""
+    levels = {}
+    duplicate = False
+    for row in rows:
+        core = int(row["core"])
+        count = int(row["node_count"])
+        if core in levels:
+            duplicate = True
+        levels[core] = count
+    return levels, duplicate
+
+
+def compare_kcore_artifacts(summary, csv_rows, kcore_summary, csv_exists, json_exists):
+    """强制比较 components 内嵌结果、k-core CSV 和独立 k-core JSON。
+
+    只有 components_summary 明确声明该数据集跳过 k-core（kcore=None）时，
+    才不要求 CSV/JSON。只要声明了 k-core，任一必交文件缺失或数字不一致都 FAIL。
+    """
+    checks = {}
+    details = {"required": False}
+    nested = summary.get("kcore")
+    if nested is None:
+        return checks, details
+
+    details["required"] = True
+    tag_nodes = int(summary["nodes"])
+    checks["kcore_csv_exists"] = bool(csv_exists)
+    checks["kcore_summary_json_exists"] = bool(json_exists)
+
+    if not csv_exists or not json_exists:
+        details["missing_artifacts"] = {
+            "csv": not csv_exists,
+            "summary_json": not json_exists,
+        }
+        return checks, details
+
+    csv_levels, duplicate_level = kcore_level_map(csv_rows)
+    json_levels = {
+        int(item["core"]): int(item["node_count"])
+        for item in (kcore_summary or {}).get("level_counts", [])
+    }
+    nested_levels = {
+        int(item["core"]): int(item["node_count"])
+        for item in nested.get("level_counts", [])
+    }
+
+    csv_sum = sum(csv_levels.values())
+    max_core = max(csv_levels) if csv_levels else 0
+    max_core_nodes = csv_levels.get(max_core, 0)
+    expected_ratio = round(max_core_nodes / tag_nodes, 6) if tag_nodes else None
+    undirected_edges = summary.get("undirected_projection_edges")
+
+    checks.update({
+        "kcore_csv_levels_unique": not duplicate_level,
+        "kcore_csv_sum": csv_sum == tag_nodes,
+        "kcore_reported_sum": nested.get("core_number_sum_matches_nodes") is True,
+        "kcore_max_matches_csv": int(nested.get("max_core", -1)) == max_core,
+        "kcore_max_nodes_match": int(nested.get("max_core_nodes", -1)) == max_core_nodes,
+        "kcore_ratio_match": nested.get("max_core_ratio") == expected_ratio,
+        "kcore_json_nodes": int(kcore_summary.get("nodes", -1)) == tag_nodes,
+        "kcore_json_sum": sum(json_levels.values()) == tag_nodes,
+        "kcore_json_max": int(kcore_summary.get("max_core", -1)) == max_core,
+        "kcore_json_max_nodes": int(kcore_summary.get("max_core_nodes", -1)) == max_core_nodes,
+        "kcore_json_ratio": kcore_summary.get("max_core_ratio") == expected_ratio,
+        "kcore_levels_match_csv": csv_levels == json_levels,
+        "kcore_components_levels_match_csv": csv_levels == nested_levels,
+        "kcore_undirected_edges_match": (
+            undirected_edges is not None
+            and int(kcore_summary.get("undirected_edges", -1)) == int(undirected_edges)
+            and int(nested.get("undirected_edges", -1)) == int(undirected_edges)
+        ),
+    })
+    details.update({
+        "nodes": tag_nodes,
+        "csv_sum": csv_sum,
+        "max_core": max_core,
+        "max_core_nodes": max_core_nodes,
+        "csv_levels": csv_levels,
+        "json_levels": json_levels,
+        "components_levels": nested_levels,
+        "undirected_edges": undirected_edges,
+    })
+    return checks, details
+
+
 def validate_small_graph():
     directed = nx.DiGraph()
     directed.add_edges_from(EDGES)
@@ -108,27 +194,33 @@ def validate_result(tag):
 
     kcore_path = RESULTS / f"{tag}_kcore_sizes.csv"
     kcore_summary_path = RESULTS / f"{tag}_kcore_summary.json"
-    if summary["kcore"] and kcore_path.exists():
-        with open(kcore_path, "r", encoding="utf-8-sig") as handle:
-            kcore_rows = list(csv.DictReader(handle))
-        kcore_sum = sum(int(row["node_count"]) for row in kcore_rows)
-        checks[f"{tag}_kcore_sum"] = kcore_sum == summary["nodes"]
-        checks[f"{tag}_kcore_reported_sum"] = summary["kcore"]["core_number_sum_matches_nodes"]
-        checks[f"{tag}_kcore_max_matches_csv"] = max(
-            int(row["core"]) for row in kcore_rows
-        ) == summary["kcore"]["max_core"]
+    kcore_details = {"required": summary.get("kcore") is not None}
+    if summary.get("kcore") is not None:
+        kcore_csv_exists = kcore_path.is_file()
+        kcore_json_exists = kcore_summary_path.is_file()
+        kcore_rows = []
+        kcore_summary = None
 
-        if kcore_summary_path.exists():
-            kcore_summary = json.loads(kcore_summary_path.read_text(encoding="utf-8"))
-            level_sum = sum(item["node_count"] for item in kcore_summary.get("level_counts", []))
-            checks[f"{tag}_kcore_summary_nodes"] = kcore_summary.get("nodes") == summary["nodes"]
-            checks[f"{tag}_kcore_summary_level_sum"] = level_sum == summary["nodes"]
-            checks[f"{tag}_kcore_summary_matches_components"] = (
-                kcore_summary.get("max_core") == summary["kcore"]["max_core"]
-                and kcore_summary.get("max_core_nodes") == summary["kcore"]["max_core_nodes"]
-                and kcore_summary.get("undirected_edges")
-                == summary.get("undirected_projection_edges")
-            )
+        if kcore_csv_exists:
+            with open(kcore_path, "r", encoding="utf-8-sig") as handle:
+                kcore_rows = list(csv.DictReader(handle))
+
+        if kcore_json_exists:
+            try:
+                kcore_summary = json.loads(kcore_summary_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                # 文件存在但 JSON 损坏时也必须 FAIL，不能按“缺少文件”静默跳过。
+                kcore_json_exists = False
+
+        kcore_checks, kcore_details = compare_kcore_artifacts(
+            summary=summary,
+            csv_rows=kcore_rows,
+            kcore_summary=kcore_summary,
+            csv_exists=kcore_csv_exists,
+            json_exists=kcore_json_exists,
+        )
+        for name, passed in kcore_checks.items():
+            checks[f"{tag}_{name}"] = passed
 
     if tag == "facebook":
         checks[f"{tag}_strong_skipped_as_undirected"] = summary.get("strong") is None
@@ -139,6 +231,7 @@ def validate_result(tag):
         "component_node_sums": node_sums,
         "component_counts": component_counts,
         "max_core": summary["kcore"]["max_core"] if summary["kcore"] else None,
+        "kcore": kcore_details,
     }
     return checks, details
 
