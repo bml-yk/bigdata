@@ -50,9 +50,38 @@ python -m venv .venv
 
 大屏入口为 `app.py`，统一由 `src/dashboard_data.py` 读取 `results/` 中其他成员生成的结果，不生成模拟数据；结果文件缺失时，对应区域显示“暂无结果”。
 
+### 一键启动
+
+Windows 下直接双击根目录的 `start_dashboard.bat`，或在 PowerShell 中执行：
+
 ```powershell
-# 安装依赖后启动
-.venv\Scripts\streamlit.exe run .\app.py
+.\start_dashboard.bat
+```
+
+脚本会自动完成：
+
+1. 检查 `.venv`，不存在时使用 Python 3.11 创建；
+2. 缺少大屏依赖或 `requirements.txt` 更新时自动安装；
+3. 检查端口占用，`8501` 被占用时自动使用后续空闲端口；
+4. 启动 Streamlit 并在浏览器打开大屏。
+
+常用参数：
+
+```powershell
+# 指定起始端口
+powershell -ExecutionPolicy Bypass -File .\start_dashboard.ps1 -Port 8502
+
+# 启动但不自动打开浏览器
+powershell -ExecutionPolicy Bypass -File .\start_dashboard.ps1 -NoBrowser
+
+# 只检查环境和依赖，不启动服务
+powershell -ExecutionPolicy Bypass -File .\start_dashboard.ps1 -CheckOnly
+```
+
+也可以手动启动：
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run .\app.py
 ```
 
 浏览器打开 <http://localhost:8501>，侧栏可切换 Facebook 和 LiveJournal。五个标签页与结果文件对应如下：
