@@ -59,6 +59,9 @@ CURRENT_REQUIRED_RESULTS = [
     "results/facebook_kcore_sizes.csv",
     "results/facebook_circles_summary.json",
     "results/facebook_circles_nmi.csv",
+    "results/facebook_community_summary.json",
+    "results/facebook_louvain_stability.csv",
+    "results/facebook_stability_pairwise_nmi.csv",
     "results/facebook_scale_localall.csv",
     "results/facebook_rdd_top10.csv",
     "results/facebook_dataframe_top10.csv",
@@ -76,7 +79,9 @@ CURRENT_REQUIRED_RESULTS = [
     "results/livejournal_e1_kcore_summary.json",
     "results/livejournal_e1_kcore_sizes.csv",
     "results/livejournal_e1_lpa_summary.json",
+    "results/livejournal_e1_lpa_diagnostics.json",
     "results/livejournal_e1_lpa_stability.csv",
+    "results/livejournal_e1_lpa_pairwise_nmi.csv",
     "results/livejournal_e1_lpa_communities.csv",
     "results/livejournal_scale_localall.csv",
     "results/livejournal_degree_summary.json",
@@ -89,6 +94,7 @@ CURRENT_REQUIRED_FIGURES = [
     "figures/facebook_degree_dist.png",
     "figures/facebook_components.png",
     "figures/facebook_circles_nmi.png",
+    "figures/facebook_community_stability.png",
     "figures/facebook_scale.png",
     "figures/livejournal_components.png",
     "figures/livejournal_e1_components.png",
@@ -128,7 +134,14 @@ JSON_REQUIRED_FIELDS = {
         "core_number_sum_matches_nodes",
     ],
     "results/facebook_circles_summary.json": [
-        "egos", "mean_nmi", "mean_modularity", "note",
+        "dataset", "scope", "egos", "mean_nmi", "mean_modularity",
+        "ego_aggregate", "note",
+    ],
+    "results/facebook_community_summary.json": [
+        "dataset", "scope", "nodes", "edges", "labelled_nodes",
+        "labelled_node_ratio", "circles", "ego_aggregate", "louvain",
+        "largest_community", "largest_community_ratio",
+        "average_community_size", "singleton_community_ratio",
     ],
     "results/topn_consistency.json": [
         "dataset", "graph_type", "degree_mode", "topk", "rdd_rows",
@@ -174,9 +187,17 @@ JSON_REQUIRED_FIELDS = {
         "core_number_sum_matches_nodes",
     ],
     "results/livejournal_e1_lpa_summary.json": [
-        "dataset", "max_iter", "repeat", "seed", "nodes", "communities",
-        "communities_min", "communities_max", "largest_community",
-        "largest_ratio", "largest_ratio_min", "largest_ratio_max", "note",
+        "dataset", "scope", "sample_frac", "max_iter", "repeat", "seed",
+        "random_seed_supported", "stability_type", "nodes", "communities",
+        "communities_min", "communities_max", "communities_std",
+        "largest_community", "largest_ratio", "largest_ratio_min",
+        "largest_ratio_max", "average_community_size",
+        "singleton_community_ratio", "pairwise_nmi", "note",
+    ],
+    "results/livejournal_e1_lpa_diagnostics.json": [
+        "dataset", "scope", "sample_frac", "algorithm", "stability_type",
+        "random_seed_supported", "random_stability_claimed", "repeat",
+        "nodes", "communities", "pairwise_nmi", "interpretation",
     ],
     "results/livejournal_degree_summary.json": [
         "dataset", "graph_type", "scope", "sample_frac", "nodes", "edges",
@@ -205,6 +226,9 @@ DASHBOARD_PAGE_FILES = {
     ("facebook", "社区检测"): [
         "results/facebook_circles_summary.json",
         "results/facebook_circles_nmi.csv",
+        "results/facebook_community_summary.json",
+        "results/facebook_louvain_stability.csv",
+        "results/facebook_stability_pairwise_nmi.csv",
     ],
     ("facebook", "规模性能"): ["results/facebook_scale_localall.csv"],
     ("livejournal", "总览"): [
@@ -223,7 +247,9 @@ DASHBOARD_PAGE_FILES = {
     ],
     ("livejournal", "社区检测"): [
         "results/livejournal_e1_lpa_summary.json",
+        "results/livejournal_e1_lpa_diagnostics.json",
         "results/livejournal_e1_lpa_stability.csv",
+        "results/livejournal_e1_lpa_pairwise_nmi.csv",
     ],
     ("livejournal", "规模性能"): ["results/livejournal_scale_localall.csv"],
 }
@@ -661,6 +687,15 @@ def check_issue2_completion():
     return True, "LiveJournal 度分布、精确 Top-K 与幂律拟合字段完整"
 
 
+def check_community_validation():
+    import validate_community
+
+    errors, details = validate_community.validate_project(PROJECT_ROOT)
+    if errors:
+        return False, "；".join(errors)
+    return True, "Facebook 覆盖度、10 种子 Louvain 稳定性和确定性 LPA 指标一致"
+
+
 def check_graph_types():
     errors = []
     for dataset, files in GRAPH_TYPE_FILES.items():
@@ -904,6 +939,7 @@ def main():
     acceptance.run("12. 大屏源码引用", check_dashboard_references)
     acceptance.run("13. 数据集与页面完整性", check_page_completeness)
     acceptance.run("14. Issue #2 度分布", check_issue2_completion)
+    acceptance.run("15. 社区稳定性与覆盖度", check_community_validation)
 
     facebook = load_json("results/facebook_summary.json")
     livejournal = load_json("results/livejournal_summary.json")

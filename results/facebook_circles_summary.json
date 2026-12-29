@@ -1,6 +1,19 @@
 {
+  "dataset": "facebook",
+  "scope": "full",
+  "graph_type": "undirected",
   "egos": 10,
   "mean_nmi": 0.5807,
   "mean_modularity": 0.4954,
-  "note": "NMI 越低说明纯拓扑方法越还原不了人工划分的圈子"
+  "ego_aggregate": {
+    "ego_count": 10,
+    "mean_nmi": 0.5807,
+    "mean_modularity": 0.4954,
+    "mean_largest_community_ratio": 0.29887,
+    "mean_average_community_size": 48.813095,
+    "mean_singleton_community_ratio": 0.0,
+    "mean_labelled_node_ratio": 0.809616,
+    "note": "NMI 越低说明纯拓扑方法越难还原多归属人工圈子；ego 均值不是重叠节点去重后的全局值。"
+  },
+  "note": "NMI 越低说明纯拓扑方法越难还原多归属人工圈子；ego 均值不是重叠节点去重后的全局值。"
 }

@@ -1,35 +1,27 @@
 # -*- coding: utf-8 -*-
 """
-04_community.py —— 社区检测与验证。
+04_community.py —— 社区检测、覆盖度和稳定性验证。
 
-两个任务，互相独立：
+两个任务互相独立：
 
-    --task circles  （默认，快，出结论）
-        在 ego-Facebook 的 10 个 ego 网络上跑 Louvain，
-        和数据集自带的人工圈子（.circles）对答案，算 NMI。
-        这条结论是"算法能还原多少人工划分"，属于负结果也能写的那种。
+    --task circles  （默认，快）
+        1. 在 10 个 ego-Facebook 网络上运行 Louvain，并与人工圈子计算 NMI；
+        2. 在 facebook_combined 全量无向图上运行 10 个随机种子的 Louvain；
+        3. 输出最大社区占比、平均社区大小、单节点社区比例和两两 NMI。
 
-    --task lpa      （慢，跑大图）
-        在 LiveJournal 上用 GraphFrames 的标签传播做社区检测，
-        输出社区规模分布。
+    --task lpa      （慢，跑 Spark 大图）
+        在 LiveJournal 抽样图上运行 GraphFrames LPA。GraphFrames LPA 不支持
+        随机种子，因此多次运行只能称为“固定初始化的确定性复现验证”，不能
+        称为随机稳定性实验。
 
 跑法：
     .venv\\Scripts\\python.exe src\\04_community.py --task circles
-    .venv\\Scripts\\python.exe src\\04_community.py --task lpa --dataset livejournal --max-iter 10
-
-产出：
-    results/facebook_circles_nmi.csv     每个 ego 网络的 modularity 与 NMI
-    results/<tag>_lpa_communities.csv    社区规模分布
-    results/<tag>_lpa_stability.csv      LPA 多次独立运行记录（--repeat >= 2 时）
-    figures/facebook_circles_nmi.png     NMI 柱状图
-    figures/<tag>_community_sizes.png    社区规模分布图
-
-负责人填写区：
-    TODO 1  多归属圈子怎么算：现在取"第一个包含它的圈子"，改成按最大重叠算会更高，两种都试
-    TODO 2  LPA 的稳定性：同样的图跑 10 次，看社区数量波动，这个实验很少有人做
-    TODO 3  加一个 Leiden 或 Infomap 做对比，说明不是算法不行而是数据本身难分
+    .venv\\Scripts\\python.exe src\\04_community.py --task lpa ^
+        --dataset livejournal_e1 --max-iter 10 --repeat 5
 """
 import argparse
+import gzip
+import itertools
 import math
 import sys
 import time
@@ -39,33 +31,116 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 from common import RAW, load_edges, load_vertices, save_csv, save_json  # noqa: E402
 import plot_style as ps  # noqa: E402
 
 FACEBOOK_DIR = RAW / "facebook" / "facebook"
+if not (FACEBOOK_DIR / "0.edges").is_file() and (RAW / "facebook" / "0.edges").is_file():
+    FACEBOOK_DIR = RAW / "facebook"
+FACEBOOK_COMBINED_GZ = RAW / "facebook_combined.txt.gz"
+FACEBOOK_COMBINED_TXT = RAW / "facebook_combined.txt"
 EGOS = [0, 107, 348, 414, 686, 698, 1684, 1912, 3437, 3980]
+LOUVAIN_SEEDS = list(range(1, 11))
 
 
 def nmi(a, b):
-    """归一化互信息，不需要 sklearn。"""
+    """归一化互信息；标签编号本身不影响结果。"""
     n = len(a)
     if n == 0:
         return 0.0
     ca, cb = Counter(a), Counter(b)
     cab = Counter(zip(a, b))
 
-    def entropy(c):
-        return -sum((v / n) * math.log(v / n) for v in c.values())
+    def entropy(counter):
+        return -sum((count / n) * math.log(count / n) for count in counter.values())
 
     ha, hb = entropy(ca), entropy(cb)
     if ha == 0 or hb == 0:
-        return 1.0
-    mi = 0.0
-    for (x, y), c in cab.items():
-        pxy = c / n
-        mi += pxy * math.log(pxy / ((ca[x] / n) * (cb[y] / n)))
-    return mi / math.sqrt(ha * hb)
+        return 1.0 if ha == hb else 0.0
+
+    mutual_information = 0.0
+    for (x, y), count in cab.items():
+        pxy = count / n
+        px = ca[x] / n
+        py = cb[y] / n
+        mutual_information += pxy * math.log(pxy / (px * py))
+    return mutual_information / math.sqrt(ha * hb)
+
+
+def pairwise_nmi_summary(label_series_list, node_ids=None):
+    """对多组按节点对齐的标签计算两两 NMI。"""
+    if len(label_series_list) < 2:
+        return {
+            "available": False,
+            "pairs": 0,
+            "min": None,
+            "mean": None,
+            "max": None,
+        }, []
+
+    aligned = []
+    if node_ids is None:
+        node_ids = label_series_list[0].index.tolist()
+    for series in label_series_list:
+        aligned.append([int(value) for value in series.loc[node_ids].tolist()])
+
+    pair_rows = []
+    values = []
+    for (i, labels_a), (j, labels_b) in itertools.combinations(
+        enumerate(aligned, start=1), 2
+    ):
+        score = float(nmi(labels_a, labels_b))
+        values.append(score)
+        pair_rows.append({
+            "run_a": i,
+            "run_b": j,
+            "nmi": round(score, 6),
+        })
+
+    return {
+        "available": True,
+        "pairs": len(values),
+        "min": round(float(np.min(values)), 6),
+        "mean": round(float(np.mean(values)), 6),
+        "max": round(float(np.max(values)), 6),
+    }, pair_rows
+
+
+def community_size_metrics(sizes, nodes=None):
+    """从按社区聚合的 size 列计算覆盖度和碎片化指标。"""
+    if isinstance(sizes, pd.DataFrame):
+        size_values = sizes["size"].astype(int).tolist()
+    else:
+        size_values = [int(x) for x in sizes]
+
+    total_nodes = int(nodes if nodes is not None else sum(size_values))
+    community_count = len(size_values)
+    largest = max(size_values) if size_values else 0
+    singleton_count = sum(1 for size in size_values if size == 1)
+
+    return {
+        "nodes": total_nodes,
+        "communities": community_count,
+        "largest_community": largest,
+        "largest_community_ratio": round(largest / total_nodes, 6) if total_nodes else 0.0,
+        "average_community_size": round(total_nodes / community_count, 6) if community_count else 0.0,
+        "singleton_community_count": singleton_count,
+        "singleton_community_ratio": round(
+            singleton_count / community_count, 6
+        ) if community_count else 0.0,
+    }
+
+
+def stability_stats(rows, field):
+    values = [float(row[field]) for row in rows]
+    return {
+        "min": round(float(np.min(values)), 6),
+        "mean": round(float(np.mean(values)), 6),
+        "max": round(float(np.max(values)), 6),
+        "std": round(float(np.std(values)), 6),
+    }
 
 
 def read_edges(path):
@@ -77,129 +152,392 @@ def read_edges(path):
 
 def read_circles(path):
     circles = []
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for line in f:
+    with open(path, "r", encoding="utf-8", errors="ignore") as handle:
+        for line in handle:
             ids = [int(x) for x in line.split() if x.strip().lstrip("-").isdigit()]
             if ids:
                 circles.append(set(ids))
     return circles
 
 
+def read_facebook_combined_graph():
+    import networkx as nx
+
+    if FACEBOOK_COMBINED_GZ.exists():
+        opener = gzip.open
+        path = FACEBOOK_COMBINED_GZ
+    elif FACEBOOK_COMBINED_TXT.exists():
+        opener = open
+        path = FACEBOOK_COMBINED_TXT
+    else:
+        raise FileNotFoundError(
+            "缺少 facebook_combined.txt.gz 或解压后的 facebook_combined.txt"
+        )
+
+    graph = nx.Graph()
+    with opener(path, "rt", encoding="utf-8", errors="ignore") as handle:
+        for line in handle:
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.split()
+            if len(parts) >= 2:
+                graph.add_edge(int(parts[0]), int(parts[1]))
+    return graph
+
+
+def louvain_partition(graph, seed):
+    import community as community_louvain
+
+    started = time.perf_counter()
+    partition = community_louvain.best_partition(
+        graph,
+        random_state=seed,
+        weight="weight",
+    )
+    modularity = float(community_louvain.modularity(partition, graph))
+    elapsed = time.perf_counter() - started
+    return partition, modularity, elapsed
+
+
+def partition_size_series(partition):
+    counts = Counter(partition.values())
+    return pd.DataFrame(
+        [{"community": cid, "size": size} for cid, size in counts.items()]
+    ).sort_values("size", ascending=False).reset_index(drop=True)
+
+
 def task_circles():
     import networkx as nx
-    import community as community_louvain  # python-louvain
 
-    rows = []
+    ego_rows = []
+    global_labelled_nodes = set()
+
     for ego in EGOS:
-        e_path = FACEBOOK_DIR / ("%d.edges" % ego)
-        c_path = FACEBOOK_DIR / ("%d.circles" % ego)
-        if not e_path.exists() or not c_path.exists():
+        edge_path = FACEBOOK_DIR / ("%d.edges" % ego)
+        circle_path = FACEBOOK_DIR / ("%d.circles" % ego)
+        if not edge_path.exists() or not circle_path.exists():
             print("  跳过 %d（文件缺失）" % ego)
             continue
 
-        edges = read_edges(e_path)
-        g = nx.Graph()
-        g.add_edges_from(map(tuple, edges))
-        circles = read_circles(c_path)
+        edges = read_edges(edge_path)
+        graph = nx.Graph()
+        graph.add_edges_from(map(tuple, edges))
+        circles = read_circles(circle_path)
 
-        # 人工标注：节点 -> 第一个包含它的圈子编号；不属于任何圈子的记为 -1
+        # 多归属节点按课件/旧脚本口径，取第一个包含它的人工圈子。
         truth = {}
-        for idx, c in enumerate(circles):
-            for node in c:
-                if node in g.nodes and node not in truth:
-                    truth[node] = idx
+        for circle_id, circle in enumerate(circles):
+            for node in circle:
+                if node in graph.nodes and node not in truth:
+                    truth[node] = circle_id
 
-        part = community_louvain.best_partition(g, random_state=42)
-        mod = community_louvain.modularity(part, g)
+        partition, modularity, _ = louvain_partition(graph, 42)
+        common_nodes = [node for node in truth if node in partition]
+        global_labelled_nodes.update(common_nodes)
 
-        # 只在有人工标注的节点上对答案
-        common_nodes = [n for n in truth if n in part]
         if common_nodes:
-            score = nmi([truth[n] for n in common_nodes], [part[n] for n in common_nodes])
+            score = nmi(
+                [truth[node] for node in common_nodes],
+                [partition[node] for node in common_nodes],
+            )
         else:
             score = float("nan")
 
-        rows.append({
+        size_df = partition_size_series(partition)
+        metrics = community_size_metrics(size_df, graph.number_of_nodes())
+        labelled_ratio = len(common_nodes) / graph.number_of_nodes()
+
+        row = {
+            "dataset": "facebook",
+            "scope": "full",
+            "graph_scope": "ego_network",
             "ego": ego,
-            "nodes": g.number_of_nodes(),
-            "edges": g.number_of_edges(),
+            "algorithm": "louvain",
+            "seed": 42,
+            "nodes": graph.number_of_nodes(),
+            "edges": graph.number_of_edges(),
             "circles": len(circles),
             "labelled_nodes": len(common_nodes),
-            "modularity": round(mod, 4),
-            "nmi": round(score, 4),
-        })
-        print("  ego %-5d 节点 %-5d 圈子 %-3d modularity %.3f  NMI %.3f"
-              % (ego, g.number_of_nodes(), len(circles), mod, score))
+            "labelled_node_ratio": round(labelled_ratio, 6),
+            "modularity": round(modularity, 6),
+            "nmi": round(score, 6),
+            "largest_community": metrics["largest_community"],
+            "largest_community_ratio": metrics["largest_community_ratio"],
+            "average_community_size": metrics["average_community_size"],
+            "singleton_community_ratio": metrics["singleton_community_ratio"],
+        }
+        ego_rows.append(row)
+        print(
+            "  ego %-5d 节点 %-5d 圈子 %-3d modularity %.3f NMI %.3f 最大社区 %.2f%%"
+            % (
+                ego,
+                graph.number_of_nodes(),
+                len(circles),
+                modularity,
+                score,
+                100 * metrics["largest_community_ratio"],
+            )
+        )
 
-    import pandas as pd
-    df = pd.DataFrame(rows)
-    save_csv(df, "facebook_circles_nmi")
+    if not ego_rows:
+        raise FileNotFoundError(
+            "未在 %s 找到任何 ego 网络的 .edges/.circles 文件" % FACEBOOK_DIR
+        )
+
+    ego_df = pd.DataFrame(ego_rows)
+    save_csv(ego_df, "facebook_circles_nmi")
+
+    ego_summary = {
+        "ego_count": int(len(ego_df)),
+        "mean_nmi": round(float(ego_df["nmi"].mean()), 4),
+        "mean_modularity": round(float(ego_df["modularity"].mean()), 4),
+        "mean_largest_community_ratio": round(
+            float(ego_df["largest_community_ratio"].mean()), 6
+        ),
+        "mean_average_community_size": round(
+            float(ego_df["average_community_size"].mean()), 6
+        ),
+        "mean_singleton_community_ratio": round(
+            float(ego_df["singleton_community_ratio"].mean()), 6
+        ),
+        "mean_labelled_node_ratio": round(
+            float(ego_df["labelled_node_ratio"].mean()), 6
+        ),
+        "note": "NMI 越低说明纯拓扑方法越难还原多归属人工圈子；ego 均值不是重叠节点去重后的全局值。",
+    }
     save_json({
-        "egos": len(df),
-        "mean_nmi": round(float(df["nmi"].mean()), 4),
-        "mean_modularity": round(float(df["modularity"].mean()), 4),
-        "note": "NMI 越低说明纯拓扑方法越还原不了人工划分的圈子",
+        "dataset": "facebook",
+        "scope": "full",
+        "graph_type": "undirected",
+        "egos": ego_summary["ego_count"],
+        "mean_nmi": ego_summary["mean_nmi"],
+        "mean_modularity": ego_summary["mean_modularity"],
+        "ego_aggregate": ego_summary,
+        "note": ego_summary["note"],
     }, "facebook_circles_summary")
 
+    print("  开始 facebook_combined 全量图的 10 个 Louvain 随机种子实验")
+    combined_graph = read_facebook_combined_graph()
+    combined_nodes = combined_graph.number_of_nodes()
+    combined_edges = combined_graph.number_of_edges()
+    labelled_union_count = len(global_labelled_nodes)
+
+    stability_rows = []
+    label_series = []
+    node_order = list(combined_graph.nodes())
+
+    for seed in LOUVAIN_SEEDS:
+        partition, modularity, elapsed = louvain_partition(combined_graph, seed)
+        size_df = partition_size_series(partition)
+        metrics = community_size_metrics(size_df, combined_nodes)
+        labels = pd.Series(
+            [partition[node] for node in node_order],
+            index=node_order,
+            name="label",
+        )
+        label_series.append(labels)
+
+        row = {
+            "dataset": "facebook",
+            "scope": "full",
+            "graph_scope": "facebook_combined",
+            "algorithm": "louvain",
+            "seed": seed,
+            "nodes": combined_nodes,
+            "edges": combined_edges,
+            "labelled_nodes": labelled_union_count,
+            "labelled_node_ratio": round(labelled_union_count / combined_nodes, 6),
+            "modularity": round(modularity, 6),
+            "elapsed_seconds": round(elapsed, 3),
+            **metrics,
+        }
+        stability_rows.append(row)
+        print(
+            "  seed %-2d 社区 %-4d modularity %.4f 最大占比 %.4f"
+            % (seed, metrics["communities"], modularity,
+               metrics["largest_community_ratio"])
+        )
+
+    stability_df = pd.DataFrame(stability_rows)
+    save_csv(stability_df, "facebook_louvain_stability")
+
+    pairwise_summary, pair_rows = pairwise_nmi_summary(label_series, node_order)
+    for row in pair_rows:
+        row.update({
+            "dataset": "facebook",
+            "scope": "full",
+            "graph_scope": "facebook_combined",
+            "algorithm": "louvain",
+            "seed_a": LOUVAIN_SEEDS[int(row["run_a"]) - 1],
+            "seed_b": LOUVAIN_SEEDS[int(row["run_b"]) - 1],
+        })
+    pairwise_df = pd.DataFrame(pair_rows)
+    save_csv(pairwise_df, "facebook_stability_pairwise_nmi")
+
+    communities_stats = stability_stats(stability_rows, "communities")
+    modularity_stats = stability_stats(stability_rows, "modularity")
+    largest_stats = stability_stats(stability_rows, "largest_community_ratio")
+    singleton_stats = stability_stats(stability_rows, "singleton_community_ratio")
+    average_size_stats = stability_stats(stability_rows, "average_community_size")
+
+    community_summary = {
+        "dataset": "facebook",
+        "scope": "full",
+        "graph_type": "undirected",
+        "graph_scope": "facebook_combined",
+        "graph_source": "facebook_combined.txt.gz",
+        "nodes": combined_nodes,
+        "edges": combined_edges,
+        "labelled_nodes": labelled_union_count,
+        "labelled_node_ratio": round(labelled_union_count / combined_nodes, 6),
+        "circles": {
+            "ego_count": ego_summary["ego_count"],
+            "mean_nmi": ego_summary["mean_nmi"],
+            "mean_modularity": ego_summary["mean_modularity"],
+            "nmi_csv": "results/facebook_circles_nmi.csv",
+        },
+        "ego_aggregate": ego_summary,
+        "louvain": {
+            "stability_type": "random_seed",
+            "random_seed_supported": True,
+            "seed_start": LOUVAIN_SEEDS[0],
+            "seed_end": LOUVAIN_SEEDS[-1],
+            "seed_count": len(LOUVAIN_SEEDS),
+            "communities": communities_stats,
+            "modularity": modularity_stats,
+            "largest_community_ratio": largest_stats,
+            "average_community_size": average_size_stats,
+            "singleton_community_ratio": singleton_stats,
+            "pairwise_nmi": pairwise_summary,
+            "stability_csv": "results/facebook_louvain_stability.csv",
+            "pairwise_nmi_csv": "results/facebook_stability_pairwise_nmi.csv",
+        },
+        "largest_community": int(stability_rows[0]["largest_community"]),
+        "largest_community_ratio": largest_stats["mean"],
+        "average_community_size": average_size_stats["mean"],
+        "singleton_community_ratio": singleton_stats["mean"],
+        "note": (
+            "Louvain 10 个随机种子用于真实随机稳定性；ego NMI 用于评价人工圈子还原度。"
+            "人工圈子存在多归属，当前按首个包含节点的圈子进行单标签评价。"
+        ),
+    }
+    save_json(community_summary, "facebook_community_summary")
+    plot_facebook_stability(stability_df, pairwise_df)
+
+    print("\n===== Facebook 社区检测结论 =====")
+    print(
+        "  全量图 %d 节点；Louvain 最大社区平均占比 %.4f，两两 NMI 均值 %.4f"
+        % (
+            combined_nodes,
+            largest_stats["mean"],
+            pairwise_summary["mean"],
+        )
+    )
+    print(
+        "  10 个 ego 网络平均 NMI %.4f、平均 modularity %.4f"
+        % (ego_summary["mean_nmi"], ego_summary["mean_modularity"])
+    )
+
+
+def plot_facebook_stability(stability_df, pairwise_df):
     ps.setup()
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots()
-    ax.bar(df["ego"].astype(str), df["nmi"], color=ps.COLORS[1])
-    ax.axhline(df["nmi"].mean(), linestyle="--", color=ps.COLORS[3],
-               label="均值 %.3f" % df["nmi"].mean())
-    ax.set_xlabel("ego 网络编号")
-    ax.set_ylabel("NMI（与人工圈子的一致性）")
-    ax.set_title("Louvain 对人工圈子的还原度")
-    ax.set_ylim(0, 1)
-    ax.legend()
-    ps.savefig(fig, "facebook_circles_nmi.png")
 
-    print("\n===== 社区检测验证结论 =====")
-    print("  10 个 ego 网络，平均 NMI %.3f，平均 modularity %.3f"
-          % (df["nmi"].mean(), df["modularity"].mean()))
-    print("  NMI 明显低于 1 说明：光靠拓扑结构还原不了人工划分的圈子")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    ax0 = axes[0]
+    ax0.plot(
+        stability_df["seed"],
+        stability_df["modularity"],
+        marker="o",
+        color=ps.COLORS[0],
+        label="模块度",
+    )
+    ax0.plot(
+        stability_df["seed"],
+        stability_df["largest_community_ratio"],
+        marker="s",
+        color=ps.COLORS[1],
+        label="最大社区占比",
+    )
+    ax0.set_xlabel("Louvain 随机种子")
+    ax0.set_ylabel("指标值")
+    ax0.set_title("多种子社区指标波动")
+    ax0.set_xticks(LOUVAIN_SEEDS)
+    ax0.legend()
+
+    ax1 = axes[1]
+    matrix = np.eye(len(LOUVAIN_SEEDS))
+    seed_index = {seed: i for i, seed in enumerate(LOUVAIN_SEEDS)}
+    for _, row in pairwise_df.iterrows():
+        i = seed_index[int(row["seed_a"])] if "seed_a" in row else int(row["run_a"]) - 1
+        j = seed_index[int(row["seed_b"])] if "seed_b" in row else int(row["run_b"]) - 1
+        matrix[i, j] = float(row["nmi"])
+        matrix[j, i] = float(row["nmi"])
+    image = ax1.imshow(matrix, vmin=0, vmax=1, cmap="Blues")
+    ax1.set_xticks(range(len(LOUVAIN_SEEDS)))
+    ax1.set_yticks(range(len(LOUVAIN_SEEDS)))
+    ax1.set_xticklabels(LOUVAIN_SEEDS)
+    ax1.set_yticklabels(LOUVAIN_SEEDS)
+    ax1.set_xlabel("随机种子")
+    ax1.set_ylabel("随机种子")
+    ax1.set_title("两两划分 NMI")
+    fig.colorbar(image, ax=ax1, fraction=0.046, pad=0.04)
+
+    fig.tight_layout()
+    ps.savefig(fig, "facebook_community_stability.png")
 
 
 def run_lpa_once(tag, max_iter, driver_memory, partitions):
-    """跑一次完整的 LPA（新建 SparkSession -> 加载图 -> 标签传播 -> 收回结果）。
-
-    独立成函数是为了稳定性实验能反复调用：每次都用全新的 SparkSession，
-    保证几次运行之间除了算法本身的执行过程外没有共享状态。
-    返回 (社区规模 DataFrame, 节点数, 秒表读数)。
-    """
+    """运行一次 GraphFrames LPA，返回规模表、节点标签表、节点数和耗时。"""
     from spark_session import get_spark
     from graphframes import GraphFrame
-    from pyspark.sql import functions as F
 
-    t0 = time.perf_counter()
-    spark = get_spark("04_lpa_" + tag, driver_memory=driver_memory,
-                      shuffle_partitions=partitions)
+    started = time.perf_counter()
+    spark = get_spark(
+        "04_lpa_" + tag,
+        driver_memory=driver_memory,
+        shuffle_partitions=partitions,
+    )
     vertices = load_vertices(spark, tag).cache()
     edges = load_edges(spark, tag).cache()
 
-    g = GraphFrame(vertices, edges)
-    t = time.perf_counter()
-    lp = g.labelPropagation(maxIter=max_iter).cache()
-    n_nodes = lp.count()
-    print("[%.1fs] 标签传播完成，节点 %d" % (time.perf_counter() - t, n_nodes))
+    graph = GraphFrame(vertices, edges)
+    algorithm_started = time.perf_counter()
+    labels_spark = graph.labelPropagation(maxIter=max_iter).cache()
+    n_nodes = labels_spark.count()
+    print("[%.1fs] 标签传播完成，节点 %d" % (time.perf_counter() - algorithm_started, n_nodes))
 
-    sizes = (lp.groupBy("label").count().withColumnRenamed("count", "size")
-             .orderBy(F.desc("size")))
-    pdf = sizes.toPandas()
-    pdf.insert(0, "dataset", tag)
-    elapsed = time.perf_counter() - t0
+    sizes = (
+        labels_spark.groupBy("label")
+        .count()
+        .withColumnRenamed("count", "size")
+        .orderBy("size", ascending=False)
+    )
+    size_pdf = sizes.toPandas()
+    size_pdf.insert(0, "dataset", tag)
+
+    label_pdf = labels_spark.select("id", "label").toPandas()
+    elapsed = time.perf_counter() - started
     spark.stop()
-    return pdf, n_nodes, elapsed
+    return size_pdf, label_pdf, n_nodes, elapsed
 
 
 def plot_community_sizes(pdf, tag):
     """社区规模分布图：横轴社区排名（log），纵轴社区大小（log）。"""
     ps.setup()
     import matplotlib.pyplot as plt
+
     sizes = pdf["size"].sort_values(ascending=False)
     fig, ax = plt.subplots()
-    ax.plot(range(1, len(sizes) + 1), sizes, marker="o", markersize=3,
-            linewidth=0, alpha=0.7, color=ps.COLORS[0])
+    ax.plot(
+        range(1, len(sizes) + 1),
+        sizes,
+        marker="o",
+        markersize=3,
+        linewidth=0,
+        alpha=0.7,
+        color=ps.COLORS[0],
+    )
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("社区排名（按大小）")
@@ -209,52 +547,145 @@ def plot_community_sizes(pdf, tag):
 
 
 def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
-    # GraphFrames 的 labelPropagation 没有随机种子参数：初始标签固定为
-    # 顶点自身 id，迭代时取邻接最小标签，算法层面是确定性的。
-    # 所以稳定性实验只能靠多次独立运行来检验，seed 一栏如实记录 not_supported。
-    runs = []
-    pdf = None
+    # GraphFrames labelPropagation 没有随机种子参数，初始标签固定为顶点 id。
+    # 多次运行只能验证确定性复现，不能表述为随机稳定性。
+    run_rows = []
+    label_series = []
+    node_order = None
+    last_sizes = None
     n_nodes = 0
-    for run_no in range(1, repeat + 1):
-        print("===== LPA 第 %d/%d 次独立运行 =====" % (run_no, repeat))
-        pdf, n_nodes, elapsed = run_lpa_once(tag, max_iter, driver_memory, partitions)
-        save_csv(pdf, "%s_lpa_communities" % tag)
-        plot_community_sizes(pdf, tag)
 
-        largest = int(pdf["size"].iloc[0]) if len(pdf) else 0
-        runs.append({
+    for run_no in range(1, repeat + 1):
+        print("===== LPA 第 %d/%d 次确定性复现 =====" % (run_no, repeat))
+        sizes, labels, n_nodes, elapsed = run_lpa_once(
+            tag, max_iter, driver_memory, partitions
+        )
+        last_sizes = sizes
+        save_csv(sizes, "%s_lpa_communities" % tag)
+        plot_community_sizes(sizes, tag)
+
+        metrics = community_size_metrics(sizes, n_nodes)
+        if node_order is None:
+            node_order = labels["id"].astype(int).tolist()
+        label_series.append(
+            labels.drop_duplicates("id")
+            .set_index("id")["label"]
+            .astype(int)
+        )
+
+        run_rows.append({
             "run": run_no,
+            "dataset": tag,
+            "scope": "1%" if "_e1" in tag else ("10%" if "_e10" in tag else "full"),
+            "algorithm": "graphframes_lpa",
+            "stability_type": "deterministic_repeat",
             "seed": "not_supported",
             "max_iter": max_iter,
             "nodes": n_nodes,
-            "communities": int(len(pdf)),
-            "largest_community": largest,
-            "largest_ratio": round(largest / n_nodes, 4) if n_nodes else None,
+            "communities": metrics["communities"],
+            "largest_community": metrics["largest_community"],
+            "largest_ratio": metrics["largest_community_ratio"],
+            "average_community_size": metrics["average_community_size"],
+            "singleton_community_ratio": metrics["singleton_community_ratio"],
             "elapsed_seconds": round(elapsed, 1),
         })
-        print("  社区数 %d，最大社区占比 %.2f%%，耗时 %.1f 秒"
-              % (len(pdf), 100 * largest / max(n_nodes, 1), elapsed))
+        print(
+            "  社区数 %d，最大社区占比 %.4f，单节点社区占比 %.4f，耗时 %.1f 秒"
+            % (
+                metrics["communities"],
+                metrics["largest_community_ratio"],
+                metrics["singleton_community_ratio"],
+                elapsed,
+            )
+        )
 
-    import pandas as pd
-    df = pd.DataFrame(runs)
+    pairwise_summary, pair_rows = pairwise_nmi_summary(label_series, node_order)
+    for row in pair_rows:
+        row.update({
+            "dataset": tag,
+            "scope": "1%" if "_e1" in tag else ("10%" if "_e10" in tag else "full"),
+            "algorithm": "graphframes_lpa",
+            "stability_type": "deterministic_repeat",
+        })
+
     if repeat > 1:
-        save_csv(df, "%s_lpa_stability" % tag)
+        for row in run_rows:
+            if row["run"] == 1:
+                row["nmi_to_first_run"] = 1.0
+            else:
+                match = next(
+                    item for item in pair_rows
+                    if (item["run_a"] == 1 and item["run_b"] == row["run"])
+                    or (item["run_b"] == 1 and item["run_a"] == row["run"])
+                )
+                row["nmi_to_first_run"] = match["nmi"]
 
-    save_json({
+        stability_df = pd.DataFrame(run_rows)
+        save_csv(stability_df, "%s_lpa_stability" % tag)
+
+        pairwise_df = pd.DataFrame(pair_rows)
+        save_csv(pairwise_df, "%s_lpa_pairwise_nmi" % tag)
+
+    communities_stats = stability_stats(run_rows, "communities")
+    largest_stats = stability_stats(run_rows, "largest_ratio")
+    singleton_stats = stability_stats(run_rows, "singleton_community_ratio")
+    average_stats = stability_stats(run_rows, "average_community_size")
+
+    diagnostics = {
         "dataset": tag,
+        "scope": "1%" if "_e1" in tag else ("10%" if "_e10" in tag else "full"),
+        "sample_frac": 0.01 if "_e1" in tag else (0.1 if "_e10" in tag else 1.0),
+        "algorithm": "graphframes_label_propagation",
+        "stability_type": "deterministic_repeat",
+        "random_seed_supported": False,
+        "random_stability_claimed": False,
         "max_iter": max_iter,
         "repeat": repeat,
-        "seed": "not_supported（GraphFrames LPA 无随机种子参数，稳定性来自多次独立运行）",
-        "nodes": runs[0]["nodes"],
-        "communities": int(len(pdf)),
-        "communities_min": min(r["communities"] for r in runs),
-        "communities_max": max(r["communities"] for r in runs),
-        "largest_community": runs[0]["largest_community"],
-        "largest_ratio": runs[0]["largest_ratio"],
-        "largest_ratio_min": min(r["largest_ratio"] for r in runs),
-        "largest_ratio_max": max(r["largest_ratio"] for r in runs),
-        "note": "LPA 在有些图上会把大多数节点并进一个超大社区，这是它的已知缺陷",
-    }, "%s_lpa_summary" % tag)
+        "nodes": n_nodes,
+        "communities": communities_stats,
+        "largest_community_ratio": largest_stats,
+        "average_community_size": average_stats,
+        "singleton_community_ratio": singleton_stats,
+        "pairwise_nmi": pairwise_summary,
+        "vertex_labels_saved": False,
+        "label_persistence_note": "逐节点标签只在内存中对齐计算 NMI，未提交大体量标签明细；社区规模 CSV 不足以回溯两两 NMI。",
+        "interpretation": (
+            "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、"
+            "随机初始化或随机种子后仍稳定。"
+        ),
+    }
+    save_json(diagnostics, "%s_lpa_diagnostics" % tag)
+
+    first = run_rows[0]
+    summary = {
+        "dataset": tag,
+        "scope": diagnostics["scope"],
+        "sample_frac": diagnostics["sample_frac"],
+        "graph_type": "undirected_projection",
+        "max_iter": max_iter,
+        "repeat": repeat,
+        "seed": "not_supported（GraphFrames LPA 无随机种子参数）",
+        "random_seed_supported": False,
+        "stability_type": "deterministic_repeat",
+        "nodes": n_nodes,
+        "communities": first["communities"],
+        "communities_min": int(communities_stats["min"]),
+        "communities_max": int(communities_stats["max"]),
+        "communities_std": communities_stats["std"],
+        "largest_community": first["largest_community"],
+        "largest_ratio": first["largest_ratio"],
+        "largest_ratio_min": largest_stats["min"],
+        "largest_ratio_max": largest_stats["max"],
+        "average_community_size": first["average_community_size"],
+        "singleton_community_ratio": first["singleton_community_ratio"],
+        "pairwise_nmi": pairwise_summary,
+        "diagnostics_json": "results/%s_lpa_diagnostics.json" % tag,
+        "note": (
+            "GraphFrames LPA 固定初始标签，多次一致属于确定性复现；"
+            "高单节点社区比例说明结果高度碎片化，不能写成随机稳定性结论。"
+        ),
+    }
+    save_json(summary, "%s_lpa_summary" % tag)
 
 
 def main():
@@ -264,15 +695,24 @@ def main():
     ap.add_argument("--max-iter", type=int, default=10)
     ap.add_argument("--driver-memory", default="6g")
     ap.add_argument("--partitions", type=int, default=400)
-    ap.add_argument("--repeat", type=int, default=1,
-                    help="LPA 独立运行次数，>=2 时额外输出 <tag>_lpa_stability.csv")
+    ap.add_argument(
+        "--repeat",
+        type=int,
+        default=1,
+        help="LPA 独立运行次数；>=2 时输出稳定性和两两 NMI 结果",
+    )
     args = ap.parse_args()
 
     if args.task == "circles":
         task_circles()
     else:
-        task_lpa(args.dataset, args.max_iter, args.driver_memory,
-                 args.partitions, repeat=args.repeat)
+        task_lpa(
+            args.dataset,
+            args.max_iter,
+            args.driver_memory,
+            args.partitions,
+            repeat=args.repeat,
+        )
 
 
 if __name__ == "__main__":

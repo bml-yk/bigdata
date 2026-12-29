@@ -1,0 +1,78 @@
+{
+  "dataset": "facebook",
+  "scope": "full",
+  "graph_type": "undirected",
+  "graph_scope": "facebook_combined",
+  "graph_source": "facebook_combined.txt.gz",
+  "nodes": 4039,
+  "edges": 88234,
+  "labelled_nodes": 2848,
+  "labelled_node_ratio": 0.705125,
+  "circles": {
+    "ego_count": 10,
+    "mean_nmi": 0.5807,
+    "mean_modularity": 0.4954,
+    "nmi_csv": "results/facebook_circles_nmi.csv"
+  },
+  "ego_aggregate": {
+    "ego_count": 10,
+    "mean_nmi": 0.5807,
+    "mean_modularity": 0.4954,
+    "mean_largest_community_ratio": 0.29887,
+    "mean_average_community_size": 48.813095,
+    "mean_singleton_community_ratio": 0.0,
+    "mean_labelled_node_ratio": 0.809616,
+    "note": "NMI 越低说明纯拓扑方法越难还原多归属人工圈子；ego 均值不是重叠节点去重后的全局值。"
+  },
+  "louvain": {
+    "stability_type": "random_seed",
+    "random_seed_supported": true,
+    "seed_start": 1,
+    "seed_end": 10,
+    "seed_count": 10,
+    "communities": {
+      "min": 15.0,
+      "mean": 15.9,
+      "max": 17.0,
+      "std": 0.538516
+    },
+    "modularity": {
+      "min": 0.834174,
+      "mean": 0.834818,
+      "max": 0.834994,
+      "std": 0.000236
+    },
+    "largest_community_ratio": {
+      "min": 0.135677,
+      "mean": 0.135677,
+      "max": 0.135677,
+      "std": 0.0
+    },
+    "average_community_size": {
+      "min": 237.588235,
+      "mean": 254.318407,
+      "max": 269.266667,
+      "std": 8.669281
+    },
+    "singleton_community_ratio": {
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0,
+      "std": 0.0
+    },
+    "pairwise_nmi": {
+      "available": true,
+      "pairs": 45,
+      "min": 0.970937,
+      "mean": 0.98472,
+      "max": 0.996019
+    },
+    "stability_csv": "results/facebook_louvain_stability.csv",
+    "pairwise_nmi_csv": "results/facebook_stability_pairwise_nmi.csv"
+  },
+  "largest_community": 548,
+  "largest_community_ratio": 0.135677,
+  "average_community_size": 254.318407,
+  "singleton_community_ratio": 0.0,
+  "note": "Louvain 10 个随机种子用于真实随机稳定性；ego NMI 用于评价人工圈子还原度。人工圈子存在多归属，当前按首个包含节点的圈子进行单标签评价。"
+}

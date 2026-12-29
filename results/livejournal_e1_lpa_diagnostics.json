@@ -1,0 +1,46 @@
+{
+  "dataset": "livejournal_e1",
+  "scope": "1%",
+  "sample_frac": 0.01,
+  "algorithm": "graphframes_label_propagation",
+  "stability_type": "deterministic_repeat",
+  "random_seed_supported": false,
+  "random_stability_claimed": false,
+  "max_iter": 10,
+  "repeat": 5,
+  "nodes": 853397,
+  "communities": {
+    "min": 545137.0,
+    "mean": 545137.0,
+    "max": 545137.0,
+    "std": 0.0
+  },
+  "largest_community_ratio": {
+    "min": 0.001118,
+    "mean": 0.001118,
+    "max": 0.001118,
+    "std": 0.0
+  },
+  "average_community_size": {
+    "min": 1.565473,
+    "mean": 1.565473,
+    "max": 1.565473,
+    "std": 0.0
+  },
+  "singleton_community_ratio": {
+    "min": 0.730011,
+    "mean": 0.730011,
+    "max": 0.730011,
+    "std": 0.0
+  },
+  "pairwise_nmi": {
+    "available": true,
+    "pairs": 10,
+    "min": 1.0,
+    "mean": 1.0,
+    "max": 1.0
+  },
+  "vertex_labels_saved": false,
+  "label_persistence_note": "逐节点标签只在内存中对齐计算 NMI，未提交大体量标签明细；社区规模 CSV 不足以回溯两两 NMI。",
+  "interpretation": "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、随机初始化或随机种子后仍稳定。"
+}

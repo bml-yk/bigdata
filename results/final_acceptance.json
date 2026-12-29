@@ -1,19 +1,19 @@
 {
   "all_passed": true,
-  "passed": 14,
+  "passed": 15,
   "failed": 0,
   "checks": [
     {
       "name": "1. 当前必交文件",
       "status": "PASS",
       "passed": true,
-      "detail": "当前必交结果 36 个、图表 9 个均存在"
+      "detail": "当前必交结果 41 个、图表 10 个均存在"
     },
     {
       "name": "2. JSON 必填字段",
       "status": "PASS",
       "passed": true,
-      "detail": "17 个必交 JSON 的必填字段完整且非空"
+      "detail": "19 个必交 JSON 的必填字段完整且非空"
     },
     {
       "name": "3. Facebook 规模",
@@ -61,13 +61,13 @@
       "name": "10. 结果口径标记",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 38 个 JSON/CSV，全部记录或可追溯数据口径"
+      "detail": "扫描 43 个 JSON/CSV，全部记录或可追溯数据口径"
     },
     {
       "name": "11. 无绝对路径",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 39 个 JSON/CSV，未发现机器绝对路径"
+      "detail": "扫描 44 个 JSON/CSV，未发现机器绝对路径"
     },
     {
       "name": "12. 大屏源码引用",
@@ -86,6 +86,12 @@
       "status": "PASS",
       "passed": true,
       "detail": "LiveJournal 度分布、精确 Top-K 与幂律拟合字段完整"
+    },
+    {
+      "name": "15. 社区稳定性与覆盖度",
+      "status": "PASS",
+      "passed": true,
+      "detail": "Facebook 覆盖度、10 种子 Louvain 稳定性和确定性 LPA 指标一致"
     }
   ],
   "key_numbers": {
