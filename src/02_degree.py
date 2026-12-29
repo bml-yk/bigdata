@@ -218,33 +218,44 @@ def degree_distribution_asymmetry(in_pdf, out_pdf, n_nodes, max_in, max_out):
     }
 
 
+def empirical_ccdf(pdf):
+    """按全部正度节点归一化的经验 CCDF：P(K >= k | K > 0)。"""
+    ordered = pdf[pdf["degree"] > 0].sort_values("degree")
+    degrees = ordered["degree"].to_numpy(dtype=float)
+    counts = ordered["node_count"].to_numpy(dtype=float)
+    survival = np.cumsum(counts[::-1])[::-1] / np.sum(counts)
+    return degrees, survival
+
+
+def fitted_ccdf(pdf, fit, maximum):
+    """返回与经验 CCDF 使用同一全量正度节点分母的理论拟合线。"""
+    degrees, survival = empirical_ccdf(pdf)
+    start = max(1, int(fit["x_min"]))
+    if maximum < start:
+        return np.array([]), np.array([])
+    positions = np.searchsorted(degrees, start)
+    if positions >= len(degrees) or int(degrees[positions]) != start:
+        raise ValueError("拟合 x_min=%d 不是观测到的正度数" % start)
+    tail_probability = float(survival[positions])
+    points = np.unique(np.round(np.geomspace(start, maximum, 120)).astype(int))
+    theoretical = (
+        tail_probability
+        * hurwitz_zeta(fit["alpha"], points.astype(float))
+        / hurwitz_zeta(fit["alpha"], float(fit["x_min"]))
+    )
+    return points, theoretical
+
+
 def plot_livejournal_ccdf(in_pdf, out_pdf, out_fit, in_fit):
     """绘制 LiveJournal 入度/出度 CCDF 与离散幂律拟合线。"""
     ps.setup()
     import matplotlib.pyplot as plt
 
-    def empirical_ccdf(pdf):
-        ordered = pdf[pdf["degree"] > 0].sort_values("degree")
-        degrees = ordered["degree"].to_numpy(dtype=float)
-        counts = ordered["node_count"].to_numpy(dtype=float)
-        survival = np.cumsum(counts[::-1])[::-1] / np.sum(counts)
-        return degrees, survival
-
-    def fitted_ccdf(fit, maximum):
-        start = max(1, int(fit["x_min"]))
-        if maximum < start:
-            return np.array([]), np.array([])
-        points = np.unique(np.round(np.geomspace(start, maximum, 120)).astype(int))
-        theoretical = hurwitz_zeta(fit["alpha"], points.astype(float)) / hurwitz_zeta(
-            fit["alpha"], float(fit["x_min"])
-        )
-        return points, theoretical
-
     in_degrees, in_survival = empirical_ccdf(in_pdf)
     out_degrees, out_survival = empirical_ccdf(out_pdf)
     max_degree = int(max(in_degrees.max(), out_degrees.max()))
-    out_x, out_y = fitted_ccdf(out_fit, max_degree)
-    in_x, in_y = fitted_ccdf(in_fit, max_degree)
+    out_x, out_y = fitted_ccdf(out_pdf, out_fit, max_degree)
+    in_x, in_y = fitted_ccdf(in_pdf, in_fit, max_degree)
 
     fig, ax = plt.subplots()
     ax.plot(out_degrees, out_survival, linewidth=1.8, color=ps.COLORS[0],

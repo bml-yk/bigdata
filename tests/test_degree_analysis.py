@@ -47,6 +47,23 @@ def test_fit_power_law_returns_non_empty_tail_fit():
     assert result["method"] == "discrete_mle_with_ks_xmin_selection"
 
 
+def test_fitted_ccdf_matches_empirical_denominator_at_xmin():
+    pdf = pd.DataFrame({
+        "degree": [1, 2, 5, 10],
+        "node_count": [100, 50, 20, 5],
+    })
+    fit = {"alpha": 2.0, "x_min": 5}
+    empirical_degrees, empirical_survival = degree.empirical_ccdf(pdf)
+    points, theoretical = degree.fitted_ccdf(pdf, fit, maximum=10)
+
+    empirical_xmin = float(
+        empirical_survival[np.where(empirical_degrees == 5)[0][0]]
+    )
+    assert points[0] == 5
+    assert math.isclose(theoretical[0], empirical_xmin, rel_tol=1e-12)
+    assert theoretical[0] < 1.0
+
+
 def test_weighted_quantile_includes_zero_degree_nodes():
     pdf = pd.DataFrame({
         "degree": [0, 1, 3],
