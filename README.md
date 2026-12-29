@@ -84,6 +84,8 @@ powershell -ExecutionPolicy Bypass -File .\start_dashboard.ps1 -CheckOnly
 .\.venv\Scripts\python.exe -m streamlit run .\app.py
 ```
 
+IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行配置：在顶部运行配置下拉框中选择 `Start Dashboard`，然后点击绿色运行按钮即可。
+
 浏览器打开 <http://localhost:8501>，侧栏可切换 Facebook 和 LiveJournal。五个标签页与结果文件对应如下：
 
 | 页面 | 结果文件 |
