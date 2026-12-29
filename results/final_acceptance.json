@@ -1,49 +1,93 @@
 {
-  "all_passed": true,
-  "passed": 7,
+  "all_passed": false,
+  "gates_passed": true,
+  "passed": 11,
   "failed": 0,
+  "pending": 3,
   "checks": [
     {
-      "name": "1. Facebook 规模",
+      "name": "1. 当前必交文件",
+      "status": "PASS",
+      "passed": true,
+      "detail": "当前必交结果 32 个、图表 8 个均存在"
+    },
+    {
+      "name": "2. JSON 必填字段",
+      "status": "PASS",
+      "passed": true,
+      "detail": "16 个必交 JSON 的必填字段完整且非空"
+    },
+    {
+      "name": "3. Facebook 规模",
       "status": "PASS",
       "passed": true,
       "detail": "4039 节点 / 88234 边（summary 与 warehouse 一致）"
     },
     {
-      "name": "2. LiveJournal 规模",
+      "name": "4. LiveJournal 规模",
       "status": "PASS",
       "passed": true,
       "detail": "4847571 节点 / 68993773 边（summary 与 warehouse 一致）"
     },
     {
-      "name": "3. Facebook 无向口径",
+      "name": "5. Facebook 无向口径",
       "status": "PASS",
       "passed": true,
       "detail": "无向图；两个端点各计 1 度；最大无向度 1045"
     },
     {
-      "name": "4. Top10 双实现一致",
+      "name": "6. Top10 双实现一致",
       "status": "PASS",
       "passed": true,
       "detail": "10 个节点、度数及顺序完全一致；最高度节点 107=1045"
     },
     {
-      "name": "5. 结果 JSON 图类型",
+      "name": "7. 度数方向字段",
       "status": "PASS",
       "passed": true,
-      "detail": "6 个结果 JSON 的图类型正确（Facebook 无向 / LiveJournal 有向）"
+      "detail": "Facebook 统一使用无向 degree；LiveJournal 区分入度与出度"
     },
     {
-      "name": "6. 无绝对路径",
+      "name": "8. 组件规模求和",
+      "status": "PASS",
+      "passed": true,
+      "detail": "分量与 k-core 各层的节点规模之和均等于对应节点数"
+    },
+    {
+      "name": "9. 结果 JSON 图类型",
+      "status": "PENDING",
+      "passed": false,
+      "detail": "尚未完成：results/livejournal_summary.json：Issue #2：补充 graph_type=directed"
+    },
+    {
+      "name": "10. 结果口径标记",
+      "status": "PASS",
+      "passed": true,
+      "detail": "扫描 34 个 JSON/CSV，全部记录或可追溯数据口径"
+    },
+    {
+      "name": "11. 无绝对路径",
       "status": "PASS",
       "passed": true,
       "detail": "扫描 35 个 JSON/CSV，未发现机器绝对路径"
     },
     {
-      "name": "7. 大屏引用文件存在",
+      "name": "12. 大屏源码引用",
       "status": "PASS",
       "passed": true,
-      "detail": "契约内 9 个文件均存在；大屏源码断链 0 个"
+      "detail": "契约内 9 个文件均存在；扫描 2 个大屏源码文件，断链 0 个"
+    },
+    {
+      "name": "13. 数据集与页面完整性",
+      "status": "PENDING",
+      "passed": false,
+      "detail": "尚未完成：livejournal/度分布与 Top20 缺 ['results/livejournal_degree_summary.json', 'results/livejournal_degree_dist_out.csv', 'results/livejournal_top20.csv']（Issue #2：等待 LiveJournal 度分布结果）"
+    },
+    {
+      "name": "14. Issue #2 度分布",
+      "status": "PENDING",
+      "passed": false,
+      "detail": "Issue #2 尚未完成，缺少 ['results/livejournal_degree_summary.json', 'results/livejournal_degree_dist_in.csv', 'results/livejournal_degree_dist_out.csv', 'results/livejournal_top20.csv', 'figures/livejournal_degree_dist.png']"
     }
   ],
   "key_numbers": {
@@ -64,5 +108,10 @@
       "same_ranked_pairs": true
     }
   },
-  "unresolved": []
+  "unresolved": [],
+  "pending_items": [
+    "9. 结果 JSON 图类型",
+    "13. 数据集与页面完整性",
+    "14. Issue #2 度分布"
+  ]
 }
