@@ -1,0 +1,52 @@
+{
+  "dataset": "livejournal_e1",
+  "scope": "1%",
+  "sample_frac": 0.01,
+  "algorithm": "graphframes_label_propagation",
+  "graph_type": "undirected_projection",
+  "edge_processing": "canonical_unordered_pairs_self_loops_removed_deduplicated",
+  "unordered_endpoint_pairs_canonicalized": true,
+  "reciprocal_edges_collapsed": true,
+  "self_loops_removed": true,
+  "stability_type": "deterministic_repeat",
+  "random_seed_supported": false,
+  "random_stability_claimed": false,
+  "max_iter": 10,
+  "repeat": 5,
+  "nodes": 853397,
+  "edges": 682014,
+  "communities": {
+    "min": 535279.0,
+    "mean": 535279.0,
+    "max": 535279.0,
+    "std": 0.0
+  },
+  "largest_community_ratio": {
+    "min": 0.00128,
+    "mean": 0.00128,
+    "max": 0.00128,
+    "std": 0.0
+  },
+  "average_community_size": {
+    "min": 1.594303,
+    "mean": 1.594303,
+    "max": 1.594303,
+    "std": 0.0
+  },
+  "singleton_community_ratio": {
+    "min": 0.731518,
+    "mean": 0.731518,
+    "max": 0.731518,
+    "std": 0.0
+  },
+  "pairwise_nmi": {
+    "available": true,
+    "pairs": 10,
+    "min": 1.0,
+    "mean": 1.0,
+    "max": 1.0
+  },
+  "vertex_labels_saved": false,
+  "label_persistence_note": "逐节点标签只在内存中对齐计算 NMI，未提交大体量标签明细；社区规模 CSV 不足以回溯两两 NMI。",
+  "interpretation": "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、随机初始化或随机种子后仍稳定。"
+}

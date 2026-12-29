@@ -1,0 +1,11 @@
+﻿dataset,scope,graph_scope,algorithm,seed,nodes,edges,labelled_nodes,labelled_node_ratio,modularity,elapsed_seconds,communities,largest_community,largest_community_ratio,average_community_size,singleton_community_count,singleton_community_ratio
+facebook,full,facebook_combined,louvain,1,4039,88234,2848,0.705125,0.834174,0.86,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,2,4039,88234,2848,0.705125,0.834906,1.008,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,3,4039,88234,2848,0.705125,0.83467,1.069,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,4,4039,88234,2848,0.705125,0.834801,1.052,15,548,0.135677,269.266667,0,0.0
+facebook,full,facebook_combined,louvain,5,4039,88234,2848,0.705125,0.834989,0.861,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,6,4039,88234,2848,0.705125,0.834961,1.065,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,7,4039,88234,2848,0.705125,0.834978,1.13,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,8,4039,88234,2848,0.705125,0.834817,0.759,15,548,0.135677,269.266667,0,0.0
+facebook,full,facebook_combined,louvain,9,4039,88234,2848,0.705125,0.834994,0.891,16,548,0.135677,252.4375,0,0.0
+facebook,full,facebook_combined,louvain,10,4039,88234,2848,0.705125,0.834893,0.677,17,548,0.135677,237.588235,0,0.0

@@ -1,6 +1,6 @@
-﻿run,seed,max_iter,nodes,communities,largest_community,largest_ratio,elapsed_seconds
-1,not_supported,10,853397,545137,954,0.0011,35.2
-2,not_supported,10,853397,545137,954,0.0011,24.8
-3,not_supported,10,853397,545137,954,0.0011,23.4
-4,not_supported,10,853397,545137,954,0.0011,23.2
-5,not_supported,10,853397,545137,954,0.0011,24.7
+﻿run,dataset,scope,algorithm,graph_type,edge_processing,stability_type,seed,max_iter,nodes,edges,communities,largest_community,largest_ratio,average_community_size,singleton_community_ratio,elapsed_seconds,nmi_to_first_run
+1,livejournal_e1,1%,graphframes_lpa,undirected_projection,canonical_unordered_pairs_self_loops_removed_deduplicated,deterministic_repeat,not_supported,10,853397,682014,535279,1092,0.00128,1.594303,0.731518,47.7,1.0
+2,livejournal_e1,1%,graphframes_lpa,undirected_projection,canonical_unordered_pairs_self_loops_removed_deduplicated,deterministic_repeat,not_supported,10,853397,682014,535279,1092,0.00128,1.594303,0.731518,31.2,1.0
+3,livejournal_e1,1%,graphframes_lpa,undirected_projection,canonical_unordered_pairs_self_loops_removed_deduplicated,deterministic_repeat,not_supported,10,853397,682014,535279,1092,0.00128,1.594303,0.731518,30.8,1.0
+4,livejournal_e1,1%,graphframes_lpa,undirected_projection,canonical_unordered_pairs_self_loops_removed_deduplicated,deterministic_repeat,not_supported,10,853397,682014,535279,1092,0.00128,1.594303,0.731518,30.1,1.0
+5,livejournal_e1,1%,graphframes_lpa,undirected_projection,canonical_unordered_pairs_self_loops_removed_deduplicated,deterministic_repeat,not_supported,10,853397,682014,535279,1092,0.00128,1.594303,0.731518,28.5,1.0

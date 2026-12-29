@@ -47,6 +47,9 @@ jobs:
       - name: Validate component results
         run: python src/validate_components.py
 
+      - name: Validate community results
+        run: python src/validate_community.py
+
       - name: Validate project results
         run: python src/check_results.py
 
