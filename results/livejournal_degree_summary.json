@@ -1,0 +1,290 @@
+{
+  "dataset": "livejournal",
+  "tag": "livejournal",
+  "graph_type": "directed",
+  "scope": "full",
+  "sample_frac": 1.0,
+  "edges": 68993773,
+  "nodes": 4847571,
+  "avg_in_degree": 14.233,
+  "avg_out_degree": 14.233,
+  "max_in_degree": 13906,
+  "max_out_degree": 20293,
+  "in_degree_quantiles": {
+    "p50": 4.0,
+    "p90": 34.0,
+    "p99": 144.0,
+    "p999": 435.0
+  },
+  "out_degree_quantiles": {
+    "p50": 4.0,
+    "p90": 36.0,
+    "p99": 142.0,
+    "p999": 401.0
+  },
+  "head_ratio": 0.001,
+  "head_direction": "out",
+  "head_node_count": 4848,
+  "head_edges": 2792032,
+  "head_edge_share": 0.040468,
+  "share_method": "exact_top_k",
+  "tie_breaker": "degree_desc_then_node_id_asc",
+  "out_degree_head": {
+    "head_ratio": 0.001,
+    "head_node_count": 4848,
+    "head_edges": 2792032,
+    "head_edge_share": 0.040468,
+    "share_method": "exact_top_k",
+    "tie_breaker": "degree_desc_then_node_id_asc",
+    "cutoff_degree": 401
+  },
+  "in_degree_head": {
+    "head_ratio": 0.001,
+    "head_node_count": 4848,
+    "head_edges": 3846881,
+    "head_edge_share": 0.055757,
+    "share_method": "exact_top_k",
+    "tie_breaker": "degree_desc_then_node_id_asc",
+    "cutoff_degree": 435
+  },
+  "power_law_alpha": 2.907164,
+  "power_law_xmin": 73,
+  "power_law_ks": 0.021269,
+  "power_law_method": "discrete_mle_with_ks_xmin_selection",
+  "power_law_out": {
+    "alpha": 2.907164,
+    "x_min": 73,
+    "ks": 0.021269,
+    "tail_nodes": 166686,
+    "tail_ratio": 0.038688,
+    "candidate_xmin_count": 881,
+    "min_tail_nodes": 50,
+    "positive_nodes": 4308452,
+    "method": "discrete_mle_with_ks_xmin_selection"
+  },
+  "power_law_in": {
+    "alpha": 3.186151,
+    "x_min": 283,
+    "ks": 0.004527,
+    "tail_nodes": 12377,
+    "tail_ratio": 0.002757,
+    "candidate_xmin_count": 1520,
+    "min_tail_nodes": 50,
+    "positive_nodes": 4489240,
+    "method": "discrete_mle_with_ks_xmin_selection"
+  },
+  "top20_overlap_count": 0,
+  "top20_overlap_nodes": [],
+  "out_top20": [
+    {
+      "node_id": 10009,
+      "out_degree": 20293,
+      "in_degree": 2596
+    },
+    {
+      "node_id": 37356,
+      "out_degree": 15163,
+      "in_degree": 391
+    },
+    {
+      "node_id": 87,
+      "out_degree": 13050,
+      "in_degree": 2168
+    },
+    {
+      "node_id": 40748,
+      "out_degree": 8428,
+      "in_degree": 884
+    },
+    {
+      "node_id": 91341,
+      "out_degree": 8180,
+      "in_degree": 1607
+    },
+    {
+      "node_id": 102293,
+      "out_degree": 5597,
+      "in_degree": 1813
+    },
+    {
+      "node_id": 39370,
+      "out_degree": 4879,
+      "in_degree": 812
+    },
+    {
+      "node_id": 92961,
+      "out_degree": 4758,
+      "in_degree": 62
+    },
+    {
+      "node_id": 39369,
+      "out_degree": 4572,
+      "in_degree": 463
+    },
+    {
+      "node_id": 37188,
+      "out_degree": 3265,
+      "in_degree": 679
+    },
+    {
+      "node_id": 92624,
+      "out_degree": 2894,
+      "in_degree": 57
+    },
+    {
+      "node_id": 8859,
+      "out_degree": 2829,
+      "in_degree": 2520
+    },
+    {
+      "node_id": 92215,
+      "out_degree": 2584,
+      "in_degree": 1631
+    },
+    {
+      "node_id": 94901,
+      "out_degree": 2497,
+      "in_degree": 340
+    },
+    {
+      "node_id": 2392552,
+      "out_degree": 2376,
+      "in_degree": 234
+    },
+    {
+      "node_id": 39333,
+      "out_degree": 2321,
+      "in_degree": 1050
+    },
+    {
+      "node_id": 94900,
+      "out_degree": 1997,
+      "in_degree": 25
+    },
+    {
+      "node_id": 106705,
+      "out_degree": 1976,
+      "in_degree": 1150
+    },
+    {
+      "node_id": 40395,
+      "out_degree": 1858,
+      "in_degree": 425
+    },
+    {
+      "node_id": 597742,
+      "out_degree": 1851,
+      "in_degree": 451
+    }
+  ],
+  "in_top20": [
+    {
+      "node_id": 10029,
+      "out_degree": 123,
+      "in_degree": 13906
+    },
+    {
+      "node_id": 8737,
+      "out_degree": 5,
+      "in_degree": 13434
+    },
+    {
+      "node_id": 2914,
+      "out_degree": 0,
+      "in_degree": 12422
+    },
+    {
+      "node_id": 18964,
+      "out_degree": 1344,
+      "in_degree": 11839
+    },
+    {
+      "node_id": 18963,
+      "out_degree": 646,
+      "in_degree": 11215
+    },
+    {
+      "node_id": 96144,
+      "out_degree": 230,
+      "in_degree": 8645
+    },
+    {
+      "node_id": 39295,
+      "out_degree": 1098,
+      "in_degree": 7951
+    },
+    {
+      "node_id": 44070,
+      "out_degree": 739,
+      "in_degree": 7184
+    },
+    {
+      "node_id": 2409,
+      "out_degree": 0,
+      "in_degree": 6940
+    },
+    {
+      "node_id": 92995,
+      "out_degree": 719,
+      "in_degree": 6443
+    },
+    {
+      "node_id": 1220,
+      "out_degree": 1,
+      "in_degree": 6422
+    },
+    {
+      "node_id": 23273,
+      "out_degree": 13,
+      "in_degree": 6308
+    },
+    {
+      "node_id": 39243,
+      "out_degree": 746,
+      "in_degree": 6044
+    },
+    {
+      "node_id": 8686,
+      "out_degree": 668,
+      "in_degree": 6041
+    },
+    {
+      "node_id": 39240,
+      "out_degree": 151,
+      "in_degree": 6031
+    },
+    {
+      "node_id": 95183,
+      "out_degree": 721,
+      "in_degree": 6029
+    },
+    {
+      "node_id": 10002,
+      "out_degree": 29,
+      "in_degree": 5478
+    },
+    {
+      "node_id": 95845,
+      "out_degree": 400,
+      "in_degree": 5270
+    },
+    {
+      "node_id": 96805,
+      "out_degree": 306,
+      "in_degree": 5078
+    },
+    {
+      "node_id": 39234,
+      "out_degree": 190,
+      "in_degree": 5064
+    }
+  ],
+  "in_out_asymmetry": {
+    "identical_distribution": false,
+    "ks_distance": 0.037295,
+    "total_variation_distance": 0.049025,
+    "max_out_over_max_in": 1.459298,
+    "p99_out_over_in": 0.986111,
+    "conclusion": "入度与出度分布不完全对称：最大出度为最大入度的 1.459 倍，P99 出度/入度比为 0.986，经验分布 KS 距离为 0.037295。"
+  }
+}
