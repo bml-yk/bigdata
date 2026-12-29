@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """乙 Issue #4 社区指标和缺文件强校验测试。"""
+import csv
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -59,3 +61,82 @@ def test_missing_community_artifacts_fail_closed(tmp_path):
     assert any("facebook_community_summary.json" in item for item in errors)
     assert any("livejournal_e1_lpa_summary.json" in item for item in errors)
     assert details == {}
+
+
+def test_lpa_repeat_one_fails_instead_of_skipping(tmp_path):
+    results_dir = tmp_path / "results"
+    results_dir.mkdir()
+
+    graph_type = "undirected_projection"
+    edge_processing = "canonical_unordered_pairs_self_loops_removed_deduplicated"
+    pairwise_payload = {"available": False, "pairs": 0}
+
+    summary = {
+        "dataset": "livejournal_e1",
+        "scope": "1%",
+        "repeat": 1,
+        "graph_type": graph_type,
+        "edge_processing": edge_processing,
+        "unordered_endpoint_pairs_canonicalized": True,
+        "reciprocal_edges_collapsed": True,
+        "self_loops_removed": True,
+        "edges": 1,
+        "stability_type": "deterministic_repeat",
+        "random_seed_supported": False,
+        "pairwise_nmi": pairwise_payload,
+    }
+    diagnostics = {
+        "repeat": 1,
+        "graph_type": graph_type,
+        "edge_processing": edge_processing,
+        "unordered_endpoint_pairs_canonicalized": True,
+        "reciprocal_edges_collapsed": True,
+        "self_loops_removed": True,
+        "edges": 1,
+        "stability_type": "deterministic_repeat",
+        "random_seed_supported": False,
+        "random_stability_claimed": False,
+        "pairwise_nmi": pairwise_payload,
+    }
+
+    (results_dir / "livejournal_e1_lpa_summary.json").write_text(
+        json.dumps(summary), encoding="utf-8"
+    )
+    (results_dir / "livejournal_e1_lpa_diagnostics.json").write_text(
+        json.dumps(diagnostics), encoding="utf-8"
+    )
+
+    with open(results_dir / "livejournal_e1_lpa_stability.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=[
+            "run", "nodes", "edges", "communities", "largest_community",
+            "largest_ratio", "average_community_size",
+            "singleton_community_ratio", "graph_type", "edge_processing",
+        ])
+        writer.writeheader()
+        writer.writerow({
+            "run": 1,
+            "nodes": 2,
+            "edges": 1,
+            "communities": 2,
+            "largest_community": 1,
+            "largest_ratio": 0.5,
+            "average_community_size": 1.0,
+            "singleton_community_ratio": 1.0,
+            "graph_type": graph_type,
+            "edge_processing": edge_processing,
+        })
+
+    with open(results_dir / "livejournal_e1_lpa_pairwise_nmi.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=[
+            "run_a", "run_b", "nmi", "graph_type",
+        ])
+        writer.writeheader()
+
+    errors = []
+    details = {}
+    validator.validate_lpa(tmp_path, errors, details)
+
+    assert errors
+    assert any("repeat 必须恰好为 5" in item for item in errors)
+    assert any("stability CSV 必须恰好有 5 行" in item for item in errors)
+    assert any("C(5,2)=10" in item for item in errors)

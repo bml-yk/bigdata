@@ -55,7 +55,7 @@
       "name": "9. 结果 JSON 图类型",
       "status": "PASS",
       "passed": true,
-      "detail": "14 个结果 JSON 的图类型正确（主结果：Facebook 无向 / LiveJournal 有向；k-core：无向投影）"
+      "detail": "16 个结果 JSON 的图类型正确（主结果：Facebook 无向 / LiveJournal 有向；k-core 与 LPA：无向投影）"
     },
     {
       "name": "10. 结果口径标记",

@@ -43,6 +43,9 @@ FACEBOOK_COMBINED_GZ = RAW / "facebook_combined.txt.gz"
 FACEBOOK_COMBINED_TXT = RAW / "facebook_combined.txt"
 EGOS = [0, 107, 348, 414, 686, 698, 1684, 1912, 3437, 3980]
 LOUVAIN_SEEDS = list(range(1, 11))
+LPA_REQUIRED_REPEAT = 5
+LPA_GRAPH_TYPE = "undirected_projection"
+LPA_EDGE_PROCESSING = "canonical_unordered_pairs_self_loops_removed_deduplicated"
 
 
 def nmi(a, b):
@@ -473,14 +476,27 @@ def plot_facebook_stability(stability_df, pairwise_df):
         j = seed_index[int(row["seed_b"])] if "seed_b" in row else int(row["run_b"]) - 1
         matrix[i, j] = float(row["nmi"])
         matrix[j, i] = float(row["nmi"])
-    image = ax1.imshow(matrix, vmin=0, vmax=1, cmap="Blues")
+    # 本实验 NMI 集中在较高区间；固定色阶并标注数值，避免所有格子颜色几乎相同。
+    image = ax1.imshow(matrix, vmin=0.96, vmax=1.0, cmap="Blues")
     ax1.set_xticks(range(len(LOUVAIN_SEEDS)))
     ax1.set_yticks(range(len(LOUVAIN_SEEDS)))
     ax1.set_xticklabels(LOUVAIN_SEEDS)
     ax1.set_yticklabels(LOUVAIN_SEEDS)
     ax1.set_xlabel("随机种子")
     ax1.set_ylabel("随机种子")
-    ax1.set_title("两两划分 NMI")
+    ax1.set_title("两两划分 NMI（色阶 0.96—1.00）")
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            value = matrix[i, j]
+            ax1.text(
+                j,
+                i,
+                "%.3f" % value,
+                ha="center",
+                va="center",
+                fontsize=7,
+                color="white" if value >= 0.985 else "#1f2d3d",
+            )
     fig.colorbar(image, ax=ax1, fraction=0.046, pad=0.04)
 
     fig.tight_layout()
@@ -488,7 +504,7 @@ def plot_facebook_stability(stability_df, pairwise_df):
 
 
 def run_lpa_once(tag, max_iter, driver_memory, partitions):
-    """运行一次 GraphFrames LPA，返回规模表、节点标签表、节点数和耗时。"""
+    """运行一次 GraphFrames LPA，返回规模表、标签表、节点/边数和耗时。"""
     from spark_session import get_spark
     from graphframes import GraphFrame
 
@@ -499,7 +515,11 @@ def run_lpa_once(tag, max_iter, driver_memory, partitions):
         shuffle_partitions=partitions,
     )
     vertices = load_vertices(spark, tag).cache()
-    edges = load_edges(spark, tag).cache()
+    # 必须显式构建无向简单投影：删除自环，把端点规范为无序对后去重；
+    # GraphX 会沿每条规范边向两端发消息，互惠边不会再重复计权。
+    # localCheckpoint 截断规范化/dropDuplicates 血缘，避免 GraphX 每轮重算时保留较大的 shuffle 血缘。
+    edges = load_edges(spark, tag, undirected=True).localCheckpoint()
+    n_edges = edges.count()
 
     graph = GraphFrame(vertices, edges)
     algorithm_started = time.perf_counter()
@@ -519,7 +539,7 @@ def run_lpa_once(tag, max_iter, driver_memory, partitions):
     label_pdf = labels_spark.select("id", "label").toPandas()
     elapsed = time.perf_counter() - started
     spark.stop()
-    return size_pdf, label_pdf, n_nodes, elapsed
+    return size_pdf, label_pdf, n_nodes, n_edges, elapsed
 
 
 def plot_community_sizes(pdf, tag):
@@ -546,18 +566,25 @@ def plot_community_sizes(pdf, tag):
     ps.savefig(fig, "%s_community_sizes.png" % tag)
 
 
-def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
+def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEAT):
     # GraphFrames labelPropagation 没有随机种子参数，初始标签固定为顶点 id。
     # 多次运行只能验证确定性复现，不能表述为随机稳定性。
+    if repeat != LPA_REQUIRED_REPEAT:
+        raise ValueError(
+            "Issue #4 社区稳定性验收要求 repeat=%d，当前为 %d"
+            % (LPA_REQUIRED_REPEAT, repeat)
+        )
+
     run_rows = []
     label_series = []
     node_order = None
     last_sizes = None
     n_nodes = 0
+    n_edges = 0
 
     for run_no in range(1, repeat + 1):
-        print("===== LPA 第 %d/%d 次确定性复现 =====" % (run_no, repeat))
-        sizes, labels, n_nodes, elapsed = run_lpa_once(
+        print("===== LPA 第 %d/%d 次确定性复现（无向简单投影） =====" % (run_no, repeat))
+        sizes, labels, n_nodes, n_edges, elapsed = run_lpa_once(
             tag, max_iter, driver_memory, partitions
         )
         last_sizes = sizes
@@ -578,10 +605,13 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
             "dataset": tag,
             "scope": "1%" if "_e1" in tag else ("10%" if "_e10" in tag else "full"),
             "algorithm": "graphframes_lpa",
+            "graph_type": LPA_GRAPH_TYPE,
+            "edge_processing": LPA_EDGE_PROCESSING,
             "stability_type": "deterministic_repeat",
             "seed": "not_supported",
             "max_iter": max_iter,
             "nodes": n_nodes,
+            "edges": n_edges,
             "communities": metrics["communities"],
             "largest_community": metrics["largest_community"],
             "largest_ratio": metrics["largest_community_ratio"],
@@ -590,8 +620,9 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
             "elapsed_seconds": round(elapsed, 1),
         })
         print(
-            "  社区数 %d，最大社区占比 %.4f，单节点社区占比 %.4f，耗时 %.1f 秒"
+            "  无向边 %d，社区数 %d，最大社区占比 %.4f，单节点社区占比 %.4f，耗时 %.1f 秒"
             % (
+                n_edges,
                 metrics["communities"],
                 metrics["largest_community_ratio"],
                 metrics["singleton_community_ratio"],
@@ -605,6 +636,7 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
             "dataset": tag,
             "scope": "1%" if "_e1" in tag else ("10%" if "_e10" in tag else "full"),
             "algorithm": "graphframes_lpa",
+            "graph_type": LPA_GRAPH_TYPE,
             "stability_type": "deterministic_repeat",
         })
 
@@ -636,12 +668,18 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
         "scope": "1%" if "_e1" in tag else ("10%" if "_e10" in tag else "full"),
         "sample_frac": 0.01 if "_e1" in tag else (0.1 if "_e10" in tag else 1.0),
         "algorithm": "graphframes_label_propagation",
+        "graph_type": LPA_GRAPH_TYPE,
+        "edge_processing": LPA_EDGE_PROCESSING,
+        "unordered_endpoint_pairs_canonicalized": True,
+        "reciprocal_edges_collapsed": True,
+        "self_loops_removed": True,
         "stability_type": "deterministic_repeat",
         "random_seed_supported": False,
         "random_stability_claimed": False,
         "max_iter": max_iter,
         "repeat": repeat,
         "nodes": n_nodes,
+        "edges": n_edges,
         "communities": communities_stats,
         "largest_community_ratio": largest_stats,
         "average_community_size": average_stats,
@@ -661,7 +699,12 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
         "dataset": tag,
         "scope": diagnostics["scope"],
         "sample_frac": diagnostics["sample_frac"],
-        "graph_type": "undirected_projection",
+        "graph_type": LPA_GRAPH_TYPE,
+        "edge_processing": diagnostics["edge_processing"],
+        "unordered_endpoint_pairs_canonicalized": True,
+        "reciprocal_edges_collapsed": True,
+        "self_loops_removed": True,
+        "edges": n_edges,
         "max_iter": max_iter,
         "repeat": repeat,
         "seed": "not_supported（GraphFrames LPA 无随机种子参数）",
@@ -681,6 +724,7 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=1):
         "pairwise_nmi": pairwise_summary,
         "diagnostics_json": "results/%s_lpa_diagnostics.json" % tag,
         "note": (
+            "LPA 输入已删除自环、规范为无序端点对并去重，是无向简单投影；"
             "GraphFrames LPA 固定初始标签，多次一致属于确定性复现；"
             "高单节点社区比例说明结果高度碎片化，不能写成随机稳定性结论。"
         ),
@@ -698,8 +742,8 @@ def main():
     ap.add_argument(
         "--repeat",
         type=int,
-        default=1,
-        help="LPA 独立运行次数；>=2 时输出稳定性和两两 NMI 结果",
+        default=LPA_REQUIRED_REPEAT,
+        help="LPA 确定性复现次数；Issue #4 验收要求为 5",
     )
     args = ap.parse_args()
 

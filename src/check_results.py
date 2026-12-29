@@ -41,6 +41,8 @@ GRAPH_TYPE_FILES = {
         "results/livejournal_e1_summary.json": "directed",
         "results/livejournal_e1_components_summary.json": "directed",
         "results/livejournal_e1_kcore_summary.json": "undirected_projection",
+        "results/livejournal_e1_lpa_summary.json": "undirected_projection",
+        "results/livejournal_e1_lpa_diagnostics.json": "undirected_projection",
         "results/livejournal_degree_summary.json": "directed",
         "results/livejournal_warehouse_summary.json": "directed",
     },
@@ -187,7 +189,9 @@ JSON_REQUIRED_FIELDS = {
         "core_number_sum_matches_nodes",
     ],
     "results/livejournal_e1_lpa_summary.json": [
-        "dataset", "scope", "sample_frac", "max_iter", "repeat", "seed",
+        "dataset", "scope", "sample_frac", "graph_type", "edge_processing",
+        "unordered_endpoint_pairs_canonicalized", "reciprocal_edges_collapsed",
+        "self_loops_removed", "edges", "max_iter", "repeat", "seed",
         "random_seed_supported", "stability_type", "nodes", "communities",
         "communities_min", "communities_max", "communities_std",
         "largest_community", "largest_ratio", "largest_ratio_min",
@@ -195,7 +199,10 @@ JSON_REQUIRED_FIELDS = {
         "singleton_community_ratio", "pairwise_nmi", "note",
     ],
     "results/livejournal_e1_lpa_diagnostics.json": [
-        "dataset", "scope", "sample_frac", "algorithm", "stability_type",
+        "dataset", "scope", "sample_frac", "algorithm", "graph_type",
+        "edge_processing", "unordered_endpoint_pairs_canonicalized",
+        "reciprocal_edges_collapsed", "self_loops_removed", "edges",
+        "stability_type",
         "random_seed_supported", "random_stability_claimed", "repeat",
         "nodes", "communities", "pairwise_nmi", "interpretation",
     ],
@@ -709,7 +716,7 @@ def check_graph_types():
     total = sum(len(files) for files in GRAPH_TYPE_FILES.values())
     return True, (
         "%d 个结果 JSON 的图类型正确"
-        "（主结果：Facebook 无向 / LiveJournal 有向；k-core：无向投影）"
+        "（主结果：Facebook 无向 / LiveJournal 有向；k-core 与 LPA：无向投影）"
     ) % total
 
 

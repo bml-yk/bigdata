@@ -22,6 +22,18 @@ LPA_SUMMARY = "livejournal_e1_lpa_summary.json"
 LPA_DIAGNOSTICS = "livejournal_e1_lpa_diagnostics.json"
 LPA_STABILITY_CSV = "livejournal_e1_lpa_stability.csv"
 LPA_PAIRWISE_CSV = "livejournal_e1_lpa_pairwise_nmi.csv"
+LPA_COMPONENTS_JSON = "livejournal_e1_components_summary.json"
+
+LPA_REQUIRED_RUNS = 5
+LPA_EXPECTED_PAIRS = LPA_REQUIRED_RUNS * (LPA_REQUIRED_RUNS - 1) // 2
+LPA_GRAPH_TYPE = "undirected_projection"
+LPA_EDGE_PROCESSING = "canonical_unordered_pairs_self_loops_removed_deduplicated"
+LPA_EXPECTED_RUNS = set(range(1, LPA_REQUIRED_RUNS + 1))
+LPA_EXPECTED_PAIR_KEYS = {
+    (a, b)
+    for a in range(1, LPA_REQUIRED_RUNS + 1)
+    for b in range(a + 1, LPA_REQUIRED_RUNS + 1)
+}
 
 EPS = 1e-4
 
@@ -40,6 +52,22 @@ def read_csv(root, relative_path):
         raise FileNotFoundError(relative_path)
     with open(path, "r", encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def load_json_or_error(root, relative_path, errors):
+    try:
+        return load_json(root, relative_path)
+    except (FileNotFoundError, json.JSONDecodeError, OSError) as exc:
+        errors.append("无法读取 %s：%s" % (relative_path, exc))
+        return None
+
+
+def read_csv_or_error(root, relative_path, errors):
+    try:
+        return read_csv(root, relative_path)
+    except (FileNotFoundError, OSError, UnicodeDecodeError) as exc:
+        errors.append("无法读取 %s：%s" % (relative_path, exc))
+        return None
 
 
 def as_float(row, key):
@@ -262,38 +290,93 @@ def validate_lpa(root, errors, details):
         errors.append("缺少 results/%s" % LPA_SUMMARY)
         return
 
-    summary = load_json(root, "results/" + LPA_SUMMARY)
-    repeat = int(summary.get("repeat", 0))
-    if repeat < 2:
-        details["lpa"] = {"repeat": repeat, "pairwise_required": False}
+    summary = load_json_or_error(root, "results/" + LPA_SUMMARY, errors)
+    if summary is None:
         return
 
-    diagnostics = load_json(root, "results/" + LPA_DIAGNOSTICS)
-    stability_rows = read_csv(root, "results/" + LPA_STABILITY_CSV)
-    pairwise_rows = read_csv(root, "results/" + LPA_PAIRWISE_CSV)
+    repeat = summary.get("repeat")
+    if repeat != LPA_REQUIRED_RUNS:
+        errors.append(
+            "LPA summary.repeat 必须恰好为 %d，实际为 %r；不允许 repeat=1 跳过稳定性验证"
+            % (LPA_REQUIRED_RUNS, repeat)
+        )
 
+    if summary.get("graph_type") != LPA_GRAPH_TYPE:
+        errors.append(
+            "LPA summary.graph_type 必须为 %s，实际为 %r"
+            % (LPA_GRAPH_TYPE, summary.get("graph_type"))
+        )
+    if summary.get("edge_processing") != LPA_EDGE_PROCESSING:
+        errors.append("LPA summary.edge_processing 未记录无向简单投影处理方式")
+    if summary.get("unordered_endpoint_pairs_canonicalized") is not True:
+        errors.append("LPA summary 必须声明端点已规范为无序对")
+    if summary.get("reciprocal_edges_collapsed") is not True:
+        errors.append("LPA summary 必须声明互惠边已合并")
+    if summary.get("self_loops_removed") is not True:
+        errors.append("LPA summary 必须声明自环已删除")
     if summary.get("stability_type") != "deterministic_repeat":
         errors.append("LPA summary 必须标记 stability_type=deterministic_repeat")
     if summary.get("random_seed_supported") is not False:
         errors.append("GraphFrames LPA 必须记录 random_seed_supported=false")
-    if diagnostics.get("stability_type") != "deterministic_repeat":
-        errors.append("LPA diagnostics 必须标记 deterministic_repeat，不能写成随机稳定性")
-    if diagnostics.get("random_seed_supported") is not False:
-        errors.append("LPA diagnostics.random_seed_supported 必须为 false")
-    if diagnostics.get("random_stability_claimed") is not False:
-        errors.append("LPA diagnostics.random_stability_claimed 必须为 false")
 
-    if len(stability_rows) != repeat:
-        errors.append("LPA stability CSV 应为 %d 行，实际 %d 行" % (
-            repeat, len(stability_rows)
+    diagnostics = load_json_or_error(root, "results/" + LPA_DIAGNOSTICS, errors)
+    stability_rows = read_csv_or_error(root, "results/" + LPA_STABILITY_CSV, errors)
+    pairwise_rows = read_csv_or_error(root, "results/" + LPA_PAIRWISE_CSV, errors)
+    components_path = Path(root) / "results" / LPA_COMPONENTS_JSON
+    if components_path.is_file():
+        components_summary = load_json_or_error(
+            root, "results/" + LPA_COMPONENTS_JSON, errors
+        )
+    else:
+        components_summary = None
+        errors.append("缺少 results/%s，无法交叉核对无向简单投影边数" % LPA_COMPONENTS_JSON)
+
+    if diagnostics is not None:
+        if diagnostics.get("repeat") != LPA_REQUIRED_RUNS:
+            errors.append(
+                "LPA diagnostics.repeat 必须恰好为 %d，实际为 %r"
+                % (LPA_REQUIRED_RUNS, diagnostics.get("repeat"))
+            )
+        if diagnostics.get("graph_type") != LPA_GRAPH_TYPE:
+            errors.append("LPA diagnostics.graph_type 与无向简单投影口径不一致")
+        if diagnostics.get("edge_processing") != LPA_EDGE_PROCESSING:
+            errors.append("LPA diagnostics.edge_processing 未记录无向简单投影处理方式")
+        if diagnostics.get("unordered_endpoint_pairs_canonicalized") is not True:
+            errors.append("LPA diagnostics 必须声明端点已规范为无序对")
+        if diagnostics.get("reciprocal_edges_collapsed") is not True:
+            errors.append("LPA diagnostics 必须声明互惠边已合并")
+        if diagnostics.get("self_loops_removed") is not True:
+            errors.append("LPA diagnostics 必须声明自环已删除")
+        if diagnostics.get("stability_type") != "deterministic_repeat":
+            errors.append("LPA diagnostics 必须标记 deterministic_repeat，不能写成随机稳定性")
+        if diagnostics.get("random_seed_supported") is not False:
+            errors.append("LPA diagnostics.random_seed_supported 必须为 false")
+        if diagnostics.get("random_stability_claimed") is not False:
+            errors.append("LPA diagnostics.random_stability_claimed 必须为 false")
+
+    if stability_rows is None or pairwise_rows is None:
+        details["lpa"] = {
+            "repeat": repeat,
+            "required_runs": LPA_REQUIRED_RUNS,
+            "pairwise_required": True,
+        }
+        return
+
+    if len(stability_rows) != LPA_REQUIRED_RUNS:
+        errors.append("LPA stability CSV 必须恰好有 %d 行，实际 %d 行" % (
+            LPA_REQUIRED_RUNS, len(stability_rows)
         ))
 
+    run_values = []
+    edge_values = []
     communities = []
     ratios = []
     singleton_ratios = []
     for index, row in enumerate(stability_rows, start=1):
         try:
+            run_no = as_int(row, "run")
             nodes = as_int(row, "nodes")
+            edges = as_int(row, "edges")
             community_count = as_int(row, "communities")
             largest = as_int(row, "largest_community")
             ratio = as_float(row, "largest_ratio")
@@ -302,24 +385,59 @@ def validate_lpa(root, errors, details):
         except (ValueError, KeyError) as exc:
             errors.append("LPA stability 第 %d 行异常：%s" % (index, exc))
             continue
+
+        run_values.append(run_no)
+        edge_values.append(edges)
+        if row.get("graph_type") != LPA_GRAPH_TYPE:
+            errors.append("LPA run=%s graph_type 必须为 %s" % (run_no, LPA_GRAPH_TYPE))
+        if row.get("edge_processing") != LPA_EDGE_PROCESSING:
+            errors.append("LPA run=%s edge_processing 与无向简单投影不一致" % run_no)
         if not close(ratio, largest / nodes):
-            errors.append("LPA run=%s largest_ratio 不一致" % row.get("run"))
+            errors.append("LPA run=%s largest_ratio 不一致" % run_no)
         if not close(avg_size, nodes / community_count):
-            errors.append("LPA run=%s average_community_size 不一致" % row.get("run"))
+            errors.append("LPA run=%s average_community_size 不一致" % run_no)
         if not (0 <= singleton_ratio <= 1):
-            errors.append("LPA run=%s singleton_community_ratio 越界" % row.get("run"))
+            errors.append("LPA run=%s singleton_community_ratio 越界" % run_no)
         communities.append(community_count)
         ratios.append(ratio)
         singleton_ratios.append(singleton_ratio)
 
-    expected_pairs = repeat * (repeat - 1) // 2
-    if len(pairwise_rows) != expected_pairs:
-        errors.append("LPA 两两 NMI 应为 %d 行，实际 %d 行" % (
-            expected_pairs, len(pairwise_rows)
+    if run_values and set(run_values) != LPA_EXPECTED_RUNS:
+        errors.append(
+            "LPA stability CSV 的 run 必须恰好为 1—%d，实际为 %s"
+            % (LPA_REQUIRED_RUNS, sorted(run_values))
+        )
+
+    if edge_values:
+        projected_edges = edge_values[0]
+        if projected_edges <= 0 or any(value != projected_edges for value in edge_values):
+            errors.append("LPA 各轮无向简单投影边数缺失或不一致")
+        if summary.get("edges") is not None and not close(summary.get("edges"), projected_edges):
+            errors.append("LPA summary.edges 与 stability CSV 不一致")
+        if diagnostics is not None and diagnostics.get("edges") is not None:
+            if not close(diagnostics.get("edges"), projected_edges):
+                errors.append("LPA diagnostics.edges 与 stability CSV 不一致")
+        if components_summary is not None:
+            expected_edges = components_summary.get("undirected_projection_edges")
+            if expected_edges is None:
+                errors.append(
+                    "%s 缺少 undirected_projection_edges，无法核对 LPA 投影口径"
+                    % LPA_COMPONENTS_JSON
+                )
+            elif not close(expected_edges, projected_edges):
+                errors.append(
+                    "LPA 无向简单投影边数 %d 与连通性结果的 %s 不一致；"
+                    "请检查是否未按无序端点对去重或未删除自环"
+                    % (projected_edges, expected_edges)
+                )
+
+    if len(pairwise_rows) != LPA_EXPECTED_PAIRS:
+        errors.append("LPA 两两 NMI 必须恰好为 C(5,2)=%d 行，实际 %d 行" % (
+            LPA_EXPECTED_PAIRS, len(pairwise_rows)
         ))
 
     pair_values = []
-    seen = set()
+    pair_keys = set()
     for index, row in enumerate(pairwise_rows, start=1):
         try:
             run_a = as_int(row, "run_a")
@@ -328,21 +446,40 @@ def validate_lpa(root, errors, details):
         except (ValueError, KeyError) as exc:
             errors.append("LPA pairwise 第 %d 行异常：%s" % (index, exc))
             continue
-        key = tuple(sorted((run_a, run_b)))
-        if key in seen:
-            errors.append("LPA pairwise 重复运行对 %s" % (key,))
-        seen.add(key)
+
+        if not (1 <= run_a < run_b <= LPA_REQUIRED_RUNS):
+            errors.append(
+                "LPA pairwise 第 %d 行运行对非法：(%s,%s)；要求 a<b 且位于 1—%d"
+                % (index, run_a, run_b, LPA_REQUIRED_RUNS)
+            )
+        key = (run_a, run_b)
+        if key in pair_keys:
+            errors.append("LPA pairwise 存在重复运行对 %s" % (key,))
+        pair_keys.add(key)
+        if row.get("graph_type") != LPA_GRAPH_TYPE:
+            errors.append("LPA pairwise 第 %d 行 graph_type 不一致" % index)
         if not (0 <= score <= 1):
             errors.append("LPA pairwise NMI 越界：%s" % score)
         pair_values.append(score)
 
-    diag_pairwise = diagnostics.get("pairwise_nmi") or {}
+    if pair_keys and pair_keys != LPA_EXPECTED_PAIR_KEYS:
+        missing_pairs = sorted(LPA_EXPECTED_PAIR_KEYS - pair_keys)
+        extra_pairs = sorted(pair_keys - LPA_EXPECTED_PAIR_KEYS)
+        errors.append(
+            "LPA pairwise 运行对不是固定的 10 对；缺少 %s，多出 %s"
+            % (missing_pairs, extra_pairs)
+        )
+
+    diag_pairwise = (diagnostics or {}).get("pairwise_nmi") or {}
     summary_pairwise = summary.get("pairwise_nmi") or {}
     for name, payload in (("diagnostics", diag_pairwise), ("summary", summary_pairwise)):
-        if payload.get("available") is not True or payload.get("pairs") != expected_pairs:
-            errors.append("LPA %s.pairwise_nmi 未声明 %d 个有效配对" % (name, expected_pairs))
+        if payload.get("available") is not True or payload.get("pairs") != LPA_EXPECTED_PAIRS:
+            errors.append(
+                "LPA %s.pairwise_nmi 必须声明 available=true 且 pairs=%d"
+                % (name, LPA_EXPECTED_PAIRS)
+            )
 
-    if pair_values:
+    if pair_values and len(pair_values) == LPA_EXPECTED_PAIRS:
         for key, expected in (
             ("min", min(pair_values)),
             ("mean", mean(pair_values)),
@@ -353,7 +490,7 @@ def validate_lpa(root, errors, details):
             if not close(summary_pairwise.get(key), expected, 1e-3):
                 errors.append("LPA summary pairwise %s 与 CSV 不一致" % key)
 
-    if communities:
+    if communities and len(communities) == LPA_REQUIRED_RUNS:
         if int(summary.get("communities_min", -1)) != min(communities):
             errors.append("LPA summary.communities_min 与 CSV 不一致")
         if int(summary.get("communities_max", -1)) != max(communities):
@@ -365,9 +502,13 @@ def validate_lpa(root, errors, details):
 
     details["lpa"] = {
         "repeat": repeat,
+        "required_runs": LPA_REQUIRED_RUNS,
         "pairwise_rows": len(pairwise_rows),
+        "expected_pairs": LPA_EXPECTED_PAIRS,
         "pairwise_nmi_mean": mean(pair_values),
         "singleton_ratio_mean": mean(singleton_ratios),
+        "graph_type": summary.get("graph_type"),
+        "edges": edge_values[0] if edge_values else summary.get("edges"),
     }
 
 

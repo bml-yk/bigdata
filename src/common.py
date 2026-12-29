@@ -30,7 +30,13 @@ def vertices_path(tag):
 
 
 def load_edges(spark, tag, undirected=False):
-    """读 parquet 边表。undirected=True 时把有向边对称化并去重。"""
+    """读 parquet 边表。
+
+    undirected=True 时返回无向简单投影：删除自环，把端点规范成
+    ``(min(src,dst), max(src,dst))``，再按无序端点对去重。GraphX LPA
+    会沿每条边向两端发送消息，因此不需要再保留一条反向行；否则互惠边
+    或手工 union 出的反向边会让同一邻居关系获得双倍消息权重。
+    """
     p = edges_path(tag)
     if not p.exists():
         raise FileNotFoundError(
@@ -38,8 +44,14 @@ def load_edges(spark, tag, undirected=False):
         )
     df = spark.read.parquet(str(p)).selectExpr("cast(src as long) as src", "cast(dst as long) as dst")
     if undirected:
-        rev = df.selectExpr("dst as src", "src as dst")
-        df = df.unionByName(rev).dropDuplicates(["src", "dst"])
+        df = (
+            df.where("src is not null and dst is not null and src <> dst")
+            .selectExpr(
+                "CASE WHEN src < dst THEN src ELSE dst END AS src",
+                "CASE WHEN src < dst THEN dst ELSE src END AS dst",
+            )
+            .dropDuplicates(["src", "dst"])
+        )
     return df
 
 
