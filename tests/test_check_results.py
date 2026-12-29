@@ -5,8 +5,6 @@ import json
 import sys
 from pathlib import Path
 
-import pytest
-
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -157,7 +155,7 @@ def test_absolute_path_detector():
     assert not check_results.find_absolute_paths("data/parquet/facebook/edges")
 
 
-def test_page_completeness_separates_pending_from_current_failure(tmp_path):
+def test_page_completeness_reports_missing_files_strictly(tmp_path):
     page_files = {
         ("facebook", "总览"): ["results/facebook_summary.json"],
         ("livejournal", "度分布与 Top20"): [
@@ -168,21 +166,14 @@ def test_page_completeness_separates_pending_from_current_failure(tmp_path):
     (tmp_path / "results" / "facebook_summary.json").write_text(
         "{}", encoding="utf-8"
     )
-    pending_pages = {("livejournal", "度分布与 Top20"): "Issue #2"}
-
-    current_missing, pending_missing = check_results.evaluate_page_completeness(
-        tmp_path, page_files, pending_pages
-    )
-    assert current_missing == []
-    assert len(pending_missing) == 1
-    assert "Issue #2" in pending_missing[0]
+    missing = check_results.evaluate_page_completeness(tmp_path, page_files)
+    assert len(missing) == 1
+    assert "livejournal/度分布与 Top20" in missing[0]
 
     (tmp_path / "results" / "facebook_summary.json").unlink()
-    current_missing, _ = check_results.evaluate_page_completeness(
-        tmp_path, page_files, pending_pages
-    )
-    assert current_missing
-    assert "facebook/总览" in current_missing[0]
+    missing = check_results.evaluate_page_completeness(tmp_path, page_files)
+    assert len(missing) == 2
+    assert any("facebook/总览" in item for item in missing)
 
 
 def test_dashboard_source_scan_includes_root_app(tmp_path):
@@ -221,10 +212,11 @@ def test_scope_markers_recognize_full_and_sample_ratios(tmp_path):
     assert check_results.csv_scope_markers(csv_path) == {"1%", "full"}
 
 
-def test_missing_issue2_outputs_are_pending(tmp_path, monkeypatch):
+def test_missing_issue2_outputs_fail_strictly(tmp_path, monkeypatch):
     monkeypatch.setattr(check_results, "PROJECT_ROOT", tmp_path)
-    with pytest.raises(check_results.PendingCheck):
-        check_results.check_issue2_completion()
+    passed, detail = check_results.check_issue2_completion()
+    assert passed is False
+    assert "缺少必交文件" in detail
 
 
 def test_issue2_null_power_law_fails_instead_of_passing(tmp_path, monkeypatch):

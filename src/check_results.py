@@ -41,14 +41,9 @@ GRAPH_TYPE_FILES = {
         "results/livejournal_e1_summary.json": "directed",
         "results/livejournal_e1_components_summary.json": "directed",
         "results/livejournal_e1_kcore_summary.json": "undirected_projection",
+        "results/livejournal_degree_summary.json": "directed",
         "results/livejournal_warehouse_summary.json": "directed",
     },
-}
-
-# 后续 Issue #2 完成前允许缺失或暂为空的项目。这里只记录明确排期中的缺口，
-# 不用 PASS 掩盖它们。
-GRAPH_TYPE_PENDING = {
-    "results/livejournal_summary.json": "Issue #2：补充 graph_type=directed",
 }
 
 CURRENT_REQUIRED_RESULTS = [
@@ -84,6 +79,10 @@ CURRENT_REQUIRED_RESULTS = [
     "results/livejournal_e1_lpa_stability.csv",
     "results/livejournal_e1_lpa_communities.csv",
     "results/livejournal_scale_localall.csv",
+    "results/livejournal_degree_summary.json",
+    "results/livejournal_degree_dist_in.csv",
+    "results/livejournal_degree_dist_out.csv",
+    "results/livejournal_top20.csv",
 ]
 
 CURRENT_REQUIRED_FIGURES = [
@@ -95,6 +94,7 @@ CURRENT_REQUIRED_FIGURES = [
     "figures/livejournal_e1_components.png",
     "figures/livejournal_e1_community_sizes.png",
     "figures/livejournal_scale.png",
+    "figures/livejournal_degree_dist.png",
 ]
 
 ISSUE2_FILES = [
@@ -178,6 +178,14 @@ JSON_REQUIRED_FIELDS = {
         "communities_min", "communities_max", "largest_community",
         "largest_ratio", "largest_ratio_min", "largest_ratio_max", "note",
     ],
+    "results/livejournal_degree_summary.json": [
+        "dataset", "graph_type", "scope", "sample_frac", "nodes", "edges",
+        "avg_in_degree", "avg_out_degree", "max_in_degree", "max_out_degree",
+        "in_degree_quantiles", "out_degree_quantiles", "head_ratio",
+        "head_node_count", "head_edges", "head_edge_share", "share_method",
+        "power_law_alpha", "power_law_xmin", "power_law_ks",
+        "power_law_method", "top20_overlap_count", "in_out_asymmetry",
+    ],
 }
 
 DASHBOARD_PAGE_FILES = {
@@ -220,15 +228,6 @@ DASHBOARD_PAGE_FILES = {
     ("livejournal", "规模性能"): ["results/livejournal_scale_localall.csv"],
 }
 
-PENDING_DASHBOARD_PAGES = {
-    ("livejournal", "度分布与 Top20"): "Issue #2：等待 LiveJournal 度分布结果",
-}
-
-
-class PendingCheck(Exception):
-    """当前阶段明确排期、尚未生成的产物，不计作 PASS，也不冒充失败修复。"""
-
-
 class Acceptance:
     def __init__(self):
         self.checks = []
@@ -236,22 +235,19 @@ class Acceptance:
     def run(self, name, function):
         try:
             passed, detail = function()
-        except PendingCheck as exc:
-            status = "PENDING"
-            detail = str(exc)
         except Exception as exc:  # 检查器自身异常也必须转换成可读的 FAIL
             status = "FAIL"
             passed, detail = False, "%s: %s" % (type(exc).__name__, exc)
         else:
             status = "PASS" if passed else "FAIL"
-        print("%-7s %-34s %s" % (status, name, detail))
+        print("%-4s %-34s %s" % (status, name, detail))
         self.checks.append({
             "name": name,
             "status": status,
-            "passed": status == "PASS",
+            "passed": bool(passed),
             "detail": detail,
         })
-        return status
+        return passed
 
     @property
     def all_passed(self):
@@ -261,9 +257,7 @@ class Acceptance:
 
     @property
     def gates_passed(self):
-        return bool(self.checks) and not any(
-            item["status"] == "FAIL" for item in self.checks
-        )
+        return self.all_passed
 
 
 def load_json(relative_path):
@@ -480,6 +474,7 @@ def check_degree_contracts():
 
     livejournal_json = [
         "results/livejournal_summary.json",
+        "results/livejournal_degree_summary.json",
         "results/livejournal_warehouse_summary.json",
         "results/livejournal_e1_summary.json",
     ]
@@ -577,34 +572,21 @@ def check_component_sums():
     return True, "分量与 k-core 各层的节点规模之和均等于对应节点数"
 
 
-def evaluate_page_completeness(root, page_files=None, pending_pages=None):
+def evaluate_page_completeness(root, page_files=None):
     root = Path(root)
     page_files = DASHBOARD_PAGE_FILES if page_files is None else page_files
-    pending_pages = (
-        PENDING_DASHBOARD_PAGES if pending_pages is None else pending_pages
-    )
-    current_missing = []
-    pending_missing = []
+    missing_pages = []
     for (dataset, page), files in page_files.items():
         missing = [path for path in files if not (root / path).is_file()]
-        if not missing:
-            continue
-        if (dataset, page) in pending_pages:
-            pending_missing.append(
-                "%s/%s 缺 %s（%s）"
-                % (dataset, page, missing, pending_pages[(dataset, page)])
-            )
-        else:
-            current_missing.append("%s/%s 缺 %s" % (dataset, page, missing))
-    return current_missing, pending_missing
+        if missing:
+            missing_pages.append("%s/%s 缺 %s" % (dataset, page, missing))
+    return missing_pages
 
 
 def check_page_completeness():
-    current_missing, pending_missing = evaluate_page_completeness(PROJECT_ROOT)
-    if current_missing:
-        return False, "；".join(current_missing)
-    if pending_missing:
-        raise PendingCheck("尚未完成：" + "；".join(pending_missing))
+    missing = evaluate_page_completeness(PROJECT_ROOT)
+    if missing:
+        return False, "；".join(missing)
     return True, "Facebook / LiveJournal 共 %d 个页面的当前所需文件齐全" % len(
         DASHBOARD_PAGE_FILES
     )
@@ -615,9 +597,7 @@ def check_issue2_completion():
         path for path in ISSUE2_FILES if not (PROJECT_ROOT / path).is_file()
     ]
     if missing:
-        raise PendingCheck(
-            "Issue #2 尚未完成，缺少 %s" % missing
-        )
+        return False, "Issue #2 缺少必交文件 %s" % missing
 
     summary = load_json("results/livejournal_degree_summary.json")
     required_fields = [
@@ -683,22 +663,14 @@ def check_issue2_completion():
 
 def check_graph_types():
     errors = []
-    pending = []
     for dataset, files in GRAPH_TYPE_FILES.items():
         for relative_path, expected in files.items():
             payload = load_json(relative_path)
             actual = payload.get("graph_type")
-            if actual is None and relative_path in GRAPH_TYPE_PENDING:
-                pending.append(
-                    "%s：%s" % (relative_path, GRAPH_TYPE_PENDING[relative_path])
-                )
-                continue
             if actual != expected:
                 errors.append("%s=%s（期望 %s）" % (relative_path, actual, expected))
     if errors:
         return False, "；".join(errors)
-    if pending:
-        raise PendingCheck("尚未完成：" + "；".join(pending))
     total = sum(len(files) for files in GRAPH_TYPE_FILES.values())
     return True, (
         "%d 个结果 JSON 的图类型正确"
@@ -938,10 +910,8 @@ def main():
     consistency = load_json("results/topn_consistency.json")
     payload = {
         "all_passed": acceptance.all_passed,
-        "gates_passed": acceptance.gates_passed,
         "passed": sum(item["status"] == "PASS" for item in acceptance.checks),
         "failed": sum(item["status"] == "FAIL" for item in acceptance.checks),
-        "pending": sum(item["status"] == "PENDING" for item in acceptance.checks),
         "checks": acceptance.checks,
         "key_numbers": {
             "facebook": {
@@ -967,26 +937,21 @@ def main():
             item["name"] for item in acceptance.checks
             if item["status"] == "FAIL"
         ],
-        "pending_items": [
-            item["name"] for item in acceptance.checks
-            if item["status"] == "PENDING"
-        ],
     }
     output = RESULTS / "final_acceptance.json"
     with open(output, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, ensure_ascii=False, indent=2)
 
     print(
-        "\n结论：%d PASS / %d FAIL / %d PENDING%s"
+        "\n结论：%d/%d PASS%s"
         % (
             payload["passed"],
-            payload["failed"],
-            payload["pending"],
-            "" if acceptance.gates_passed else "，存在未解决错误",
+            len(acceptance.checks),
+            "" if acceptance.all_passed else "，存在未解决错误",
         )
     )
     print("验收文件：results/final_acceptance.json")
-    return 0 if acceptance.gates_passed else 1
+    return 0 if acceptance.all_passed else 1
 
 
 if __name__ == "__main__":

@@ -1,21 +1,19 @@
 {
-  "all_passed": false,
-  "gates_passed": true,
-  "passed": 11,
+  "all_passed": true,
+  "passed": 14,
   "failed": 0,
-  "pending": 3,
   "checks": [
     {
       "name": "1. 当前必交文件",
       "status": "PASS",
       "passed": true,
-      "detail": "当前必交结果 32 个、图表 8 个均存在"
+      "detail": "当前必交结果 36 个、图表 9 个均存在"
     },
     {
       "name": "2. JSON 必填字段",
       "status": "PASS",
       "passed": true,
-      "detail": "16 个必交 JSON 的必填字段完整且非空"
+      "detail": "17 个必交 JSON 的必填字段完整且非空"
     },
     {
       "name": "3. Facebook 规模",
@@ -55,21 +53,21 @@
     },
     {
       "name": "9. 结果 JSON 图类型",
-      "status": "PENDING",
-      "passed": false,
-      "detail": "尚未完成：results/livejournal_summary.json：Issue #2：补充 graph_type=directed"
+      "status": "PASS",
+      "passed": true,
+      "detail": "14 个结果 JSON 的图类型正确（主结果：Facebook 无向 / LiveJournal 有向；k-core：无向投影）"
     },
     {
       "name": "10. 结果口径标记",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 34 个 JSON/CSV，全部记录或可追溯数据口径"
+      "detail": "扫描 38 个 JSON/CSV，全部记录或可追溯数据口径"
     },
     {
       "name": "11. 无绝对路径",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 35 个 JSON/CSV，未发现机器绝对路径"
+      "detail": "扫描 39 个 JSON/CSV，未发现机器绝对路径"
     },
     {
       "name": "12. 大屏源码引用",
@@ -79,15 +77,15 @@
     },
     {
       "name": "13. 数据集与页面完整性",
-      "status": "PENDING",
-      "passed": false,
-      "detail": "尚未完成：livejournal/度分布与 Top20 缺 ['results/livejournal_degree_summary.json', 'results/livejournal_degree_dist_out.csv', 'results/livejournal_top20.csv']（Issue #2：等待 LiveJournal 度分布结果）"
+      "status": "PASS",
+      "passed": true,
+      "detail": "Facebook / LiveJournal 共 10 个页面的当前所需文件齐全"
     },
     {
       "name": "14. Issue #2 度分布",
-      "status": "PENDING",
-      "passed": false,
-      "detail": "Issue #2 尚未完成，缺少 ['results/livejournal_degree_summary.json', 'results/livejournal_degree_dist_in.csv', 'results/livejournal_degree_dist_out.csv', 'results/livejournal_top20.csv', 'figures/livejournal_degree_dist.png']"
+      "status": "PASS",
+      "passed": true,
+      "detail": "LiveJournal 度分布、精确 Top-K 与幂律拟合字段完整"
     }
   ],
   "key_numbers": {
@@ -108,10 +106,5 @@
       "same_ranked_pairs": true
     }
   },
-  "unresolved": [],
-  "pending_items": [
-    "9. 结果 JSON 图类型",
-    "13. 数据集与页面完整性",
-    "14. Issue #2 度分布"
-  ]
+  "unresolved": []
 }
