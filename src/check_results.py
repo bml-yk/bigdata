@@ -1331,8 +1331,18 @@ def dashboard_source_paths(root=None):
     candidates = [
         root / "app.py",
         root / "src" / "dashboard_data.py",
+        root / "src" / "dashboard_ui.py",
     ]
     dashboard_sources = [path for path in candidates if path.is_file()]
+    pages_dir = root / "src" / "dashboard_pages"
+    if pages_dir.is_dir():
+        dashboard_sources.extend(
+            sorted(
+                path
+                for path in pages_dir.rglob("*.py")
+                if "__pycache__" not in path.parts
+            )
+        )
     for dirname in ("dashboard", "frontend", "web"):
         directory = root / dirname
         if not directory.exists():

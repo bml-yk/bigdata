@@ -169,3 +169,12 @@ def test_malformed_result_files_fail_closed(tmp_path, monkeypatch):
 
     assert data._read_json("broken.json") is None
     assert data._read_csv("broken.csv").empty
+
+
+def test_quality_status_reads_final_acceptance_result():
+    result = data.load_quality_status()
+    payload = result["payload"]
+    assert result["source"] == "results/final_acceptance.json"
+    assert payload["all_passed"] is True
+    assert payload["passed"] == 16
+    assert payload["failed"] == 0
