@@ -1,0 +1,4 @@
+﻿experiment,dataset,scope,master,parallelism,shuffle_partitions,max_iter,reset_probability,driver_memory,frac,edges,nodes,run,startup_seconds,prepare_seconds,seconds,edges_per_sec,rank_sum,max_pagerank,rank_sum_error,spark_version,python_version
+scale,livejournal,sample,local[1],1,32,1,0.15,20g,0.01,690376,854118,1,8.31,13.91,41.07,16809,854118.0,131.9798101,0.0,3.5.1,3.11.9
+scale,livejournal,sample,local[1],1,32,1,0.15,20g,0.01,690376,854118,2,8.31,13.91,35.12,19658,854118.0,131.9798101,0.0,3.5.1,3.11.9
+scale,livejournal,sample,local[1],1,32,1,0.15,20g,0.01,690376,854118,3,8.31,13.91,35.53,19429,854118.0,131.9798101,0.0,3.5.1,3.11.9

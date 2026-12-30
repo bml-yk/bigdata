@@ -1,19 +1,19 @@
 {
   "all_passed": true,
-  "passed": 15,
+  "passed": 16,
   "failed": 0,
   "checks": [
     {
       "name": "1. 当前必交文件",
       "status": "PASS",
       "passed": true,
-      "detail": "当前必交结果 41 个、图表 10 个均存在"
+      "detail": "当前必交结果 47 个、图表 12 个均存在"
     },
     {
       "name": "2. JSON 必填字段",
       "status": "PASS",
       "passed": true,
-      "detail": "19 个必交 JSON 的必填字段完整且非空"
+      "detail": "20 个必交 JSON 的必填字段完整且非空"
     },
     {
       "name": "3. Facebook 规模",
@@ -61,13 +61,13 @@
       "name": "10. 结果口径标记",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 43 个 JSON/CSV，全部记录或可追溯数据口径"
+      "detail": "扫描 49 个 JSON/CSV，全部记录或可追溯数据口径"
     },
     {
       "name": "11. 无绝对路径",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 44 个 JSON/CSV，未发现机器绝对路径"
+      "detail": "扫描 50 个 JSON/CSV，未发现机器绝对路径"
     },
     {
       "name": "12. 大屏源码引用",
@@ -88,7 +88,13 @@
       "detail": "LiveJournal 度分布、精确 Top-K 与幂律拟合字段完整"
     },
     {
-      "name": "15. 社区稳定性与覆盖度",
+      "name": "15. Issue #5 PageRank",
+      "status": "PASS",
+      "passed": true,
+      "detail": "5 档规模、3 档并行度和 4 档 shuffle 均至少重复 3 次；中位数、效率与最优分区和原始 CSV 重算一致"
+    },
+    {
+      "name": "16. 社区稳定性与覆盖度",
       "status": "PASS",
       "passed": true,
       "detail": "Facebook 覆盖度、10 种子 Louvain 稳定性和确定性 LPA 指标一致"
@@ -110,6 +116,13 @@
       "same_nodes": true,
       "same_degrees": true,
       "same_ranked_pairs": true
+    },
+    "pagerank": {
+      "workload": "graphframes_page_rank",
+      "effective_parallelism": 8,
+      "full_median_seconds": 293.4,
+      "best_shuffle_partitions": 8,
+      "saturation_observed": false
     }
   },
   "unresolved": []
