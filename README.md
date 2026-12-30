@@ -48,7 +48,7 @@ python -m venv .venv
 
 ## 数字大屏
 
-大屏入口为 `app.py`，统一由 `src/dashboard_data.py` 读取 `results/` 中其他成员生成的结果，不生成模拟数据；结果文件缺失时，对应区域显示“暂无结果”。
+大屏入口为 `app.py`，统一由 `src/dashboard_data.py` 读取 `results/` 中其他成员生成的结果，不生成模拟数据；默认开启“正式展示模式”隐藏缺失模块，关闭后对应区域显示“暂无结果”并标注缺失文件。
 
 ### 一键启动
 
@@ -90,19 +90,21 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 
 | 页面 | 结果文件 |
 |---|---|
-| 总览 | `results/<dataset>_warehouse_summary.json` |
-| 度分布与 Top10 | `results/<dataset>_degree_summary.json`、`results/<dataset>_degree_dist.csv`、`results/<dataset>_top20.csv`（或 `<dataset>_warehouse_top20.csv`） |
-| 连通性 | `results/<dataset>_components_summary.json` |
-| 社区检测 | Facebook：`facebook_circles_summary.json`、`facebook_circles_nmi.csv`；LiveJournal：`livejournal_e1_lpa_summary.json`、`livejournal_e1_lpa_stability.csv` |
-| 规模性能 | `results/<dataset>_scale_localall.csv` |
+| 总览 | `results/<dataset>_warehouse_summary.json`、`results/<dataset>_summary.json`（LiveJournal 有向图的最大出度/最大入度/平均出度取后者） |
+| 度分布与 Top10 | Facebook：`facebook_degree_summary.json`、`facebook_degree_dist.csv`、`facebook_top20.csv`；LiveJournal：`livejournal_degree_summary.json`、`livejournal_degree_dist_in.csv`、`livejournal_degree_dist_out.csv`、`livejournal_top20.csv` |
+| 连通性 | Facebook：`facebook_components_summary.json`、`facebook_kcore_summary.json`；LiveJournal：`livejournal_components_summary.json`（全量弱连通）+ `livejournal_e1_components_summary.json`、`livejournal_e1_kcore_summary.json`（1% 边抽样强连通/k-core） |
+| 社区检测 | Facebook：`facebook_community_summary.json`、`facebook_circles_summary.json`、`facebook_circles_nmi.csv`、`facebook_louvain_stability.csv`、`facebook_stability_pairwise_nmi.csv`；LiveJournal：`livejournal_e1_lpa_summary.json`、`livejournal_e1_lpa_diagnostics.json`、`livejournal_e1_lpa_stability.csv`、`livejournal_e1_lpa_pairwise_nmi.csv`（均为 1% 边抽样、无向简单投影） |
+| 规模性能 | 历史基础作业对照：`results/<dataset>_scale_localall.csv`；LiveJournal 正式 PageRank 实验：`livejournal_pagerank_scale_summary.json` 与 `livejournal_pagerank_scale_local1/local4/localall.csv`、`livejournal_pagerank_parallel.csv`、`livejournal_pagerank_shuffle.csv` |
 
 口径说明：
 
-- 总览的最大度、平均度取自 `<dataset>_warehouse_summary.json`；度分布页的分位数取自 `<dataset>_degree_summary.json`。两份文件由不同脚本产出，Facebook 分位数相差 1（warehouse：P90=112、P99=199；degree_summary：P90=113、P99=200），大屏按页面标注的来源分别展示，不做人工改写。
+- 总览的最大度、平均度取自 `<dataset>_warehouse_summary.json`；度分布页的分位数统一取自 `<dataset>_degree_summary.json`（LiveJournal 为入度/出度分别统计的正式结果）。Facebook 两份文件存在 1 的差异（warehouse：P90=112、P99=199；degree_summary：P90=113、P99=200），大屏按页面标注来源分别展示，不做人工改写；LiveJournal 的 `warehouse_summary.degree_quantiles.p999=20293` 只统计有出度节点，正式分位数以 `degree_summary.json`（出度 P99.9=401、入度 P99.9=435）为准。
 - 度分布页的 Tab 名称沿用任务书的「度分布与 Top10」，表格实际展示 Top20（任务书第三部分要求 Top20）。
-- `results/` 中暂无 LiveJournal 的度汇总与度分布文件（`src/02_degree.py` 只跑过 Facebook），该两处在 LiveJournal 下显示「暂无结果」，不填任何模拟值。
+- LiveJournal 总览按有向图展示最大出度、最大入度与平均出度；Facebook 继续使用无向 `degree`。
+- LiveJournal 的强连通、k-core 与 LPA 社区结果来自 `livejournal_e1`（1% 边抽样），页面均显式标注“1% 边抽样”，不与全量弱连通或 PageRank 的物理分片口径混写；PageRank 规模曲线为 5%–100% 物理哈希分片抽样，100% 档即全量。
+- 侧栏「正式展示模式」默认开启，缺少结果的模块直接隐藏；关闭后可查看“暂无结果”占位与缺失文件来源。
 
-十张运行截图保存在 `docs/系统截图/`，覆盖 Facebook 五个页面与 LiveJournal 的度分布（空结果）、连通性、社区检测、规模性能。
+十张运行截图保存在 `docs/系统截图/`，覆盖两个数据集的五个页面；LiveJournal 度分布页已接入正式入度/出度结果，社区页与性能页分别展示 1% LPA 稳定性和 PageRank 实验。图表复核清单见 `docs/图表清单.md`。
 
 **注意**：不要自己写 `SparkSession.builder`，统一用 `src/spark_session.py` 里的 `get_spark()`。
 Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都在那里处理好了。
@@ -113,14 +115,16 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 |---|---|---|
 | `download_data.py` | 从 SNAP 下载数据集，支持断点续传 | 已跑通 |
 | `00_smoke_test.py` | 环境体检 | 已跑通 5/5 |
-| `01_load.py` | 清洗边表、抽样、存 parquet、输出体检报告 | facebook 已跑通，livejournal 待跑 |
-| `02_degree.py` | 度分布、Top 节点、头部占比 | 已跑通（facebook） |
-| `03_components.py` | 弱连通（Spark）+ 强连通（networkx） | 已跑通（facebook） |
-| `04_community.py` | Louvain + 人工圈子 NMI / 标签传播 | 已跑通（circles 任务） |
-| `05_scale_test.py` | 规模-耗时曲线 | 已跑通（facebook） |
+| `01_load.py` | 清洗边表、抽样、存 parquet、输出体检报告 | 已跑通（facebook 全量 / livejournal 全量与 1% 抽样） |
+| `02_degree.py` | 度分布、Top 节点、头部占比、幂律拟合 | 已跑通（facebook / livejournal 全量） |
+| `03_components.py` | 弱连通（Spark）+ 强连通与 k-core（networkx） | 已跑通（facebook 全量 / livejournal_e1 1%） |
+| `04_community.py` | Louvain + 人工圈子 NMI / LPA 稳定性 | 已跑通（facebook / livejournal_e1） |
+| `05_scale_test.py` | PageRank 规模、并行度与 shuffle 调参 | 已跑通（livejournal，3 次重复） |
 | `06_rdd_topn.py` | RDD 与 DataFrame 双实现 Facebook 无向度 Top10 | 已跑通并一致 |
+| `validate_components.py` | 连通性/k-core 结果独立校验 | 已跑通 |
+| `validate_community.py` | 社区覆盖度与稳定性结果独立校验 | 已跑通 |
 | `check_data.py` | 数据一致性检查 | 已跑通 |
-| `check_results.py` | 全项目结果一键验收（7 项，失败返回非零） | 7/7 PASS |
+| `check_results.py` | 全项目结果一键验收（16 项，失败返回非零） | 16/16 PASS |
 | `warehouse.py` | 把 DWD parquet 汇总成 ADS 层 | 已跑通（facebook / livejournal） |
 | `run_pipeline.py` | 数据清洗和 ADS 汇总的统一入口 | 已跑通（facebook），LiveJournal 支持 `--skip-load` |
 
@@ -140,6 +144,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/数据说明.md` | 数据长什么样、校验点 |
 | `docs/分工与排期.md` | 认领任务、看时间节点 |
 | `docs/输出规范.md` | 产出文件怎么命名、怎么写 |
+| `docs/图表清单.md` | 12 张正式图表的清单、口径与视觉复核结果 |
 | `docs/结论台账.md` | 写报告时抄数字 |
 | `docs/报告大纲.md` | 写哪一章、写多少字 |
 | `docs/RDD与结果验收.md` | RDD Top10、双实现对照和技术说明 |
@@ -148,15 +153,17 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 ## 当前进度
 
 - [x] 环境底座（Spark 3.5.1 + GraphFrames 0.8.3）跑通，本机 5/5
-- [x] 数据下载：Facebook 已落地并验证（4,039 / 88,234）
-- [x] 五个分析脚本骨架 + 公共模块，Facebook 上全部跑通
-- [x] 一键数据下载脚本 + 新人上手清单
-- [x] 文档七件套（上手、安装、数据、分工、输出规范、结论台账、报告大纲）
-- [x] LiveJournal 全量清洗与 Spark SQL ADS 汇总
+- [x] 数据下载与清洗：Facebook 全量（4,039 / 88,234）、LiveJournal 全量（4,847,571 / 68,993,773）
+- [x] Facebook / LiveJournal 度分布、Top 节点、头部占比与幂律拟合
+- [x] 连通性、强连通与 k-core（Facebook 全量；LiveJournal 全量弱连通 + 1% 边抽样强连通/k-core）
+- [x] 社区检测：Facebook 人工圈子 NMI 与 10 种子 Louvain 稳定性；LiveJournal 1% LPA 确定性复现
+- [x] PageRank 规模、并行度与 shuffle 调参实验（每档 3 次重复）
 - [x] RDD / DataFrame Top10 对照，节点、度数和排序完全一致
-- [x] 全项目 7 项一键验收，全部 PASS
-- [ ] LiveJournal 上的四项分析
-- [ ] 报告与答辩
+- [x] 数字大屏接入全部正式结果，双数据集五页签 + 口径标签 + 来源标注 + 10 张截图
+- [x] 图表清单与视觉复核（`docs/图表清单.md`，12 张图）
+- [x] 全项目结果验收 16/16 PASS，pytest 全部通过
+- [ ] 正式报告与答辩材料（本轮不做）
+- [ ] Issue #7 亮点实验：本轮明确暂缓，不进入验收
 
 ## 协作约定
 

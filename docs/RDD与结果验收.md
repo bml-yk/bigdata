@@ -59,8 +59,9 @@ RDD 与 DataFrame 两边均为 10 行，节点、度数和排序完全一致。�
 6. `results/` 内 JSON、CSV 不包含机器绝对路径；
 7. 大屏数据质量契约列出的结果文件全部存在。
 
-任何一项失败都会打印 `FAIL` 并返回退出码 1。实测输出为 7/7 PASS，完整记录写入
-`results/final_acceptance.json`。
+任何一项失败都会打印 `FAIL` 并返回退出码 1。本文记录的是该版本检查器的实测结果 7/7 PASS；
+后续 PR-2 及甲、乙的 PR 已把检查器扩展到 **16 项**（新增度分布、组件、社区、PageRank 等校验），
+当前结果以 `results/final_acceptance.json` 的 16/16 PASS 为准。
 
 ## 五、预防的问题
 
