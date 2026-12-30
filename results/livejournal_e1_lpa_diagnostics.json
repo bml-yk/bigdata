@@ -16,27 +16,27 @@
   "nodes": 853397,
   "edges": 682014,
   "communities": {
-    "min": 535279.0,
-    "mean": 535279.0,
-    "max": 535279.0,
+    "min": 535445.0,
+    "mean": 535445.0,
+    "max": 535445.0,
     "std": 0.0
   },
   "largest_community_ratio": {
-    "min": 0.00128,
-    "mean": 0.00128,
-    "max": 0.00128,
+    "min": 0.001254,
+    "mean": 0.001254,
+    "max": 0.001254,
     "std": 0.0
   },
   "average_community_size": {
-    "min": 1.594303,
-    "mean": 1.594303,
-    "max": 1.594303,
+    "min": 1.593809,
+    "mean": 1.593809,
+    "max": 1.593809,
     "std": 0.0
   },
   "singleton_community_ratio": {
-    "min": 0.731518,
-    "mean": 0.731518,
-    "max": 0.731518,
+    "min": 0.731545,
+    "mean": 0.731545,
+    "max": 0.731545,
     "std": 0.0
   },
   "pairwise_nmi": {
@@ -46,7 +46,7 @@
     "mean": 1.0,
     "max": 1.0
   },
-  "vertex_labels_saved": false,
-  "label_persistence_note": "逐节点标签只在内存中对齐计算 NMI，未提交大体量标签明细；社区规模 CSV 不足以回溯两两 NMI。",
+  "vertex_labels_saved": true,
+  "label_persistence_note": "第一次运行的逐节点归属已写入 data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa/（分析层 Parquet，已被 .gitignore 忽略），与本次 summary 同源；社区规模 CSV 仍用于汇总展示。",
   "interpretation": "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、随机初始化或随机种子后仍稳定。"
 }

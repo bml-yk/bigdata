@@ -1,0 +1,52 @@
+{
+  "dataset": "livejournal",
+  "tag": "livejournal_e1",
+  "scope": "sample",
+  "sample_frac": 0.01,
+  "sample_mode": "edge",
+  "graph_type": "undirected_projection",
+  "algorithm": "k_core",
+  "implementation": "networkx.core_number",
+  "nodes": 853397,
+  "covered_nodes": 853397,
+  "coverage": 1.0,
+  "input_edges": 689865,
+  "undirected_edges": 682014,
+  "self_loops_removed": 5206,
+  "min_core": 0,
+  "max_core": 5,
+  "max_core_nodes": 259,
+  "max_core_ratio": 0.000303,
+  "core_number_sum_matches_nodes": true,
+  "level_counts": [
+    {
+      "core": 0,
+      "node_count": 3154
+    },
+    {
+      "core": 1,
+      "node_count": 772267
+    },
+    {
+      "core": 2,
+      "node_count": 67294
+    },
+    {
+      "core": 3,
+      "node_count": 9188
+    },
+    {
+      "core": 4,
+      "node_count": 1235
+    },
+    {
+      "core": 5,
+      "node_count": 259
+    }
+  ],
+  "assignment_path": "data/parquet/livejournal_e1/ads/core_assignments",
+  "core_layer_structure_csv": "results/livejournal_e1_kcore_sizes.csv",
+  "formal_summary_json": "results/livejournal_e1_kcore_summary.json",
+  "runtime_seconds": 4.67,
+  "note": "k-core 在无向投影上计算（自环已删、重边合并）；graph_type=undirected_projection。"
+}

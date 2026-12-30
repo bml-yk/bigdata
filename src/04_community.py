@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from common import RAW, load_edges, load_vertices, save_csv, save_json  # noqa: E402
+from common import PARQUET, PROJECT_ROOT, RAW, load_edges, load_vertices, save_csv, save_json  # noqa: E402
 import plot_style as ps  # noqa: E402
 
 FACEBOOK_DIR = RAW / "facebook" / "facebook"
@@ -542,6 +542,47 @@ def run_lpa_once(tag, max_iter, driver_memory, partitions):
     return size_pdf, label_pdf, n_nodes, n_edges, elapsed
 
 
+def save_lpa_assignments(tag, labels_pdf):
+    """把第一次 LPA 的节点级归属写入分析层 Parquet（B 任务契约 5.1）。
+
+    必须在同一进程、同一次运行中保存，保证节点归属与本次 summary 的
+    社区数、最大社区严格同源；目录位于被 .gitignore 忽略的 data/parquet/。
+    """
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    ordered = (
+        labels_pdf[["id", "label"]]
+        .drop_duplicates("id")
+        .assign(
+            node_id=lambda frame: frame["id"].astype("int64"),
+            group_id=lambda frame: "lpa_" + frame["label"].astype("int64").astype(str),
+        )
+        .sort_values("node_id")[["node_id", "group_id"]]
+        .reset_index(drop=True)
+    )
+    table = pa.table(
+        {
+            "node_id": pa.array(ordered["node_id"].tolist(), type=pa.int64()),
+            "group_id": pa.array(ordered["group_id"].tolist(), type=pa.string()),
+        },
+        schema=pa.schema([
+            pa.field("node_id", pa.int64(), nullable=False),
+            pa.field("group_id", pa.string(), nullable=False),
+        ]),
+    )
+    directory = PARQUET / tag / "ads" / "community_assignments" / "algorithm=lpa"
+    if directory.exists():
+        import shutil
+
+        shutil.rmtree(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "part-00000.parquet"
+    pq.write_table(table, str(path))
+    print("  已写出 %s（%d 行）" % (path.relative_to(PROJECT_ROOT).as_posix(), table.num_rows))
+    return path
+
+
 def plot_community_sizes(pdf, tag):
     """社区规模分布图：横轴社区排名（log），纵轴社区大小（log）。"""
     ps.setup()
@@ -588,6 +629,8 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
             tag, max_iter, driver_memory, partitions
         )
         last_sizes = sizes
+        if run_no == 1:
+            save_lpa_assignments(tag, labels)
         save_csv(sizes, "%s_lpa_communities" % tag)
         plot_community_sizes(sizes, tag)
 
@@ -685,8 +728,12 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
         "average_community_size": average_stats,
         "singleton_community_ratio": singleton_stats,
         "pairwise_nmi": pairwise_summary,
-        "vertex_labels_saved": False,
-        "label_persistence_note": "逐节点标签只在内存中对齐计算 NMI，未提交大体量标签明细；社区规模 CSV 不足以回溯两两 NMI。",
+        "vertex_labels_saved": True,
+        "label_persistence_note": (
+            "第一次运行的逐节点归属已写入 data/parquet/%s/ads/community_assignments/"
+            "algorithm=lpa/（分析层 Parquet，已被 .gitignore 忽略），与本次 summary 同源；"
+            "社区规模 CSV 仍用于汇总展示。" % tag
+        ),
         "interpretation": (
             "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、"
             "随机初始化或随机种子后仍稳定。"
@@ -722,6 +769,10 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
         "average_community_size": first["average_community_size"],
         "singleton_community_ratio": first["singleton_community_ratio"],
         "pairwise_nmi": pairwise_summary,
+        "vertex_labels_saved": True,
+        "covered_nodes": n_nodes,
+        "coverage": 1.0,
+        "assignment_path": "data/parquet/%s/ads/community_assignments/algorithm=lpa" % tag,
         "diagnostics_json": "results/%s_lpa_diagnostics.json" % tag,
         "note": (
             "LPA 输入已删除自环、规范为无序端点对并去重，是无向简单投影；"

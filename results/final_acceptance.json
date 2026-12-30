@@ -61,13 +61,13 @@
       "name": "10. 结果口径标记",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 49 个 JSON/CSV，全部记录或可追溯数据口径"
+      "detail": "扫描 62 个 JSON/CSV，全部记录或可追溯数据口径"
     },
     {
       "name": "11. 无绝对路径",
       "status": "PASS",
       "passed": true,
-      "detail": "扫描 50 个 JSON/CSV，未发现机器绝对路径"
+      "detail": "扫描 63 个 JSON/CSV，未发现机器绝对路径"
     },
     {
       "name": "12. 大屏源码引用",

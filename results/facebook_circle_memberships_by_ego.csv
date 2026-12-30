@@ -1,0 +1,11 @@
+﻿dataset,scope,ego,nodes,edges,circles,raw_memberships,kept_memberships,outside_memberships,labelled_nodes,multi_membership_nodes,max_circles_per_node
+facebook,full,0,333,2519,24,325,316,9,277,39,2
+facebook,full,107,1034,26749,9,501,500,1,480,19,3
+facebook,full,348,224,3192,14,567,565,2,218,186,7
+facebook,full,414,150,1693,7,178,170,8,134,34,3
+facebook,full,686,168,1656,14,485,482,3,168,135,10
+facebook,full,698,61,270,13,85,80,5,51,22,5
+facebook,full,1684,786,14024,17,777,771,6,763,6,3
+facebook,full,1912,747,30025,46,1065,1058,7,706,259,6
+facebook,full,3437,534,4813,32,192,192,0,97,66,5
+facebook,full,3980,52,146,17,58,52,6,52,0,1

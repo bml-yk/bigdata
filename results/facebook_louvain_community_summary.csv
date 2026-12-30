@@ -1,0 +1,17 @@
+﻿dataset,scope,algorithm,seed,group_id,community_size,share_of_nodes,internal_edges,external_edges
+facebook,full,louvain,1,community0,548,0.135677,5356,45
+facebook,full,louvain,1,community1,535,0.132459,8691,479
+facebook,full,louvain,1,community2,464,0.11488,6229,1021
+facebook,full,louvain,1,community3,430,0.106462,16740,1270
+facebook,full,louvain,1,community4,423,0.104729,11422,1270
+facebook,full,louvain,1,community5,341,0.084427,2823,39
+facebook,full,louvain,1,community6,305,0.075514,6057,931
+facebook,full,louvain,1,community7,237,0.058678,16543,906
+facebook,full,louvain,1,community8,226,0.055954,5600,294
+facebook,full,louvain,1,community9,206,0.051003,1983,7
+facebook,full,louvain,1,community10,128,0.031691,1074,378
+facebook,full,louvain,1,community11,73,0.018074,1486,249
+facebook,full,louvain,1,community12,60,0.014855,205,4
+facebook,full,louvain,1,community13,25,0.00619,260,27
+facebook,full,louvain,1,community14,19,0.004704,129,54
+facebook,full,louvain,1,community15,19,0.004704,136,26
