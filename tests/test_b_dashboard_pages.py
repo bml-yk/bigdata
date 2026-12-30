@@ -220,14 +220,16 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # 正式模式：A/C 尚未合并被隐藏，B 两个页面与 D 数据页可见
-    assert [tab.label for tab in at.tabs] == ["圈层与社区", "连接与核心结构", "数据与计算"]
+    # 正式模式：A/B/D 已接入页面可见，C 尚未合并不显示
+    assert [tab.label for tab in at.tabs] == ["网络全景", "圈层与社区", "连接与核心结构", "数据与计算"]
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["已接入页面"] == "3 / 5"
+    assert metrics["已接入页面"] == "4 / 5"
     assert metrics["全图节点"] == "4,039"
     assert metrics["全图边"] == "88,234"
     assert metrics["最大 core"] == "115"
     assert all("暂无结果" not in item.value for item in at.info)
+    # A 的真实 facebook 图视图已存在：B 圈层与社区页正常出现视图选择器
+    assert any("展示视图（A 裁剪的展示视图" in box.label for box in at.selectbox)
 
     at.sidebar.selectbox[0].set_value("livejournal")
     at.run()
@@ -240,7 +242,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     assert metrics["最大 core 节点数"] == "259（0.03%）"
     assert all("暂无结果" not in item.value for item in at.info)
 
-    # 调试模式：显示全部 5 页签，并在 B 页缺少 A 图视图时给出“暂无结果”占位
+    # 调试模式：显示全部 5 页签，C 显示待接入，B 核心页缺少 core_number 时给出占位
     at.sidebar.checkbox[0].set_value(False)
     at.run()
     assert not at.exception
@@ -250,4 +252,4 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     info_text = [item.value for item in at.info]
     assert any("暂无结果" in item for item in info_text)
     assert any("尚未接入" in item for item in info_text)
-    assert any("graph_views" in item.value for item in at.caption)
+    assert any("core_number" in item.value for item in at.caption)

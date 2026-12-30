@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "dataset": "facebook",
+  "graph_type": "undirected",
+  "default_view": "facebook_ego_698",
+  "views": [
+    {
+      "id": "facebook_ego_0",
+      "title": "ego 0 网络",
+      "path": "egos/0.json",
+      "view_kind": "node_network",
+      "nodes": 117,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_107",
+      "title": "ego 107 网络",
+      "path": "egos/107.json",
+      "view_kind": "node_network",
+      "nodes": 60,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_348",
+      "title": "ego 348 网络",
+      "path": "egos/348.json",
+      "view_kind": "node_network",
+      "nodes": 78,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_414",
+      "title": "ego 414 网络",
+      "path": "egos/414.json",
+      "view_kind": "node_network",
+      "nodes": 134,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_686",
+      "title": "ego 686 网络",
+      "path": "egos/686.json",
+      "view_kind": "node_network",
+      "nodes": 130,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_698",
+      "title": "ego 698 网络",
+      "path": "egos/698.json",
+      "view_kind": "node_network",
+      "nodes": 61,
+      "edges": 270,
+      "recommended": true,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": false,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_1684",
+      "title": "ego 1684 网络",
+      "path": "egos/1684.json",
+      "view_kind": "node_network",
+      "nodes": 66,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_1912",
+      "title": "ego 1912 网络",
+      "path": "egos/1912.json",
+      "view_kind": "node_network",
+      "nodes": 61,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_3437",
+      "title": "ego 3437 网络",
+      "path": "egos/3437.json",
+      "view_kind": "node_network",
+      "nodes": 124,
+      "edges": 1500,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": true,
+        "sample_frac": 1.0
+      }
+    },
+    {
+      "id": "facebook_ego_3980",
+      "title": "ego 3980 网络",
+      "path": "egos/3980.json",
+      "view_kind": "node_network",
+      "nodes": 52,
+      "edges": 146,
+      "recommended": false,
+      "scope": {
+        "tag": "facebook",
+        "scope": "full",
+        "visual_sample": false,
+        "sample_frac": 1.0
+      }
+    }
+  ]
+}

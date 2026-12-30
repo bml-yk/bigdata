@@ -1,0 +1,2683 @@
+{
+  "schema_version": "1.0",
+  "dataset": "facebook",
+  "view_id": "facebook_ego_698",
+  "view_kind": "node_network",
+  "directed": false,
+  "scope": {
+    "tag": "facebook",
+    "scope": "full",
+    "visual_sample": false,
+    "selection": "完整 ego 698 网络（原始边去重并删除自环后）",
+    "sample_frac": 1.0,
+    "ego": 698
+  },
+  "layout": {
+    "engine": "networkx.spring_layout",
+    "seed": 42,
+    "iterations": 12,
+    "coordinates": "normalized"
+  },
+  "groupings": [
+    {
+      "id": "circle",
+      "name": "人工圈子",
+      "kind": "overlapping",
+      "groups": [
+        {
+          "id": "circle1",
+          "label": "circle1",
+          "size": 15
+        },
+        {
+          "id": "circle0",
+          "label": "circle0",
+          "size": 13
+        },
+        {
+          "id": "circle2",
+          "label": "circle2",
+          "size": 13
+        },
+        {
+          "id": "circle3",
+          "label": "circle3",
+          "size": 10
+        },
+        {
+          "id": "circle8",
+          "label": "circle8",
+          "size": 8
+        },
+        {
+          "id": "circle5",
+          "label": "circle5",
+          "size": 7
+        },
+        {
+          "id": "circle10",
+          "label": "circle10",
+          "size": 5
+        },
+        {
+          "id": "circle6",
+          "label": "circle6",
+          "size": 3
+        },
+        {
+          "id": "circle4",
+          "label": "circle4",
+          "size": 2
+        },
+        {
+          "id": "circle7",
+          "label": "circle7",
+          "size": 2
+        },
+        {
+          "id": "circle11",
+          "label": "circle11",
+          "size": 1
+        },
+        {
+          "id": "circle9",
+          "label": "circle9",
+          "size": 1
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "facebook:698:697",
+      "source_id": "697",
+      "label": "697",
+      "kind": "person",
+      "degree": 17,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2",
+          "circle9"
+        ]
+      },
+      "attributes": {},
+      "x": -0.063022,
+      "y": -0.47923
+    },
+    {
+      "id": "facebook:698:703",
+      "source_id": "703",
+      "label": "703",
+      "kind": "person",
+      "degree": 8,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": -0.162878,
+      "y": -0.496104
+    },
+    {
+      "id": "facebook:698:708",
+      "source_id": "708",
+      "label": "708",
+      "kind": "person",
+      "degree": 17,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.111745,
+      "y": -0.636571
+    },
+    {
+      "id": "facebook:698:713",
+      "source_id": "713",
+      "label": "713",
+      "kind": "person",
+      "degree": 15,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0"
+        ]
+      },
+      "attributes": {},
+      "x": -0.187266,
+      "y": -0.371381
+    },
+    {
+      "id": "facebook:698:719",
+      "source_id": "719",
+      "label": "719",
+      "kind": "person",
+      "degree": 16,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0"
+        ]
+      },
+      "attributes": {},
+      "x": -0.081373,
+      "y": -0.353363
+    },
+    {
+      "id": "facebook:698:729",
+      "source_id": "729",
+      "label": "729",
+      "kind": "person",
+      "degree": 11,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.415003,
+      "y": -0.835638
+    },
+    {
+      "id": "facebook:698:745",
+      "source_id": "745",
+      "label": "745",
+      "kind": "person",
+      "degree": 11,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": 0.086635,
+      "y": -0.214919
+    },
+    {
+      "id": "facebook:698:747",
+      "source_id": "747",
+      "label": "747",
+      "kind": "person",
+      "degree": 21,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle11"
+        ]
+      },
+      "attributes": {},
+      "x": 0.045174,
+      "y": -0.326222
+    },
+    {
+      "id": "facebook:698:753",
+      "source_id": "753",
+      "label": "753",
+      "kind": "person",
+      "degree": 11,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1"
+        ]
+      },
+      "attributes": {},
+      "x": 0.12635,
+      "y": -0.685709
+    },
+    {
+      "id": "facebook:698:769",
+      "source_id": "769",
+      "label": "769",
+      "kind": "person",
+      "degree": 12,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": 0.117036,
+      "y": -0.791893
+    },
+    {
+      "id": "facebook:698:772",
+      "source_id": "772",
+      "label": "772",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.294387,
+      "y": -0.577883
+    },
+    {
+      "id": "facebook:698:774",
+      "source_id": "774",
+      "label": "774",
+      "kind": "person",
+      "degree": 17,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2",
+          "circle4"
+        ]
+      },
+      "attributes": {},
+      "x": -0.056896,
+      "y": -0.583532
+    },
+    {
+      "id": "facebook:698:776",
+      "source_id": "776",
+      "label": "776",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle6",
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.258286,
+      "y": 0.0931
+    },
+    {
+      "id": "facebook:698:798",
+      "source_id": "798",
+      "label": "798",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": 0.765994,
+      "y": -0.860006
+    },
+    {
+      "id": "facebook:698:800",
+      "source_id": "800",
+      "label": "800",
+      "kind": "person",
+      "degree": 16,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.006234,
+      "y": -0.533091
+    },
+    {
+      "id": "facebook:698:803",
+      "source_id": "803",
+      "label": "803",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0"
+        ]
+      },
+      "attributes": {},
+      "x": -0.205311,
+      "y": 0.227341
+    },
+    {
+      "id": "facebook:698:804",
+      "source_id": "804",
+      "label": "804",
+      "kind": "person",
+      "degree": 11,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.480457,
+      "y": -0.638719
+    },
+    {
+      "id": "facebook:698:805",
+      "source_id": "805",
+      "label": "805",
+      "kind": "person",
+      "degree": 16,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.124572,
+      "y": -0.275537
+    },
+    {
+      "id": "facebook:698:810",
+      "source_id": "810",
+      "label": "810",
+      "kind": "person",
+      "degree": 10,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle10",
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": 0.150762,
+      "y": -0.355461
+    },
+    {
+      "id": "facebook:698:811",
+      "source_id": "811",
+      "label": "811",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": -0.152363,
+      "y": -0.878997
+    },
+    {
+      "id": "facebook:698:819",
+      "source_id": "819",
+      "label": "819",
+      "kind": "person",
+      "degree": 15,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": -0.198679,
+      "y": -0.459779
+    },
+    {
+      "id": "facebook:698:823",
+      "source_id": "823",
+      "label": "823",
+      "kind": "person",
+      "degree": 18,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": 0.014287,
+      "y": -0.397117
+    },
+    {
+      "id": "facebook:698:825",
+      "source_id": "825",
+      "label": "825",
+      "kind": "person",
+      "degree": 4,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1"
+        ]
+      },
+      "attributes": {},
+      "x": -0.202048,
+      "y": -0.069941
+    },
+    {
+      "id": "facebook:698:828",
+      "source_id": "828",
+      "label": "828",
+      "kind": "person",
+      "degree": 19,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.111338,
+      "y": -0.41972
+    },
+    {
+      "id": "facebook:698:830",
+      "source_id": "830",
+      "label": "830",
+      "kind": "person",
+      "degree": 14,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0"
+        ]
+      },
+      "attributes": {},
+      "x": -0.029104,
+      "y": -0.265199
+    },
+    {
+      "id": "facebook:698:840",
+      "source_id": "840",
+      "label": "840",
+      "kind": "person",
+      "degree": 13,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.176282,
+      "y": -0.213427
+    },
+    {
+      "id": "facebook:698:856",
+      "source_id": "856",
+      "label": "856",
+      "kind": "person",
+      "degree": 29,
+      "is_focus": true,
+      "memberships": {
+        "circle": [
+          "circle0",
+          "circle1",
+          "circle2",
+          "circle3",
+          "circle4"
+        ]
+      },
+      "attributes": {},
+      "x": 0.111522,
+      "y": -0.499283
+    },
+    {
+      "id": "facebook:698:857",
+      "source_id": "857",
+      "label": "857",
+      "kind": "person",
+      "degree": 4,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle6"
+        ]
+      },
+      "attributes": {},
+      "x": 0.175962,
+      "y": 0.703101
+    },
+    {
+      "id": "facebook:698:858",
+      "source_id": "858",
+      "label": "858",
+      "kind": "person",
+      "degree": 4,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 0.947551,
+      "y": 0.995448
+    },
+    {
+      "id": "facebook:698:859",
+      "source_id": "859",
+      "label": "859",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": -1.0,
+      "y": 0.423172
+    },
+    {
+      "id": "facebook:698:861",
+      "source_id": "861",
+      "label": "861",
+      "kind": "person",
+      "degree": 9,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": 0.420184,
+      "y": -0.675207
+    },
+    {
+      "id": "facebook:698:862",
+      "source_id": "862",
+      "label": "862",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle10",
+          "circle6"
+        ]
+      },
+      "attributes": {},
+      "x": 0.261603,
+      "y": 1.0
+    },
+    {
+      "id": "facebook:698:863",
+      "source_id": "863",
+      "label": "863",
+      "kind": "person",
+      "degree": 10,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.522409,
+      "y": -0.853076
+    },
+    {
+      "id": "facebook:698:864",
+      "source_id": "864",
+      "label": "864",
+      "kind": "person",
+      "degree": 4,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1"
+        ]
+      },
+      "attributes": {},
+      "x": -0.283605,
+      "y": 0.151515
+    },
+    {
+      "id": "facebook:698:865",
+      "source_id": "865",
+      "label": "865",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle10"
+        ]
+      },
+      "attributes": {},
+      "x": 0.296158,
+      "y": 0.726682
+    },
+    {
+      "id": "facebook:698:866",
+      "source_id": "866",
+      "label": "866",
+      "kind": "person",
+      "degree": 4,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 0.744112,
+      "y": 0.532902
+    },
+    {
+      "id": "facebook:698:867",
+      "source_id": "867",
+      "label": "867",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.552503,
+      "y": 0.221014
+    },
+    {
+      "id": "facebook:698:868",
+      "source_id": "868",
+      "label": "868",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle10"
+        ]
+      },
+      "attributes": {},
+      "x": 0.252507,
+      "y": 0.502303
+    },
+    {
+      "id": "facebook:698:869",
+      "source_id": "869",
+      "label": "869",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": -0.126906,
+      "y": -1.0
+    },
+    {
+      "id": "facebook:698:870",
+      "source_id": "870",
+      "label": "870",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 0.863917,
+      "y": 0.552184
+    },
+    {
+      "id": "facebook:698:871",
+      "source_id": "871",
+      "label": "871",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle10",
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 0.691733,
+      "y": 0.877343
+    },
+    {
+      "id": "facebook:698:872",
+      "source_id": "872",
+      "label": "872",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.694958,
+      "y": -0.007002
+    },
+    {
+      "id": "facebook:698:873",
+      "source_id": "873",
+      "label": "873",
+      "kind": "person",
+      "degree": 5,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.492244,
+      "y": -0.217785
+    },
+    {
+      "id": "facebook:698:874",
+      "source_id": "874",
+      "label": "874",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.695325,
+      "y": 0.099509
+    },
+    {
+      "id": "facebook:698:876",
+      "source_id": "876",
+      "label": "876",
+      "kind": "person",
+      "degree": 10,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3",
+          "circle7"
+        ]
+      },
+      "attributes": {},
+      "x": 0.569017,
+      "y": -0.773756
+    },
+    {
+      "id": "facebook:698:877",
+      "source_id": "877",
+      "label": "877",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.145509,
+      "y": 0.412382
+    },
+    {
+      "id": "facebook:698:878",
+      "source_id": "878",
+      "label": "878",
+      "kind": "person",
+      "degree": 9,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.592642,
+      "y": -0.672228
+    },
+    {
+      "id": "facebook:698:879",
+      "source_id": "879",
+      "label": "879",
+      "kind": "person",
+      "degree": 5,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 0.801208,
+      "y": 0.610926
+    },
+    {
+      "id": "facebook:698:880",
+      "source_id": "880",
+      "label": "880",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle2"
+        ]
+      },
+      "attributes": {},
+      "x": -0.088728,
+      "y": -0.087756
+    },
+    {
+      "id": "facebook:698:881",
+      "source_id": "881",
+      "label": "881",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 0.840235,
+      "y": 0.843047
+    },
+    {
+      "id": "facebook:698:882",
+      "source_id": "882",
+      "label": "882",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.436836,
+      "y": -0.970767
+    },
+    {
+      "id": "facebook:698:884",
+      "source_id": "884",
+      "label": "884",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1"
+        ]
+      },
+      "attributes": {},
+      "x": -0.446548,
+      "y": 0.505646
+    },
+    {
+      "id": "facebook:698:885",
+      "source_id": "885",
+      "label": "885",
+      "kind": "person",
+      "degree": 8,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.479156,
+      "y": 0.120967
+    },
+    {
+      "id": "facebook:698:886",
+      "source_id": "886",
+      "label": "886",
+      "kind": "person",
+      "degree": 7,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.628853,
+      "y": -0.963635
+    },
+    {
+      "id": "facebook:698:887",
+      "source_id": "887",
+      "label": "887",
+      "kind": "person",
+      "degree": 5,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle8"
+        ]
+      },
+      "attributes": {},
+      "x": -0.728619,
+      "y": 0.285963
+    },
+    {
+      "id": "facebook:698:888",
+      "source_id": "888",
+      "label": "888",
+      "kind": "person",
+      "degree": 8,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3"
+        ]
+      },
+      "attributes": {},
+      "x": 0.534849,
+      "y": -0.507736
+    },
+    {
+      "id": "facebook:698:889",
+      "source_id": "889",
+      "label": "889",
+      "kind": "person",
+      "degree": 12,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1",
+          "circle3",
+          "circle7"
+        ]
+      },
+      "attributes": {},
+      "x": 0.317016,
+      "y": -0.629105
+    },
+    {
+      "id": "facebook:698:890",
+      "source_id": "890",
+      "label": "890",
+      "kind": "person",
+      "degree": 6,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": -0.047908,
+      "y": -0.982839
+    },
+    {
+      "id": "facebook:698:893",
+      "source_id": "893",
+      "label": "893",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle1"
+        ]
+      },
+      "attributes": {},
+      "x": -0.128413,
+      "y": 0.281375
+    },
+    {
+      "id": "facebook:698:894",
+      "source_id": "894",
+      "label": "894",
+      "kind": "person",
+      "degree": 3,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {},
+      "x": 0.516663,
+      "y": 0.060631
+    },
+    {
+      "id": "facebook:698:895",
+      "source_id": "895",
+      "label": "895",
+      "kind": "person",
+      "degree": 5,
+      "is_focus": false,
+      "memberships": {
+        "circle": [
+          "circle5"
+        ]
+      },
+      "attributes": {},
+      "x": 1.0,
+      "y": 0.835576
+    }
+  ],
+  "edges": [
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:708",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:713",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:719",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:745",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:747",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:753",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:769",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:772",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:697",
+      "target": "facebook:698:890",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:719",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:747",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:703",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:713",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:719",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:747",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:753",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:769",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:774",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:811",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:869",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:708",
+      "target": "facebook:698:890",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:719",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:745",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:747",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:772",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:774",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:713",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:745",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:747",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:772",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:774",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:719",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:753",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:804",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:861",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:863",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:876",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:878",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:882",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:886",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:729",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:747",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:774",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:745",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:753",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:769",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:774",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:803",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:804",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:747",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:769",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:861",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:753",
+      "target": "facebook:698:890",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:774",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:798",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:811",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:869",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:769",
+      "target": "facebook:698:890",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:772",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:772",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:772",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:772",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:800",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:811",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:774",
+      "target": "facebook:698:869",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:867",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:872",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:873",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:874",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:877",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:776",
+      "target": "facebook:698:887",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:805",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:811",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:800",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:803",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:803",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:861",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:863",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:876",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:878",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:882",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:886",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:804",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:810",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:819",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:805",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:810",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:810",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:810",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:811",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:811",
+      "target": "facebook:698:869",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:811",
+      "target": "facebook:698:890",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:819",
+      "target": "facebook:698:823",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:819",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:819",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:819",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:819",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:819",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:823",
+      "target": "facebook:698:828",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:823",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:823",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:823",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:823",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:825",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:825",
+      "target": "facebook:698:864",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:825",
+      "target": "facebook:698:884",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:825",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:828",
+      "target": "facebook:698:830",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:828",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:828",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:828",
+      "target": "facebook:698:880",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:830",
+      "target": "facebook:698:840",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:830",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:840",
+      "target": "facebook:698:856",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:861",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:863",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:864",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:869",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:876",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:878",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:882",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:856",
+      "target": "facebook:698:893",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:857",
+      "target": "facebook:698:862",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:857",
+      "target": "facebook:698:865",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:857",
+      "target": "facebook:698:868",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:857",
+      "target": "facebook:698:871",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:858",
+      "target": "facebook:698:870",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:858",
+      "target": "facebook:698:871",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:858",
+      "target": "facebook:698:881",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:858",
+      "target": "facebook:698:895",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:859",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:861",
+      "target": "facebook:698:863",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:861",
+      "target": "facebook:698:876",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:861",
+      "target": "facebook:698:878",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:861",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:861",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:862",
+      "target": "facebook:698:865",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:862",
+      "target": "facebook:698:868",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:863",
+      "target": "facebook:698:876",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:863",
+      "target": "facebook:698:878",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:863",
+      "target": "facebook:698:882",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:863",
+      "target": "facebook:698:886",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:863",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:863",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:864",
+      "target": "facebook:698:884",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:864",
+      "target": "facebook:698:893",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:865",
+      "target": "facebook:698:868",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:866",
+      "target": "facebook:698:879",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:866",
+      "target": "facebook:698:881",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:866",
+      "target": "facebook:698:894",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:866",
+      "target": "facebook:698:895",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:867",
+      "target": "facebook:698:872",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:867",
+      "target": "facebook:698:873",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:867",
+      "target": "facebook:698:874",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:867",
+      "target": "facebook:698:877",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:867",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:867",
+      "target": "facebook:698:887",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:869",
+      "target": "facebook:698:890",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:870",
+      "target": "facebook:698:871",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:870",
+      "target": "facebook:698:879",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:870",
+      "target": "facebook:698:881",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:870",
+      "target": "facebook:698:894",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:870",
+      "target": "facebook:698:895",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:871",
+      "target": "facebook:698:879",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:871",
+      "target": "facebook:698:881",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:871",
+      "target": "facebook:698:895",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:872",
+      "target": "facebook:698:873",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:872",
+      "target": "facebook:698:874",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:872",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:872",
+      "target": "facebook:698:887",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:873",
+      "target": "facebook:698:874",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:873",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:874",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:874",
+      "target": "facebook:698:887",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:876",
+      "target": "facebook:698:878",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:876",
+      "target": "facebook:698:882",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:876",
+      "target": "facebook:698:886",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:876",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:876",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:877",
+      "target": "facebook:698:885",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:878",
+      "target": "facebook:698:886",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:878",
+      "target": "facebook:698:888",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:878",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:879",
+      "target": "facebook:698:881",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:879",
+      "target": "facebook:698:894",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:881",
+      "target": "facebook:698:895",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:882",
+      "target": "facebook:698:886",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:882",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:884",
+      "target": "facebook:698:893",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:885",
+      "target": "facebook:698:887",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:886",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    },
+    {
+      "source": "facebook:698:888",
+      "target": "facebook:698:889",
+      "weight": 1,
+      "relation": "friend"
+    }
+  ],
+  "view_summary": {
+    "nodes": 61,
+    "edges": 270
+  }
+}
