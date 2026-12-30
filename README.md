@@ -90,7 +90,7 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 
 | 页面 | 负责人 | 模块 | 当前接入方式 |
 |---|---|---|---|
-| 网络全景 | A | `src/dashboard_pages/overview.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
+| 网络全景 | A | `src/dashboard_pages/overview.py` | 已实现：真实网络视图、图例与口径、全局指标解释 |
 | 节点与影响力 | C | `src/dashboard_pages/influence.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
 | 圈层与社区 | B | `src/dashboard_pages/community.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
 | 连接与核心结构 | B | `src/dashboard_pages/core.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
@@ -135,6 +135,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `check_results.py` | 全项目结果一键验收（16 项，失败返回非零） | 16/16 PASS |
 | `warehouse.py` | 把 DWD parquet 汇总成 ADS 层 | 已跑通（facebook / livejournal） |
 | `run_pipeline.py` | 数据清洗和 ADS 汇总的统一入口 | 已跑通（facebook），LiveJournal 支持 `--skip-load` |
+| `build_graph_views.py` | 生成版本化网络图视图、离线布局与 manifest | 已跑通（Facebook / LiveJournal） |
+| `validate_graph_views.py` | 校验图视图 Schema、路径、节点、边与分组一致性 | 已跑通 |
 
 公共模块：
 
@@ -158,6 +160,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/RDD与结果验收.md` | RDD Top10、双实现对照和技术说明 |
 | `docs/最终验收报告.md` | 7号交给1号的关键数字与未解决项 |
 | `docs/D公共框架与验收.md` | D 的公共导航、页面注册、数据与计算、截图和演示顺序 |
+| `docs/A图视图与网络全景.md` | A 的图视图规则、生成命令、当前网络资产与页面边界 |
+| `docs/社交网络大屏改版操作手册.md` | 四人改版的统一口径、公共契约、职责边界与验收规则 |
 
 ## 当前进度
 
@@ -170,6 +174,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] RDD / DataFrame Top10 对照，节点、度数和排序完全一致
 - [x] 旧版五页签数字大屏作为历史基线完成，双数据集 + 口径标签 + 来源标注 + 10 张截图
 - [x] D 公共框架改版：模块化入口、页面注册表、共享样式、空结果/错误提示与“数据与计算”页
+- [x] A 网络全景：版本化图视图、离线布局、契约校验、可复用图组件与 10 个 Facebook ego + LiveJournal 局部网络
 - [x] 图表清单与视觉复核（`docs/图表清单.md`，12 张图）
 - [x] 全项目结果验收 16/16 PASS，pytest 全部通过
 - [ ] A/B/C 四个社交网络页面模块合并后，重拍新版五页签截图并完成整体验收

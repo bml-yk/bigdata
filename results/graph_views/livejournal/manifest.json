@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "dataset": "livejournal",
+  "graph_type": "directed",
+  "default_view": "livejournal_hub_neighborhood",
+  "views": [
+    {
+      "id": "livejournal_hub_neighborhood",
+      "title": "LiveJournal 高连接局部网络",
+      "path": "local/hub_neighborhood.json",
+      "view_kind": "node_network",
+      "nodes": 220,
+      "edges": 220,
+      "recommended": true,
+      "scope": {
+        "tag": "livejournal_e1",
+        "scope": "sample",
+        "visual_sample": true,
+        "sample_frac": 0.01,
+        "sample_mode": "edge"
+      }
+    }
+  ]
+}
