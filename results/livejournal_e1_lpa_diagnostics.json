@@ -12,31 +12,32 @@
   "random_seed_supported": false,
   "random_stability_claimed": false,
   "max_iter": 10,
+  "shuffle_partitions": 64,
   "repeat": 5,
   "nodes": 853397,
   "edges": 682014,
   "communities": {
-    "min": 535445.0,
-    "mean": 535445.0,
-    "max": 535445.0,
+    "min": 535279.0,
+    "mean": 535279.0,
+    "max": 535279.0,
     "std": 0.0
   },
   "largest_community_ratio": {
-    "min": 0.001254,
-    "mean": 0.001254,
-    "max": 0.001254,
+    "min": 0.00128,
+    "mean": 0.00128,
+    "max": 0.00128,
     "std": 0.0
   },
   "average_community_size": {
-    "min": 1.593809,
-    "mean": 1.593809,
-    "max": 1.593809,
+    "min": 1.594303,
+    "mean": 1.594303,
+    "max": 1.594303,
     "std": 0.0
   },
   "singleton_community_ratio": {
-    "min": 0.731545,
-    "mean": 0.731545,
-    "max": 0.731545,
+    "min": 0.731518,
+    "mean": 0.731518,
+    "max": 0.731518,
     "std": 0.0
   },
   "pairwise_nmi": {
@@ -48,5 +49,5 @@
   },
   "vertex_labels_saved": true,
   "label_persistence_note": "第一次运行的逐节点归属已写入 data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa/（分析层 Parquet，已被 .gitignore 忽略），与本次 summary 同源；社区规模 CSV 仍用于汇总展示。",
-  "interpretation": "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、随机初始化或随机种子后仍稳定。"
+  "interpretation": "GraphFrames LPA 无随机种子且初始标签固定；同一 Spark 配置（shuffle_partitions=64、maxIter=10）下多次运行结果一致属于确定性复现。改变 shuffle 分区数或执行环境会改变社区数（实测 400 分区得到 535,445 个社区，64 分区得到 535,279 个社区），不能宣称为跨配置稳定或随机稳定性。"
 }

@@ -22,6 +22,6 @@
   "community_summary_csv": "results/facebook_louvain_community_summary.csv",
   "inter_community_edges_csv": "results/facebook_louvain_inter_community_edges.csv",
   "stability_csv": "results/facebook_louvain_stability.csv",
-  "runtime_seconds": 0.619,
+  "runtime_seconds": 0.594,
   "note": "全量 facebook_combined 无向图；seed=1 与稳定性表第一行一致，跨社区边按无向无序社区对聚合。"
 }

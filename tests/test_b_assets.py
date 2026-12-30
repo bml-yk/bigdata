@@ -134,9 +134,12 @@ def test_livejournal_lpa_summary_matches_formal_result():
     formal = _json("livejournal_e1_lpa_summary.json")
     s = _json("livejournal_e1_lpa_assignments_summary.json")
     assert formal["vertex_labels_saved"] is True and formal["coverage"] == 1.0
+    assert formal["shuffle_partitions"] == 64
+    assert formal["communities"] == 535279
     assert s["coverage"] == 1.0 and s["covered_nodes"] == s["nodes"] == 853397
-    assert s["communities"] == formal["communities"] == 535445
-    assert s["largest_community"] == formal["largest_community"] == 1070
+    assert s["communities"] == formal["communities"] == 535279
+    assert s["shuffle_partitions"] == formal["shuffle_partitions"] == 64
+    assert s["largest_community"] == formal["largest_community"] == 1092
     assert s["singleton_community_ratio"] == pytest.approx(formal["singleton_community_ratio"], abs=1e-6)
     assert s["undirected_edges"] == formal["edges"] == 682014
     assert s["directed_edges"] == 689865

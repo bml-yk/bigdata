@@ -136,6 +136,7 @@ def canonical_group_ids(partition, node_order=None):
 # ---------------------------------------------------------------------------
 def build_facebook_circles():
     print("===== Facebook 人工圈子归属 =====")
+    started = time.perf_counter()
     rows = []
     ego_rows = []
     for ego in EGOS:
@@ -210,6 +211,7 @@ def build_facebook_circles():
         "total_multi_membership_nodes": int(df["multi_membership_nodes"].sum()),
         "assignment_path": rel_path(target),
         "by_ego_csv": "results/facebook_circle_memberships_by_ego.csv",
+        "runtime_seconds": round(time.perf_counter() - started, 3),
         "note": "圈子归属按 ego 隔离保存；同一 node_id 在不同 ego 中是独立记录，不能跨 ego 合并。",
     }, "facebook_circle_memberships_summary")
 
@@ -343,6 +345,7 @@ def build_facebook_ego_louvain():
     import community as community_louvain
 
     print("===== Facebook ego 网络 Louvain 节点级社区归属 =====")
+    started = time.perf_counter()
     all_rows = []
     summary_rows = []
     edge_rows = []
@@ -425,6 +428,7 @@ def build_facebook_ego_louvain():
         "assignment_path": rel_path(target),
         "community_summary_csv": "results/facebook_ego_louvain_community_summary.csv",
         "inter_community_edges_csv": "results/facebook_ego_inter_community_edges.csv",
+        "runtime_seconds": round(time.perf_counter() - started, 3),
         "note": (
             "Facebook 大屏按每个 ego 网络独立视图展示；不同 ego 可含相同 node_id，"
             "因此归属表带 ego 列并按 ego 命名 group_id（ego<编号>:community<序号>），"
@@ -445,7 +449,8 @@ def build_livejournal_lpa(max_iter=LPA_MAX_ITER):
     files = sorted(assignment_path.glob("*.parquet")) if assignment_path.exists() else []
     if not files:
         raise FileNotFoundError(
-            "找不到 %s，请先运行：python src/04_community.py --task lpa --dataset %s --max-iter %d --repeat 5"
+            "找不到 %s，请先运行：python src/04_community.py --task lpa --dataset %s "
+            "--max-iter %d --partitions 64 --driver-memory 2g --repeat 5"
             % (rel_path(assignment_path), LPA_TAG, max_iter)
         )
     assignment = pq.read_table(str(assignment_path), columns=["node_id", "group_id"]).to_pandas()
@@ -564,6 +569,9 @@ def build_livejournal_lpa(max_iter=LPA_MAX_ITER):
         "reciprocal_edges_collapsed": True,
         "self_loops_removed": True,
         "max_iter": int(max_iter),
+        "shuffle_partitions": existing.get("shuffle_partitions"),
+        "repeat": existing.get("repeat"),
+        "stability_type": existing.get("stability_type"),
         "random_seed_supported": False,
         "seed": "not_supported",
         "nodes": int(n_nodes),

@@ -122,7 +122,7 @@ def test_community_livejournal_e1_deterministic_lpa():
     assert summary["graph_type"] == "undirected_projection"
     assert summary["stability_type"] == "deterministic_repeat"
     assert summary["random_seed_supported"] is False
-    assert summary["communities"] == 535445
+    assert summary["communities"] == 535279
     assert summary["pairwise_nmi"]["mean"] == 1.0
     assert len(payload["details"]) == 5
     assert len(payload["pairwise"]) == 10

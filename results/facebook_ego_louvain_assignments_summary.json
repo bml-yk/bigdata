@@ -148,5 +148,6 @@
   "assignment_path": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego",
   "community_summary_csv": "results/facebook_ego_louvain_community_summary.csv",
   "inter_community_edges_csv": "results/facebook_ego_inter_community_edges.csv",
+  "runtime_seconds": 0.792,
   "note": "Facebook 大屏按每个 ego 网络独立视图展示；不同 ego 可含相同 node_id，因此归属表带 ego 列并按 ego 命名 group_id（ego<编号>:community<序号>），每个 ego 内每个节点恰好一行；跨 ego 不可直接合并。"
 }

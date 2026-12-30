@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
+from src import dashboard_ui as ui  # noqa: E402
 from src.dashboard_pages import _b_shared as shared  # noqa: E402
 
 
@@ -151,11 +152,21 @@ def _run_page(page, dataset):
     ("community", "facebook"), ("community", "livejournal"),
     ("core", "facebook"), ("core", "livejournal"),
 ])
-def test_pages_without_graph_views_show_empty_state(tmp_path, monkeypatch, page, dataset):
+def test_pages_without_graph_views_hide_empty_state_in_formal_mode(tmp_path, monkeypatch, page, dataset):
     monkeypatch.setattr(shared, "GRAPH_VIEWS_DIR", tmp_path / "graph_views")
+    ui.set_formal_mode(True)
     at = _run_page(page, dataset)
     assert not at.exception
-    assert "暂无结果" in [item.value for item in at.info]
+    # 正式模式复用 D 的 ui.empty_state：不显示“暂无结果”，也不露出缺失技术说明
+    assert "暂无结果" not in [item.value for item in at.info]
+    assert not any("尚未找到" in item.value for item in at.caption)
+    assert len(at.subheader) >= 1  # 正式结果仍正常展示
+
+    ui.set_formal_mode(False)
+    at_debug = _run_page(page, dataset)
+    assert not at_debug.exception
+    assert "暂无结果" in [item.value for item in at_debug.info]
+    assert any("graph_views" in item.value for item in at_debug.caption)
 
 
 @pytest.mark.parametrize("page,dataset", [
@@ -166,11 +177,13 @@ def test_pages_render_with_valid_graph_views(tmp_path, monkeypatch, page, datase
     base = tmp_path / "graph_views"
     _write_fake_graph_views(base, dataset)
     monkeypatch.setattr(shared, "GRAPH_VIEWS_DIR", base)
+    ui.set_formal_mode(True)
     at = _run_page(page, dataset)
     assert not at.exception
     assert "暂无结果" not in [item.value for item in at.info]
     # 页面标题/口径说明正常输出
     assert len(at.subheader) >= 1
+    assert any("统计范围" in item.value for item in at.markdown)
 
 
 def test_community_page_rejects_path_escape(tmp_path, monkeypatch):
@@ -188,6 +201,53 @@ def test_community_page_rejects_path_escape(tmp_path, monkeypatch):
     }
     (ds_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
     monkeypatch.setattr(shared, "GRAPH_VIEWS_DIR", base)
+    ui.set_formal_mode(True)
     at = _run_page("community", "facebook")
     assert not at.exception
-    assert "暂无结果" in [item.value for item in at.info]
+    assert "暂无结果" not in [item.value for item in at.info]
+
+    ui.set_formal_mode(False)
+    at_debug = _run_page("community", "facebook")
+    assert not at_debug.exception
+    assert "暂无结果" in [item.value for item in at_debug.info]
+
+
+def _run_public_app():
+    return AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+
+
+def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
+    ui.set_formal_mode(True)
+    at = _run_public_app()
+    assert not at.exception
+    # 正式模式：A/C 尚未合并被隐藏，B 两个页面与 D 数据页可见
+    assert [tab.label for tab in at.tabs] == ["圈层与社区", "连接与核心结构", "数据与计算"]
+    metrics = {metric.label: metric.value for metric in at.metric}
+    assert metrics["已接入页面"] == "3 / 5"
+    assert metrics["全图节点"] == "4,039"
+    assert metrics["全图边"] == "88,234"
+    assert metrics["最大 core"] == "115"
+    assert all("暂无结果" not in item.value for item in at.info)
+
+    at.sidebar.selectbox[0].set_value("livejournal")
+    at.run()
+    assert not at.exception
+    metrics = {metric.label: metric.value for metric in at.metric}
+    assert metrics["样本节点"] == "853,397"
+    assert metrics["LPA 社区数"] == "535,279"
+    assert metrics["最大社区"] == "1,092（0.13%）"
+    assert metrics["最大 core"] == "5"
+    assert metrics["最大 core 节点数"] == "259（0.03%）"
+    assert all("暂无结果" not in item.value for item in at.info)
+
+    # 调试模式：显示全部 5 页签，并在 B 页缺少 A 图视图时给出“暂无结果”占位
+    at.sidebar.checkbox[0].set_value(False)
+    at.run()
+    assert not at.exception
+    assert [tab.label for tab in at.tabs] == [
+        "网络全景", "节点与影响力", "圈层与社区", "连接与核心结构", "数据与计算",
+    ]
+    info_text = [item.value for item in at.info]
+    assert any("暂无结果" in item for item in info_text)
+    assert any("尚未接入" in item for item in info_text)
+    assert any("graph_views" in item.value for item in at.caption)

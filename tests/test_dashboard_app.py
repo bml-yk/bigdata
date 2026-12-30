@@ -23,14 +23,15 @@ def test_app_renders_public_shell_and_facebook_data_ops():
     at.run()
 
     assert not at.exception
-    assert [tab.label for tab in at.tabs] == ["数据与计算"]
+    # B 两个页面已合并：正式模式下显示 B + D 三个页签
+    assert [tab.label for tab in at.tabs] == ["圈层与社区", "连接与核心结构", "数据与计算"]
     values = _metric_map(at)
     assert values["节点数"] == "4,039"
     assert values["边数"] == "88,234"
     assert values["最大度"] == "1,045"
     assert values["验收状态"] == "PASS"
     assert values["通过项"] == "16"
-    assert values["已接入页面"] == "1 / 5"
+    assert values["已接入页面"] == "3 / 5"
 
 
 def test_app_switches_to_livejournal_directed_scope():
@@ -57,6 +58,8 @@ def test_formal_mode_hides_missing_results_and_debug_mode_shows_them(
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
     at.run()
     assert not at.exception
+    # 正式模式隐藏 A/C 待接入模块，也隐藏 B 页中缺少图视图的“暂无结果”
+    assert [tab.label for tab in at.tabs] == ["圈层与社区", "连接与核心结构", "数据与计算"]
     assert all("暂无结果" not in item.value for item in at.info)
 
     at.sidebar.checkbox[0].set_value(False)

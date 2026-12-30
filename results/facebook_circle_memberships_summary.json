@@ -29,5 +29,6 @@
   "total_multi_membership_nodes": 766,
   "assignment_path": "data/parquet/facebook/ads/circle_memberships",
   "by_ego_csv": "results/facebook_circle_memberships_by_ego.csv",
+  "runtime_seconds": 0.178,
   "note": "圈子归属按 ego 隔离保存；同一 node_id 在不同 ego 中是独立记录，不能跨 ego 合并。"
 }

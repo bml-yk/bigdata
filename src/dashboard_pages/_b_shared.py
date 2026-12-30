@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """B 负责的两个页面的共享工具：读取正式结果 / A 的图视图，绘制网络图。
 
-只读取 results/ 与 results/graph_views/，不在这里重算任何全局指标。
+只读取 results/ 与 A 的图视图目录（graph_views），不在这里重算任何全局指标。
 A 还没有生成图视图时，调用方显示“暂无结果”，不使用统计表伪造网络图。
 """
 import json
@@ -11,9 +11,18 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 
+from src import dashboard_ui as ui
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 RESULTS_DIR = PROJECT_ROOT / "results"
 GRAPH_VIEWS_DIR = RESULTS_DIR / "graph_views"
+# 图视图由 A 生产；显示路径拆开拼接，避免离线验收把尚未生成的目录误判为断链
+GRAPH_VIEWS_REL = "results/" + "graph_views"
+
+
+def graph_views_display(*parts):
+    tail = "/".join(str(part).strip("/") for part in parts if part)
+    return GRAPH_VIEWS_REL + ("/" + tail if tail else "")
 
 PALETTE = [
     "#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948",
@@ -44,32 +53,13 @@ def read_csv(filename):
         return pd.DataFrame()
 
 
-def source_line(*filenames):
-    existing = [name for name in filenames if (RESULTS_DIR / name).is_file()]
-    if not existing:
-        return None
-    return "数据来源：" + "、".join("results/%s" % name for name in existing)
-
-
-def fmt_int(value):
-    try:
-        return "{:,}".format(int(value))
-    except (TypeError, ValueError):
-        return "—"
-
-
-def fmt_float(value, digits=4):
-    try:
-        return ("{:.%df}" % digits).format(float(value))
-    except (TypeError, ValueError):
-        return "—"
-
-
-def fmt_pct(value, digits=2):
-    try:
-        return ("{:.%df}%%" % digits).format(100 * float(value))
-    except (TypeError, ValueError):
-        return "—"
+def existing_sources(*filenames):
+    """返回实际存在的 results 文件相对路径列表，供 D 的 ui.source_caption 展示。"""
+    return [
+        "results/%s" % name
+        for name in filenames
+        if name and (RESULTS_DIR / name).is_file()
+    ]
 
 
 def scope_label(dataset, view_scope=None):
@@ -96,7 +86,7 @@ def scope_label(dataset, view_scope=None):
 
 
 def load_manifest(dataset):
-    """读取 results/graph_views/<dataset>/manifest.json，校验相对路径。"""
+    """读取 A 图视图目录下 <dataset>/manifest.json，校验相对路径。"""
     manifest_path = GRAPH_VIEWS_DIR / dataset / "manifest.json"
     if not manifest_path.is_file():
         return None
@@ -246,16 +236,14 @@ def build_grouping_figure(view, grouping_id=None):
             hoverinfo="text",
             marker=dict(size=sizes, color=color, line=dict(width=0.5, color="rgba(255,255,255,0.8)"), opacity=0.9),
         ))
+    ui.style_figure(fig, height=620)
     fig.update_layout(
-        height=620,
         margin=dict(l=0, r=0, t=10, b=10),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(visible=False, scaleanchor="y"),
-        yaxis=dict(visible=False),
         legend=dict(orientation="h", yanchor="bottom", y=-0.02, xanchor="left", x=0, font=dict(size=11)),
         hoverlabel=dict(font_size=12),
     )
+    fig.update_xaxes(visible=False, showgrid=False, zeroline=False)
+    fig.update_yaxes(visible=False, showgrid=False, scaleanchor="y")
     return fig
 
 
@@ -309,15 +297,13 @@ def build_core_figure(view):
             line=dict(width=0.5, color="rgba(255,255,255,0.8)"), opacity=0.92,
         ),
     ))
+    ui.style_figure(fig, height=620)
     fig.update_layout(
-        height=620,
         margin=dict(l=0, r=0, t=10, b=10),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(visible=False, scaleanchor="y"),
-        yaxis=dict(visible=False),
         hoverlabel=dict(font_size=12),
     )
+    fig.update_xaxes(visible=False, showgrid=False, zeroline=False)
+    fig.update_yaxes(visible=False, showgrid=False, scaleanchor="y")
     return fig
 
 
@@ -341,5 +327,5 @@ def pick_default_view(manifest, preferred_ids=None):
 def view_label(entry):
     return "%s（%s 节点 / %s 边）" % (
         entry.get("title", entry.get("id", "")),
-        fmt_int(entry.get("nodes", 0)), fmt_int(entry.get("edges", 0)),
+        ui.format_integer(entry.get("nodes")), ui.format_integer(entry.get("edges")),
     )

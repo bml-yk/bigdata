@@ -720,6 +720,7 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
         "random_seed_supported": False,
         "random_stability_claimed": False,
         "max_iter": max_iter,
+        "shuffle_partitions": partitions,
         "repeat": repeat,
         "nodes": n_nodes,
         "edges": n_edges,
@@ -735,8 +736,11 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
             "社区规模 CSV 仍用于汇总展示。" % tag
         ),
         "interpretation": (
-            "固定初始化下多次结果一致只能说明确定性复现，不代表改变顶点顺序、"
-            "随机初始化或随机种子后仍稳定。"
+            "GraphFrames LPA 无随机种子且初始标签固定；同一 Spark 配置"
+            "（shuffle_partitions=%d、maxIter=%d）下多次运行结果一致属于确定性复现。"
+            "改变 shuffle 分区数或执行环境会改变社区数（实测 400 分区得到 535,445 个社区，"
+            "64 分区得到 535,279 个社区），不能宣称为跨配置稳定或随机稳定性。"
+            % (partitions, max_iter)
         ),
     }
     save_json(diagnostics, "%s_lpa_diagnostics" % tag)
@@ -753,6 +757,7 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
         "self_loops_removed": True,
         "edges": n_edges,
         "max_iter": max_iter,
+        "shuffle_partitions": partitions,
         "repeat": repeat,
         "seed": "not_supported（GraphFrames LPA 无随机种子参数）",
         "random_seed_supported": False,
@@ -776,8 +781,10 @@ def task_lpa(tag, max_iter, driver_memory, partitions, repeat=LPA_REQUIRED_REPEA
         "diagnostics_json": "results/%s_lpa_diagnostics.json" % tag,
         "note": (
             "LPA 输入已删除自环、规范为无序端点对并去重，是无向简单投影；"
-            "GraphFrames LPA 固定初始标签，多次一致属于确定性复现；"
-            "高单节点社区比例说明结果高度碎片化，不能写成随机稳定性结论。"
+            "GraphFrames LPA 固定初始标签，多次一致是在同一 Spark 配置"
+            "（shuffle_partitions=%d）下的确定性复现，改变分区数会得到不同社区数，"
+            "不能写成跨配置稳定或随机稳定性；高单节点社区比例说明结果高度碎片化。"
+            % partitions
         ),
     }
     save_json(summary, "%s_lpa_summary" % tag)
@@ -789,7 +796,12 @@ def main():
     ap.add_argument("--dataset", default="livejournal")
     ap.add_argument("--max-iter", type=int, default=10)
     ap.add_argument("--driver-memory", default="6g")
-    ap.add_argument("--partitions", type=int, default=400)
+    ap.add_argument(
+        "--partitions",
+        type=int,
+        default=64,
+        help="Spark shuffle 分区数；官方 LPA 口径为 64，改变分区数会改变 LPA 社区数",
+    )
     ap.add_argument(
         "--repeat",
         type=int,
