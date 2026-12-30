@@ -180,9 +180,15 @@ def test_dashboard_source_scan_includes_root_app(tmp_path):
     (tmp_path / "src").mkdir()
     (tmp_path / "app.py").write_text("", encoding="utf-8")
     (tmp_path / "src" / "dashboard_data.py").write_text("", encoding="utf-8")
+    (tmp_path / "src" / "dashboard_ui.py").write_text("", encoding="utf-8")
+    pages = tmp_path / "src" / "dashboard_pages"
+    pages.mkdir()
+    (pages / "data_ops.py").write_text("", encoding="utf-8")
     sources = check_results.dashboard_source_paths(tmp_path)
     assert tmp_path / "app.py" in sources
     assert tmp_path / "src" / "dashboard_data.py" in sources
+    assert tmp_path / "src" / "dashboard_ui.py" in sources
+    assert pages / "data_ops.py" in sources
 
 
 def test_scope_markers_recognize_full_and_sample_ratios(tmp_path):

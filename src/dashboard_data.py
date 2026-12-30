@@ -265,3 +265,9 @@ def load_pagerank_results():
         if (RESULTS_DIR / filename).is_file():
             sources.append(_source(filename))
     return {"summary": summary, "sources": sources}
+
+
+def load_quality_status():
+    """读取全项目最终质量门禁，页面不得自行拼造通过状态。"""
+    filename = "final_acceptance.json"
+    return {"payload": _read_json(filename), "source": _source(filename)}

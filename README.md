@@ -86,25 +86,33 @@ powershell -ExecutionPolicy Bypass -File .\start_dashboard.ps1 -CheckOnly
 
 IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行配置：在顶部运行配置下拉框中选择 `Start Dashboard`，然后点击绿色运行按钮即可。
 
-浏览器打开 <http://localhost:8501>，侧栏可切换 Facebook 和 LiveJournal。五个标签页与结果文件对应如下：
+浏览器打开 <http://localhost:8501>，侧栏可切换 Facebook 和 LiveJournal。大屏公共层按 D 的改版契约组织：
 
-| 页面 | 结果文件 |
-|---|---|
-| 总览 | `results/<dataset>_warehouse_summary.json`、`results/<dataset>_summary.json`（LiveJournal 有向图的最大出度/最大入度/平均出度取后者） |
-| 度分布与 Top10 | Facebook：`facebook_degree_summary.json`、`facebook_degree_dist.csv`、`facebook_top20.csv`；LiveJournal：`livejournal_degree_summary.json`、`livejournal_degree_dist_in.csv`、`livejournal_degree_dist_out.csv`、`livejournal_top20.csv` |
-| 连通性 | Facebook：`facebook_components_summary.json`、`facebook_kcore_summary.json`；LiveJournal：`livejournal_components_summary.json`（全量弱连通）+ `livejournal_e1_components_summary.json`、`livejournal_e1_kcore_summary.json`（1% 边抽样强连通/k-core） |
-| 社区检测 | Facebook：`facebook_community_summary.json`、`facebook_circles_summary.json`、`facebook_circles_nmi.csv`、`facebook_louvain_stability.csv`、`facebook_stability_pairwise_nmi.csv`；LiveJournal：`livejournal_e1_lpa_summary.json`、`livejournal_e1_lpa_diagnostics.json`、`livejournal_e1_lpa_stability.csv`、`livejournal_e1_lpa_pairwise_nmi.csv`（均为 1% 边抽样、无向简单投影） |
-| 规模性能 | 历史基础作业对照：`results/<dataset>_scale_localall.csv`；LiveJournal 正式 PageRank 实验：`livejournal_pagerank_scale_summary.json` 与 `livejournal_pagerank_scale_local1/local4/localall.csv`、`livejournal_pagerank_parallel.csv`、`livejournal_pagerank_shuffle.csv` |
+| 页面 | 负责人 | 模块 | 当前接入方式 |
+|---|---|---|---|
+| 网络全景 | A | `src/dashboard_pages/overview.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
+| 节点与影响力 | C | `src/dashboard_pages/influence.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
+| 圈层与社区 | B | `src/dashboard_pages/community.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
+| 连接与核心结构 | B | `src/dashboard_pages/core.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
+| 数据与计算 | D | `src/dashboard_pages/data_ops.py` | 已实现：范围、质量、运行状态、规模性能 |
+
+`app.py` 只负责页面配置、侧栏、全局样式和页面注册；`src/dashboard_ui.py` 统一空结果、数字格式、范围标签、来源说明和错误提示；`src/dashboard_pages/__init__.py` 保持官方页面顺序并区分“模块尚未合并”和“模块依赖/接口错误”。正式展示模式只显示已接入或需要报错的页面；关闭后会列出未接入模块及“暂无结果”的缺失来源。
+
+“数据与计算”页当前读取：
+
+- 数据范围与状态：`results/<dataset>_warehouse_summary.json`、`results/<dataset>_summary.json`；
+- 质量门禁：`results/final_acceptance.json`；
+- 历史规模曲线：`results/<dataset>_scale_localall.csv`；
+- LiveJournal PageRank 实验：`results/livejournal_pagerank_scale_summary.json` 及对应规模、并行度、shuffle CSV。
 
 口径说明：
 
-- 总览的最大度、平均度取自 `<dataset>_warehouse_summary.json`；度分布页的分位数统一取自 `<dataset>_degree_summary.json`（LiveJournal 为入度/出度分别统计的正式结果）。Facebook 两份文件存在 1 的差异（warehouse：P90=112、P99=199；degree_summary：P90=113、P99=200），大屏按页面标注来源分别展示，不做人工改写；LiveJournal 的 `warehouse_summary.degree_quantiles.p999=20293` 只统计有出度节点，正式分位数以 `degree_summary.json`（出度 P99.9=401、入度 P99.9=435）为准。
-- 度分布页的 Tab 名称沿用任务书的「度分布与 Top10」，表格实际展示 Top20（任务书第三部分要求 Top20）。
-- LiveJournal 总览按有向图展示最大出度、最大入度与平均出度；Facebook 继续使用无向 `degree`。
-- LiveJournal 的强连通、k-core 与 LPA 社区结果来自 `livejournal_e1`（1% 边抽样），页面均显式标注“1% 边抽样”，不与全量弱连通或 PageRank 的物理分片口径混写；PageRank 规模曲线为 5%–100% 物理哈希分片抽样，100% 档即全量。
-- 侧栏「正式展示模式」默认开启，缺少结果的模块直接隐藏；关闭后可查看“暂无结果”占位与缺失文件来源。
-
-十张运行截图保存在 `docs/系统截图/`，覆盖两个数据集的五个页面；LiveJournal 度分布页已接入正式入度/出度结果，社区页与性能页分别展示 1% LPA 稳定性和 PageRank 实验。图表复核清单见 `docs/图表清单.md`。
+- Facebook 使用无向度；LiveJournal 区分入度、出度，平均入度与最大出入度不从无向字段借用。
+- 全量、1% 边抽样、物理分片抽样的标签统一由 `src/dashboard_data.py` 生成，页面不手工改写。
+- 缺少或损坏的结果在正式展示模式隐藏，在调试模式显示“暂无结果”和缺失来源；A/B/C 文件尚未合并时显示“尚未接入”，不使用模拟内容填充。
+- 新版 D 页面实拍截图位于 `docs/改版截图/`，覆盖 Facebook、LiveJournal 两个“数据与计算”页；
+  `docs/系统截图/` 中十张图片保留为改版前五页签基线。A/B/C 四个社交网络页合并后，再按
+  `docs/D公共框架与验收.md` 的演示顺序统一重拍整套截图。图表复核清单见 `docs/图表清单.md`。
 
 **注意**：不要自己写 `SparkSession.builder`，统一用 `src/spark_session.py` 里的 `get_spark()`。
 Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都在那里处理好了。
@@ -149,6 +157,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/报告大纲.md` | 写哪一章、写多少字 |
 | `docs/RDD与结果验收.md` | RDD Top10、双实现对照和技术说明 |
 | `docs/最终验收报告.md` | 7号交给1号的关键数字与未解决项 |
+| `docs/D公共框架与验收.md` | D 的公共导航、页面注册、数据与计算、截图和演示顺序 |
 
 ## 当前进度
 
@@ -159,9 +168,11 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] 社区检测：Facebook 人工圈子 NMI 与 10 种子 Louvain 稳定性；LiveJournal 1% LPA 确定性复现
 - [x] PageRank 规模、并行度与 shuffle 调参实验（每档 3 次重复）
 - [x] RDD / DataFrame Top10 对照，节点、度数和排序完全一致
-- [x] 数字大屏接入全部正式结果，双数据集五页签 + 口径标签 + 来源标注 + 10 张截图
+- [x] 旧版五页签数字大屏作为历史基线完成，双数据集 + 口径标签 + 来源标注 + 10 张截图
+- [x] D 公共框架改版：模块化入口、页面注册表、共享样式、空结果/错误提示与“数据与计算”页
 - [x] 图表清单与视觉复核（`docs/图表清单.md`，12 张图）
 - [x] 全项目结果验收 16/16 PASS，pytest 全部通过
+- [ ] A/B/C 四个社交网络页面模块合并后，重拍新版五页签截图并完成整体验收
 - [ ] 正式报告与答辩材料（本轮不做）
 - [ ] Issue #7 亮点实验：本轮明确暂缓，不进入验收
 
