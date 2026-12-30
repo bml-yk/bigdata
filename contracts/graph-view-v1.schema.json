@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bigdata.local/contracts/graph-view-v1.schema.json",
+  "title": "Bigdata Dashboard Graph View 1.0",
+  "description": "A browser-ready network view generated from versioned analytical results.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset",
+    "view_id",
+    "view_kind",
+    "directed",
+    "scope",
+    "layout",
+    "groupings",
+    "nodes",
+    "edges",
+    "view_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "dataset": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "view_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_:-]*$"
+    },
+    "view_kind": {
+      "enum": [
+        "node_network",
+        "community_meta"
+      ]
+    },
+    "directed": {
+      "type": "boolean"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "layout": {
+      "$ref": "#/$defs/layout"
+    },
+    "groupings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grouping"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3000,
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "view_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "edges": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "view_kind": {
+            "const": "community_meta"
+          }
+        },
+        "required": [
+          "view_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "nodes": {
+            "maxItems": 150
+          },
+          "edges": {
+            "maxItems": 600
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag",
+        "scope",
+        "visual_sample",
+        "selection"
+      ],
+      "properties": {
+        "tag": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "scope": {
+          "enum": [
+            "full",
+            "sample"
+          ]
+        },
+        "visual_sample": {
+          "type": "boolean"
+        },
+        "selection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_frac": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sample_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ego": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "focus_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "seed",
+        "iterations",
+        "coordinates"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coordinates": {
+          "const": "normalized"
+        }
+      }
+    },
+    "grouping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "groups"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "partition",
+            "overlapping"
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "size"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_id",
+        "label",
+        "kind",
+        "degree",
+        "is_focus",
+        "memberships",
+        "attributes",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "person",
+            "community",
+            "other"
+          ]
+        },
+        "degree": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "is_focus": {
+          "type": "boolean"
+        },
+        "memberships": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            ]
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target",
+        "weight"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
