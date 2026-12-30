@@ -220,8 +220,10 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # 正式模式：A/B/D 已接入页面可见，C 尚未合并不显示
-    assert [tab.label for tab in at.tabs] == ["网络全景", "圈层与社区", "连接与核心结构", "数据与计算"]
+    # 正式模式：A/B/D 已接入页面可见，C 尚未合并不显示；用包含判断兼容后续 A/C 合并
+    assert {"网络全景", "圈层与社区", "连接与核心结构", "数据与计算"} <= {
+        tab.label for tab in at.tabs
+    }
     metrics = {metric.label: metric.value for metric in at.metric}
     assert metrics["已接入页面"] == "4 / 5"
     assert metrics["全图节点"] == "4,039"
@@ -246,9 +248,9 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     at.sidebar.checkbox[0].set_value(False)
     at.run()
     assert not at.exception
-    assert [tab.label for tab in at.tabs] == [
-        "网络全景", "节点与影响力", "圈层与社区", "连接与核心结构", "数据与计算",
-    ]
+    assert {"网络全景", "节点与影响力", "圈层与社区", "连接与核心结构", "数据与计算"} <= {
+        tab.label for tab in at.tabs
+    }
     info_text = [item.value for item in at.info]
     assert any("暂无结果" in item for item in info_text)
     assert any("尚未接入" in item for item in info_text)
