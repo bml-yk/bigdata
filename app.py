@@ -11,7 +11,11 @@ from src import dashboard_data as data
 
 
 DATASET_NAMES = {"facebook": "Facebook", "livejournal": "LiveJournal"}
-GRAPH_TYPES = {"undirected": "无向", "directed": "有向"}
+GRAPH_TYPES = {
+    "undirected": "无向",
+    "directed": "有向",
+    "undirected_projection": "无向简单投影",
+}
 
 # 由 main() 根据侧栏开关设置：正式模式下隐藏无结果模块
 HIDE_EMPTY = True
@@ -93,6 +97,7 @@ def _render_overview(dataset):
     warehouse = result["warehouse"]
     base = result["base"]
     graph_type = warehouse.get("graph_type")
+    scope_payload = warehouse.get("scope") is not None and warehouse or base
 
     if graph_type == "directed":
         columns = st.columns(6)
@@ -113,9 +118,9 @@ def _render_overview(dataset):
         )
         _scope_line(
             data.scope_text(
-                warehouse.get("scope"),
-                warehouse.get("sample_frac", 1.0),
-                warehouse.get("sample_mode"),
+                scope_payload.get("scope"),
+                scope_payload.get("sample_frac"),
+                scope_payload.get("sample_mode"),
             )
             + "（有向关注图）"
         )
@@ -130,9 +135,9 @@ def _render_overview(dataset):
         columns[4].metric("平均度", _decimal(warehouse.get("avg_degree")))
         _scope_line(
             data.scope_text(
-                warehouse.get("scope"),
-                warehouse.get("sample_frac", 1.0),
-                warehouse.get("sample_mode"),
+                scope_payload.get("scope"),
+                scope_payload.get("sample_frac"),
+                scope_payload.get("sample_mode"),
             )
             + "（无向好友图，两个端点各计 1 度）"
         )
@@ -142,14 +147,14 @@ def _render_overview(dataset):
 
 
 def _render_facebook_degree(summary, distribution_result, top20):
-    st.subheader("度分布摘要")
     if summary is None:
         _empty("results/facebook_degree_summary.json")
     else:
+        st.subheader("度分布摘要")
         _scope_line(
             data.scope_text(
                 summary.get("scope"),
-                summary.get("sample_frac", 1.0),
+                summary.get("sample_frac"),
                 summary.get("sample_mode"),
             )
         )
@@ -162,7 +167,6 @@ def _render_facebook_degree(summary, distribution_result, top20):
         columns[4].metric("P99", _decimal(quantiles.get("p99")))
         st.caption("分位数来源：results/facebook_degree_summary.json")
 
-    st.subheader("度分布图")
     distribution = distribution_result["frame"]
     if distribution.empty:
         _empty(distribution_result["sources"])
@@ -173,6 +177,7 @@ def _render_facebook_degree(summary, distribution_result, top20):
         if valid.empty:
             _empty(distribution_result["sources"])
         else:
+            st.subheader("度分布图")
             fig = px.scatter(
                 valid,
                 x="degree",
@@ -187,10 +192,10 @@ def _render_facebook_degree(summary, distribution_result, top20):
             st.plotly_chart(_style_figure(fig), width="stretch", theme=None)
             _source_caption(distribution_result["sources"])
 
-    st.subheader("Top20 节点")
     if top20.empty:
         _empty("results/facebook_top20.csv")
     else:
+        st.subheader("Top20 节点")
         table = top20.head(20).copy()
         table.insert(0, "排名", range(1, len(table) + 1))
         table = table.rename(columns={"node_id": "节点 ID", "degree": "度数"})
@@ -205,16 +210,16 @@ def _render_facebook_degree(summary, distribution_result, top20):
         _source_caption(["results/facebook_top20.csv"])
 
 
-def _render_livejournal_degree(summary, distribution_result, top20):
-    st.subheader("度分布摘要（有向图，入度 / 出度分别统计）")
+def _render_livejournal_degree_summary(summary):
     if summary is None:
         _empty("results/livejournal_degree_summary.json")
         return
 
+    st.subheader("度分布摘要（有向图，入度 / 出度分别统计）")
     _scope_line(
         data.scope_text(
             summary.get("scope"),
-            summary.get("sample_frac", 1.0),
+            summary.get("sample_frac"),
             summary.get("sample_mode"),
         )
         + "（含零度节点的全部顶点）"
@@ -287,7 +292,10 @@ def _render_livejournal_degree(summary, distribution_result, top20):
     if asymmetry.get("conclusion"):
         st.caption("入度/出度对比：" + asymmetry["conclusion"])
 
-    st.subheader("入度 / 出度分布图")
+
+def _render_livejournal_degree(summary, distribution_result, top20):
+    _render_livejournal_degree_summary(summary)
+
     distribution = distribution_result["frame"]
     if distribution.empty:
         _empty(distribution_result["sources"])
@@ -298,6 +306,7 @@ def _render_livejournal_degree(summary, distribution_result, top20):
         if valid.empty:
             _empty(distribution_result["sources"])
         else:
+            st.subheader("入度 / 出度分布图")
             fig = px.scatter(
                 valid,
                 x="degree",
@@ -317,11 +326,11 @@ def _render_livejournal_degree(summary, distribution_result, top20):
             st.plotly_chart(_style_figure(fig), width="stretch", theme=None)
             _source_caption(distribution_result["sources"])
 
-    st.subheader("Top20 节点（入度 / 出度）")
     top20 = data.load_top20("livejournal")
     if top20.empty:
         _empty("results/livejournal_top20.csv")
     else:
+        st.subheader("Top20 出度节点（附对应入度）")
         table = top20.head(20).copy()
         table.insert(0, "排名", range(1, len(table) + 1))
         table = table.rename(
@@ -357,14 +366,16 @@ def _render_degree(dataset):
             distribution_result,
             data.load_top20(dataset),
         )
-    _source_caption(
-        [summary_result["source"]],
-        prefix="摘要来源",
-    )
+    if summary_result["summary"] is not None:
+        _source_caption(
+            [summary_result["source"]],
+            prefix="摘要来源",
+        )
 
 
 def _render_kcore_chart(sizes, source):
     if sizes is None or sizes.empty:
+        _empty(source)
         return
     fig = px.bar(
         sizes,
@@ -384,7 +395,7 @@ def _render_facebook_components(result):
     _scope_line(
         data.scope_text(
             primary.get("scope"),
-            primary.get("sample_frac", 1.0),
+            primary.get("sample_frac"),
             primary.get("sample_mode"),
         )
         + "（无向图，弱连通等价于连通）"
@@ -414,23 +425,26 @@ def _render_facebook_components(result):
 
 
 def _render_livejournal_components(result):
-    primary = result["primary"]
-    weak = primary.get("weak") or {}
-    st.markdown("**全量弱连通（有向图忽略边方向）**")
-    _scope_line(
-        data.scope_text(
-            primary.get("scope"),
-            primary.get("sample_frac", 1.0),
-            primary.get("sample_mode"),
+    primary = result.get("primary")
+    if primary is None:
+        _empty(result.get("primary_source"))
+    else:
+        weak = primary.get("weak") or {}
+        st.markdown("**全量弱连通（有向图忽略边方向）**")
+        _scope_line(
+            data.scope_text(
+                primary.get("scope"),
+                primary.get("sample_frac"),
+                primary.get("sample_mode"),
+            )
         )
-    )
-    columns = st.columns(3)
-    columns[0].metric("弱连通分量数", _integer(weak.get("count")))
-    columns[1].metric("最大弱分量节点数", _integer(weak.get("biggest")))
-    columns[2].metric("最大弱分量占比", _percent(weak.get("biggest_ratio")))
-    if primary.get("strong_skip_reason"):
-        st.caption("强连通 / k-core：" + primary["strong_skip_reason"])
-    _source_caption([result["primary_source"]])
+        columns = st.columns(3)
+        columns[0].metric("弱连通分量数", _integer(weak.get("count")))
+        columns[1].metric("最大弱分量节点数", _integer(weak.get("biggest")))
+        columns[2].metric("最大弱分量占比", _percent(weak.get("biggest_ratio")))
+        if primary.get("strong_skip_reason"):
+            st.caption("强连通 / k-core：" + primary["strong_skip_reason"])
+        _source_caption([result["primary_source"]])
 
     e1 = result.get("e1")
     if e1 is None:
@@ -525,7 +539,7 @@ def _render_facebook_community(payload):
         _scope_line(
             data.scope_text(
                 community.get("scope"),
-                community.get("sample_frac", 1.0),
+                community.get("sample_frac"),
             )
             + "（无向好友图；10 个 ego 网络人工圈子 + 全图 Louvain）"
         )
@@ -569,11 +583,11 @@ def _render_facebook_community(payload):
         if community.get("note"):
             st.caption(community["note"])
 
-    st.subheader("各 ego 网络 NMI（Louvain 对人工圈子）")
     details = payload["circles_details"]
     if details.empty:
         _empty("results/facebook_circles_nmi.csv")
     else:
+        st.subheader("各 ego 网络 NMI（Louvain 对人工圈子）")
         chart_data = details.copy()
         chart_data["ego"] = chart_data["ego"].astype(str)
         fig = px.bar(
@@ -677,6 +691,8 @@ def _render_facebook_community(payload):
                 lambda value: f"{float(value):.2%}"
             )
         st.dataframe(table[keep], hide_index=True, width="stretch")
+    else:
+        _empty("results/facebook_louvain_stability.csv")
 
     _source_caption(payload["sources"])
 
@@ -692,6 +708,8 @@ def _render_livejournal_community(payload):
         data.scope_text(
             summary.get("scope"),
             summary.get("sample_frac"),
+            summary.get("sample_mode")
+            or ("edge" if summary.get("sample_frac") == 0.01 else None),
         )
         + "；"
         + GRAPH_TYPES.get(
@@ -733,11 +751,11 @@ def _render_livejournal_community(payload):
     if diagnostics.get("interpretation"):
         st.caption("诊断结论：" + diagnostics["interpretation"])
 
-    st.subheader("1% LPA 多次运行结果")
     details = payload["details"]
     if details.empty:
         _empty("results/livejournal_e1_lpa_stability.csv")
     else:
+        st.subheader("1% LPA 多次运行结果")
         fig = px.line(
             details,
             x="run",
@@ -843,6 +861,9 @@ def _render_scale_benchmark(dataset, frame, source):
 
 
 def _render_pagerank(summary_result):
+    if summary_result is None:
+        _empty("results/livejournal_pagerank_scale_summary.json")
+        return
     summary = summary_result["summary"]
     if summary is None:
         _empty(summary_result["sources"])
@@ -970,11 +991,13 @@ def _render_scale(dataset):
     frame, source = data.load_scale_results(dataset)
     if frame.empty:
         _empty(source)
-        return
-    _render_scale_benchmark(dataset, frame, source)
+    else:
+        _render_scale_benchmark(dataset, frame, source)
     if dataset == "livejournal":
-        st.divider()
-        _render_pagerank(data.load_pagerank_results())
+        pagerank_result = data.load_pagerank_results()
+        if not frame.empty or pagerank_result.get("summary") is not None:
+            st.divider()
+        _render_pagerank(pagerank_result)
 
 
 def main():

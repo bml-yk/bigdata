@@ -11,11 +11,14 @@ from src import dashboard_data as data  # noqa: E402
 
 def test_scope_labels_use_required_wording():
     assert data.scope_text("full", 1.0) == "全量"
+    assert data.scope_text("full", None) == "全量"
     assert data.scope_text("sample", 0.01, "edge") == "1% 边抽样"
     assert data.scope_text("sample", 0.1, "edge") == "10% 边抽样"
     assert data.scope_text("sample", 0.01, "physical_shards") == (
         "1% 物理分片抽样"
     )
+    assert data.scope_text("sample", None, "edge") == "抽样（比例未标注）"
+    assert data.scope_text(None, None, None) == "口径未标注"
 
 
 def test_overview_facebook_undirected():
@@ -87,6 +90,21 @@ def test_components_facebook_and_livejournal_e1():
     assert not lj["e1_kcore_sizes"].empty
 
 
+def test_livejournal_e1_components_survive_missing_full_weak_result(
+    tmp_path, monkeypatch
+):
+    (tmp_path / "livejournal_e1_components_summary.json").write_text(
+        '{"scope":"sample","sample_frac":0.01}', encoding="utf-8"
+    )
+    monkeypatch.setattr(data, "RESULTS_DIR", tmp_path)
+
+    result = data.load_components("livejournal")
+
+    assert result is not None
+    assert result["primary"] is None
+    assert result["e1"]["sample_frac"] == 0.01
+
+
 def test_community_facebook_full_louvain():
     payload = data.load_community_results("facebook")
     community = payload["community"]
@@ -127,3 +145,27 @@ def test_pagerank_summary_and_scale_frame():
     assert "livejournal_scale_localall.csv" in source
     text = data.frac_range_text(frame)
     assert "1%–50% 边抽样" in text and "100% 全量" in text
+
+
+def test_missing_pagerank_summary_is_reported_without_fake_values(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(data, "RESULTS_DIR", tmp_path)
+
+    result = data.load_pagerank_results()
+
+    assert result == {
+        "summary": None,
+        "sources": ["results/livejournal_pagerank_scale_summary.json"],
+    }
+
+
+def test_malformed_result_files_fail_closed(tmp_path, monkeypatch):
+    monkeypatch.setattr(data, "RESULTS_DIR", tmp_path)
+    (tmp_path / "broken.json").write_text("{broken", encoding="utf-8")
+    (tmp_path / "broken.csv").write_text(
+        'degree,node_count\n"unterminated,1\n', encoding="utf-8"
+    )
+
+    assert data._read_json("broken.json") is None
+    assert data._read_csv("broken.csv").empty

@@ -347,7 +347,7 @@ def main():
         save_json(summary, "%s_degree_summary" % tag)
         ps.loglog_scatter(
             dist["degree"], dist["node_count"],
-            xlabel="无向度 k", ylabel="度数为 k 的节点数 P(k)",
+            xlabel="无向度 k", ylabel="度数为 k 的节点数",
             title="Facebook 无向度分布（双对数）",
             name="%s_degree_dist.png" % tag,
         )

@@ -20,9 +20,10 @@ def _read_json(filename):
     if not path.is_file():
         return None
     try:
-        return json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError):
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return None
+    return payload if isinstance(payload, dict) else None
 
 
 def _read_csv(filename):
@@ -31,7 +32,12 @@ def _read_csv(filename):
         return pd.DataFrame()
     try:
         return pd.read_csv(path, encoding="utf-8-sig")
-    except (OSError, pd.errors.EmptyDataError):
+    except (
+        OSError,
+        UnicodeDecodeError,
+        pd.errors.EmptyDataError,
+        pd.errors.ParserError,
+    ):
         return pd.DataFrame()
 
 
@@ -166,7 +172,11 @@ def load_components(dataset):
     """读取连通性结果；LiveJournal 另带 1% 边抽样的强连通/k-core 结果。"""
     primary_name = f"{dataset}_components_summary.json"
     primary = _read_json(primary_name)
-    if primary is None:
+    e1 = None
+    if dataset == "livejournal":
+        e1_name = "livejournal_e1_components_summary.json"
+        e1 = _read_json(e1_name)
+    if primary is None and e1 is None:
         return None
 
     result = {
@@ -182,8 +192,6 @@ def load_components(dataset):
     result["kcore_summary_source"] = _source(kcore_summary_name)
 
     if dataset == "livejournal":
-        e1_name = "livejournal_e1_components_summary.json"
-        e1 = _read_json(e1_name)
         result["e1"] = e1
         result["e1_source"] = _source(e1_name)
         e1_kcore_sizes_name = "livejournal_e1_kcore_sizes.csv"
@@ -246,8 +254,6 @@ def load_pagerank_results():
     """LiveJournal PageRank 性能实验汇总（Issue #5）。"""
     summary_name = "livejournal_pagerank_scale_summary.json"
     summary = _read_json(summary_name)
-    if summary is None:
-        return None
     sources = [_source(summary_name)]
     for filename in (
         "livejournal_pagerank_scale_local1.csv",
