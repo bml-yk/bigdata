@@ -1,0 +1,4651 @@
+{
+  "schema_version": "1.0",
+  "dataset": "livejournal",
+  "view_id": "livejournal_hub_neighborhood",
+  "view_kind": "node_network",
+  "directed": true,
+  "scope": {
+    "tag": "livejournal_e1",
+    "scope": "sample",
+    "visual_sample": true,
+    "selection": "在 livejournal_e1 最大弱连通分量中选取样度数最高的节点 10009，按邻居度数降序做确定性连通扩展；上限 220 节点、1500 边；保留入选节点间真实有向边",
+    "sample_frac": 0.01,
+    "sample_mode": "edge"
+  },
+  "layout": {
+    "engine": "networkx.spring_layout",
+    "seed": 42,
+    "iterations": 12,
+    "coordinates": "normalized"
+  },
+  "groupings": [],
+  "nodes": [
+    {
+      "id": "livejournal:10009",
+      "source_id": "10009",
+      "label": "10009",
+      "kind": "person",
+      "degree": 220,
+      "is_focus": true,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 22,
+        "out_degree": 198,
+        "sample_degree": 240
+      },
+      "x": 0.043543,
+      "y": 0.004948
+    },
+    {
+      "id": "livejournal:10102",
+      "source_id": "10102",
+      "label": "10102",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.50539,
+      "y": -0.556991
+    },
+    {
+      "id": "livejournal:37663",
+      "source_id": "37663",
+      "label": "37663",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.90085,
+      "y": 0.444563
+    },
+    {
+      "id": "livejournal:37768",
+      "source_id": "37768",
+      "label": "37768",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.399308,
+      "y": -0.353901
+    },
+    {
+      "id": "livejournal:37804",
+      "source_id": "37804",
+      "label": "37804",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.812435,
+      "y": 0.146792
+    },
+    {
+      "id": "livejournal:91424",
+      "source_id": "91424",
+      "label": "91424",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.079067,
+      "y": 0.885433
+    },
+    {
+      "id": "livejournal:97682",
+      "source_id": "97682",
+      "label": "97682",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.052669,
+      "y": 0.775385
+    },
+    {
+      "id": "livejournal:98140",
+      "source_id": "98140",
+      "label": "98140",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.686212,
+      "y": -0.337446
+    },
+    {
+      "id": "livejournal:99639",
+      "source_id": "99639",
+      "label": "99639",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.025907,
+      "y": 0.991713
+    },
+    {
+      "id": "livejournal:101840",
+      "source_id": "101840",
+      "label": "101840",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.055806,
+      "y": 0.538609
+    },
+    {
+      "id": "livejournal:102431",
+      "source_id": "102431",
+      "label": "102431",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.938491,
+      "y": 0.273373
+    },
+    {
+      "id": "livejournal:104124",
+      "source_id": "104124",
+      "label": "104124",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.489099,
+      "y": 0.687265
+    },
+    {
+      "id": "livejournal:105973",
+      "source_id": "105973",
+      "label": "105973",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.06789,
+      "y": -0.4373
+    },
+    {
+      "id": "livejournal:106015",
+      "source_id": "106015",
+      "label": "106015",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.466885,
+      "y": -0.752643
+    },
+    {
+      "id": "livejournal:106372",
+      "source_id": "106372",
+      "label": "106372",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.80929,
+      "y": 0.53933
+    },
+    {
+      "id": "livejournal:107333",
+      "source_id": "107333",
+      "label": "107333",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.112474,
+      "y": 0.479837
+    },
+    {
+      "id": "livejournal:110501",
+      "source_id": "110501",
+      "label": "110501",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.236431,
+      "y": -0.950425
+    },
+    {
+      "id": "livejournal:112255",
+      "source_id": "112255",
+      "label": "112255",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.269708,
+      "y": 0.858492
+    },
+    {
+      "id": "livejournal:112405",
+      "source_id": "112405",
+      "label": "112405",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.955792,
+      "y": -0.170817
+    },
+    {
+      "id": "livejournal:113558",
+      "source_id": "113558",
+      "label": "113558",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.671656,
+      "y": -0.676976
+    },
+    {
+      "id": "livejournal:114543",
+      "source_id": "114543",
+      "label": "114543",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.462543,
+      "y": -0.11611
+    },
+    {
+      "id": "livejournal:115167",
+      "source_id": "115167",
+      "label": "115167",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 1.0,
+      "y": -0.025584
+    },
+    {
+      "id": "livejournal:179631",
+      "source_id": "179631",
+      "label": "179631",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.203559,
+      "y": 0.486061
+    },
+    {
+      "id": "livejournal:205496",
+      "source_id": "205496",
+      "label": "205496",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.64283,
+      "y": -0.605656
+    },
+    {
+      "id": "livejournal:206510",
+      "source_id": "206510",
+      "label": "206510",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.265704,
+      "y": -0.793514
+    },
+    {
+      "id": "livejournal:244345",
+      "source_id": "244345",
+      "label": "244345",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.465578,
+      "y": -0.665039
+    },
+    {
+      "id": "livejournal:370507",
+      "source_id": "370507",
+      "label": "370507",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.555118,
+      "y": 0.789878
+    },
+    {
+      "id": "livejournal:444412",
+      "source_id": "444412",
+      "label": "444412",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.722503,
+      "y": 0.396093
+    },
+    {
+      "id": "livejournal:459144",
+      "source_id": "459144",
+      "label": "459144",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.687302,
+      "y": -0.477599
+    },
+    {
+      "id": "livejournal:476182",
+      "source_id": "476182",
+      "label": "476182",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.021544,
+      "y": -0.289506
+    },
+    {
+      "id": "livejournal:552170",
+      "source_id": "552170",
+      "label": "552170",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.963365,
+      "y": 0.081272
+    },
+    {
+      "id": "livejournal:555493",
+      "source_id": "555493",
+      "label": "555493",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.33546,
+      "y": -0.247836
+    },
+    {
+      "id": "livejournal:555660",
+      "source_id": "555660",
+      "label": "555660",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.495831,
+      "y": 0.853413
+    },
+    {
+      "id": "livejournal:557042",
+      "source_id": "557042",
+      "label": "557042",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.766877,
+      "y": -0.054902
+    },
+    {
+      "id": "livejournal:557638",
+      "source_id": "557638",
+      "label": "557638",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.585988,
+      "y": 0.772792
+    },
+    {
+      "id": "livejournal:557673",
+      "source_id": "557673",
+      "label": "557673",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.792926,
+      "y": 0.065688
+    },
+    {
+      "id": "livejournal:560947",
+      "source_id": "560947",
+      "label": "560947",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.060915,
+      "y": -0.620391
+    },
+    {
+      "id": "livejournal:561068",
+      "source_id": "561068",
+      "label": "561068",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -1.0,
+      "y": 0.074713
+    },
+    {
+      "id": "livejournal:563132",
+      "source_id": "563132",
+      "label": "563132",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.688248,
+      "y": -0.730975
+    },
+    {
+      "id": "livejournal:564553",
+      "source_id": "564553",
+      "label": "564553",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.250039,
+      "y": -0.438237
+    },
+    {
+      "id": "livejournal:565536",
+      "source_id": "565536",
+      "label": "565536",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.924275,
+      "y": 0.39578
+    },
+    {
+      "id": "livejournal:570312",
+      "source_id": "570312",
+      "label": "570312",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.466592,
+      "y": 0.69272
+    },
+    {
+      "id": "livejournal:571882",
+      "source_id": "571882",
+      "label": "571882",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.480532,
+      "y": -0.321847
+    },
+    {
+      "id": "livejournal:572770",
+      "source_id": "572770",
+      "label": "572770",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.589246,
+      "y": 0.089388
+    },
+    {
+      "id": "livejournal:597158",
+      "source_id": "597158",
+      "label": "597158",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.166171,
+      "y": 0.810251
+    },
+    {
+      "id": "livejournal:597271",
+      "source_id": "597271",
+      "label": "597271",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.788288,
+      "y": 0.394658
+    },
+    {
+      "id": "livejournal:597851",
+      "source_id": "597851",
+      "label": "597851",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.113708,
+      "y": 0.722622
+    },
+    {
+      "id": "livejournal:602432",
+      "source_id": "602432",
+      "label": "602432",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.657342,
+      "y": 0.39067
+    },
+    {
+      "id": "livejournal:604934",
+      "source_id": "604934",
+      "label": "604934",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.503941,
+      "y": -0.423499
+    },
+    {
+      "id": "livejournal:605468",
+      "source_id": "605468",
+      "label": "605468",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.631381,
+      "y": 0.673489
+    },
+    {
+      "id": "livejournal:605638",
+      "source_id": "605638",
+      "label": "605638",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.329535,
+      "y": 0.726619
+    },
+    {
+      "id": "livejournal:606839",
+      "source_id": "606839",
+      "label": "606839",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.004595,
+      "y": 0.881063
+    },
+    {
+      "id": "livejournal:611433",
+      "source_id": "611433",
+      "label": "611433",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.483029,
+      "y": 0.435895
+    },
+    {
+      "id": "livejournal:615622",
+      "source_id": "615622",
+      "label": "615622",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.707852,
+      "y": 0.144424
+    },
+    {
+      "id": "livejournal:616440",
+      "source_id": "616440",
+      "label": "616440",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.719874,
+      "y": -0.232606
+    },
+    {
+      "id": "livejournal:626676",
+      "source_id": "626676",
+      "label": "626676",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.182948,
+      "y": 1.0
+    },
+    {
+      "id": "livejournal:629824",
+      "source_id": "629824",
+      "label": "629824",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.454611,
+      "y": 0.253969
+    },
+    {
+      "id": "livejournal:718526",
+      "source_id": "718526",
+      "label": "718526",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.39516,
+      "y": 0.943804
+    },
+    {
+      "id": "livejournal:718927",
+      "source_id": "718927",
+      "label": "718927",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.434339,
+      "y": -0.839064
+    },
+    {
+      "id": "livejournal:718974",
+      "source_id": "718974",
+      "label": "718974",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.768742,
+      "y": 0.492967
+    },
+    {
+      "id": "livejournal:817204",
+      "source_id": "817204",
+      "label": "817204",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.606558,
+      "y": -0.491017
+    },
+    {
+      "id": "livejournal:854878",
+      "source_id": "854878",
+      "label": "854878",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.139952,
+      "y": -0.729277
+    },
+    {
+      "id": "livejournal:864487",
+      "source_id": "864487",
+      "label": "864487",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.823373,
+      "y": -0.014927
+    },
+    {
+      "id": "livejournal:893604",
+      "source_id": "893604",
+      "label": "893604",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.34782,
+      "y": 0.856272
+    },
+    {
+      "id": "livejournal:895879",
+      "source_id": "895879",
+      "label": "895879",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.291905,
+      "y": -0.92004
+    },
+    {
+      "id": "livejournal:896112",
+      "source_id": "896112",
+      "label": "896112",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.701306,
+      "y": -0.594851
+    },
+    {
+      "id": "livejournal:899304",
+      "source_id": "899304",
+      "label": "899304",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.037891,
+      "y": -0.548066
+    },
+    {
+      "id": "livejournal:910283",
+      "source_id": "910283",
+      "label": "910283",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.906069,
+      "y": -0.226202
+    },
+    {
+      "id": "livejournal:918246",
+      "source_id": "918246",
+      "label": "918246",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.553,
+      "y": 0.34599
+    },
+    {
+      "id": "livejournal:1015592",
+      "source_id": "1015592",
+      "label": "1015592",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.598035,
+      "y": -0.347871
+    },
+    {
+      "id": "livejournal:1021889",
+      "source_id": "1021889",
+      "label": "1021889",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.445428,
+      "y": 0.116747
+    },
+    {
+      "id": "livejournal:1024526",
+      "source_id": "1024526",
+      "label": "1024526",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.66681,
+      "y": 0.578825
+    },
+    {
+      "id": "livejournal:1026240",
+      "source_id": "1026240",
+      "label": "1026240",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.322676,
+      "y": 0.260208
+    },
+    {
+      "id": "livejournal:1030329",
+      "source_id": "1030329",
+      "label": "1030329",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.756592,
+      "y": -0.202058
+    },
+    {
+      "id": "livejournal:1038553",
+      "source_id": "1038553",
+      "label": "1038553",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.857866,
+      "y": -0.471614
+    },
+    {
+      "id": "livejournal:1041343",
+      "source_id": "1041343",
+      "label": "1041343",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.736802,
+      "y": -0.539207
+    },
+    {
+      "id": "livejournal:1044389",
+      "source_id": "1044389",
+      "label": "1044389",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.054505,
+      "y": 0.333793
+    },
+    {
+      "id": "livejournal:1044514",
+      "source_id": "1044514",
+      "label": "1044514",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.622131,
+      "y": -0.096054
+    },
+    {
+      "id": "livejournal:1047510",
+      "source_id": "1047510",
+      "label": "1047510",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.47958,
+      "y": 0.855036
+    },
+    {
+      "id": "livejournal:1049109",
+      "source_id": "1049109",
+      "label": "1049109",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.26308,
+      "y": 0.173057
+    },
+    {
+      "id": "livejournal:1049345",
+      "source_id": "1049345",
+      "label": "1049345",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.822005,
+      "y": -0.363461
+    },
+    {
+      "id": "livejournal:1053774",
+      "source_id": "1053774",
+      "label": "1053774",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.316078,
+      "y": 0.485386
+    },
+    {
+      "id": "livejournal:1054510",
+      "source_id": "1054510",
+      "label": "1054510",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.699699,
+      "y": 0.313769
+    },
+    {
+      "id": "livejournal:1057052",
+      "source_id": "1057052",
+      "label": "1057052",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.1944,
+      "y": -0.592632
+    },
+    {
+      "id": "livejournal:1058564",
+      "source_id": "1058564",
+      "label": "1058564",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.285096,
+      "y": -0.580781
+    },
+    {
+      "id": "livejournal:1059566",
+      "source_id": "1059566",
+      "label": "1059566",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.320801,
+      "y": 0.809524
+    },
+    {
+      "id": "livejournal:1059978",
+      "source_id": "1059978",
+      "label": "1059978",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.741263,
+      "y": 0.018813
+    },
+    {
+      "id": "livejournal:1066172",
+      "source_id": "1066172",
+      "label": "1066172",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.206409,
+      "y": 0.830549
+    },
+    {
+      "id": "livejournal:1199809",
+      "source_id": "1199809",
+      "label": "1199809",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.536525,
+      "y": 0.563414
+    },
+    {
+      "id": "livejournal:1269017",
+      "source_id": "1269017",
+      "label": "1269017",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.369872,
+      "y": -0.850188
+    },
+    {
+      "id": "livejournal:1331761",
+      "source_id": "1331761",
+      "label": "1331761",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.952209,
+      "y": 0.144562
+    },
+    {
+      "id": "livejournal:1334296",
+      "source_id": "1334296",
+      "label": "1334296",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.460779,
+      "y": -0.191672
+    },
+    {
+      "id": "livejournal:1361058",
+      "source_id": "1361058",
+      "label": "1361058",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.888375,
+      "y": -0.335163
+    },
+    {
+      "id": "livejournal:1362353",
+      "source_id": "1362353",
+      "label": "1362353",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.791655,
+      "y": -0.131949
+    },
+    {
+      "id": "livejournal:1363275",
+      "source_id": "1363275",
+      "label": "1363275",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.61992,
+      "y": 0.771247
+    },
+    {
+      "id": "livejournal:1365562",
+      "source_id": "1365562",
+      "label": "1365562",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.177739,
+      "y": -0.586619
+    },
+    {
+      "id": "livejournal:1366050",
+      "source_id": "1366050",
+      "label": "1366050",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.848244,
+      "y": -0.164082
+    },
+    {
+      "id": "livejournal:1366231",
+      "source_id": "1366231",
+      "label": "1366231",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.660136,
+      "y": -0.522482
+    },
+    {
+      "id": "livejournal:1373688",
+      "source_id": "1373688",
+      "label": "1373688",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.010676,
+      "y": -0.679066
+    },
+    {
+      "id": "livejournal:1374710",
+      "source_id": "1374710",
+      "label": "1374710",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.317497,
+      "y": 0.524405
+    },
+    {
+      "id": "livejournal:1374877",
+      "source_id": "1374877",
+      "label": "1374877",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.01823,
+      "y": -0.873991
+    },
+    {
+      "id": "livejournal:1400995",
+      "source_id": "1400995",
+      "label": "1400995",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.802776,
+      "y": -0.333122
+    },
+    {
+      "id": "livejournal:1401728",
+      "source_id": "1401728",
+      "label": "1401728",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.476595,
+      "y": -0.293392
+    },
+    {
+      "id": "livejournal:1402281",
+      "source_id": "1402281",
+      "label": "1402281",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.090238,
+      "y": 0.925106
+    },
+    {
+      "id": "livejournal:1411502",
+      "source_id": "1411502",
+      "label": "1411502",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.813283,
+      "y": 0.217347
+    },
+    {
+      "id": "livejournal:1412209",
+      "source_id": "1412209",
+      "label": "1412209",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.948424,
+      "y": 0.170759
+    },
+    {
+      "id": "livejournal:1412452",
+      "source_id": "1412452",
+      "label": "1412452",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.361896,
+      "y": 0.341304
+    },
+    {
+      "id": "livejournal:1431631",
+      "source_id": "1431631",
+      "label": "1431631",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.341448,
+      "y": -0.677234
+    },
+    {
+      "id": "livejournal:1477873",
+      "source_id": "1477873",
+      "label": "1477873",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.657772,
+      "y": 0.498033
+    },
+    {
+      "id": "livejournal:1485542",
+      "source_id": "1485542",
+      "label": "1485542",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.535279,
+      "y": 0.771762
+    },
+    {
+      "id": "livejournal:1524124",
+      "source_id": "1524124",
+      "label": "1524124",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.147781,
+      "y": -0.240699
+    },
+    {
+      "id": "livejournal:1524300",
+      "source_id": "1524300",
+      "label": "1524300",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.856548,
+      "y": 0.363053
+    },
+    {
+      "id": "livejournal:1581506",
+      "source_id": "1581506",
+      "label": "1581506",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.060425,
+      "y": 0.967716
+    },
+    {
+      "id": "livejournal:1582010",
+      "source_id": "1582010",
+      "label": "1582010",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.661822,
+      "y": -0.11562
+    },
+    {
+      "id": "livejournal:1583112",
+      "source_id": "1583112",
+      "label": "1583112",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.300417,
+      "y": 0.619997
+    },
+    {
+      "id": "livejournal:1592327",
+      "source_id": "1592327",
+      "label": "1592327",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.754076,
+      "y": 0.475197
+    },
+    {
+      "id": "livejournal:1697791",
+      "source_id": "1697791",
+      "label": "1697791",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.481001,
+      "y": -0.837676
+    },
+    {
+      "id": "livejournal:1707715",
+      "source_id": "1707715",
+      "label": "1707715",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.405381,
+      "y": -0.549785
+    },
+    {
+      "id": "livejournal:1715732",
+      "source_id": "1715732",
+      "label": "1715732",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.586355,
+      "y": -0.383991
+    },
+    {
+      "id": "livejournal:1845888",
+      "source_id": "1845888",
+      "label": "1845888",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.589866,
+      "y": -0.770994
+    },
+    {
+      "id": "livejournal:1850368",
+      "source_id": "1850368",
+      "label": "1850368",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.004651,
+      "y": 0.603092
+    },
+    {
+      "id": "livejournal:1851611",
+      "source_id": "1851611",
+      "label": "1851611",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.28019,
+      "y": -0.594672
+    },
+    {
+      "id": "livejournal:1854422",
+      "source_id": "1854422",
+      "label": "1854422",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.252279,
+      "y": 0.662665
+    },
+    {
+      "id": "livejournal:1856777",
+      "source_id": "1856777",
+      "label": "1856777",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.081784,
+      "y": 0.714641
+    },
+    {
+      "id": "livejournal:1856920",
+      "source_id": "1856920",
+      "label": "1856920",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.698977,
+      "y": 0.315694
+    },
+    {
+      "id": "livejournal:1857087",
+      "source_id": "1857087",
+      "label": "1857087",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.68994,
+      "y": -0.098875
+    },
+    {
+      "id": "livejournal:1857939",
+      "source_id": "1857939",
+      "label": "1857939",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.880239,
+      "y": -0.46197
+    },
+    {
+      "id": "livejournal:1858226",
+      "source_id": "1858226",
+      "label": "1858226",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.342353,
+      "y": 0.056253
+    },
+    {
+      "id": "livejournal:1858411",
+      "source_id": "1858411",
+      "label": "1858411",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.813578,
+      "y": -0.510574
+    },
+    {
+      "id": "livejournal:1858617",
+      "source_id": "1858617",
+      "label": "1858617",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.856269,
+      "y": -0.034838
+    },
+    {
+      "id": "livejournal:1858906",
+      "source_id": "1858906",
+      "label": "1858906",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.558864,
+      "y": 0.330356
+    },
+    {
+      "id": "livejournal:1858940",
+      "source_id": "1858940",
+      "label": "1858940",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.117685,
+      "y": 0.34063
+    },
+    {
+      "id": "livejournal:1870364",
+      "source_id": "1870364",
+      "label": "1870364",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.07413,
+      "y": -0.901008
+    },
+    {
+      "id": "livejournal:1872851",
+      "source_id": "1872851",
+      "label": "1872851",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.532562,
+      "y": -0.021275
+    },
+    {
+      "id": "livejournal:1875354",
+      "source_id": "1875354",
+      "label": "1875354",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.165198,
+      "y": -0.959973
+    },
+    {
+      "id": "livejournal:1877486",
+      "source_id": "1877486",
+      "label": "1877486",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.585529,
+      "y": 0.442983
+    },
+    {
+      "id": "livejournal:1877883",
+      "source_id": "1877883",
+      "label": "1877883",
+      "kind": "person",
+      "degree": 2,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 1
+      },
+      "x": -0.924576,
+      "y": -0.219619
+    },
+    {
+      "id": "livejournal:1878287",
+      "source_id": "1878287",
+      "label": "1878287",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.944249,
+      "y": -0.004475
+    },
+    {
+      "id": "livejournal:1880400",
+      "source_id": "1880400",
+      "label": "1880400",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.433159,
+      "y": 0.209135
+    },
+    {
+      "id": "livejournal:1880845",
+      "source_id": "1880845",
+      "label": "1880845",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.429808,
+      "y": 0.404728
+    },
+    {
+      "id": "livejournal:1881583",
+      "source_id": "1881583",
+      "label": "1881583",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.92808,
+      "y": -0.11245
+    },
+    {
+      "id": "livejournal:1883451",
+      "source_id": "1883451",
+      "label": "1883451",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.827045,
+      "y": 0.061759
+    },
+    {
+      "id": "livejournal:1883551",
+      "source_id": "1883551",
+      "label": "1883551",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.705176,
+      "y": -0.290521
+    },
+    {
+      "id": "livejournal:1888275",
+      "source_id": "1888275",
+      "label": "1888275",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.550487,
+      "y": -0.638659
+    },
+    {
+      "id": "livejournal:1891249",
+      "source_id": "1891249",
+      "label": "1891249",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.898932,
+      "y": 0.500645
+    },
+    {
+      "id": "livejournal:1892373",
+      "source_id": "1892373",
+      "label": "1892373",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.153106,
+      "y": -0.812235
+    },
+    {
+      "id": "livejournal:1892594",
+      "source_id": "1892594",
+      "label": "1892594",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.401263,
+      "y": -0.75127
+    },
+    {
+      "id": "livejournal:1923671",
+      "source_id": "1923671",
+      "label": "1923671",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.398028,
+      "y": -0.423976
+    },
+    {
+      "id": "livejournal:1945368",
+      "source_id": "1945368",
+      "label": "1945368",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.928572,
+      "y": -0.09796
+    },
+    {
+      "id": "livejournal:1946629",
+      "source_id": "1946629",
+      "label": "1946629",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.636605,
+      "y": 0.231731
+    },
+    {
+      "id": "livejournal:1947322",
+      "source_id": "1947322",
+      "label": "1947322",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.910798,
+      "y": -0.29766
+    },
+    {
+      "id": "livejournal:1947612",
+      "source_id": "1947612",
+      "label": "1947612",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.786759,
+      "y": -0.617446
+    },
+    {
+      "id": "livejournal:1947685",
+      "source_id": "1947685",
+      "label": "1947685",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.77185,
+      "y": 0.632375
+    },
+    {
+      "id": "livejournal:1947830",
+      "source_id": "1947830",
+      "label": "1947830",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.661879,
+      "y": -0.372211
+    },
+    {
+      "id": "livejournal:1948304",
+      "source_id": "1948304",
+      "label": "1948304",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.390927,
+      "y": -0.756535
+    },
+    {
+      "id": "livejournal:1998129",
+      "source_id": "1998129",
+      "label": "1998129",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.786407,
+      "y": 0.144815
+    },
+    {
+      "id": "livejournal:1999627",
+      "source_id": "1999627",
+      "label": "1999627",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.222323,
+      "y": 0.733601
+    },
+    {
+      "id": "livejournal:1999831",
+      "source_id": "1999831",
+      "label": "1999831",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.380696,
+      "y": 0.689411
+    },
+    {
+      "id": "livejournal:2035594",
+      "source_id": "2035594",
+      "label": "2035594",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.840729,
+      "y": 0.300635
+    },
+    {
+      "id": "livejournal:2045932",
+      "source_id": "2045932",
+      "label": "2045932",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.198069,
+      "y": 0.567017
+    },
+    {
+      "id": "livejournal:2090880",
+      "source_id": "2090880",
+      "label": "2090880",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.00114,
+      "y": -0.961524
+    },
+    {
+      "id": "livejournal:2092507",
+      "source_id": "2092507",
+      "label": "2092507",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.04341,
+      "y": -0.797447
+    },
+    {
+      "id": "livejournal:2104234",
+      "source_id": "2104234",
+      "label": "2104234",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.413902,
+      "y": -0.596941
+    },
+    {
+      "id": "livejournal:2105977",
+      "source_id": "2105977",
+      "label": "2105977",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.233923,
+      "y": -0.731276
+    },
+    {
+      "id": "livejournal:2109870",
+      "source_id": "2109870",
+      "label": "2109870",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.25413,
+      "y": 0.378423
+    },
+    {
+      "id": "livejournal:2110121",
+      "source_id": "2110121",
+      "label": "2110121",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.184407,
+      "y": -0.314536
+    },
+    {
+      "id": "livejournal:2113245",
+      "source_id": "2113245",
+      "label": "2113245",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.798795,
+      "y": 0.581428
+    },
+    {
+      "id": "livejournal:2114953",
+      "source_id": "2114953",
+      "label": "2114953",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.277732,
+      "y": 0.998688
+    },
+    {
+      "id": "livejournal:2118707",
+      "source_id": "2118707",
+      "label": "2118707",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.154262,
+      "y": 0.967437
+    },
+    {
+      "id": "livejournal:2123004",
+      "source_id": "2123004",
+      "label": "2123004",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.10952,
+      "y": -1.0
+    },
+    {
+      "id": "livejournal:2127894",
+      "source_id": "2127894",
+      "label": "2127894",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.142439,
+      "y": 0.628694
+    },
+    {
+      "id": "livejournal:2129366",
+      "source_id": "2129366",
+      "label": "2129366",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.418858,
+      "y": 0.541867
+    },
+    {
+      "id": "livejournal:2187718",
+      "source_id": "2187718",
+      "label": "2187718",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.612699,
+      "y": -0.661907
+    },
+    {
+      "id": "livejournal:2197191",
+      "source_id": "2197191",
+      "label": "2197191",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.351737,
+      "y": -0.854771
+    },
+    {
+      "id": "livejournal:2198396",
+      "source_id": "2198396",
+      "label": "2198396",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.417395,
+      "y": 0.925608
+    },
+    {
+      "id": "livejournal:2200621",
+      "source_id": "2200621",
+      "label": "2200621",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.63745,
+      "y": 0.481838
+    },
+    {
+      "id": "livejournal:2201200",
+      "source_id": "2201200",
+      "label": "2201200",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.373879,
+      "y": -0.060058
+    },
+    {
+      "id": "livejournal:2205716",
+      "source_id": "2205716",
+      "label": "2205716",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.672251,
+      "y": 0.011699
+    },
+    {
+      "id": "livejournal:2228505",
+      "source_id": "2228505",
+      "label": "2228505",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.590025,
+      "y": 0.659627
+    },
+    {
+      "id": "livejournal:2229278",
+      "source_id": "2229278",
+      "label": "2229278",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.160279,
+      "y": -0.714621
+    },
+    {
+      "id": "livejournal:2239494",
+      "source_id": "2239494",
+      "label": "2239494",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.538506,
+      "y": -0.587499
+    },
+    {
+      "id": "livejournal:2264211",
+      "source_id": "2264211",
+      "label": "2264211",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.59666,
+      "y": -0.212867
+    },
+    {
+      "id": "livejournal:2285562",
+      "source_id": "2285562",
+      "label": "2285562",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.921125,
+      "y": 0.265875
+    },
+    {
+      "id": "livejournal:2286449",
+      "source_id": "2286449",
+      "label": "2286449",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.842004,
+      "y": 0.265231
+    },
+    {
+      "id": "livejournal:2286989",
+      "source_id": "2286989",
+      "label": "2286989",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.061091,
+      "y": -0.765436
+    },
+    {
+      "id": "livejournal:2292992",
+      "source_id": "2292992",
+      "label": "2292992",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.089914,
+      "y": 0.197243
+    },
+    {
+      "id": "livejournal:2302208",
+      "source_id": "2302208",
+      "label": "2302208",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.589093,
+      "y": 0.222037
+    },
+    {
+      "id": "livejournal:2302241",
+      "source_id": "2302241",
+      "label": "2302241",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.503583,
+      "y": -0.038875
+    },
+    {
+      "id": "livejournal:2316684",
+      "source_id": "2316684",
+      "label": "2316684",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.249529,
+      "y": 0.38048
+    },
+    {
+      "id": "livejournal:2316721",
+      "source_id": "2316721",
+      "label": "2316721",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": -0.49909,
+      "y": -0.883007
+    },
+    {
+      "id": "livejournal:2316845",
+      "source_id": "2316845",
+      "label": "2316845",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.216786,
+      "y": -0.018173
+    },
+    {
+      "id": "livejournal:2316850",
+      "source_id": "2316850",
+      "label": "2316850",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 0,
+        "out_degree": 1
+      },
+      "x": 0.727605,
+      "y": 0.643945
+    },
+    {
+      "id": "livejournal:2342779",
+      "source_id": "2342779",
+      "label": "2342779",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.25586,
+      "y": -0.12375
+    },
+    {
+      "id": "livejournal:2374048",
+      "source_id": "2374048",
+      "label": "2374048",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.165566,
+      "y": 0.655335
+    },
+    {
+      "id": "livejournal:2381513",
+      "source_id": "2381513",
+      "label": "2381513",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.304839,
+      "y": -0.696164
+    },
+    {
+      "id": "livejournal:2387808",
+      "source_id": "2387808",
+      "label": "2387808",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.091718,
+      "y": -0.989289
+    },
+    {
+      "id": "livejournal:2388031",
+      "source_id": "2388031",
+      "label": "2388031",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.413858,
+      "y": 0.53699
+    },
+    {
+      "id": "livejournal:2389428",
+      "source_id": "2389428",
+      "label": "2389428",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.569679,
+      "y": -0.749725
+    },
+    {
+      "id": "livejournal:2393255",
+      "source_id": "2393255",
+      "label": "2393255",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.811978,
+      "y": -0.39001
+    },
+    {
+      "id": "livejournal:2398303",
+      "source_id": "2398303",
+      "label": "2398303",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.651585,
+      "y": 0.077751
+    },
+    {
+      "id": "livejournal:2403949",
+      "source_id": "2403949",
+      "label": "2403949",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.3656,
+      "y": -0.505128
+    },
+    {
+      "id": "livejournal:2404397",
+      "source_id": "2404397",
+      "label": "2404397",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.093652,
+      "y": -0.491356
+    },
+    {
+      "id": "livejournal:2408698",
+      "source_id": "2408698",
+      "label": "2408698",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.393364,
+      "y": 0.783532
+    },
+    {
+      "id": "livejournal:2452430",
+      "source_id": "2452430",
+      "label": "2452430",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.208287,
+      "y": 0.918649
+    },
+    {
+      "id": "livejournal:2598878",
+      "source_id": "2598878",
+      "label": "2598878",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.261493,
+      "y": 0.8755
+    },
+    {
+      "id": "livejournal:2622030",
+      "source_id": "2622030",
+      "label": "2622030",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.692878,
+      "y": 0.197528
+    },
+    {
+      "id": "livejournal:2709593",
+      "source_id": "2709593",
+      "label": "2709593",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.514859,
+      "y": 0.124993
+    },
+    {
+      "id": "livejournal:2788114",
+      "source_id": "2788114",
+      "label": "2788114",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.511877,
+      "y": -0.484849
+    },
+    {
+      "id": "livejournal:2830212",
+      "source_id": "2830212",
+      "label": "2830212",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.599777,
+      "y": 0.578154
+    },
+    {
+      "id": "livejournal:2830710",
+      "source_id": "2830710",
+      "label": "2830710",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.291642,
+      "y": -0.855015
+    },
+    {
+      "id": "livejournal:2836166",
+      "source_id": "2836166",
+      "label": "2836166",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.252043,
+      "y": -0.460184
+    },
+    {
+      "id": "livejournal:2836561",
+      "source_id": "2836561",
+      "label": "2836561",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.151548,
+      "y": -0.857141
+    },
+    {
+      "id": "livejournal:2837108",
+      "source_id": "2837108",
+      "label": "2837108",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.710766,
+      "y": -0.449264
+    },
+    {
+      "id": "livejournal:2837143",
+      "source_id": "2837143",
+      "label": "2837143",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.847047,
+      "y": -0.268607
+    },
+    {
+      "id": "livejournal:2839786",
+      "source_id": "2839786",
+      "label": "2839786",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.31319,
+      "y": -0.290955
+    },
+    {
+      "id": "livejournal:2840095",
+      "source_id": "2840095",
+      "label": "2840095",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.694399,
+      "y": 0.704
+    },
+    {
+      "id": "livejournal:2840683",
+      "source_id": "2840683",
+      "label": "2840683",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.607829,
+      "y": -0.226293
+    },
+    {
+      "id": "livejournal:2845113",
+      "source_id": "2845113",
+      "label": "2845113",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": -0.772647,
+      "y": 0.245892
+    },
+    {
+      "id": "livejournal:2845767",
+      "source_id": "2845767",
+      "label": "2845767",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.439998,
+      "y": -0.720772
+    },
+    {
+      "id": "livejournal:2848406",
+      "source_id": "2848406",
+      "label": "2848406",
+      "kind": "person",
+      "degree": 1,
+      "is_focus": false,
+      "memberships": {},
+      "attributes": {
+        "in_degree": 1,
+        "out_degree": 0
+      },
+      "x": 0.57571,
+      "y": 0.695618
+    }
+  ],
+  "edges": [
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:10102",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:37663",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:37768",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:37804",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:91424",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:98140",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:99639",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:101840",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:104124",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:105973",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:106015",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:106372",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:107333",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:110501",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:112255",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:112405",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:113558",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:114543",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:115167",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:179631",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:205496",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:206510",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:244345",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:370507",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:444412",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:459144",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:476182",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:552170",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:555493",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:557042",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:557638",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:557673",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:560947",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:561068",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:563132",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:564553",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:565536",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:570312",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:571882",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:572770",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:597158",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:597851",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:602432",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:605468",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:605638",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:606839",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:611433",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:615622",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:616440",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:626676",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:629824",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:718526",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:718927",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:718974",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:817204",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:854878",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:864487",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:893604",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:895879",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:896112",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:910283",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1015592",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1021889",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1024526",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1026240",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1030329",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1041343",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1044389",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1044514",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1047510",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1049109",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1049345",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1053774",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1054510",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1057052",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1058564",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1059566",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1059978",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1066172",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1199809",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1269017",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1331761",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1334296",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1361058",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1362353",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1363275",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1365562",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1366050",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1366231",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1374710",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1400995",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1401728",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1411502",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1412209",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1412452",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1431631",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1477873",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1485542",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1524124",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1581506",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1582010",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1583112",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1592327",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1697791",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1707715",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1845888",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1850368",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1851611",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1854422",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1856777",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1856920",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1857087",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1857939",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1858226",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1858411",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1858617",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1858906",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1858940",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1870364",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1872851",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1875354",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1877486",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1877883",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1880400",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1880845",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1881583",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1883451",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1883551",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1888275",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1891249",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1892373",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1892594",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1945368",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1946629",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1947322",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1947685",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1947830",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1948304",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1998129",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1999627",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:1999831",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2035594",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2090880",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2092507",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2104234",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2105977",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2109870",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2110121",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2113245",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2114953",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2118707",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2123004",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2127894",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2129366",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2187718",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2197191",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2198396",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2200621",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2201200",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2205716",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2229278",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2264211",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2285562",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2286449",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2286989",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2292992",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2302208",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2302241",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2316684",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2316845",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2342779",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2374048",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2381513",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2387808",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2388031",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2389428",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2393255",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2398303",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2403949",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2404397",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2408698",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2452430",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2598878",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2622030",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2709593",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2788114",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2830212",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2830710",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2836166",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2836561",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2837108",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2837143",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2839786",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2840095",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2840683",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2845113",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2845767",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:10009",
+      "target": "livejournal:2848406",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:97682",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:102431",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:555660",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:597271",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:604934",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:899304",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:918246",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1038553",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1373688",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1374877",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1402281",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1524300",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1715732",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1877883",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1878287",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1923671",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:1947612",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:2045932",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:2228505",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:2239494",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:2316721",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    },
+    {
+      "source": "livejournal:2316850",
+      "target": "livejournal:10009",
+      "weight": 1,
+      "relation": "follow"
+    }
+  ],
+  "view_summary": {
+    "nodes": 220,
+    "edges": 220
+  }
+}

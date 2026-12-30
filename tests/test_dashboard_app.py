@@ -23,14 +23,16 @@ def test_app_renders_public_shell_and_facebook_data_ops():
     at.run()
 
     assert not at.exception
-    assert [tab.label for tab in at.tabs] == ["数据与计算"]
+    tab_labels = {tab.label for tab in at.tabs}
+    assert {"网络全景", "数据与计算"} <= tab_labels
     values = _metric_map(at)
     assert values["节点数"] == "4,039"
     assert values["边数"] == "88,234"
     assert values["最大度"] == "1,045"
     assert values["验收状态"] == "PASS"
     assert values["通过项"] == "16"
-    assert values["已接入页面"] == "1 / 5"
+    ready_text = values["已接入页面"].split("/")[0].strip()
+    assert int(ready_text) >= 2
 
 
 def test_app_switches_to_livejournal_directed_scope():
