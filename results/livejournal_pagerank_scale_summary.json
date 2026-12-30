@@ -1,0 +1,297 @@
+{
+  "dataset": "livejournal",
+  "workload": "graphframes_page_rank",
+  "scope": "mixed_full_and_physical_samples",
+  "parameters": {
+    "repeats": 3,
+    "max_iter": 1,
+    "reset_probability": 0.15,
+    "driver_memory": "20g",
+    "physical_shards": true,
+    "bucket_count": 100,
+    "scale_fracs": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "scale_partitions": 128,
+    "parallel_frac": 0.01,
+    "parallel_partitions": 32,
+    "shuffle_frac": 0.1,
+    "shuffle_partitions": [
+      8,
+      32,
+      128,
+      400
+    ]
+  },
+  "machine": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.9",
+    "logical_cpus": 32,
+    "local_star_effective_parallelism": 8,
+    "spark_master_scope": "single_machine_multi_core",
+    "driver_memory": "20g",
+    "note": "local[*] 是单机多核，不代表真实分布式集群"
+  },
+  "scale": [
+    {
+      "frac": 0.05,
+      "scope": "sample",
+      "nodes": 2123504,
+      "edges": 3448574,
+      "repeats": 3,
+      "startup_seconds": 8.23,
+      "prepare_seconds": 18.65,
+      "median_seconds": 120.84,
+      "std_seconds": 5.44,
+      "iqr_seconds": 6.34,
+      "raw_seconds": [
+        120.84,
+        110.91,
+        123.58
+      ],
+      "edges_per_sec": 28538
+    },
+    {
+      "frac": 0.1,
+      "scope": "sample",
+      "nodes": 2793835,
+      "edges": 6896884,
+      "repeats": 3,
+      "startup_seconds": 24.82,
+      "prepare_seconds": 23.48,
+      "median_seconds": 141.59,
+      "std_seconds": 3.41,
+      "iqr_seconds": 4.16,
+      "raw_seconds": [
+        146.23,
+        141.59,
+        137.9
+      ],
+      "edges_per_sec": 48710
+    },
+    {
+      "frac": 0.25,
+      "scope": "sample",
+      "nodes": 3688416,
+      "edges": 17246671,
+      "repeats": 3,
+      "startup_seconds": 10.74,
+      "prepare_seconds": 30.88,
+      "median_seconds": 159.57,
+      "std_seconds": 4.03,
+      "iqr_seconds": 4.9,
+      "raw_seconds": [
+        165.34,
+        159.57,
+        155.53
+      ],
+      "edges_per_sec": 108082
+    },
+    {
+      "frac": 0.5,
+      "scope": "sample",
+      "nodes": 4325008,
+      "edges": 34498074,
+      "repeats": 3,
+      "startup_seconds": 10.12,
+      "prepare_seconds": 37.51,
+      "median_seconds": 187.95,
+      "std_seconds": 1.88,
+      "iqr_seconds": 2.31,
+      "raw_seconds": [
+        190.16,
+        187.95,
+        185.55
+      ],
+      "edges_per_sec": 183549
+    },
+    {
+      "frac": 1.0,
+      "scope": "full",
+      "nodes": 4847571,
+      "edges": 68993773,
+      "repeats": 3,
+      "startup_seconds": 10.35,
+      "prepare_seconds": 58.52,
+      "median_seconds": 293.4,
+      "std_seconds": 30.4,
+      "iqr_seconds": 33.81,
+      "raw_seconds": [
+        286.58,
+        293.4,
+        354.21
+      ],
+      "edges_per_sec": 235152
+    }
+  ],
+  "parallel": [
+    {
+      "master": "local[1]",
+      "parallelism": 1,
+      "frac": 0.01,
+      "shuffle_partitions": 32,
+      "nodes": 854118,
+      "edges": 690376,
+      "repeats": 3,
+      "startup_seconds": 8.31,
+      "prepare_seconds": 13.91,
+      "median_seconds": 35.53,
+      "std_seconds": 2.71,
+      "iqr_seconds": 2.97,
+      "raw_seconds": [
+        41.07,
+        35.12,
+        35.53
+      ],
+      "edges_per_sec": 19430,
+      "speedup_vs_local1": 1.0,
+      "parallel_efficiency": 1.0
+    },
+    {
+      "master": "local[4]",
+      "parallelism": 4,
+      "frac": 0.01,
+      "shuffle_partitions": 32,
+      "nodes": 854118,
+      "edges": 690376,
+      "repeats": 3,
+      "startup_seconds": 8.01,
+      "prepare_seconds": 10.71,
+      "median_seconds": 14.99,
+      "std_seconds": 2.19,
+      "iqr_seconds": 2.54,
+      "raw_seconds": [
+        19.03,
+        14.99,
+        13.95
+      ],
+      "edges_per_sec": 46055,
+      "speedup_vs_local1": 2.370247,
+      "parallel_efficiency": 0.592562
+    },
+    {
+      "master": "local[*]",
+      "parallelism": 8,
+      "frac": 0.01,
+      "shuffle_partitions": 32,
+      "nodes": 854118,
+      "edges": 690376,
+      "repeats": 3,
+      "startup_seconds": 10.47,
+      "prepare_seconds": 14.13,
+      "median_seconds": 13.83,
+      "std_seconds": 1.9,
+      "iqr_seconds": 2.31,
+      "raw_seconds": [
+        16.69,
+        12.07,
+        13.83
+      ],
+      "edges_per_sec": 49918,
+      "speedup_vs_local1": 2.569053,
+      "parallel_efficiency": 0.321132
+    }
+  ],
+  "shuffle": [
+    {
+      "shuffle_partitions": 8,
+      "master": "local[*]",
+      "frac": 0.1,
+      "nodes": 2793835,
+      "edges": 6896884,
+      "repeats": 3,
+      "startup_seconds": 9.09,
+      "prepare_seconds": 16.68,
+      "median_seconds": 24.62,
+      "std_seconds": 3.76,
+      "iqr_seconds": 4.31,
+      "raw_seconds": [
+        31.75,
+        24.62,
+        23.13
+      ],
+      "edges_per_sec": 280133
+    },
+    {
+      "shuffle_partitions": 32,
+      "master": "local[*]",
+      "frac": 0.1,
+      "nodes": 2793835,
+      "edges": 6896884,
+      "repeats": 3,
+      "startup_seconds": 9.54,
+      "prepare_seconds": 18.21,
+      "median_seconds": 36.48,
+      "std_seconds": 3.73,
+      "iqr_seconds": 4.33,
+      "raw_seconds": [
+        43.36,
+        36.48,
+        34.71
+      ],
+      "edges_per_sec": 189059
+    },
+    {
+      "shuffle_partitions": 128,
+      "master": "local[*]",
+      "frac": 0.1,
+      "nodes": 2793835,
+      "edges": 6896884,
+      "repeats": 3,
+      "startup_seconds": 8.55,
+      "prepare_seconds": 26.08,
+      "median_seconds": 143.18,
+      "std_seconds": 1.46,
+      "iqr_seconds": 1.78,
+      "raw_seconds": [
+        145.23,
+        141.67,
+        143.18
+      ],
+      "edges_per_sec": 48169
+    },
+    {
+      "shuffle_partitions": 400,
+      "master": "local[*]",
+      "frac": 0.1,
+      "nodes": 2793835,
+      "edges": 6896884,
+      "repeats": 3,
+      "startup_seconds": 9.2,
+      "prepare_seconds": 25.39,
+      "median_seconds": 176.47,
+      "std_seconds": 2.33,
+      "iqr_seconds": 2.48,
+      "raw_seconds": [
+        181.41,
+        176.47,
+        176.45
+      ],
+      "edges_per_sec": 39082
+    }
+  ],
+  "scale_growth": {
+    "edge_ratio": 20.006464,
+    "time_ratio": 2.428004,
+    "peak_edges_per_sec": 235152,
+    "peak_frac": 1.0,
+    "peak_edges": 68993773,
+    "saturation_observed": false,
+    "saturation_frac": null,
+    "saturation_edges": null
+  },
+  "best_shuffle_partitions": 8,
+  "best_parallel_master": "local[*]",
+  "conclusions": [
+    "数据从 3448574 条边增至 68993773 条边（20.01 倍），PageRank 中位耗时从 120.84 秒 增至 293.40 秒（2.43 倍）。",
+    "固定 1% 负载下，local[1]/local[4]/local[*] 中位耗时分别为 35.53/14.99/13.83 秒；local[4] 加速 2.37 倍、效率 0.59，local[*] 加速 2.57 倍、效率 0.32。",
+    "最优 shuffle.partitions 为 8，中位耗时 24.62 秒。",
+    "测试区间内吞吐仍随规模上升，尚未观察到饱和平台；当前区间峰值出现在 68993773 条边（100%），为 235152 条/秒。",
+    "在 1% 负载（690376 条边）时 local[4] 已快于 local[1]，交叉点不高于该规模。",
+    "local[*] 是单机多核，不是真实分布式集群；本次进程受 CPU 亲和性限制，实际并行度为 8（系统逻辑 CPU 为 32）。"
+  ]
+}

@@ -219,6 +219,49 @@ def test_missing_issue2_outputs_fail_strictly(tmp_path, monkeypatch):
     assert "缺少必交文件" in detail
 
 
+def test_pagerank_group_stats_recompute_from_raw_runs():
+    rows = [
+        {"seconds": "10.0"},
+        {"seconds": "12.0"},
+        {"seconds": "14.0"},
+    ]
+    stats = check_results.pagerank_group_stats(rows)
+    assert stats["repeats"] == 3
+    assert stats["raw_seconds"] == [10.0, 12.0, 14.0]
+    assert stats["median_seconds"] == 12.0
+    assert stats["std_seconds"] == 1.63
+    assert stats["iqr_seconds"] == 2.0
+
+
+def test_pagerank_stats_contract_rejects_tampered_median():
+    rows = [
+        {"seconds": "10.0"},
+        {"seconds": "12.0"},
+        {"seconds": "14.0"},
+    ]
+    stats = check_results.pagerank_group_stats(rows)
+    reported = dict(stats, median_seconds=10.0)
+    assert check_results._matches_pagerank_stats(reported, stats) is False
+
+
+def test_issue5_contract_lists_all_formal_outputs():
+    for path in check_results.ISSUE5_FILES:
+        if path.endswith(".json"):
+            assert path in check_results.CURRENT_REQUIRED_RESULTS
+            assert path in check_results.JSON_REQUIRED_FIELDS
+        elif path.endswith(".csv"):
+            assert path in check_results.CURRENT_REQUIRED_RESULTS
+        elif path.endswith(".png"):
+            assert path in check_results.CURRENT_REQUIRED_FIGURES
+
+
+def test_missing_issue5_outputs_fail_strictly(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_results, "PROJECT_ROOT", tmp_path)
+    passed, detail = check_results.check_issue5_completion()
+    assert passed is False
+    assert "Issue #5 缺少必交文件" in detail
+
+
 def test_issue2_null_power_law_fails_instead_of_passing(tmp_path, monkeypatch):
     monkeypatch.setattr(check_results, "PROJECT_ROOT", tmp_path)
     (tmp_path / "results").mkdir()

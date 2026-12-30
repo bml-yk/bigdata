@@ -12,6 +12,7 @@ import csv
 import json
 import math
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -90,6 +91,12 @@ CURRENT_REQUIRED_RESULTS = [
     "results/livejournal_degree_dist_in.csv",
     "results/livejournal_degree_dist_out.csv",
     "results/livejournal_top20.csv",
+    "results/livejournal_pagerank_scale_local1.csv",
+    "results/livejournal_pagerank_scale_local4.csv",
+    "results/livejournal_pagerank_scale_localall.csv",
+    "results/livejournal_pagerank_parallel.csv",
+    "results/livejournal_pagerank_shuffle.csv",
+    "results/livejournal_pagerank_scale_summary.json",
 ]
 
 CURRENT_REQUIRED_FIGURES = [
@@ -103,6 +110,8 @@ CURRENT_REQUIRED_FIGURES = [
     "figures/livejournal_e1_community_sizes.png",
     "figures/livejournal_scale.png",
     "figures/livejournal_degree_dist.png",
+    "figures/livejournal_pagerank_scale.png",
+    "figures/livejournal_pagerank_shuffle.png",
 ]
 
 ISSUE2_FILES = [
@@ -111,6 +120,32 @@ ISSUE2_FILES = [
     "results/livejournal_degree_dist_out.csv",
     "results/livejournal_top20.csv",
     "figures/livejournal_degree_dist.png",
+]
+
+PAGERANK_SCALE_FILES = {
+    "local[1]": "results/livejournal_pagerank_scale_local1.csv",
+    "local[4]": "results/livejournal_pagerank_scale_local4.csv",
+    "local[*]": "results/livejournal_pagerank_scale_localall.csv",
+}
+PAGERANK_PARALLEL_CSV = "results/livejournal_pagerank_parallel.csv"
+PAGERANK_SHUFFLE_CSV = "results/livejournal_pagerank_shuffle.csv"
+PAGERANK_SUMMARY_JSON = "results/livejournal_pagerank_scale_summary.json"
+PAGERANK_RUN_COLUMNS = {
+    "experiment", "dataset", "scope", "master", "parallelism",
+    "shuffle_partitions", "max_iter", "reset_probability", "driver_memory",
+    "frac", "edges", "nodes", "run", "startup_seconds",
+    "prepare_seconds", "seconds", "edges_per_sec", "rank_sum",
+    "max_pagerank", "rank_sum_error", "spark_version", "python_version",
+}
+PAGERANK_SCALE_FRACS = {0.05, 0.1, 0.25, 0.5, 1.0}
+PAGERANK_SHUFFLE_PARTITIONS = {8, 32, 128, 400}
+ISSUE5_FILES = [
+    *PAGERANK_SCALE_FILES.values(),
+    PAGERANK_PARALLEL_CSV,
+    PAGERANK_SHUFFLE_CSV,
+    PAGERANK_SUMMARY_JSON,
+    "figures/livejournal_pagerank_scale.png",
+    "figures/livejournal_pagerank_shuffle.png",
 ]
 
 JSON_REQUIRED_FIELDS = {
@@ -213,6 +248,11 @@ JSON_REQUIRED_FIELDS = {
         "head_node_count", "head_edges", "head_edge_share", "share_method",
         "power_law_alpha", "power_law_xmin", "power_law_ks",
         "power_law_method", "top20_overlap_count", "in_out_asymmetry",
+    ],
+    "results/livejournal_pagerank_scale_summary.json": [
+        "dataset", "workload", "scope", "parameters", "machine", "scale",
+        "parallel", "shuffle", "scale_growth", "best_shuffle_partitions",
+        "best_parallel_master", "conclusions",
     ],
 }
 
@@ -694,6 +734,417 @@ def check_issue2_completion():
     return True, "LiveJournal 度分布、精确 Top-K 与幂律拟合字段完整"
 
 
+def _group_rows(rows, fields):
+    groups = {}
+    for row in rows:
+        key = tuple(row[field] for field in fields)
+        groups.setdefault(key, []).append(row)
+    return groups
+
+
+def _linear_percentile(values, percentile):
+    ordered = sorted(float(value) for value in values)
+    if not ordered:
+        raise ValueError("无法计算空序列的分位数")
+    position = (len(ordered) - 1) * percentile
+    lower = int(math.floor(position))
+    upper = int(math.ceil(position))
+    if lower == upper:
+        return ordered[lower]
+    fraction = position - lower
+    return (
+        ordered[lower] * (1.0 - fraction)
+        + ordered[upper] * fraction
+    )
+
+
+def pagerank_group_stats(rows):
+    """从原始耗时行重算中位数、总体标准差、线性 IQR 与原始耗时。"""
+    values = [float(row["seconds"]) for row in rows]
+    if not values:
+        raise ValueError("PageRank 实验组没有原始耗时")
+    mean = sum(values) / len(values)
+    return {
+        "repeats": len(values),
+        "raw_seconds": [round(value, 2) for value in values],
+        "median_seconds": round(statistics.median(values), 2),
+        "std_seconds": round(
+            math.sqrt(sum((value - mean) ** 2 for value in values) / len(values)),
+            2,
+        ),
+        "iqr_seconds": round(
+            _linear_percentile(values, 0.75)
+            - _linear_percentile(values, 0.25),
+            2,
+        ),
+    }
+
+
+def _matches_pagerank_stats(summary_item, stats):
+    return (
+        int(summary_item["repeats"]) == int(stats["repeats"])
+        and abs(float(summary_item["median_seconds"])
+                - float(stats["median_seconds"])) <= 0.011
+        and abs(float(summary_item["std_seconds"])
+                - float(stats["std_seconds"])) <= 0.011
+        and abs(float(summary_item["iqr_seconds"])
+                - float(stats["iqr_seconds"])) <= 0.011
+        and len(summary_item.get("raw_seconds", [])) == len(stats["raw_seconds"])
+        and all(
+            abs(float(observed) - float(expected)) <= 0.011
+            for observed, expected in zip(
+                summary_item.get("raw_seconds", []), stats["raw_seconds"]
+            )
+        )
+    )
+
+
+def _expected_master_parallelism(master, effective_local_star):
+    if master == "local[*]":
+        return int(effective_local_star)
+    match = re.fullmatch(r"local\[(\d+)\]", master)
+    return int(match.group(1)) if match else None
+
+
+def check_issue5_completion():
+    missing = [
+        path for path in ISSUE5_FILES if not (PROJECT_ROOT / path).is_file()
+    ]
+    if missing:
+        return False, "Issue #5 缺少必交文件 %s" % missing
+
+    summary = load_json(PAGERANK_SUMMARY_JSON)
+    errors = []
+    if summary.get("dataset") != "livejournal":
+        errors.append("dataset 必须为 livejournal")
+    if summary.get("workload") != "graphframes_page_rank":
+        errors.append("workload 必须为 graphframes_page_rank")
+    if summary.get("scope") != "mixed_full_and_physical_samples":
+        errors.append("scope 必须标明全量与物理抽样混合口径")
+
+    parameters = summary.get("parameters") or {}
+    machine = summary.get("machine") or {}
+    repeats_required = int(parameters.get("repeats", 0))
+    max_iter = int(parameters.get("max_iter", 0))
+    reset_probability = float(parameters.get("reset_probability", 0))
+    driver_memory = str(parameters.get("driver_memory", ""))
+    scale_partitions = int(parameters.get("scale_partitions", 0))
+    parallel_partitions = int(parameters.get("parallel_partitions", 0))
+    shuffle_frac = float(parameters.get("shuffle_frac", 0))
+    effective_local_star = int(
+        machine.get("local_star_effective_parallelism", 0)
+    )
+    logical_cpus = int(machine.get("logical_cpus", 0))
+    if repeats_required < 3:
+        errors.append("正式实验 repetitions 必须至少为 3")
+    if max_iter <= 0 or not 0 < reset_probability < 1:
+        errors.append("PageRank 迭代或 reset probability 参数非法")
+    if not driver_memory or scale_partitions <= 0 or parallel_partitions <= 0:
+        errors.append("driver memory 或 shuffle partitions 参数缺失")
+    if effective_local_star <= 0 or effective_local_star > logical_cpus:
+        errors.append("local[*] 有效并行度必须位于 1 到逻辑 CPU 数之间")
+
+    csv_paths = {
+        "local[1]": (PAGERANK_SCALE_FILES["local[1]"], "scale"),
+        "local[4]": (PAGERANK_SCALE_FILES["local[4]"], "scale"),
+        "local[*]": (PAGERANK_SCALE_FILES["local[*]"], "scale"),
+        "parallel": (PAGERANK_PARALLEL_CSV, "parallel"),
+        "shuffle": (PAGERANK_SHUFFLE_CSV, "shuffle"),
+    }
+    frames = {}
+    for label, (relative_path, expected_experiment) in csv_paths.items():
+        rows = read_csv(relative_path)
+        frames[relative_path] = rows
+        headers = set(rows[0]) if rows else set()
+        missing_columns = sorted(PAGERANK_RUN_COLUMNS - headers)
+        if missing_columns:
+            errors.append("%s 缺少列 %s" % (relative_path, missing_columns))
+            continue
+        for line_no, row in enumerate(rows, start=2):
+            prefix = "%s:%d" % (relative_path, line_no)
+            if row["experiment"] != expected_experiment:
+                errors.append("%s experiment 应为 %s" % (
+                    prefix, expected_experiment
+                ))
+            if row["dataset"] != "livejournal":
+                errors.append("%s dataset 应为 livejournal" % prefix)
+            try:
+                seconds = float(row["seconds"])
+                edges = int(float(row["edges"]))
+                nodes = int(float(row["nodes"]))
+                run_no = int(float(row["run"]))
+                partitions = int(float(row["shuffle_partitions"]))
+                parallelism = int(float(row["parallelism"]))
+                rank_sum = float(row["rank_sum"])
+                rank_error = float(row["rank_sum_error"])
+                max_pagerank = float(row["max_pagerank"])
+                row_max_iter = int(float(row["max_iter"]))
+                row_reset = float(row["reset_probability"])
+            except (TypeError, ValueError) as exc:
+                errors.append("%s 数值字段非法：%s" % (prefix, exc))
+                continue
+            if seconds <= 0 or edges <= 0 or nodes <= 0 or run_no <= 0:
+                errors.append("%s 耗时、规模或 run 序号非法" % prefix)
+            if partitions <= 0 or parallelism <= 0:
+                errors.append("%s shuffle 分区或并行度非法" % prefix)
+            if row_max_iter != max_iter:
+                errors.append("%s max_iter 与汇总参数不一致" % prefix)
+            if not math.isclose(
+                row_reset, reset_probability, rel_tol=0.0, abs_tol=1e-12
+            ):
+                errors.append("%s reset_probability 与汇总参数不一致" % prefix)
+            if row["driver_memory"] != driver_memory:
+                errors.append("%s driver_memory 与汇总参数不一致" % prefix)
+            if (
+                not math.isfinite(rank_error)
+                or not 0 <= rank_error <= 1e-3
+                or abs(rank_sum - nodes) / max(nodes, 1) > 1e-3
+            ):
+                errors.append("%s PageRank 排名和误差超限" % prefix)
+            if not math.isfinite(max_pagerank) or max_pagerank <= 0:
+                errors.append("%s max_pagerank 非法" % prefix)
+            expected_parallelism = _expected_master_parallelism(
+                row["master"], effective_local_star
+            )
+            if expected_parallelism and parallelism != expected_parallelism:
+                errors.append("%s parallelism 与 master 不一致" % prefix)
+            expected_scope = (
+                "full" if float(row["frac"]) >= 1.0 else "sample"
+            )
+            if row["scope"] != expected_scope:
+                errors.append("%s scope 与 frac 不一致" % prefix)
+
+    if errors:
+        return False, "；".join(errors[:8])
+
+    scale_frames = {
+        master: frames[path] for master, path in PAGERANK_SCALE_FILES.items()
+    }
+    scale_groups = {}
+    for master, rows in scale_frames.items():
+        groups = _group_rows(rows, ("frac",))
+        scale_groups[master] = groups
+        for key, group in groups.items():
+            if len(group) < repeats_required:
+                errors.append("%s frac=%s 重复次数不足 %d" % (
+                    master, key[0], repeats_required
+                ))
+            if len({row["edges"] for row in group}) != 1 or len(
+                {row["nodes"] for row in group}
+            ) != 1:
+                errors.append("%s frac=%s 的节点或边数不一致" % (
+                    master, key[0]
+                ))
+    localall_groups = scale_groups["local[*]"]
+    observed_scale_fracs = {
+        round(float(key[0]), 6) for key in localall_groups
+    }
+    if observed_scale_fracs != PAGERANK_SCALE_FRACS:
+        errors.append("规模曲线比例应为 %s，实际为 %s" % (
+            sorted(PAGERANK_SCALE_FRACS), sorted(observed_scale_fracs)
+        ))
+    if [round(float(value), 6) for value in parameters.get("scale_fracs", [])] != sorted(
+        PAGERANK_SCALE_FRACS
+    ):
+        errors.append("summary.parameters.scale_fracs 与正式比例不一致")
+
+    summary_scale = {
+        round(float(item["frac"]), 6): item
+        for item in summary.get("scale", [])
+    }
+    if set(summary_scale) != observed_scale_fracs:
+        errors.append("summary.scale 与原始规模 CSV 比例不一致")
+    for key, group in localall_groups.items():
+        frac = round(float(key[0]), 6)
+        stats = pagerank_group_stats(group)
+        item = summary_scale.get(frac)
+        if item is None:
+            continue
+        if int(item["edges"]) != int(group[0]["edges"]):
+            errors.append("summary.scale frac=%s 边数不一致" % frac)
+        if int(item["nodes"]) != int(group[0]["nodes"]):
+            errors.append("summary.scale frac=%s 节点数不一致" % frac)
+        if not _matches_pagerank_stats(item, stats):
+            errors.append("summary.scale frac=%s 统计量与 CSV 重算不一致" % frac)
+        if int(item["edges_per_sec"]) != int(
+            int(group[0]["edges"]) / float(stats["median_seconds"])
+        ):
+            errors.append("summary.scale frac=%s 吞吐重算不一致" % frac)
+
+    parallel_rows = frames[PAGERANK_PARALLEL_CSV]
+    parallel_summary = {
+        item["master"]: item for item in summary.get("parallel", [])
+    }
+    required_masters = ["local[1]", "local[4]", "local[*]"]
+    if set(parallel_summary) != set(required_masters):
+        errors.append("summary.parallel 必须包含三档 master")
+    parallel_medians = {}
+    for master in required_masters:
+        match = [row for row in parallel_rows if row["master"] == master]
+        groups = _group_rows(match, ("frac", "shuffle_partitions"))
+        if len(groups) != 1:
+            errors.append("%s 并行实验负载或分区组合不唯一" % master)
+            continue
+        group = next(iter(groups.values()))
+        if len(group) < repeats_required:
+            errors.append("%s 并行实验重复次数不足" % master)
+        stats = pagerank_group_stats(group)
+        item = parallel_summary.get(master)
+        if item is None or not _matches_pagerank_stats(item, stats):
+            errors.append("%s 并行统计量与 CSV 重算不一致" % master)
+            continue
+        parallel_medians[master] = stats["median_seconds"]
+        if int(item["edges"]) != int(group[0]["edges"]):
+            errors.append("%s 并行实验边数不一致" % master)
+        if int(item["nodes"]) != int(group[0]["nodes"]):
+            errors.append("%s 并行实验节点数不一致" % master)
+        if int(item["parallelism"]) != int(group[0]["parallelism"]):
+            errors.append("%s 并行度与 CSV 不一致" % master)
+        if int(item["shuffle_partitions"]) != parallel_partitions or int(
+            group[0]["shuffle_partitions"]
+        ) != parallel_partitions:
+            errors.append("%s 并行实验 shuffle 分区不一致" % master)
+
+        # local[1] 与 local[4] 的 scale CSV 就是并行基线原始记录；
+        # local[*] 的并行补测使用 32 分区，不能与 128 分区的规模曲线直接合并。
+        scale_match = scale_frames.get(master) if master != "local[*]" else None
+        if scale_match is not None:
+            scale_stats = pagerank_group_stats(scale_match)
+            if not _matches_pagerank_stats(scale_stats, stats):
+                errors.append("%s 规模 CSV 与并行 CSV 原始耗时不一致" % master)
+
+    if "local[1]" in parallel_medians:
+        baseline = max(parallel_medians["local[1]"], 0.01)
+        for master in required_masters:
+            item = parallel_summary.get(master)
+            median = parallel_medians.get(master)
+            if item is None or median is None:
+                continue
+            expected_speedup = round(baseline / max(median, 0.01), 6)
+            expected_efficiency = round(
+                expected_speedup / int(item["parallelism"]), 6
+            )
+            if abs(float(item["speedup_vs_local1"]) - expected_speedup) > 1e-5:
+                errors.append("%s speedup 与 CSV 重算不一致" % master)
+            if abs(float(item["parallel_efficiency"]) - expected_efficiency) > 1e-5:
+                errors.append("%s efficiency 与 CSV 重算不一致" % master)
+        expected_best_master = min(
+            parallel_medians, key=lambda key: parallel_medians[key]
+        )
+        if summary.get("best_parallel_master") != expected_best_master:
+            errors.append("best_parallel_master 与 CSV 重算不一致")
+
+    shuffle_rows = frames[PAGERANK_SHUFFLE_CSV]
+    shuffle_groups = _group_rows(shuffle_rows, ("shuffle_partitions",))
+    observed_shuffle = {
+        int(key[0]) for key in shuffle_groups
+    }
+    if observed_shuffle != PAGERANK_SHUFFLE_PARTITIONS:
+        errors.append("shuffle 调参档位应为 %s，实际为 %s" % (
+            sorted(PAGERANK_SHUFFLE_PARTITIONS), sorted(observed_shuffle)
+        ))
+    if set(int(value) for value in parameters.get("shuffle_partitions", [])) != (
+        observed_shuffle
+    ):
+        errors.append("summary.parameters.shuffle_partitions 与 CSV 不一致")
+    summary_shuffle = {
+        int(item["shuffle_partitions"]): item
+        for item in summary.get("shuffle", [])
+    }
+    shuffle_medians = {}
+    for key, group in shuffle_groups.items():
+        partitions = int(key[0])
+        if len(group) < repeats_required:
+            errors.append("shuffle=%d 重复次数不足" % partitions)
+        if any(
+            row["master"] != "local[*]"
+            or abs(float(row["frac"]) - shuffle_frac) > 1e-12
+            for row in group
+        ):
+            errors.append("shuffle=%d master 或 frac 口径不一致" % partitions)
+        stats = pagerank_group_stats(group)
+        item = summary_shuffle.get(partitions)
+        if item is None or not _matches_pagerank_stats(item, stats):
+            errors.append("shuffle=%d 统计量与 CSV 重算不一致" % partitions)
+            continue
+        shuffle_medians[partitions] = stats["median_seconds"]
+        if int(item["edges"]) != int(group[0]["edges"]):
+            errors.append("shuffle=%d 边数不一致" % partitions)
+        if int(item["nodes"]) != int(group[0]["nodes"]):
+            errors.append("shuffle=%d 节点数不一致" % partitions)
+    if shuffle_medians:
+        expected_best_shuffle = min(
+            shuffle_medians,
+            key=lambda key: (shuffle_medians[key], key),
+        )
+        if int(summary.get("best_shuffle_partitions", -1)) != expected_best_shuffle:
+            errors.append("best_shuffle_partitions 与 CSV 重算不一致")
+
+    if len(summary.get("scale", [])) >= 2:
+        first = summary["scale"][0]
+        last = summary["scale"][-1]
+        growth = summary.get("scale_growth") or {}
+        expected_edge_ratio = round(
+            int(last["edges"]) / max(int(first["edges"]), 1), 6
+        )
+        expected_time_ratio = round(
+            float(last["median_seconds"])
+            / max(float(first["median_seconds"]), 0.01),
+            6,
+        )
+        peak = max(
+            summary["scale"],
+            key=lambda item: item.get("edges_per_sec") or 0,
+        )
+        if abs(float(growth["edge_ratio"]) - expected_edge_ratio) > 1e-5:
+            errors.append("scale_growth.edge_ratio 与汇总重算不一致")
+        if abs(float(growth["time_ratio"]) - expected_time_ratio) > 1e-5:
+            errors.append("scale_growth.time_ratio 与汇总重算不一致")
+        if int(growth["peak_edges_per_sec"]) != int(peak["edges_per_sec"]):
+            errors.append("scale_growth.peak_edges_per_sec 重算不一致")
+        if round(float(growth["peak_frac"]), 6) != round(
+            float(peak["frac"]), 6
+        ) or int(growth["peak_edges"]) != int(peak["edges"]):
+            errors.append("scale_growth 峰值位置重算不一致")
+        saturation_observed = bool(growth.get("saturation_observed"))
+        if saturation_observed:
+            if growth.get("saturation_frac") is None or (
+                growth.get("saturation_edges") is None
+            ):
+                errors.append("已观察饱和平台时缺少 saturation 位置")
+        elif (
+            growth.get("saturation_frac") is not None
+            or growth.get("saturation_edges") is not None
+        ):
+            errors.append("未观察饱和平台时不应记录 saturation 位置")
+
+    conclusions = summary.get("conclusions") or []
+    if not any("单机多核" in text for text in conclusions):
+        errors.append("结论缺少 local[*] 为单机多核的边界说明")
+    if effective_local_star < logical_cpus and not any(
+        "亲和性" in text for text in conclusions
+    ):
+        errors.append("结论缺少 CPU 亲和性限载说明")
+    growth = summary.get("scale_growth") or {}
+    if growth.get("saturation_observed"):
+        if not any("吞吐平台" in text for text in conclusions):
+            errors.append("结论缺少饱和平台说明")
+    elif not any("尚未观察到饱和平台" in text for text in conclusions):
+        errors.append("结论必须明确测试区间尚未观察到饱和平台")
+
+    if errors:
+        return False, "；".join(errors[:8])
+    return True, (
+        "%d 档规模、3 档并行度和 %d 档 shuffle 均至少重复 %d 次；"
+        "中位数、效率与最优分区和原始 CSV 重算一致"
+        % (
+            len(localall_groups),
+            len(shuffle_groups),
+            repeats_required,
+        )
+    )
+
+
 def check_community_validation():
     import validate_community
 
@@ -946,11 +1397,13 @@ def main():
     acceptance.run("12. 大屏源码引用", check_dashboard_references)
     acceptance.run("13. 数据集与页面完整性", check_page_completeness)
     acceptance.run("14. Issue #2 度分布", check_issue2_completion)
-    acceptance.run("15. 社区稳定性与覆盖度", check_community_validation)
+    acceptance.run("15. Issue #5 PageRank", check_issue5_completion)
+    acceptance.run("16. 社区稳定性与覆盖度", check_community_validation)
 
     facebook = load_json("results/facebook_summary.json")
     livejournal = load_json("results/livejournal_summary.json")
     consistency = load_json("results/topn_consistency.json")
+    pagerank = load_json(PAGERANK_SUMMARY_JSON)
     payload = {
         "all_passed": acceptance.all_passed,
         "passed": sum(item["status"] == "PASS" for item in acceptance.checks),
@@ -974,6 +1427,19 @@ def main():
                 "same_nodes": consistency["same_nodes"],
                 "same_degrees": consistency["same_degrees"],
                 "same_ranked_pairs": consistency["same_ranked_pairs"],
+            },
+            "pagerank": {
+                "workload": pagerank["workload"],
+                "effective_parallelism": pagerank["machine"][
+                    "local_star_effective_parallelism"
+                ],
+                "full_median_seconds": pagerank["scale"][-1]["median_seconds"],
+                "best_shuffle_partitions": pagerank[
+                    "best_shuffle_partitions"
+                ],
+                "saturation_observed": pagerank["scale_growth"][
+                    "saturation_observed"
+                ],
             },
         },
         "unresolved": [
