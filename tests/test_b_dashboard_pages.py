@@ -220,12 +220,12 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # 正式模式：A/B/D 已接入页面可见，C 尚未合并不显示；用包含判断兼容后续 A/C 合并
-    assert {"网络全景", "圈层与社区", "连接与核心结构", "数据与计算"} <= {
+    # A/B/C/D 全部合入后，正式模式应出现完整的五个页面。
+    assert {"网络全景", "节点与影响力", "圈层与社区", "连接与核心结构", "数据与计算"} <= {
         tab.label for tab in at.tabs
     }
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["已接入页面"] == "4 / 5"
+    assert metrics["已接入页面"] == "5 / 5"
     assert metrics["全图节点"] == "4,039"
     assert metrics["全图边"] == "88,234"
     assert metrics["最大 core"] == "115"
@@ -244,7 +244,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     assert metrics["最大 core 节点数"] == "259（0.03%）"
     assert all("暂无结果" not in item.value for item in at.info)
 
-    # 调试模式：显示全部 5 页签，C 显示待接入，B 核心页缺少 core_number 时给出占位
+    # 调试模式：显示全部 5 个已接入页签；无待接入模块，B 核心页缺少 core_number 时给出占位
     at.sidebar.checkbox[0].set_value(False)
     at.run()
     assert not at.exception
@@ -253,5 +253,5 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     }
     info_text = [item.value for item in at.info]
     assert any("暂无结果" in item for item in info_text)
-    assert any("尚未接入" in item for item in info_text)
+    assert all("尚未接入" not in item for item in info_text)
     assert any("core_number" in item.value for item in at.caption)
