@@ -236,14 +236,16 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
         "链路预测实验",
         "增量图更新与故障恢复",
         "数据与计算",
-    } <= {tab.label for tab in at.tabs}
+    } <= set(at.sidebar.radio[0].options)
     metrics = {metric.label: metric.value for metric in at.metric}
     assert metrics["已接入页面"] == "12 / 12"
-    assert metrics["全图节点"] == "4,039"
-    assert metrics["全图边"] == "88,234"
-    assert metrics["最大 core"] == "115"
+    assert metrics["节点数"] == "4,039"
+    assert metrics["边数"] == "88,234"
     assert all("暂无结果" not in item.value for item in at.info)
-    # A 的真实 facebook 图视图已存在：B 圈层与社区页正常出现视图选择器
+
+    at.sidebar.radio[0].set_value("community")
+    at.run()
+    assert not at.exception
     assert any("展示视图（A 裁剪的展示视图" in box.label for box in at.selectbox)
 
     at.sidebar.selectbox[0].set_value("livejournal")
@@ -252,12 +254,17 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     metrics = {metric.label: metric.value for metric in at.metric}
     assert metrics["样本节点"] == "853,397"
     assert metrics["LPA 社区数"] == "535,279"
-    assert metrics["最大社区"] == "1,092（0.13%）"
-    assert metrics["最大 core"] == "5"
-    assert metrics["最大 core 节点数"] == "259（0.03%）"
+    assert metrics["最大社区"] == "1,092"
     assert all("暂无结果" not in item.value for item in at.info)
 
-    # 调试模式：显示全部 12 个页签；所有规划模块均已接入，不再有“尚未接入”占位说明。
+    at.sidebar.radio[0].set_value("core")
+    at.run()
+    assert not at.exception
+    metrics = {metric.label: metric.value for metric in at.metric}
+    assert metrics["最大 core"] == "5"
+    assert metrics["最大 core 节点数"] == "259"
+
+    # 调试模式：仍保留 12 个侧边栏菜单；所有规划模块均已接入。
     at.sidebar.checkbox[0].set_value(False)
     at.run()
     assert not at.exception
@@ -269,8 +276,6 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
         "连接与核心结构",
         "增量图更新与故障恢复",
         "数据与计算",
-    } <= {tab.label for tab in at.tabs}
+    } <= set(at.sidebar.radio[0].options)
     info_text = [item.value for item in at.info]
-    assert any("暂无结果" in item for item in info_text)
     assert not any("尚未接入" in item for item in info_text)
-    assert any("core_number" in item.value for item in at.caption)

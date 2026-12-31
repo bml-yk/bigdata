@@ -291,7 +291,6 @@ def _seed_detail_table(
 
 def _render_parameters(summary: dict, strategies: pd.DataFrame) -> None:
     params = summary.get("parameters") or {}
-    scope_text = _scope_text(summary)
     columns = st.columns(6)
     columns[0].metric("种子数量 K", ui.format_integer(params.get("seed_count")))
     probability = params.get("probability")
@@ -303,11 +302,6 @@ def _render_parameters(summary: dict, strategies: pd.DataFrame) -> None:
     columns[3].metric("最大轮次", ui.format_integer(params.get("max_rounds")))
     columns[4].metric("随机种子组数", ui.format_integer(params.get("repeats")))
     columns[5].metric("策略数量", ui.format_integer(len(strategies)))
-    ui.scope_line(scope_text)
-    st.caption(
-        "口径：%s；所有策略共用同一传播概率，同一重复编号共享同一组边阈值。"
-        % scope_text
-    )
 
 
 def _render_strategy_table(strategies: pd.DataFrame) -> None:
@@ -333,7 +327,12 @@ def _render_strategy_table(strategies: pd.DataFrame) -> None:
             ],
         }
     )
-    st.dataframe(table, hide_index=True, width="stretch")
+    st.dataframe(
+        table.drop(columns=["dataset", "tag"], errors="ignore"),
+        hide_index=True,
+        width="stretch",
+        height=340,
+    )
 
 
 def _render_provenance(summary: dict) -> None:
@@ -342,15 +341,15 @@ def _render_provenance(summary: dict) -> None:
     result = summary.get("result") or {}
     official = bool(result.get("official_result", params.get("run_kind") == "official"))
     label = "正式结果（已提交）" if official else "交互临时结果（仅当前会话）"
-    st.caption(
-        "结果性质：%s；生成时间：%s；脚本：%s"
-        % (
-            label,
-            provenance.get("generated_at_utc", "暂无结果"),
-            provenance.get("script", "暂无结果"),
-        )
-    )
     with st.expander("查看溯源信息", expanded=False):
+        st.caption(
+            "结果性质：%s；生成时间：%s；脚本：%s"
+            % (
+                label,
+                provenance.get("generated_at_utc", "暂无结果"),
+                provenance.get("script", "暂无结果"),
+            )
+        )
         st.json(
             {
                 "run_kind": params.get("run_kind", "official"),
@@ -470,7 +469,7 @@ def render(dataset: str) -> None:
         ui.empty_state("dataset=%s" % dataset)
         return
     dataset_name = DATASET_NAMES[dataset]
-    st.subheader("独立级联传播模拟 · %s" % dataset_name)
+    ui.page_heading("独立级联传播模拟 · %s" % dataset_name)
     st.warning("独立级联传播模拟：本页是算法模拟，不是平台真实历史转发。")
     flash_key = "propagation_flash_%s" % tag
     if st.session_state.get(flash_key):
@@ -508,6 +507,8 @@ def render(dataset: str) -> None:
             st.rerun()
     else:
         st.caption("当前展示：已提交的正式结果（只读）；页面重跑不会覆盖这些文件。")
+    ui.scope_line(_scope_text(summary))
+    st.caption("所有策略共用同一传播概率；同一重复编号共享同一组边阈值。")
 
     degree_metric = (
         summary.get("parameters", {}).get("degree_seed_metric")
@@ -531,17 +532,13 @@ def render(dataset: str) -> None:
         if curves.empty:
             ui.empty_state("results/propagation/%s_curves.csv" % tag)
         else:
-            st.plotly_chart(
-                build_coverage_figure(curves), width="stretch", theme=None
-            )
+            ui.render_plotly(build_coverage_figure(curves))
             st.caption("曲线来自完整运行；误差线表示不同重复之间的标准差（ddof=1）。")
     elif view == "最终覆盖":
         if strategies.empty:
             ui.empty_state("results/propagation/%s_strategies.csv" % tag)
         else:
-            st.plotly_chart(
-                build_final_coverage_figure(strategies), width="stretch", theme=None
-            )
+            ui.render_plotly(build_final_coverage_figure(strategies))
             _render_strategy_table(strategies)
     elif view == "目标轮次":
         if targets.empty:
@@ -555,17 +552,13 @@ def render(dataset: str) -> None:
         if strategies.empty:
             ui.empty_state("results/propagation/%s_strategies.csv" % tag)
         else:
-            st.plotly_chart(
-                build_seed_efficiency_figure(strategies), width="stretch", theme=None
-            )
+            ui.render_plotly(build_seed_efficiency_figure(strategies))
             st.caption("每种子新增覆盖 =（最终覆盖节点数 - 种子数）/ 种子数。")
     elif view == "覆盖重叠":
         if overlap.empty:
             ui.empty_state("results/propagation/%s_overlap.csv" % tag)
         else:
-            st.plotly_chart(
-                build_overlap_heatmap(overlap), width="stretch", theme=None
-            )
+            ui.render_plotly(build_overlap_heatmap(overlap))
             st.caption("数值为同一重复下不同策略最终覆盖集合的平均 Jaccard 重叠。")
     else:
         if seeds.empty:

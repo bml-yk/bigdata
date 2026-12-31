@@ -147,7 +147,7 @@ def _render_scale_benchmark(frame, source: str) -> None:
         color_discrete_sequence=["#38bdf8"],
     )
     fig.update_xaxes(tickformat=".0%")
-    left.plotly_chart(ui.style_figure(fig, height=340), width="stretch", theme=None)
+    ui.render_plotly(ui.style_figure(fig, height=340), left)
     fig = px.line(
         results,
         x="frac",
@@ -158,7 +158,7 @@ def _render_scale_benchmark(frame, source: str) -> None:
         color_discrete_sequence=["#2dd4bf"],
     )
     fig.update_xaxes(tickformat=".0%")
-    right.plotly_chart(ui.style_figure(fig, height=340), width="stretch", theme=None)
+    ui.render_plotly(ui.style_figure(fig, height=340), right)
 
     table = results.rename(
         columns={
@@ -236,7 +236,7 @@ def _render_pagerank(summary_result) -> None:
             color_discrete_sequence=["#38bdf8"],
         )
         fig.update_xaxes(tickformat=".0%")
-        left.plotly_chart(ui.style_figure(fig, height=340), width="stretch", theme=None)
+        ui.render_plotly(ui.style_figure(fig, height=340), left)
         fig = px.line(
             scale,
             x="frac",
@@ -247,7 +247,7 @@ def _render_pagerank(summary_result) -> None:
             color_discrete_sequence=["#2dd4bf"],
         )
         fig.update_xaxes(tickformat=".0%")
-        right.plotly_chart(ui.style_figure(fig, height=340), width="stretch", theme=None)
+        ui.render_plotly(ui.style_figure(fig, height=340), right)
         table = scale[scale_columns].copy()
         table["frac"] = table["frac"].map(lambda value: f"{float(value):.0%}")
         table.columns = [
@@ -280,7 +280,7 @@ def _render_pagerank(summary_result) -> None:
             labels={"master": "Spark master", "median_seconds": "中位耗时（秒）"},
             color_discrete_sequence=["#38bdf8"],
         )
-        st.plotly_chart(ui.style_figure(fig, height=320), width="stretch", theme=None)
+        ui.render_plotly(ui.style_figure(fig, height=320))
         table = parallel[parallel_columns].copy()
         table.columns = [
             "运行模式",
@@ -313,7 +313,7 @@ def _render_pagerank(summary_result) -> None:
             },
             color_discrete_sequence=["#f472b6"],
         )
-        st.plotly_chart(ui.style_figure(fig, height=320), width="stretch", theme=None)
+        ui.render_plotly(ui.style_figure(fig, height=320))
         table = shuffle[shuffle_columns].copy()
         table.columns = [
             "shuffle 分区数",

@@ -9,6 +9,7 @@ PageRank；图视图中缺少 pagerank 属性时显示“暂无结果”。
 from __future__ import annotations
 
 import copy
+import html
 import json
 import math
 from pathlib import Path
@@ -184,25 +185,40 @@ def build_focus_figure(view: dict, selected_id: str) -> go.Figure:
             go.Scatter(
                 x=[float(selected["x"])],
                 y=[float(selected["y"])],
-                mode="markers+text",
+                mode="markers",
                 name="所选节点",
-                text=["所选节点 %s" % label],
-                textposition="top center",
-                textfont={"color": "#fde68a", "size": 12},
                 marker={
                     "size": 24,
                     "symbol": "star",
                     "color": "#fbbf24",
-                    "line": {"width": 2.5, "color": "#fff7d6"},
+                    "line": {"width": 2.5, "color": "#FFFFFF"},
                 },
                 hoverinfo="skip",
                 showlegend=False,
             )
         )
+        fig.add_annotation(
+            x=float(selected["x"]),
+            y=float(selected["y"]),
+            text="所选节点 <b>%s</b>" % html.escape(label),
+            showarrow=False,
+            yshift=20,
+            bgcolor="rgba(255,255,255,0.96)",
+            bordercolor="#CBD5E1",
+            borderwidth=1,
+            borderpad=4,
+            font={"color": "#0F172A", "size": 12},
+        )
     fig.update_layout(
-        title={"text": "所选节点的一跳邻居网络（A 离线布局，不重新布局）", "font": {"size": 16}},
-        height=650,
-        margin={"l": 4, "r": 4, "t": 54, "b": 10},
+        title={
+            "text": "所选节点的一跳邻居网络（A 离线布局，不重新布局）",
+            "x": 0,
+            "xanchor": "left",
+        }
+    )
+    ui.style_figure(fig, height=560)
+    fig.update_layout(
+        margin={"l": 80, "r": 24, "t": 72, "b": 18},
     )
     return fig
 
@@ -330,10 +346,7 @@ def _format_metric_score(value) -> str:
 
 
 def _plot_chart(fig) -> None:
-    try:
-        st.plotly_chart(fig, width="stretch", theme=None)
-    except TypeError:
-        st.plotly_chart(fig, use_container_width=True)
+    ui.render_plotly(fig)
 
 
 def _algorithm_caption(summary: dict) -> str:
@@ -371,18 +384,65 @@ def _load_eligible_views(dataset: str):
 def _render_selected_metrics(view: dict, selected: dict, ranks: dict, total: int) -> None:
     attributes = selected.get("attributes") or {}
     directed = bool(view.get("directed"))
-    st.metric("PageRank", _format_score(_node_score(selected)))
-    st.metric("视图中 PageRank 排名", "%s / %s" % (ranks["pagerank"][str(selected["id"])], total))
+    rows = [
+        ("PageRank", _format_score(_node_score(selected))),
+        (
+            "视图内 PageRank",
+            "%s / %s" % (
+                ranks["pagerank"][str(selected["id"])],
+                total,
+            ),
+        ),
+    ]
     if directed:
-        st.metric("出度（视图内）", ui.format_integer(attributes.get("out_degree")))
-        st.metric("入度（视图内）", ui.format_integer(attributes.get("in_degree")))
+        rows.extend([
+            ("出度", ui.format_integer(attributes.get("out_degree"))),
+            ("入度", ui.format_integer(attributes.get("in_degree"))),
+        ])
     else:
-        st.metric("无向度（视图内）", ui.format_integer(selected.get("degree")))
-    st.metric("core number（无向投影）", ui.format_integer(attributes.get("core_number")))
-    st.caption(
-        "视图中度数排名第 %s / %s（按当前展示图统计）；k-core 属于无向投影口径，"
-        "若视图未提供节点级 core_number 则显示“暂无结果”。"
-        % (ranks["degree"][str(selected["id"])], total)
+        rows.append(("无向度", ui.format_integer(selected.get("degree"))))
+    rows.append((
+        "core number",
+        ui.format_integer(attributes.get("core_number")),
+    ))
+    node_label = str(
+        selected.get("label", selected.get("source_id", selected["id"]))
+    )
+    rank = ranks["pagerank"][str(selected["id"])]
+    degree_rank = ranks["degree"][str(selected["id"])]
+    grid = "".join(
+        '<div class="sn-detail-row"><span>%s</span><strong>%s</strong></div>'
+        % (html.escape(label), html.escape(str(value)))
+        for label, value in rows
+    )
+    st.markdown(
+        """
+        <div class="sn-detail-card">
+          <div class="sn-detail-head">
+            <div>
+              <div class="sn-detail-kicker">SELECTED NODE</div>
+              <div class="sn-detail-node">%s</div>
+            </div>
+            <span class="sn-rank-badge">PageRank #%s</span>
+          </div>
+          <div class="sn-detail-grid">%s</div>
+          <div class="sn-structure-summary">
+            <b>结构摘要</b><br>
+            当前视图内 PageRank 第 %s / %s，度数第 %s / %s。
+            PageRank 反映邻居结构，不等同于好友数量。
+          </div>
+        </div>
+        """
+        % (
+            html.escape(node_label),
+            rank,
+            grid,
+            rank,
+            total,
+            degree_rank,
+            total,
+        ),
+        unsafe_allow_html=True,
     )
 
 
@@ -394,21 +454,21 @@ def render(dataset: str) -> None:
     summary_result = load_summary(dataset)
     if summary_result is None:
         if not ui.is_formal_mode():
-            st.subheader("节点与影响力")
+            ui.page_heading("节点与影响力")
         ui.empty_state("results/" + SUMMARY_FILES.get(dataset, ""))
         return
 
     candidates = _load_eligible_views(dataset)
     if not candidates:
         if not ui.is_formal_mode():
-            st.subheader("节点与影响力")
+            ui.page_heading("节点与影响力")
         ui.empty_state(
             "results/graph_views/%s/manifest.json（节点属性需包含 pagerank）" % dataset
         )
         return
 
     summary = summary_result
-    st.subheader("节点与影响力")
+    ui.page_heading("节点与影响力")
     ui.scope_line(summary["scope_label"])
     top = summary.get("top_node") or {}
 
@@ -420,11 +480,12 @@ def render(dataset: str) -> None:
         _format_metric_score(top.get("score", summary.get("score_max"))),
     )
     columns[3].metric("最高节点", ui.format_integer(top.get("node_id")))
-    st.caption(_algorithm_caption(summary))
-    st.caption(
-        "PageRank 得分仅在“%s”范围内归一为总和 1；它不是跨范围可比的绝对分数，"
-        "更不是对个人的绝对重要性评价。" % summary.get("scope_label", "当前范围")
-    )
+    with st.expander("查看数据口径与计算参数", expanded=False):
+        st.caption(_algorithm_caption(summary))
+        st.caption(
+            "PageRank 得分仅在“%s”范围内归一为总和 1；它不是跨范围可比的绝对分数，"
+            "更不是对个人的绝对重要性评价。" % summary.get("scope_label", "当前范围")
+        )
 
     entry_labels = [
         "A 展示图：%s（%s 节点 / %s 边）"
@@ -498,8 +559,6 @@ def render(dataset: str) -> None:
         if view.get("directed"):
             st.caption("连线箭头表示关注方向；截取邻居图后仍保留原方向，不把有向关系改名为无向度。")
     with right:
-        st.markdown("#### 所选节点")
-        st.metric("节点", selected.get("label", selected.get("source_id", selected["id"])))
         _render_selected_metrics(view, selected, ranks, total)
         st.caption("当前视图中该节点的 k-core 与度数来自 A 图视图中的正式分析属性。")
 

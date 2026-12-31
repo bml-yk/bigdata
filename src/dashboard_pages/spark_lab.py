@@ -160,7 +160,7 @@ def _render_timing_chart(
         showlegend=False,
     )
     ui.style_figure(figure, height=390)
-    st.plotly_chart(figure, width="stretch", theme=None)
+    ui.render_plotly(figure)
 
 
 def _comparison_table(row: dict) -> pd.DataFrame:
@@ -345,7 +345,7 @@ def render(dataset: str) -> None:
     params = summary.get("parameters") or {}
     environment = (summary.get("result") or {}).get("environment") or {}
     checks = (summary.get("result") or {}).get("checks") or {}
-    st.subheader("Spark 优化实验室")
+    ui.page_heading("Spark 优化实验室")
     ui.scope_line(
         "固定 Facebook 全量无向关系表上的受控 Spark 作业 + 明确标注的合成倾斜对照；"
         "每档预热 %s 次、正式运行 %s 次并报告中位数。本页是平台性能实验，"
@@ -375,18 +375,19 @@ def render(dataset: str) -> None:
     cards[4].metric("最快中位耗时", _format_seconds(fastest_seconds))
     if fastest_seconds is not None:
         st.caption(f"全矩阵当前最快配置：{fastest_label}（{_format_seconds(fastest_seconds)}）。")
-    st.caption(
-        "环境：Spark %s｜Java %s｜Python %s｜逻辑 CPU %s｜每档预热 %s 次、正式 %s 次｜"
-        "配置逐个独占运行，不与模块 2、3 的大任务并行。"
-        % (
-            environment.get("spark_version", ui.MISSING_TEXT),
-            environment.get("java_version", ui.MISSING_TEXT),
-            environment.get("python_version", ui.MISSING_TEXT),
-            ui.format_integer(environment.get("logical_cpu_count")),
-            ui.format_integer(params.get("warmup_runs")),
-            ui.format_integer(params.get("repeats")),
+    with st.expander("查看数据口径与计算参数", expanded=False):
+        st.caption(
+            "环境：Spark %s｜Java %s｜Python %s｜逻辑 CPU %s｜每档预热 %s 次、正式 %s 次｜"
+            "配置逐个独占运行，不与模块 2、3 的大任务并行。"
+            % (
+                environment.get("spark_version", ui.MISSING_TEXT),
+                environment.get("java_version", ui.MISSING_TEXT),
+                environment.get("python_version", ui.MISSING_TEXT),
+                ui.format_integer(environment.get("logical_cpu_count")),
+                ui.format_integer(params.get("warmup_runs")),
+                ui.format_integer(params.get("repeats")),
+            )
         )
-    )
 
     group_ids = [item["group"] for item in (summary.get("result") or {}).get("experiment_groups") or []]
     if not group_ids:

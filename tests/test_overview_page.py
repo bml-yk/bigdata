@@ -46,4 +46,4 @@ def test_overview_through_d_public_shell():
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
     app.run()
     assert not app.exception
-    assert {"网络全景", "数据与计算"} <= {tab.label for tab in app.tabs}
+    assert {"网络全景", "数据与计算"} <= set(app.sidebar.radio[0].options)

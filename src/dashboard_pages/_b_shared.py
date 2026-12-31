@@ -195,7 +195,7 @@ def build_grouping_figure(view, grouping_id=None):
             ys.extend([start[1], end[1], None])
         fig.add_trace(go.Scatter(
             x=xs, y=ys, mode="lines",
-            line=dict(color="rgba(140,140,140,0.35)", width=0.7),
+            line=dict(color="rgba(100,116,139,0.38)", width=0.8),
             hoverinfo="skip", showlegend=False,
         ))
 
@@ -236,7 +236,7 @@ def build_grouping_figure(view, grouping_id=None):
             hoverinfo="text",
             marker=dict(size=sizes, color=color, line=dict(width=0.5, color="rgba(255,255,255,0.8)"), opacity=0.9),
         ))
-    ui.style_figure(fig, height=620)
+    ui.style_figure(fig, height=560)
     fig.update_layout(
         margin=dict(l=0, r=0, t=10, b=10),
         legend=dict(orientation="h", yanchor="bottom", y=-0.02, xanchor="left", x=0, font=dict(size=11)),
@@ -274,7 +274,7 @@ def build_core_figure(view):
             ys.extend([start[1], end[1], None])
         fig.add_trace(go.Scatter(
             x=xs, y=ys, mode="lines",
-            line=dict(color="rgba(140,140,140,0.35)", width=0.7),
+            line=dict(color="rgba(100,116,139,0.38)", width=0.8),
             hoverinfo="skip", showlegend=False,
         ))
     text = []
@@ -297,7 +297,7 @@ def build_core_figure(view):
             line=dict(width=0.5, color="rgba(255,255,255,0.8)"), opacity=0.92,
         ),
     ))
-    ui.style_figure(fig, height=620)
+    ui.style_figure(fig, height=560)
     fig.update_layout(
         margin=dict(l=0, r=0, t=10, b=10),
         hoverlabel=dict(font_size=12),

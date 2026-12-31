@@ -193,7 +193,7 @@ def _render_curves(experiments: pd.DataFrame) -> None:
     fig.update_xaxes(tickformat=".0%", title="删除比例")
     fig.update_yaxes(tickformat=".0%", title="最大连通分量占剩余节点比例")
     fig.update_layout(title="删除比例 vs 最大连通分量保持率（随机为 3 种子均值）")
-    left.plotly_chart(ui.style_figure(fig, 380), width="stretch", theme=None)
+    ui.render_plotly(ui.style_figure(fig, 380), left)
 
     fig = go.Figure()
     for strategy in ("degree", "pagerank", "bridge", "random"):
@@ -208,7 +208,7 @@ def _render_curves(experiments: pd.DataFrame) -> None:
     fig.update_xaxes(tickformat=".0%", title="删除比例")
     fig.update_yaxes(tickformat=".0%", title="可连通地标对比例")
     fig.update_layout(title="删除比例 vs 可连通地标对比例（固定 12 个地标）")
-    right.plotly_chart(ui.style_figure(fig, 380), width="stretch", theme=None)
+    ui.render_plotly(ui.style_figure(fig, 380), right)
 
     split_part = grouped.dropna(subset=["community_split_ratio"])
     if not split_part.empty:
@@ -225,7 +225,7 @@ def _render_curves(experiments: pd.DataFrame) -> None:
         fig.update_xaxes(tickformat=".0%", title="删除比例")
         fig.update_yaxes(tickformat=".0%", title="被拆分社区占比")
         fig.update_layout(title="删除比例 vs 原社区被拆分比例")
-        st.plotly_chart(ui.style_figure(fig, 360), width="stretch", theme=None)
+        ui.render_plotly(ui.style_figure(fig, 360))
 
 
 def _render_view_picker(tag: str, experiments: pd.DataFrame) -> None:
@@ -290,16 +290,26 @@ def _render_view_picker(tag: str, experiments: pd.DataFrame) -> None:
         return
 
     left, right = st.columns(2)
-    left.plotly_chart(
-        _network_figure(view, "删除前（%s · %s）" % (
-            STRATEGY_LABELS[strategy], f"{fraction:.0%}"), "before"),
-        width="stretch", theme=None,
+    ui.render_plotly(
+        _network_figure(
+            view,
+            "删除前（%s · %s）" % (
+                STRATEGY_LABELS[strategy], f"{fraction:.0%}"
+            ),
+            "before",
+        ),
+        left,
     )
-    right.plotly_chart(
-        _network_figure(view, "删除后（共删除 %s 个，裁剪展示被删节点前 %s 个）" % (
-            ui.format_integer(view.get("removed_total")),
-            ui.format_integer(view.get("removed_shown"))), "after"),
-        width="stretch", theme=None,
+    ui.render_plotly(
+        _network_figure(
+            view,
+            "删除后（共删除 %s 个，裁剪展示被删节点前 %s 个）" % (
+                ui.format_integer(view.get("removed_total")),
+                ui.format_integer(view.get("removed_shown")),
+            ),
+            "after",
+        ),
+        right,
     )
     st.caption("裁剪规则：" + view.get("selection_rule", ""))
     st.caption(
@@ -329,7 +339,25 @@ def _render_experiment_table(experiments: pd.DataFrame) -> None:
         "runtime_seconds": "耗时（秒）",
     }
     table = table.rename(columns=rename)
-    st.dataframe(table, hide_index=True, width="stretch")
+    table = table.drop(columns=["数据集", "tag"], errors="ignore")
+    column_config = {}
+    for column in ("最大分量/剩余节点", "社区拆分比例", "可连通比例"):
+        if column in table.columns:
+            column_config[column] = st.column_config.NumberColumn(
+                column, format="percent"
+            )
+    for column in ("有限路径均值", "耗时（秒）"):
+        if column in table.columns:
+            column_config[column] = st.column_config.NumberColumn(
+                column, format="%.4f"
+            )
+    st.dataframe(
+        table,
+        hide_index=True,
+        width="stretch",
+        height=420,
+        column_config=column_config,
+    )
 
 
 def _render_manual_mode(tag: str) -> None:
@@ -395,74 +423,75 @@ def render(dataset: str) -> None:
 
     params = summary.get("parameters") or {}
     input_info = summary.get("input") or {}
-    st.caption(
-        "输入：%s（%s 节点 / %s 边，自环 %s、重复边 %s）；删除比例 %s；"
-        "PageRank 参数 %s；地标 %s 个（种子 %s）。"
-        % (
-            input_info.get("input_edges_path"),
-            ui.format_integer(input_info.get("nodes")),
-            ui.format_integer(input_info.get("edges")),
-            ui.format_integer(input_info.get("self_loops_removed")),
-            ui.format_integer(input_info.get("duplicate_edges_removed")),
-            "、".join("%g%%" % round(float(v) * 100, 2) for v in params.get("fractions", [])),
-            (
-                "alpha=%s, tol=%s, max_iter=%s"
-                % (
-                    (params.get("pagerank") or {}).get("alpha"),
-                    (params.get("pagerank") or {}).get("tol"),
-                    (params.get("pagerank") or {}).get("max_iter"),
-                )
-            ),
-            params.get("landmark_count"),
-            params.get("landmark_seed"),
-        )
-    )
-
-    community_source = (summary.get("result") or {}).get("community_source") or {}
-    if community_source.get("verification"):
-        verification = community_source["verification"]
+    with st.expander("查看数据口径与计算参数", expanded=False):
         st.caption(
-            "社区标签：%s（seed=%s），与 B 汇总校验：社区 %s、最大社区 %s、模块度 %s 均一致。"
+            "输入：%s（%s 节点 / %s 边，自环 %s、重复边 %s）；删除比例 %s；"
+            "PageRank 参数 %s；地标 %s 个（种子 %s）。"
             % (
-                community_source.get("algorithm"),
-                community_source.get("seed"),
-                verification.get("computed_communities"),
-                verification.get("computed_largest"),
-                verification.get("computed_modularity"),
+                input_info.get("input_edges_path"),
+                ui.format_integer(input_info.get("nodes")),
+                ui.format_integer(input_info.get("edges")),
+                ui.format_integer(input_info.get("self_loops_removed")),
+                ui.format_integer(input_info.get("duplicate_edges_removed")),
+                "、".join("%g%%" % round(float(v) * 100, 2) for v in params.get("fractions", [])),
+                (
+                    "alpha=%s, tol=%s, max_iter=%s"
+                    % (
+                        (params.get("pagerank") or {}).get("alpha"),
+                        (params.get("pagerank") or {}).get("tol"),
+                        (params.get("pagerank") or {}).get("max_iter"),
+                    )
+                ),
+                params.get("landmark_count"),
+                params.get("landmark_seed"),
             )
         )
-    elif community_source.get("available") is False:
-        st.caption("社区标签：%s（%s）；社区桥接策略与社区拆分指标不可计算。"
-                   % (community_source.get("algorithm"), community_source.get("reason")))
 
-    pr_source = (summary.get("result") or {}).get("pagerank_source") or {}
-    if pr_source:
-        verification = pr_source.get("top20_verification") or {}
-        scope_check = pr_source.get("scope_check") or {}
-        convergence = pr_source.get("convergence") or {}
-        if verification.get("available"):
+        community_source = (summary.get("result") or {}).get("community_source") or {}
+        if community_source.get("verification"):
+            verification = community_source["verification"]
             st.caption(
-                "PageRank：%s；%s 轮收敛（l1 残差 %.1e）；与同口径 C Top20 交叉校验"
-                "重合 %s/20、完全一致=%s。"
+                "社区标签：%s（seed=%s），与 B 汇总校验：社区 %s、最大社区 %s、模块度 %s 均一致。"
                 % (
-                    pr_source.get("source"),
-                    convergence.get("iterations"),
-                    convergence.get("final_l1_delta") or 0.0,
-                    verification.get("overlap"),
-                    "是" if verification.get("exact_match") else "否",
+                    community_source.get("algorithm"),
+                    community_source.get("seed"),
+                    verification.get("computed_communities"),
+                    verification.get("computed_largest"),
+                    verification.get("computed_modularity"),
                 )
             )
-        elif scope_check.get("same_scope") is False:
-            st.caption(
-                "PageRank：%s（%s 轮收敛）；未与 C 排名比较——%s。"
-                % (
-                    pr_source.get("source"),
-                    convergence.get("iterations"),
-                    scope_check.get("reason") or "图口径不同",
+        elif community_source.get("available") is False:
+            st.caption("社区标签：%s（%s）；社区桥接策略与社区拆分指标不可计算。"
+                       % (community_source.get("algorithm"), community_source.get("reason")))
+
+        pr_source = (summary.get("result") or {}).get("pagerank_source") or {}
+        if pr_source:
+            verification = pr_source.get("top20_verification") or {}
+            scope_check = pr_source.get("scope_check") or {}
+            convergence = pr_source.get("convergence") or {}
+            if verification.get("available"):
+                st.caption(
+                    "PageRank：%s；%s 轮收敛（l1 残差 %.1e）；与同口径 C Top20 交叉校验"
+                    "重合 %s/20、完全一致=%s。"
+                    % (
+                        pr_source.get("source"),
+                        convergence.get("iterations"),
+                        convergence.get("final_l1_delta") or 0.0,
+                        verification.get("overlap"),
+                        "是" if verification.get("exact_match") else "否",
+                    )
                 )
-            )
-        else:
-            st.caption("PageRank 来源：%s。" % pr_source.get("source", "未知"))
+            elif scope_check.get("same_scope") is False:
+                st.caption(
+                    "PageRank：%s（%s 轮收敛）；未与 C 排名比较——%s。"
+                    % (
+                        pr_source.get("source"),
+                        convergence.get("iterations"),
+                        scope_check.get("reason") or "图口径不同",
+                    )
+                )
+            else:
+                st.caption("PageRank 来源：%s。" % pr_source.get("source", "未知"))
 
     experiments = _load_experiments(tag)
     if experiments.empty:

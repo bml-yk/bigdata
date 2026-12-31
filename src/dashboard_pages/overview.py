@@ -155,7 +155,7 @@ def _render_network(dataset: str, manifest: dict, warehouse: dict) -> None:
     left, right = st.columns([1.8, 1], gap="large")
     with left:
         fig = graph.build_network_figure(view, grouping_id=grouping_id)
-        st.plotly_chart(fig, width="stretch", theme=None)
+        ui.render_plotly(fig)
         st.caption(
             f"展示范围：{_scope_text(selected_entry)}｜"
             f"节点 {len(view['nodes']):,} / 边 {len(view['edges']):,}"
@@ -196,7 +196,7 @@ def render(dataset: str) -> None:
         ui.empty_state(f"results/{dataset}_warehouse_summary.json")
         return
 
-    st.subheader("网络全景")
+    ui.page_heading("网络全景")
     st.caption(
         "以真实节点和关系为中心；顶部为正式全局指标，下方网络为可浏览的有限展示视图。"
     )
