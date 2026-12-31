@@ -1,0 +1,2388 @@
+{
+  "schema_version": "1.0",
+  "module": "link_prediction",
+  "dataset": "facebook",
+  "tag": "facebook",
+  "scope": {
+    "graph_scope": "full",
+    "graph_type": "undirected",
+    "sample_frac": 1.0,
+    "sample_mode": null
+  },
+  "status": "success",
+  "parameters": {
+    "validation_fraction": 0.1,
+    "negative_ratio": 1.0,
+    "hard_negative_ratio": 1.0,
+    "replicates": 3,
+    "max_evaluated_positives": 100,
+    "k_values": [
+      10,
+      20,
+      50
+    ],
+    "example_k": 10,
+    "split_seed": 20261230,
+    "candidate_seed": 20261231,
+    "negative_seed": 20261232,
+    "ppr": {
+      "damping": 0.85,
+      "tolerance": 1e-06,
+      "max_iter": 200,
+      "personalization": "single_source",
+      "transition": "row_normalized_training_graph",
+      "dangling_policy": "return_to_personalization_source",
+      "convergence_metric": "l1_delta"
+    },
+    "rng": "numpy.random.Generator(PCG64)",
+    "tie_break": "src_ascending_then_dst_ascending",
+    "algorithms": [
+      "common_neighbors",
+      "jaccard",
+      "adamic_adar",
+      "resource_allocation",
+      "personalized_pagerank"
+    ],
+    "algorithm_labels": {
+      "common_neighbors": "共同好友/共同中介数",
+      "jaccard": "Jaccard",
+      "adamic_adar": "Adamic-Adar",
+      "resource_allocation": "资源分配",
+      "personalized_pagerank": "Personalized PageRank"
+    },
+    "algorithm_version": "link-prediction-v1",
+    "directed": false,
+    "replicate_seed_rule": "base_seed + replicate_index (0..replicates-1)",
+    "hard_negative_seed_rule": "negative_seed + replicate_index + 100000",
+    "hard_negative_strategy": "训练图二跳非边优先；不足时使用同训练支撑度层"
+  },
+  "input": {
+    "tag": "facebook",
+    "dataset": "facebook",
+    "view": "undirected_projection",
+    "directed": false,
+    "graph_type": "undirected_projection",
+    "vertices": 4039,
+    "input_edge_rows": 88234,
+    "self_loops_removed": 0,
+    "duplicate_edges_removed": 0,
+    "edges": 88234,
+    "missing_endpoint_nodes_added": 0,
+    "input_paths": [
+      "data/parquet/facebook/edges",
+      "data/parquet/facebook/vertices"
+    ],
+    "clean_edges": 88234,
+    "replicates": 3,
+    "candidate_observations_total": 900,
+    "ppr_source_observations": 744
+  },
+  "provenance": {
+    "script": "src/network_lab/link_prediction.py",
+    "generated_at_utc": "2026-12-31T08:09:48+00:00",
+    "python_version": "3.11.15"
+  },
+  "result": {
+    "label": "拓扑留出关系预测实验",
+    "not_future_prediction": true,
+    "evaluation_scope": "sampled_candidate_set",
+    "metric_aggregation": "mean_std_min_max_across_independent_replicates",
+    "evaluation_subset_labels": {
+      "overall": "全部候选（候选正边+随机负样本+困难负样本）",
+      "random_negative": "候选正边+随机负样本",
+      "hard_negative": "候选正边+困难负样本"
+    },
+    "candidate_summary": {
+      "replicates": 3,
+      "original_clean_edges": 88234,
+      "train_edges": 79411,
+      "validation_positive_edges_total": 8823,
+      "evaluated_positive_candidates": 100,
+      "negative_candidates": 200,
+      "random_negative_candidates": 100,
+      "hard_negative_candidates": 100,
+      "candidate_total": 300,
+      "evaluated_positive_candidates_total_across_replicates": 300,
+      "negative_candidates_total_across_replicates": 600,
+      "candidate_total_across_replicates": 900,
+      "hard_negative_strategy_counts": {
+        "hard_two_hop": 300
+      },
+      "per_replicate": [
+        {
+          "replicate": 0,
+          "split_seed": 20261230,
+          "candidate_seed": 20261231,
+          "negative_seed": 20261232,
+          "original_clean_edges": 88234,
+          "train_edges": 79411,
+          "validation_positive_edges_total": 8823,
+          "evaluated_positive_candidates": 100,
+          "random_negative_candidates": 100,
+          "hard_negative_candidates": 100,
+          "negative_candidates": 200,
+          "candidate_total": 300,
+          "positive_ratio_in_candidates": 0.333333333333,
+          "hard_negative_strategies": {
+            "hard_two_hop": 100
+          }
+        },
+        {
+          "replicate": 1,
+          "split_seed": 20261231,
+          "candidate_seed": 20261232,
+          "negative_seed": 20261233,
+          "original_clean_edges": 88234,
+          "train_edges": 79411,
+          "validation_positive_edges_total": 8823,
+          "evaluated_positive_candidates": 100,
+          "random_negative_candidates": 100,
+          "hard_negative_candidates": 100,
+          "negative_candidates": 200,
+          "candidate_total": 300,
+          "positive_ratio_in_candidates": 0.333333333333,
+          "hard_negative_strategies": {
+            "hard_two_hop": 100
+          }
+        },
+        {
+          "replicate": 2,
+          "split_seed": 20261232,
+          "candidate_seed": 20261233,
+          "negative_seed": 20261234,
+          "original_clean_edges": 88234,
+          "train_edges": 79411,
+          "validation_positive_edges_total": 8823,
+          "evaluated_positive_candidates": 100,
+          "random_negative_candidates": 100,
+          "hard_negative_candidates": 100,
+          "negative_candidates": 200,
+          "candidate_total": 300,
+          "positive_ratio_in_candidates": 0.333333333333,
+          "hard_negative_strategies": {
+            "hard_two_hop": 100
+          }
+        }
+      ],
+      "negative_sampling": "每轮同时抽取随机非边和困难非边；困难负样本优先取训练图二跳非边，不足时从相同训练支撑度层补充；所有负样本均不在原图边集中。"
+    },
+    "algorithms": [
+      {
+        "algorithm": "common_neighbors",
+        "label": "共同好友/共同中介数",
+        "evaluation_subset": "overall",
+        "replicates": 3,
+        "auc": {
+          "mean": 0.962541666667,
+          "std": 0.030779826321,
+          "min": 0.927025,
+          "max": 0.98145
+        },
+        "precision_at_k": {
+          "10": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "20": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "50": {
+            "mean": 0.98,
+            "std": 0.02,
+            "min": 0.96,
+            "max": 1.0
+          }
+        },
+        "recall_at_k": {
+          "10": {
+            "mean": 0.1,
+            "std": 0.0,
+            "min": 0.1,
+            "max": 0.1
+          },
+          "20": {
+            "mean": 0.2,
+            "std": 0.0,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "50": {
+            "mean": 0.49,
+            "std": 0.01,
+            "min": 0.48,
+            "max": 0.5
+          }
+        },
+        "score_zero_count": {
+          "mean": 83.666666666667,
+          "std": 3.055050463304,
+          "min": 81.0,
+          "max": 87.0
+        }
+      },
+      {
+        "algorithm": "jaccard",
+        "label": "Jaccard",
+        "evaluation_subset": "overall",
+        "replicates": 3,
+        "auc": {
+          "mean": 0.945808333333,
+          "std": 0.031564540363,
+          "min": 0.90955,
+          "max": 0.96715
+        },
+        "precision_at_k": {
+          "10": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "20": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "50": {
+            "mean": 0.96,
+            "std": 0.069282032303,
+            "min": 0.88,
+            "max": 1.0
+          }
+        },
+        "recall_at_k": {
+          "10": {
+            "mean": 0.1,
+            "std": 0.0,
+            "min": 0.1,
+            "max": 0.1
+          },
+          "20": {
+            "mean": 0.2,
+            "std": 0.0,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "50": {
+            "mean": 0.48,
+            "std": 0.034641016151,
+            "min": 0.44,
+            "max": 0.5
+          }
+        },
+        "score_zero_count": {
+          "mean": 83.666666666667,
+          "std": 3.055050463304,
+          "min": 81.0,
+          "max": 87.0
+        }
+      },
+      {
+        "algorithm": "adamic_adar",
+        "label": "Adamic-Adar",
+        "evaluation_subset": "overall",
+        "replicates": 3,
+        "auc": {
+          "mean": 0.966958333333,
+          "std": 0.031769328106,
+          "min": 0.930275,
+          "max": 0.9855
+        },
+        "precision_at_k": {
+          "10": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "20": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "50": {
+            "mean": 0.98,
+            "std": 0.02,
+            "min": 0.96,
+            "max": 1.0
+          }
+        },
+        "recall_at_k": {
+          "10": {
+            "mean": 0.1,
+            "std": 0.0,
+            "min": 0.1,
+            "max": 0.1
+          },
+          "20": {
+            "mean": 0.2,
+            "std": 0.0,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "50": {
+            "mean": 0.49,
+            "std": 0.01,
+            "min": 0.48,
+            "max": 0.5
+          }
+        },
+        "score_zero_count": {
+          "mean": 83.666666666667,
+          "std": 3.055050463304,
+          "min": 81.0,
+          "max": 87.0
+        }
+      },
+      {
+        "algorithm": "resource_allocation",
+        "label": "资源分配",
+        "evaluation_subset": "overall",
+        "replicates": 3,
+        "auc": {
+          "mean": 0.967358333333,
+          "std": 0.032766296836,
+          "min": 0.930275,
+          "max": 0.9924
+        },
+        "precision_at_k": {
+          "10": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "20": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "50": {
+            "mean": 0.966666666667,
+            "std": 0.041633319989,
+            "min": 0.92,
+            "max": 1.0
+          }
+        },
+        "recall_at_k": {
+          "10": {
+            "mean": 0.1,
+            "std": 0.0,
+            "min": 0.1,
+            "max": 0.1
+          },
+          "20": {
+            "mean": 0.2,
+            "std": 0.0,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "50": {
+            "mean": 0.483333333333,
+            "std": 0.020816659995,
+            "min": 0.46,
+            "max": 0.5
+          }
+        },
+        "score_zero_count": {
+          "mean": 83.666666666667,
+          "std": 3.055050463304,
+          "min": 81.0,
+          "max": 87.0
+        }
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "label": "Personalized PageRank",
+        "evaluation_subset": "overall",
+        "replicates": 3,
+        "auc": {
+          "mean": 0.8094,
+          "std": 0.125839938017,
+          "min": 0.7079,
+          "max": 0.9502
+        },
+        "precision_at_k": {
+          "10": {
+            "mean": 0.866666666667,
+            "std": 0.057735026919,
+            "min": 0.8,
+            "max": 0.9
+          },
+          "20": {
+            "mean": 0.666666666667,
+            "std": 0.225462487641,
+            "min": 0.45,
+            "max": 0.9
+          },
+          "50": {
+            "mean": 0.54,
+            "std": 0.307896086367,
+            "min": 0.28,
+            "max": 0.88
+          }
+        },
+        "recall_at_k": {
+          "10": {
+            "mean": 0.086666666667,
+            "std": 0.005773502692,
+            "min": 0.08,
+            "max": 0.09
+          },
+          "20": {
+            "mean": 0.133333333333,
+            "std": 0.045092497528,
+            "min": 0.09,
+            "max": 0.18
+          },
+          "50": {
+            "mean": 0.27,
+            "std": 0.153948043183,
+            "min": 0.14,
+            "max": 0.44
+          }
+        },
+        "score_zero_count": {
+          "mean": 0.666666666667,
+          "std": 1.154700538379,
+          "min": 0.0,
+          "max": 2.0
+        }
+      }
+    ],
+    "evaluation_subsets": {
+      "overall": [
+        {
+          "algorithm": "common_neighbors",
+          "label": "共同好友/共同中介数",
+          "evaluation_subset": "overall",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.962541666667,
+            "std": 0.030779826321,
+            "min": 0.927025,
+            "max": 0.98145
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.98,
+              "std": 0.02,
+              "min": 0.96,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.49,
+              "std": 0.01,
+              "min": 0.48,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "jaccard",
+          "label": "Jaccard",
+          "evaluation_subset": "overall",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.945808333333,
+            "std": 0.031564540363,
+            "min": 0.90955,
+            "max": 0.96715
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.96,
+              "std": 0.069282032303,
+              "min": 0.88,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.48,
+              "std": 0.034641016151,
+              "min": 0.44,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "adamic_adar",
+          "label": "Adamic-Adar",
+          "evaluation_subset": "overall",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.966958333333,
+            "std": 0.031769328106,
+            "min": 0.930275,
+            "max": 0.9855
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.98,
+              "std": 0.02,
+              "min": 0.96,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.49,
+              "std": 0.01,
+              "min": 0.48,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "resource_allocation",
+          "label": "资源分配",
+          "evaluation_subset": "overall",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.967358333333,
+            "std": 0.032766296836,
+            "min": 0.930275,
+            "max": 0.9924
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.966666666667,
+              "std": 0.041633319989,
+              "min": 0.92,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.483333333333,
+              "std": 0.020816659995,
+              "min": 0.46,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "personalized_pagerank",
+          "label": "Personalized PageRank",
+          "evaluation_subset": "overall",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.8094,
+            "std": 0.125839938017,
+            "min": 0.7079,
+            "max": 0.9502
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 0.866666666667,
+              "std": 0.057735026919,
+              "min": 0.8,
+              "max": 0.9
+            },
+            "20": {
+              "mean": 0.666666666667,
+              "std": 0.225462487641,
+              "min": 0.45,
+              "max": 0.9
+            },
+            "50": {
+              "mean": 0.54,
+              "std": 0.307896086367,
+              "min": 0.28,
+              "max": 0.88
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.086666666667,
+              "std": 0.005773502692,
+              "min": 0.08,
+              "max": 0.09
+            },
+            "20": {
+              "mean": 0.133333333333,
+              "std": 0.045092497528,
+              "min": 0.09,
+              "max": 0.18
+            },
+            "50": {
+              "mean": 0.27,
+              "std": 0.153948043183,
+              "min": 0.14,
+              "max": 0.44
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.666666666667,
+            "std": 1.154700538379,
+            "min": 0.0,
+            "max": 2.0
+          }
+        }
+      ],
+      "random_negative": [
+        {
+          "algorithm": "common_neighbors",
+          "label": "共同好友/共同中介数",
+          "evaluation_subset": "random_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.988383333333,
+            "std": 0.009638248458,
+            "min": 0.9803,
+            "max": 0.99905
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.98,
+              "std": 0.02,
+              "min": 0.96,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.49,
+              "std": 0.01,
+              "min": 0.48,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "jaccard",
+          "label": "Jaccard",
+          "evaluation_subset": "random_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.98595,
+            "std": 0.010180987182,
+            "min": 0.97975,
+            "max": 0.9977
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.993333333333,
+              "std": 0.011547005384,
+              "min": 0.98,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.496666666667,
+              "std": 0.005773502692,
+              "min": 0.49,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "adamic_adar",
+          "label": "Adamic-Adar",
+          "evaluation_subset": "random_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.989616666667,
+            "std": 0.009291438712,
+            "min": 0.9816,
+            "max": 0.9998
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.98,
+              "std": 0.02,
+              "min": 0.96,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.49,
+              "std": 0.01,
+              "min": 0.48,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "resource_allocation",
+          "label": "资源分配",
+          "evaluation_subset": "random_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.992483333333,
+            "std": 0.006781285522,
+            "min": 0.9866,
+            "max": 0.9999
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.5,
+              "std": 0.0,
+              "min": 0.5,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 83.666666666667,
+            "std": 3.055050463304,
+            "min": 81.0,
+            "max": 87.0
+          }
+        },
+        {
+          "algorithm": "personalized_pagerank",
+          "label": "Personalized PageRank",
+          "evaluation_subset": "random_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.982466666667,
+            "std": 0.021475877941,
+            "min": 0.958,
+            "max": 0.9982
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 0.966666666667,
+              "std": 0.057735026919,
+              "min": 0.9,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 0.966666666667,
+              "std": 0.057735026919,
+              "min": 0.9,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.98,
+              "std": 0.034641016151,
+              "min": 0.94,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.096666666667,
+              "std": 0.005773502692,
+              "min": 0.09,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.193333333333,
+              "std": 0.011547005384,
+              "min": 0.18,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.49,
+              "std": 0.017320508076,
+              "min": 0.47,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.666666666667,
+            "std": 1.154700538379,
+            "min": 0.0,
+            "max": 2.0
+          }
+        }
+      ],
+      "hard_negative": [
+        {
+          "algorithm": "common_neighbors",
+          "label": "共同好友/共同中介数",
+          "evaluation_subset": "hard_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.9367,
+            "std": 0.059700146566,
+            "min": 0.86825,
+            "max": 0.978
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.5,
+              "std": 0.0,
+              "min": 0.5,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.333333333333,
+            "std": 0.57735026919,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "algorithm": "jaccard",
+          "label": "Jaccard",
+          "evaluation_subset": "hard_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.905666666667,
+            "std": 0.059377443809,
+            "min": 0.83935,
+            "max": 0.9539
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.966666666667,
+              "std": 0.057735026919,
+              "min": 0.9,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.483333333333,
+              "std": 0.028867513459,
+              "min": 0.45,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.333333333333,
+            "std": 0.57735026919,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "algorithm": "adamic_adar",
+          "label": "Adamic-Adar",
+          "evaluation_subset": "hard_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.9443,
+            "std": 0.062271743191,
+            "min": 0.8731,
+            "max": 0.9886
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.5,
+              "std": 0.0,
+              "min": 0.5,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.333333333333,
+            "std": 0.57735026919,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "algorithm": "resource_allocation",
+          "label": "资源分配",
+          "evaluation_subset": "hard_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.942233333333,
+            "std": 0.065900101163,
+            "min": 0.8696,
+            "max": 0.9982
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.966666666667,
+              "std": 0.041633319989,
+              "min": 0.92,
+              "max": 1.0
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.1,
+              "std": 0.0,
+              "min": 0.1,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.2,
+              "std": 0.0,
+              "min": 0.2,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.483333333333,
+              "std": 0.020816659995,
+              "min": 0.46,
+              "max": 0.5
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.333333333333,
+            "std": 0.57735026919,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "algorithm": "personalized_pagerank",
+          "label": "Personalized PageRank",
+          "evaluation_subset": "hard_negative",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.636333333333,
+            "std": 0.271483504717,
+            "min": 0.4246,
+            "max": 0.9424
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 0.9,
+              "std": 0.1,
+              "min": 0.8,
+              "max": 1.0
+            },
+            "20": {
+              "mean": 0.7,
+              "std": 0.278388218142,
+              "min": 0.45,
+              "max": 1.0
+            },
+            "50": {
+              "mean": 0.56,
+              "std": 0.341174442185,
+              "min": 0.28,
+              "max": 0.94
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.09,
+              "std": 0.01,
+              "min": 0.08,
+              "max": 0.1
+            },
+            "20": {
+              "mean": 0.14,
+              "std": 0.055677643628,
+              "min": 0.09,
+              "max": 0.2
+            },
+            "50": {
+              "mean": 0.28,
+              "std": 0.170587221092,
+              "min": 0.14,
+              "max": 0.47
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      ]
+    },
+    "ppr_diagnostics": {
+      "source_observations": 744,
+      "unique_source_nodes_per_replicate_sum": 744,
+      "converged_source_observations": 744,
+      "unconverged_source_observations": 0,
+      "converged_rate": 1.0,
+      "all_sources_converged": true,
+      "mean_iterations_per_source_observation": 53.6747,
+      "max_iterations_observed": 58,
+      "max_final_l1_delta": 9.99983e-07,
+      "converged_subset_metrics": [
+        {
+          "algorithm": "personalized_pagerank",
+          "label": "Personalized PageRank",
+          "evaluation_subset": "ppr_converged",
+          "replicates": 3,
+          "auc": {
+            "mean": 0.8094,
+            "std": 0.125839938017,
+            "min": 0.7079,
+            "max": 0.9502
+          },
+          "precision_at_k": {
+            "10": {
+              "mean": 0.866666666667,
+              "std": 0.057735026919,
+              "min": 0.8,
+              "max": 0.9
+            },
+            "20": {
+              "mean": 0.666666666667,
+              "std": 0.225462487641,
+              "min": 0.45,
+              "max": 0.9
+            },
+            "50": {
+              "mean": 0.54,
+              "std": 0.307896086367,
+              "min": 0.28,
+              "max": 0.88
+            }
+          },
+          "recall_at_k": {
+            "10": {
+              "mean": 0.086666666667,
+              "std": 0.005773502692,
+              "min": 0.08,
+              "max": 0.09
+            },
+            "20": {
+              "mean": 0.133333333333,
+              "std": 0.045092497528,
+              "min": 0.09,
+              "max": 0.18
+            },
+            "50": {
+              "mean": 0.27,
+              "std": 0.153948043183,
+              "min": 0.14,
+              "max": 0.44
+            }
+          },
+          "score_zero_count": {
+            "mean": 0.666666666667,
+            "std": 1.154700538379,
+            "min": 0.0,
+            "max": 2.0
+          }
+        }
+      ],
+      "unconverged_subset_metrics": [],
+      "per_replicate": [
+        {
+          "replicate": 0,
+          "subset": "converged",
+          "candidate_count": 300,
+          "positive_count": 100,
+          "negative_count": 200,
+          "metrics": {
+            "algorithm": "personalized_pagerank",
+            "label": "Personalized PageRank",
+            "auc": 0.9502,
+            "precision_at_k": {
+              "10": 0.9,
+              "20": 0.9,
+              "50": 0.88
+            },
+            "recall_at_k": {
+              "10": 0.09,
+              "20": 0.18,
+              "50": 0.44
+            },
+            "score_distribution": {
+              "min": 0.0,
+              "p25": 1.3599744e-05,
+              "p50": 0.000220545102,
+              "p75": 0.002463948431,
+              "max": 0.014177618634,
+              "mean": 0.001507895537,
+              "zero_count": 2
+            },
+            "replicate": 0,
+            "evaluation_subset": "ppr_converged",
+            "candidate_total": 300,
+            "positive_total": 100,
+            "negative_total": 200
+          },
+          "reason": null
+        },
+        {
+          "replicate": 0,
+          "subset": "unconverged",
+          "candidate_count": 0,
+          "positive_count": 0,
+          "negative_count": 0,
+          "metrics": null,
+          "reason": "缺少正样本或负样本"
+        },
+        {
+          "replicate": 1,
+          "subset": "converged",
+          "candidate_count": 300,
+          "positive_count": 100,
+          "negative_count": 200,
+          "metrics": {
+            "algorithm": "personalized_pagerank",
+            "label": "Personalized PageRank",
+            "auc": 0.7079,
+            "precision_at_k": {
+              "10": 0.8,
+              "20": 0.45,
+              "50": 0.28
+            },
+            "recall_at_k": {
+              "10": 0.08,
+              "20": 0.09,
+              "50": 0.14
+            },
+            "score_distribution": {
+              "min": 5.7e-11,
+              "p25": 1.1533745e-05,
+              "p50": 0.001856443235,
+              "p75": 0.004829514829,
+              "max": 0.02498816335,
+              "mean": 0.003220549842,
+              "zero_count": 0
+            },
+            "replicate": 1,
+            "evaluation_subset": "ppr_converged",
+            "candidate_total": 300,
+            "positive_total": 100,
+            "negative_total": 200
+          },
+          "reason": null
+        },
+        {
+          "replicate": 1,
+          "subset": "unconverged",
+          "candidate_count": 0,
+          "positive_count": 0,
+          "negative_count": 0,
+          "metrics": null,
+          "reason": "缺少正样本或负样本"
+        },
+        {
+          "replicate": 2,
+          "subset": "converged",
+          "candidate_count": 300,
+          "positive_count": 100,
+          "negative_count": 200,
+          "metrics": {
+            "algorithm": "personalized_pagerank",
+            "label": "Personalized PageRank",
+            "auc": 0.7701,
+            "precision_at_k": {
+              "10": 0.9,
+              "20": 0.65,
+              "50": 0.46
+            },
+            "recall_at_k": {
+              "10": 0.09,
+              "20": 0.13,
+              "50": 0.23
+            },
+            "score_distribution": {
+              "min": 2.77e-10,
+              "p25": 1.482967e-05,
+              "p50": 0.002111715817,
+              "p75": 0.003575774318,
+              "max": 0.024536038651,
+              "mean": 0.002327008526,
+              "zero_count": 0
+            },
+            "replicate": 2,
+            "evaluation_subset": "ppr_converged",
+            "candidate_total": 300,
+            "positive_total": 100,
+            "negative_total": 200
+          },
+          "reason": null
+        },
+        {
+          "replicate": 2,
+          "subset": "unconverged",
+          "candidate_count": 0,
+          "positive_count": 0,
+          "negative_count": 0,
+          "metrics": null,
+          "reason": "缺少正样本或负样本"
+        }
+      ],
+      "damping": 0.85,
+      "tolerance": 1e-06,
+      "max_iter": 200,
+      "interpretation": "PPR 结果来自统一容差与上限内的多源迭代；同时报告收敛与未收敛候选子集，避免只用整体均值掩盖收敛差异。"
+    },
+    "examples_replicate": 0,
+    "examples": [
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 1,
+        "candidate_id": "facebook:1993:2604",
+        "src": 1993,
+        "dst": 2604,
+        "score": 140.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 140,
+        "union_size": 208,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 140 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 2,
+        "candidate_id": "facebook:2326:2507",
+        "src": 2326,
+        "dst": 2507,
+        "score": 139.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 139,
+        "union_size": 204,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 139 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 3,
+        "candidate_id": "facebook:2093:2131",
+        "src": 2093,
+        "dst": 2131,
+        "score": 138.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 138,
+        "union_size": 201,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 138 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 4,
+        "candidate_id": "facebook:1985:2112",
+        "src": 1985,
+        "dst": 2112,
+        "score": 127.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 127,
+        "union_size": 224,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 127 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 5,
+        "candidate_id": "facebook:2103:2218",
+        "src": 2103,
+        "dst": 2218,
+        "score": 127.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 127,
+        "union_size": 210,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 127 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 6,
+        "candidate_id": "facebook:1966:2526",
+        "src": 1966,
+        "dst": 2526,
+        "score": 124.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 206,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 7,
+        "candidate_id": "facebook:2131:2559",
+        "src": 2131,
+        "dst": 2559,
+        "score": 124.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 199,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 8,
+        "candidate_id": "facebook:1983:2543",
+        "src": 1983,
+        "dst": 2543,
+        "score": 117.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 117,
+        "union_size": 313,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 117 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 9,
+        "candidate_id": "facebook:1984:2654",
+        "src": 1984,
+        "dst": 2654,
+        "score": 111.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 111,
+        "union_size": 180,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 111 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 10,
+        "candidate_id": "facebook:107:1717",
+        "src": 107,
+        "dst": 1717,
+        "score": 110.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 110,
+        "union_size": 956,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 110 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 1,
+        "candidate_id": "facebook:2093:2131",
+        "src": 2093,
+        "dst": 2131,
+        "score": 0.686567164179,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 138,
+        "union_size": 201,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 138 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 2,
+        "candidate_id": "facebook:2326:2507",
+        "src": 2326,
+        "dst": 2507,
+        "score": 0.68137254902,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 139,
+        "union_size": 204,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 139 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 3,
+        "candidate_id": "facebook:1993:2604",
+        "src": 1993,
+        "dst": 2604,
+        "score": 0.673076923077,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 140,
+        "union_size": 208,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 140 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 4,
+        "candidate_id": "facebook:2131:2559",
+        "src": 2131,
+        "dst": 2559,
+        "score": 0.623115577889,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 199,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 5,
+        "candidate_id": "facebook:1984:2654",
+        "src": 1984,
+        "dst": 2654,
+        "score": 0.616666666667,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 111,
+        "union_size": 180,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 111 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 6,
+        "candidate_id": "facebook:2103:2218",
+        "src": 2103,
+        "dst": 2218,
+        "score": 0.604761904762,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 127,
+        "union_size": 210,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 127 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 7,
+        "candidate_id": "facebook:1966:2526",
+        "src": 1966,
+        "dst": 2526,
+        "score": 0.601941747573,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 206,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 8,
+        "candidate_id": "facebook:2381:2551",
+        "src": 2381,
+        "dst": 2551,
+        "score": 0.568421052632,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 108,
+        "union_size": 190,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 108 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 9,
+        "candidate_id": "facebook:1985:2112",
+        "src": 1985,
+        "dst": 2112,
+        "score": 0.566964285714,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 127,
+        "union_size": 224,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 127 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 10,
+        "candidate_id": "facebook:2333:2598",
+        "src": 2333,
+        "dst": 2598,
+        "score": 0.550264550265,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 104,
+        "union_size": 189,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 104 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 1,
+        "candidate_id": "facebook:1993:2604",
+        "src": 1993,
+        "dst": 2604,
+        "score": 28.269728806505,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 140,
+        "union_size": 208,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 140 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 2,
+        "candidate_id": "facebook:2326:2507",
+        "src": 2326,
+        "dst": 2507,
+        "score": 28.05740418909,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 139,
+        "union_size": 204,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 139 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 3,
+        "candidate_id": "facebook:2093:2131",
+        "src": 2093,
+        "dst": 2131,
+        "score": 27.640929592386,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 138,
+        "union_size": 201,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 138 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 4,
+        "candidate_id": "facebook:2103:2218",
+        "src": 2103,
+        "dst": 2218,
+        "score": 25.345370882259,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 127,
+        "union_size": 210,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 127 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 5,
+        "candidate_id": "facebook:1985:2112",
+        "src": 1985,
+        "dst": 2112,
+        "score": 25.308188401498,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 127,
+        "union_size": 224,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 127 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 6,
+        "candidate_id": "facebook:1966:2526",
+        "src": 1966,
+        "dst": 2526,
+        "score": 24.974991253226,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 206,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 7,
+        "candidate_id": "facebook:2131:2559",
+        "src": 2131,
+        "dst": 2559,
+        "score": 24.576091758126,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 199,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 8,
+        "candidate_id": "facebook:107:1717",
+        "src": 107,
+        "dst": 1717,
+        "score": 23.683848850679,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 110,
+        "union_size": 956,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 110 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 9,
+        "candidate_id": "facebook:1983:2543",
+        "src": 1983,
+        "dst": 2543,
+        "score": 23.443412130974,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 117,
+        "union_size": 313,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 117 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 10,
+        "candidate_id": "facebook:2333:2598",
+        "src": 2333,
+        "dst": 2598,
+        "score": 22.588985360756,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 104,
+        "union_size": 189,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 104 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 1,
+        "candidate_id": "facebook:3116:3280",
+        "src": 3116,
+        "dst": 3280,
+        "score": 1.273919083009,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 67,
+        "union_size": 130,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 67 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 2,
+        "candidate_id": "facebook:261:271",
+        "src": 261,
+        "dst": 271,
+        "score": 1.160471702195,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 27,
+        "union_size": 75,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 27 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 3,
+        "candidate_id": "facebook:107:1717",
+        "src": 107,
+        "dst": 1717,
+        "score": 1.127621910716,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 110,
+        "union_size": 956,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 110 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 4,
+        "candidate_id": "facebook:2333:2598",
+        "src": 2333,
+        "dst": 2598,
+        "score": 1.07047740381,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 104,
+        "union_size": 189,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 104 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 5,
+        "candidate_id": "facebook:1993:2604",
+        "src": 1993,
+        "dst": 2604,
+        "score": 1.037701273462,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 140,
+        "union_size": 208,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 140 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 6,
+        "candidate_id": "facebook:2326:2507",
+        "src": 2326,
+        "dst": 2507,
+        "score": 1.024471020838,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 139,
+        "union_size": 204,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 139 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 7,
+        "candidate_id": "facebook:1250:1390",
+        "src": 1250,
+        "dst": 1390,
+        "score": 1.019605929794,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 96,
+        "union_size": 198,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 96 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 8,
+        "candidate_id": "facebook:2199:2461",
+        "src": 2199,
+        "dst": 2461,
+        "score": 0.978946228962,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 93,
+        "union_size": 173,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 93 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 9,
+        "candidate_id": "facebook:2093:2131",
+        "src": 2093,
+        "dst": 2131,
+        "score": 0.955199149533,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 138,
+        "union_size": 201,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 138 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 10,
+        "candidate_id": "facebook:1966:2526",
+        "src": 1966,
+        "dst": 2526,
+        "score": 0.902055245557,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 124,
+        "union_size": 206,
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 124 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 1,
+        "candidate_id": "facebook:261:271",
+        "src": 261,
+        "dst": 271,
+        "score": 0.014177618634,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 27,
+        "union_size": 75,
+        "ppr_iterations": 55,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 261 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 2,
+        "candidate_id": "facebook:598:609",
+        "src": 598,
+        "dst": 609,
+        "score": 0.013244614726,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 10,
+        "union_size": 31,
+        "ppr_iterations": 58,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 598 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 3,
+        "candidate_id": "facebook:1325:1567",
+        "src": 1325,
+        "dst": 1567,
+        "score": 0.011244441443,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 13,
+        "union_size": 36,
+        "ppr_iterations": 51,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 1325 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 4,
+        "candidate_id": "facebook:928:1328",
+        "src": 928,
+        "dst": 1328,
+        "score": 0.010659191801,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 6,
+        "union_size": 16,
+        "ppr_iterations": 51,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 928 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 5,
+        "candidate_id": "facebook:653:677",
+        "src": 653,
+        "dst": 677,
+        "score": 0.010484509383,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 12,
+        "union_size": 34,
+        "ppr_iterations": 58,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 653 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 6,
+        "candidate_id": "facebook:3822:3833",
+        "src": 3822,
+        "dst": 3833,
+        "score": 0.008955581946,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 17,
+        "union_size": 35,
+        "ppr_iterations": 52,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 3822 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 7,
+        "candidate_id": "facebook:1187:1866",
+        "src": 1187,
+        "dst": 1866,
+        "score": 0.008571853504,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 10,
+        "union_size": 32,
+        "ppr_iterations": 52,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 1187 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 8,
+        "candidate_id": "facebook:2726:3426",
+        "src": 2726,
+        "dst": 3426,
+        "score": 0.007493833358,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors_count": 9,
+        "union_size": 109,
+        "ppr_iterations": 55,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 2726 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 9,
+        "candidate_id": "facebook:2866:3363",
+        "src": 2866,
+        "dst": 3363,
+        "score": 0.007157624119,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 48,
+        "union_size": 134,
+        "ppr_iterations": 56,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 2866 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 10,
+        "candidate_id": "facebook:3525:3734",
+        "src": 3525,
+        "dst": 3734,
+        "score": 0.006999461994,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors_count": 17,
+        "union_size": 58,
+        "ppr_iterations": 52,
+        "ppr_converged": true,
+        "reason": "Personalized PageRank：从源节点 3525 出发，沿无向训练关系的两个方向随机游走；阻尼 0.85、L1 容差 1.0e-06、最多 200 轮。"
+      }
+    ],
+    "checks": {
+      "validation_edges_removed_from_training": true,
+      "negative_candidates_are_original_non_edges": true,
+      "negative_candidates_disjoint_from_positives": true,
+      "random_and_hard_negatives_disjoint": true,
+      "all_algorithms_same_candidates": true,
+      "all_scores_finite_non_negative": true,
+      "positive_and_negative_candidates_present": true,
+      "ppr_scores_normalized_per_source": true,
+      "at_least_three_replicates": true,
+      "random_and_hard_negatives_present": true,
+      "no_future_prediction_claim": true
+    },
+    "files": {
+      "metrics": "results/link_prediction/facebook_metrics.csv",
+      "scores": "results/link_prediction/facebook_scores.csv",
+      "examples": "results/link_prediction/facebook_examples.csv",
+      "explanations": "results/link_prediction/facebook_explanations.json",
+      "summary": "results/link_prediction/facebook_summary.json"
+    },
+    "runtime_seconds": 17.388
+  },
+  "limitations": [
+    "本结果是拓扑留出关系预测实验，不是对真实未来关系的预测。",
+    "AUC、Precision@K、Recall@K 和推荐示例都只在每组抽样候选集内计算；多组独立划分报告均值、标准差和范围。",
+    "每组候选同时包含随机非边和困难负样本；困难负样本优先二跳非边，不足时使用同训练支撑度层。",
+    "所有特征只从训练图计算；验证正边已从训练图中删除。",
+    "Personalized PageRank 使用单源个人化、统一容差与最大迭代上限；结果同时报告收敛/未收敛子集，未收敛源按上限停止。",
+    "Facebook 使用全量无向好友图；每条训练关系在 PPR 随机游走中按两个方向通行。"
+  ]
+}
