@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0",
+  "module": "propagation",
+  "dataset": "facebook",
+  "tag": "facebook",
+  "scope": {
+    "graph_scope": "full",
+    "graph_type": "undirected",
+    "sample_frac": 1.0,
+    "sample_mode": null
+  },
+  "status": "success",
+  "parameters": {
+    "model": "independent_cascade",
+    "probability": 0.05,
+    "seed_count": 20,
+    "repeats": 30,
+    "max_rounds": 30,
+    "base_seed": 42,
+    "replicate_seed_rule": "base_seed + replicate - 1",
+    "target_coverages": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "degree_seed_metric": "projected_degree",
+    "tie_break": "node_id ascending",
+    "random_seed_sets": 30,
+    "common_random_numbers": "同一 replicate 内五种策略共享同一组预先抽取的边阈值",
+    "edge_attempt_rule": "已激活节点首次进入前沿时对每条出边尝试一次；同轮新增节点下一轮才继续传播",
+    "stop_rule": "无新增节点、覆盖全图或达到 max_rounds 时停止",
+    "community_algorithm": "louvain",
+    "cross_community_rule": "无向图中跨社区邻居边数",
+    "rng": "numpy.random.Generator(PCG64)",
+    "std_ddof": 1
+  },
+  "input": {
+    "vertices": 4039,
+    "input_edge_rows": 88234,
+    "edges": 88234,
+    "simulation_arcs": 176468,
+    "self_loops_removed": 0,
+    "duplicate_edges_removed": 0,
+    "directed": false,
+    "graph_type": "undirected",
+    "input_paths": [
+      "data/parquet/facebook/edges",
+      "data/parquet/facebook/vertices"
+    ],
+    "node_metric_sources": {
+      "degree": "computed_from_cleaned_undirected_graph",
+      "pagerank": "data/parquet/facebook/ads/pagerank_scores",
+      "core_number": "data/parquet/facebook/ads/core_assignments",
+      "community_assignments": "data/parquet/facebook/ads/community_assignments/algorithm=louvain",
+      "cross_community": "computed_from_undirected_cross_community_edges"
+    }
+  },
+  "provenance": {
+    "script": "src/network_lab/propagation.py",
+    "generated_at_utc": "2026-12-31T03:31:03+00:00",
+    "python_version": "3.11.9"
+  },
+  "result": {
+    "label": "独立级联传播模拟",
+    "not_real_history": true,
+    "model": "independent_cascade",
+    "round_axis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "target_coverages": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "strategies": [
+      {
+        "strategy": "degree",
+        "label": "度数最高",
+        "final_coverage_mean": 0.535281,
+        "final_coverage_std": 0.007695,
+        "final_coverage_min": 0.513493,
+        "final_coverage_max": 0.547908,
+        "final_covered_mean": 2162.0,
+        "unit_new_coverage_mean": 107.1,
+        "wins": 0.0,
+        "win_rate": 0.0,
+        "top_finishes": 0,
+        "target_rounds": {
+          "10": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.0
+          },
+          "20": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.0
+          },
+          "30": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 3.0
+          }
+        }
+      },
+      {
+        "strategy": "pagerank",
+        "label": "PageRank 最高",
+        "final_coverage_mean": 0.555286,
+        "final_coverage_std": 0.007937,
+        "final_coverage_min": 0.535529,
+        "final_coverage_max": 0.567467,
+        "final_covered_mean": 2242.8,
+        "unit_new_coverage_mean": 111.14,
+        "wins": 26.0,
+        "win_rate": 0.866667,
+        "top_finishes": 26,
+        "target_rounds": {
+          "10": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.0
+          },
+          "20": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.9
+          },
+          "30": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 3.0
+          }
+        }
+      },
+      {
+        "strategy": "kcore",
+        "label": "k-core 最高",
+        "final_coverage_mean": 0.445052,
+        "final_coverage_std": 0.110702,
+        "final_coverage_min": 0.147314,
+        "final_coverage_max": 0.543947,
+        "final_covered_mean": 1797.567,
+        "unit_new_coverage_mean": 88.8783,
+        "wins": 0.0,
+        "win_rate": 0.0,
+        "top_finishes": 0,
+        "target_rounds": {
+          "10": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 3.0333
+          },
+          "20": {
+            "reached_runs": 27,
+            "reached_rate": 0.9,
+            "mean_rounds": 7.1852
+          },
+          "30": {
+            "reached_runs": 27,
+            "reached_rate": 0.9,
+            "mean_rounds": 9.4815
+          }
+        }
+      },
+      {
+        "strategy": "cross_community",
+        "label": "跨社区连接最高",
+        "final_coverage_mean": 0.51403,
+        "final_coverage_std": 0.028667,
+        "final_coverage_min": 0.4667,
+        "final_coverage_max": 0.544689,
+        "final_covered_mean": 2076.167,
+        "unit_new_coverage_mean": 102.8083,
+        "wins": 0.0,
+        "win_rate": 0.0,
+        "top_finishes": 0,
+        "target_rounds": {
+          "10": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.0
+          },
+          "20": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.7
+          },
+          "30": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 3.0
+          }
+        }
+      },
+      {
+        "strategy": "random",
+        "label": "随机种子",
+        "final_coverage_mean": 0.522241,
+        "final_coverage_std": 0.037159,
+        "final_coverage_min": 0.382768,
+        "final_coverage_max": 0.565982,
+        "final_covered_mean": 2109.333,
+        "unit_new_coverage_mean": 104.4667,
+        "wins": 4.0,
+        "win_rate": 0.133333,
+        "top_finishes": 4,
+        "target_rounds": {
+          "10": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 2.9667
+          },
+          "20": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 3.8
+          },
+          "30": {
+            "reached_runs": 30,
+            "reached_rate": 1.0,
+            "mean_rounds": 4.7333
+          }
+        }
+      }
+    ],
+    "overlap_jaccard": [
+      {
+        "strategy_a": "degree",
+        "strategy_b": "degree",
+        "mean_jaccard": 1.0,
+        "std_jaccard": 0.0,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "degree",
+        "strategy_b": "pagerank",
+        "mean_jaccard": 0.963989,
+        "std_jaccard": 0.00575,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "degree",
+        "strategy_b": "kcore",
+        "mean_jaccard": 0.831204,
+        "std_jaccard": 0.205251,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "degree",
+        "strategy_b": "cross_community",
+        "mean_jaccard": 0.957801,
+        "std_jaccard": 0.049241,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "degree",
+        "strategy_b": "random",
+        "mean_jaccard": 0.949939,
+        "std_jaccard": 0.061382,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "pagerank",
+        "strategy_b": "degree",
+        "mean_jaccard": 0.963989,
+        "std_jaccard": 0.00575,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "pagerank",
+        "strategy_b": "pagerank",
+        "mean_jaccard": 1.0,
+        "std_jaccard": 0.0,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "pagerank",
+        "strategy_b": "kcore",
+        "mean_jaccard": 0.801027,
+        "std_jaccard": 0.197897,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "pagerank",
+        "strategy_b": "cross_community",
+        "mean_jaccard": 0.923446,
+        "std_jaccard": 0.047929,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "pagerank",
+        "strategy_b": "random",
+        "mean_jaccard": 0.92861,
+        "std_jaccard": 0.064332,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "kcore",
+        "strategy_b": "degree",
+        "mean_jaccard": 0.831204,
+        "std_jaccard": 0.205251,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "kcore",
+        "strategy_b": "pagerank",
+        "mean_jaccard": 0.801027,
+        "std_jaccard": 0.197897,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "kcore",
+        "strategy_b": "kcore",
+        "mean_jaccard": 1.0,
+        "std_jaccard": 0.0,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "kcore",
+        "strategy_b": "cross_community",
+        "mean_jaccard": 0.865452,
+        "std_jaccard": 0.210086,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "kcore",
+        "strategy_b": "random",
+        "mean_jaccard": 0.848545,
+        "std_jaccard": 0.199843,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "cross_community",
+        "strategy_b": "degree",
+        "mean_jaccard": 0.957801,
+        "std_jaccard": 0.049241,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "cross_community",
+        "strategy_b": "pagerank",
+        "mean_jaccard": 0.923446,
+        "std_jaccard": 0.047929,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "cross_community",
+        "strategy_b": "kcore",
+        "mean_jaccard": 0.865452,
+        "std_jaccard": 0.210086,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "cross_community",
+        "strategy_b": "cross_community",
+        "mean_jaccard": 1.0,
+        "std_jaccard": 0.0,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "cross_community",
+        "strategy_b": "random",
+        "mean_jaccard": 0.942924,
+        "std_jaccard": 0.064658,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "random",
+        "strategy_b": "degree",
+        "mean_jaccard": 0.949939,
+        "std_jaccard": 0.061382,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "random",
+        "strategy_b": "pagerank",
+        "mean_jaccard": 0.92861,
+        "std_jaccard": 0.064332,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "random",
+        "strategy_b": "kcore",
+        "mean_jaccard": 0.848545,
+        "std_jaccard": 0.199843,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "random",
+        "strategy_b": "cross_community",
+        "mean_jaccard": 0.942924,
+        "std_jaccard": 0.064658,
+        "replicates": 30
+      },
+      {
+        "strategy_a": "random",
+        "strategy_b": "random",
+        "mean_jaccard": 1.0,
+        "std_jaccard": 0.0,
+        "replicates": 30
+      }
+    ],
+    "wins": [
+      {
+        "strategy": "degree",
+        "wins": 0.0,
+        "win_rate": 0.0,
+        "top_finishes": 0
+      },
+      {
+        "strategy": "pagerank",
+        "wins": 26.0,
+        "win_rate": 0.866667,
+        "top_finishes": 26
+      },
+      {
+        "strategy": "kcore",
+        "wins": 0.0,
+        "win_rate": 0.0,
+        "top_finishes": 0
+      },
+      {
+        "strategy": "cross_community",
+        "wins": 0.0,
+        "win_rate": 0.0,
+        "top_finishes": 0
+      },
+      {
+        "strategy": "random",
+        "wins": 4.0,
+        "win_rate": 0.133333,
+        "top_finishes": 4
+      }
+    ],
+    "checks": {
+      "five_strategies_present": true,
+      "seed_count_equal_across_strategies": true,
+      "repeats_match_for_all_strategies": true,
+      "all_runs_saved": true,
+      "random_seed_sets_at_least_three": true,
+      "curves_monotonic": true,
+      "coverage_in_range": true,
+      "overlap_diagonal_one": true,
+      "overlap_in_range": true,
+      "wins_sum_to_repeats": true,
+      "direction_matches_dataset": true,
+      "node_metrics_aligned": true
+    },
+    "files": {
+      "strategies": "results/propagation/facebook_strategies.csv",
+      "curves": "results/propagation/facebook_curves.csv",
+      "runs": "results/propagation/facebook_runs.csv",
+      "run_curves": "results/propagation/facebook_run_curves.csv",
+      "targets": "results/propagation/facebook_targets.csv",
+      "overlap": "results/propagation/facebook_overlap.csv",
+      "wins": "results/propagation/facebook_wins.csv",
+      "seeds": "results/propagation/facebook_seeds.csv",
+      "summary": "results/propagation/facebook_summary.json"
+    },
+    "parameters": {
+      "probability": 0.05,
+      "seed_count": 20,
+      "repeats": 30,
+      "max_rounds": 30,
+      "base_seed": 42,
+      "community_algorithm": "louvain"
+    },
+    "runtime_seconds": 4.142
+  },
+  "limitations": [
+    "本结果是独立级联传播模拟，基于统一传播概率的合成随机实验，不是平台真实历史转发。",
+    "Facebook 按全量无向好友关系双向传播；当前口径不外推到其他图。",
+    "所有策略共用同一传播概率和同一重复编号下的边阈值；随机策略每个重复选取一组新的 K 个种子。",
+    "PageRank、k-core 与社区归属均来自当前分析层输入；跨社区策略依赖所选社区划分。"
+  ]
+}

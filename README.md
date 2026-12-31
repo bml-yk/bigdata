@@ -93,6 +93,7 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 |---|---|---|---|
 | 网络全景 | A | `src/dashboard_pages/overview.py` | 已实现：真实网络视图、图例与口径、全局指标解释 |
 | 有向领结结构 | 组长 | `src/dashboard_pages/bowtie.py` | 已实现：LiveJournal 1% 边抽样领结、区域规模、互惠率与跨区域有向连接 |
+| 信息传播模拟 | C | `src/dashboard_pages/propagation.py` | 已实现：五策略独立级联模拟、传播曲线、目标轮次、种子效率、覆盖重叠和种子明细 |
 | 节点与影响力 | C | `src/dashboard_pages/influence.py` | 已实现：重点节点一跳邻居图、度数/PageRank 对比、参数与范围标签 |
 | 圈层与社区 | B | `src/dashboard_pages/community.py` | 已实现：Louvain/LPA 社区对比、覆盖范围与结构指标 |
 | 连接与核心结构 | B | `src/dashboard_pages/core.py` | 已实现：连通分量、k-core 与全量/抽样口径 |
@@ -117,6 +118,13 @@ PageRank 的节点级 Parquet 位于 `data/parquet/<tag>/ads/pagerank_scores/`�
 LiveJournal 正式 PageRank 使用完整 1% 边抽样 DWD（853,397 节点、689,865 条原始边、
 684,659 条去重边，107 轮收敛，Top1 为节点 96832）；A 的 220 节点图是展示子集，
 页面会区分全范围统计与视图内排名，详见 `docs/C节点影响力.md`。
+
+“信息传播模拟”页当前读取：
+
+- 正式汇总：`results/propagation/<tag>_summary.json`；
+- 明细与图表：`results/propagation/<tag>_*.csv`（策略汇总、传播曲线、每次运行、目标轮次、Jaccard 重叠、胜出次数、种子明细）；
+- 页面明确标注“独立级联传播模拟”，不表示平台真实历史转发；
+- 正式结果为 Facebook `p=0.05` 与 LiveJournal 1% 边抽样 `p=0.10`，每个数据集内五种策略共用同一 `p`，`K=20`、30 次重复、最大 30 轮、基础种子 42。
 
 口径说明：
 
@@ -151,7 +159,9 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `build_graph_views.py` | 生成版本化网络图视图、离线布局与 manifest | 已跑通（Facebook / LiveJournal） |
 | `validate_graph_views.py` | 校验图视图 Schema、路径、节点、边与分组一致性 | 已跑通 |
 | `src/network_lab/bowtie.py` | 计算 LiveJournal 有向领结、区域统计、跨区域流向和节点归属 | 已跑通 `livejournal_e1` |
-| `validate_network_results.py` | 校验模块 1—7 的统一结果信封和模块 1 完整性 | 已跑通 |
+| `src/network_lab/propagation.py` | 模块 3 独立级联模拟、五类种子、Jaccard 重叠与完整结果输出 | 已跑通 `facebook` / `livejournal_e1` |
+| `src/dashboard_pages/propagation.py` | 模块 3 大屏页面：传播曲线、最终覆盖、目标轮次、种子效率、重叠热图与重跑器 | 已实现 |
+| `validate_network_results.py` | 校验模块 1—7 的统一结果信封以及模块 1、3 完整性 | 已跑通 |
 
 公共模块：
 
@@ -175,6 +185,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/RDD与结果验收.md` | RDD Top10、双实现对照和技术说明 |
 | `docs/最终验收报告.md` | 7号交给1号的关键数字与未解决项 |
 | `docs/D公共框架与验收.md` | D 的公共导航、页面注册、数据与计算、截图和演示顺序 |
+| `docs/C信息传播模拟.md` | 模块 3 独立级联传播的参数口径、正式结果、复现命令与限制 |
 | `docs/A图视图与网络全景.md` | A 的图视图规则、生成命令、当前网络资产与页面边界 |
 | `docs/社交网络大屏改版操作手册.md` | 四人改版的统一口径、公共契约、职责边界与验收规则 |
 | `docs/七人并行开发操作手册.md` | 下一阶段模块 1—7 的七人分工、并行顺序、AI 协作规则、实现步骤和验收门禁 |
@@ -194,6 +205,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] 图表清单与视觉复核（`docs/图表清单.md`，12 张图）
 - [x] 全项目结果验收 16/16 PASS，pytest 全部通过
 - [x] 模块 1 有向领结：统一实验框架、真实 `livejournal_e1` 结果和领结大屏已接入
+- [x] 模块 3 信息传播模拟：五策略独立级联、30 次可复现实验、结果文件和传播大屏已接入
 - [ ] A/B/C 四个社交网络页面模块合并后，重拍新版五页签截图并完成整体验收
 - [ ] 正式报告与答辩材料（本轮不做）
 - [ ] Issue #7 亮点实验：本轮明确暂缓，不进入验收

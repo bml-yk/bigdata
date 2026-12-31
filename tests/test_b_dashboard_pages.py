@@ -220,7 +220,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # A/B/C/D 与领结模块合入后，正式模式显示六个已接入页面。
+    # A/B/C/D、领结与传播模块合入后，正式模式显示七个已接入页面。
     assert {
         "网络全景",
         "有向领结结构",
@@ -230,7 +230,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
         "数据与计算",
     } <= {tab.label for tab in at.tabs}
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["已接入页面"] == "6 / 12"
+    assert metrics["已接入页面"] == "7 / 12"
     assert metrics["全图节点"] == "4,039"
     assert metrics["全图边"] == "88,234"
     assert metrics["最大 core"] == "115"
