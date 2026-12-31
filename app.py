@@ -48,7 +48,7 @@ def main() -> None:
     pending_count = sum(item.pending for item in registrations)
     st.sidebar.metric("已接入页面", f"{ready_count} / {len(registrations)}")
     if pending_count:
-        st.sidebar.caption(f"待接入模块：{pending_count} 个（A/B/C 合并后自动出现）")
+        st.sidebar.caption(f"待接入模块：{pending_count} 个（实现并合并后自动出现）")
     st.sidebar.caption("页面只读取正式结果或图视图，不使用模拟数据。")
 
     pages = _visible_pages(registrations, formal_mode)

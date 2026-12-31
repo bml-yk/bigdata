@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "module": "bowtie",
+  "dataset": "livejournal",
+  "tag": "livejournal_e1",
+  "scope": {
+    "graph_scope": "sample",
+    "graph_type": "directed",
+    "sample_frac": 0.01,
+    "sample_mode": "edge"
+  },
+  "status": "success",
+  "parameters": {
+    "engine": "networkx",
+    "max_edges": 2000000,
+    "self_loops": "removed",
+    "duplicate_edges": "removed",
+    "region_priority": [
+      "in",
+      "core",
+      "out",
+      "tubes",
+      "tendrils",
+      "disconnected"
+    ],
+    "main_scc_rule": "maximum node count; then internal directed edge count; then minimum node id"
+  },
+  "input": {
+    "raw_directed_edge_rows": 689865,
+    "duplicate_directed_edges_removed": 0,
+    "self_loops_removed": 5206,
+    "simple_directed_edges_after_cleaning": 684659,
+    "vertices": 853397,
+    "missing_endpoint_nodes_added": 0
+  },
+  "provenance": {
+    "script": "src/network_lab/bowtie.py",
+    "generated_at_utc": "2026-12-31T01:20:00+00:00",
+    "python_version": "3.11.9"
+  },
+  "result": {
+    "main_scc": {
+      "scc_id": 87,
+      "node_count": 11777,
+      "node_ratio": 0.01380014,
+      "internal_directed_edges": 20743,
+      "selection_rule": "最大节点数；并列比较内部有向边数；再比较最小节点 ID"
+    },
+    "scc_count": 834343,
+    "directed_edges": 684659,
+    "global_reciprocity_rate": 0.00772647,
+    "regions": [
+      {
+        "region": "in",
+        "label": "IN 上游",
+        "node_count": 38376,
+        "node_ratio": 0.04496852,
+        "internal_directed_edges": 26966,
+        "reciprocal_relation_pairs": 170,
+        "reciprocity_rate": 0.01260847,
+        "avg_in_degree": 0.702679,
+        "avg_out_degree": 1.932171
+      },
+      {
+        "region": "core",
+        "label": "SCC 强连通核心",
+        "node_count": 11777,
+        "node_ratio": 0.01380014,
+        "internal_directed_edges": 20743,
+        "reciprocal_relation_pairs": 205,
+        "reciprocity_rate": 0.0197657,
+        "avg_in_degree": 3.595058,
+        "avg_out_degree": 3.082109
+      },
+      {
+        "region": "out",
+        "label": "OUT 下游",
+        "node_count": 27495,
+        "node_ratio": 0.0322183,
+        "internal_directed_edges": 17754,
+        "reciprocal_relation_pairs": 125,
+        "reciprocity_rate": 0.01408133,
+        "avg_in_degree": 2.068885,
+        "avg_out_degree": 0.645717
+      },
+      {
+        "region": "tubes",
+        "label": "Tubes 管状区域",
+        "node_count": 3359,
+        "node_ratio": 0.00393603,
+        "internal_directed_edges": 1753,
+        "reciprocal_relation_pairs": 20,
+        "reciprocity_rate": 0.02281803,
+        "avg_in_degree": 2.108663,
+        "avg_out_degree": 1.976481
+      },
+      {
+        "region": "tendrils",
+        "label": "Tendrils 触须区域",
+        "node_count": 64189,
+        "node_ratio": 0.07521587,
+        "internal_directed_edges": 31645,
+        "reciprocal_relation_pairs": 204,
+        "reciprocity_rate": 0.01289303,
+        "avg_in_degree": 1.049635,
+        "avg_out_degree": 1.024771
+      },
+      {
+        "region": "disconnected",
+        "label": "Disconnected 断开区域",
+        "node_count": 708201,
+        "node_ratio": 0.82986113,
+        "internal_directed_edges": 469710,
+        "reciprocal_relation_pairs": 1921,
+        "reciprocity_rate": 0.00817952,
+        "avg_in_degree": 0.683439,
+        "avg_out_degree": 0.683478
+      }
+    ],
+    "flows": [
+      {
+        "source_region": "in",
+        "target_region": "in",
+        "edge_count": 26966
+      },
+      {
+        "source_region": "in",
+        "target_region": "core",
+        "edge_count": 21596
+      },
+      {
+        "source_region": "in",
+        "target_region": "out",
+        "edge_count": 4753
+      },
+      {
+        "source_region": "in",
+        "target_region": "tubes",
+        "edge_count": 2176
+      },
+      {
+        "source_region": "in",
+        "target_region": "tendrils",
+        "edge_count": 18658
+      },
+      {
+        "source_region": "in",
+        "target_region": "disconnected",
+        "edge_count": 0
+      },
+      {
+        "source_region": "core",
+        "target_region": "in",
+        "edge_count": 0
+      },
+      {
+        "source_region": "core",
+        "target_region": "core",
+        "edge_count": 20743
+      },
+      {
+        "source_region": "core",
+        "target_region": "out",
+        "edge_count": 15555
+      },
+      {
+        "source_region": "core",
+        "target_region": "tubes",
+        "edge_count": 0
+      },
+      {
+        "source_region": "core",
+        "target_region": "tendrils",
+        "edge_count": 0
+      },
+      {
+        "source_region": "core",
+        "target_region": "disconnected",
+        "edge_count": 0
+      },
+      {
+        "source_region": "out",
+        "target_region": "in",
+        "edge_count": 0
+      },
+      {
+        "source_region": "out",
+        "target_region": "core",
+        "edge_count": 0
+      },
+      {
+        "source_region": "out",
+        "target_region": "out",
+        "edge_count": 17754
+      },
+      {
+        "source_region": "out",
+        "target_region": "tubes",
+        "edge_count": 0
+      },
+      {
+        "source_region": "out",
+        "target_region": "tendrils",
+        "edge_count": 0
+      },
+      {
+        "source_region": "out",
+        "target_region": "disconnected",
+        "edge_count": 0
+      },
+      {
+        "source_region": "tubes",
+        "target_region": "in",
+        "edge_count": 0
+      },
+      {
+        "source_region": "tubes",
+        "target_region": "core",
+        "edge_count": 0
+      },
+      {
+        "source_region": "tubes",
+        "target_region": "out",
+        "edge_count": 2144
+      },
+      {
+        "source_region": "tubes",
+        "target_region": "tubes",
+        "edge_count": 1753
+      },
+      {
+        "source_region": "tubes",
+        "target_region": "tendrils",
+        "edge_count": 2742
+      },
+      {
+        "source_region": "tubes",
+        "target_region": "disconnected",
+        "edge_count": 0
+      },
+      {
+        "source_region": "tendrils",
+        "target_region": "in",
+        "edge_count": 0
+      },
+      {
+        "source_region": "tendrils",
+        "target_region": "core",
+        "edge_count": 0
+      },
+      {
+        "source_region": "tendrils",
+        "target_region": "out",
+        "edge_count": 16678
+      },
+      {
+        "source_region": "tendrils",
+        "target_region": "tubes",
+        "edge_count": 3154
+      },
+      {
+        "source_region": "tendrils",
+        "target_region": "tendrils",
+        "edge_count": 31645
+      },
+      {
+        "source_region": "tendrils",
+        "target_region": "disconnected",
+        "edge_count": 14302
+      },
+      {
+        "source_region": "disconnected",
+        "target_region": "in",
+        "edge_count": 0
+      },
+      {
+        "source_region": "disconnected",
+        "target_region": "core",
+        "edge_count": 0
+      },
+      {
+        "source_region": "disconnected",
+        "target_region": "out",
+        "edge_count": 0
+      },
+      {
+        "source_region": "disconnected",
+        "target_region": "tubes",
+        "edge_count": 0
+      },
+      {
+        "source_region": "disconnected",
+        "target_region": "tendrils",
+        "edge_count": 14330
+      },
+      {
+        "source_region": "disconnected",
+        "target_region": "disconnected",
+        "edge_count": 469710
+      }
+    ],
+    "top_sccs": [
+      {
+        "scc_id": 87,
+        "node_count": 11777,
+        "internal_directed_edges": 20743,
+        "is_main_scc": true
+      },
+      {
+        "scc_id": 18744,
+        "node_count": 681,
+        "internal_directed_edges": 2107,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 346962,
+        "node_count": 616,
+        "internal_directed_edges": 1334,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 31482,
+        "node_count": 521,
+        "internal_directed_edges": 998,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 238819,
+        "node_count": 284,
+        "internal_directed_edges": 611,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 126341,
+        "node_count": 267,
+        "internal_directed_edges": 610,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 62213,
+        "node_count": 256,
+        "internal_directed_edges": 534,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 2605630,
+        "node_count": 236,
+        "internal_directed_edges": 678,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 12010,
+        "node_count": 212,
+        "internal_directed_edges": 475,
+        "is_main_scc": false
+      },
+      {
+        "scc_id": 429413,
+        "node_count": 180,
+        "internal_directed_edges": 394,
+        "is_main_scc": false
+      }
+    ],
+    "checks": {
+      "partition_node_sum": 853397,
+      "matches_input_nodes": true,
+      "region_count": 6
+    },
+    "files": {
+      "summary": "results/bowtie/livejournal_e1_summary.json",
+      "regions": "results/bowtie/livejournal_e1_regions.csv",
+      "flows": "results/bowtie/livejournal_e1_flows.csv",
+      "top_sccs": "results/bowtie/livejournal_e1_top_sccs.csv",
+      "assignments": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments/part-00000.parquet"
+    },
+    "runtime_seconds": 32.918
+  },
+  "limitations": [
+    "当前结果来自 livejournal_e1 的抽样图，不能外推为 LiveJournal 全图结论。",
+    "跨区域连接仅表示有向结构连接，不代表平台真实信息转发。",
+    "主核心采用最大 SCC；其他区域的结论受当前输入图范围限制。"
+  ]
+}

@@ -23,9 +23,15 @@ def test_app_renders_public_shell_and_facebook_data_ops():
     at.run()
 
     assert not at.exception
-    # 正式模式显示已合并的 A/B/D 页面（C 尚未合并时隐藏）
     tab_labels = {tab.label for tab in at.tabs}
-    assert {"网络全景", "圈层与社区", "连接与核心结构", "数据与计算"} <= tab_labels
+    assert {
+        "网络全景",
+        "有向领结结构",
+        "节点与影响力",
+        "圈层与社区",
+        "连接与核心结构",
+        "数据与计算",
+    } <= tab_labels
     values = _metric_map(at)
     assert values["节点数"] == "4,039"
     assert values["边数"] == "88,234"
@@ -33,7 +39,7 @@ def test_app_renders_public_shell_and_facebook_data_ops():
     assert values["验收状态"] == "PASS"
     assert values["通过项"] == "16"
     ready_text = values["已接入页面"].split("/")[0].strip()
-    assert int(ready_text) >= 4
+    assert int(ready_text) >= 6
 
 
 def test_app_switches_to_livejournal_directed_scope():
@@ -69,13 +75,23 @@ def test_formal_mode_hides_missing_results_and_debug_mode_shows_them(
     at.sidebar.checkbox[0].set_value(False)
     at.run()
     assert not at.exception
-    assert {"网络全景", "节点与影响力", "圈层与社区", "连接与核心结构", "数据与计算"} <= {
-        tab.label for tab in at.tabs
-    }
+    assert [tab.label for tab in at.tabs] == [
+        "网络全景",
+        "有向领结结构",
+        "网络韧性实验",
+        "信息传播模拟",
+        "社交关系聚集特征",
+        "链路预测实验",
+        "Spark 优化实验室",
+        "增量图更新与故障恢复",
+        "节点与影响力",
+        "圈层与社区",
+        "连接与核心结构",
+        "数据与计算",
+    ]
     info_text = [item.value for item in at.info]
     assert any("暂无结果" in item for item in info_text)
-    # A/B/C/D 模块均已合并，调试模式不再出现“尚未接入”占位。
-    assert all("尚未接入" not in item for item in info_text)
+    assert any("尚未接入" in item for item in info_text)
 
 
 def test_malformed_pagerank_and_missing_results_fail_closed(
