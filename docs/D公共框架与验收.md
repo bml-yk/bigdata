@@ -47,6 +47,20 @@ def render(dataset: str) -> None:
 所有结果先由 `src/dashboard_data.py` 读取并做关闭式失败处理。CSV 缺列、数值无法转换、
 JSON 损坏或字段结构异常时不得抛到页面外。
 
+## 模块 6：Spark 优化实验室
+
+D 在公共框架之外的主责模块是 `spark_lab`：
+
+- 计算：`src/network_lab/spark_experiments.py`；
+- 页面：`src/dashboard_pages/spark_lab.py`；
+- 测试：`tests/test_spark_lab.py`；
+- 结果：`results/spark_lab/`；
+- 说明：`docs/DSpark优化实验室.md`。
+
+公共 `get_spark()` 只增加了向后兼容的可选 `extra_conf`，供本机 Event Log 等
+应用级配置使用；既有调用行为不变。实验室页面只读正式运行结果，不在浏览器启动 Spark，
+不把静态示例冒充实测。
+
 ## 测试
 
 ```powershell

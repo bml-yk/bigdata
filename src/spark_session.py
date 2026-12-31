@@ -14,6 +14,7 @@ Windows 上跑 Spark 有三个必踩的坑，写在这里集中处理，其他�
 """
 import os
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 
 # 项目根目录 = src 的上一级
@@ -56,7 +57,7 @@ def _bootstrap_env():
 
 
 def get_spark(app_name="bigdata", master="local[*]", driver_memory="6g",
-              shuffle_partitions=400, with_graphframes=True):
+              shuffle_partitions=400, with_graphframes=True, extra_conf=None):
     """返回一个配好的 SparkSession。"""
     _bootstrap_env()
 
@@ -78,6 +79,16 @@ def get_spark(app_name="bigdata", master="local[*]", driver_memory="6g",
         if not GF_JAR.exists():
             raise RuntimeError("找不到 graphframes jar：" + str(GF_JAR))
         builder = builder.config("spark.jars", str(GF_JAR))
+
+    if extra_conf is not None:
+        if not isinstance(extra_conf, Mapping):
+            raise TypeError("extra_conf 必须是映射")
+        for key, value in extra_conf.items():
+            if not isinstance(key, str) or not key:
+                raise ValueError("extra_conf 的键必须是非空字符串")
+            if value is None:
+                continue
+            builder = builder.config(str(key), str(value))
 
     spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")
