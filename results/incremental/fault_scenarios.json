@@ -1,0 +1,934 @@
+{
+  "all_expected_outcomes_matched": true,
+  "coverage_by_category": {
+    "delete_before_add": [
+      "evt-004-delete-before-add",
+      "evt-005-add-old-after-delete"
+    ],
+    "delete_tombstone": [
+      "evt-002-delete-existing",
+      "evt-014-normal-add",
+      "evt-015-normal-delete"
+    ],
+    "invalid_endpoint_or_missing_field": [
+      "evt-invalid-dataset",
+      "evt-invalid-event-time",
+      "evt-invalid-missing-version",
+      "evt-invalid-missing-version",
+      "evt-invalid-negative-src",
+      "evt-invalid-not-synthetic",
+      "evt-invalid-self-loop",
+      "evt-invalid-string-src",
+      "evt-invalid-version-zero"
+    ],
+    "invalid_operation": [
+      "evt-invalid-operation"
+    ],
+    "newer_version_supersedes": [
+      "evt-010-delete-v2-first",
+      "evt-011-add-v3-newer"
+    ],
+    "old_version_late": [
+      "evt-003-old-add-after-delete"
+    ],
+    "out_of_order_merge": [
+      "evt-006-add-v3",
+      "evt-007-add-v2-late"
+    ],
+    "reciprocity_change": [
+      "evt-008-reciprocal-add",
+      "evt-009-reciprocal-delete"
+    ],
+    "same_add_repeated": [
+      "evt-001-add-existing",
+      "evt-001-add-existing"
+    ],
+    "same_delete_repeated": [
+      "evt-002-delete-existing"
+    ],
+    "version_conflict": [
+      "evt-012-version-conflict-a",
+      "evt-013-version-conflict-b"
+    ]
+  },
+  "dataset": "livejournal",
+  "event_trace": [
+    {
+      "actual_status": "accepted",
+      "category": "same_add_repeated",
+      "description": "对基线已存在关系发送更高版本 add",
+      "errors": [],
+      "event_id": "evt-001-add-existing",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "same_add_repeated",
+      "inject_seq": 0,
+      "offset": 0,
+      "partition": 3,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 34,
+        "event_id": "evt-001-add-existing",
+        "event_time": "2026-01-01T00:00:00.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "version_updated"
+    },
+    {
+      "actual_status": "duplicate",
+      "category": "same_add_repeated",
+      "description": "重复发送同一 add（相同 event_id）",
+      "errors": [],
+      "event_id": "evt-001-add-existing",
+      "expected_matched": true,
+      "expected_status": "duplicate",
+      "fault_type": "same_add_repeated",
+      "inject_seq": 1,
+      "offset": 1,
+      "partition": 3,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 34,
+        "event_id": "evt-001-add-existing",
+        "event_time": "2026-01-01T00:00:00.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "delete_tombstone",
+      "description": "删除基线关系并写入 tombstone",
+      "errors": [],
+      "event_id": "evt-002-delete-existing",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "delete",
+      "inject_seq": 2,
+      "offset": 0,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 32317,
+        "event_id": "evt-002-delete-existing",
+        "event_time": "2026-01-01T00:00:01.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 1,
+        "version": 2
+      },
+      "state_change": "deactivated"
+    },
+    {
+      "actual_status": "duplicate",
+      "category": "same_delete_repeated",
+      "description": "重复发送同一 delete（相同 event_id）",
+      "errors": [],
+      "event_id": "evt-002-delete-existing",
+      "expected_matched": true,
+      "expected_status": "duplicate",
+      "fault_type": "same_delete_repeated",
+      "inject_seq": 3,
+      "offset": 1,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 32317,
+        "event_id": "evt-002-delete-existing",
+        "event_time": "2026-01-01T00:00:01.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 1,
+        "version": 2
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "stale",
+      "category": "old_version_late",
+      "description": "旧版本 add 晚于新版本 delete 到达，不能覆盖 tombstone",
+      "errors": [
+        "OLD_VERSION"
+      ],
+      "event_id": "evt-003-old-add-after-delete",
+      "expected_matched": true,
+      "expected_status": "stale",
+      "fault_type": "old_version_late",
+      "inject_seq": 4,
+      "offset": 2,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 32317,
+        "event_id": "evt-003-old-add-after-delete",
+        "event_time": "2026-01-01T00:00:02.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 1,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "delete_before_add",
+      "description": "尚不存在的关系先收到 delete v2，写入 tombstone",
+      "errors": [],
+      "event_id": "evt-004-delete-before-add",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "delete_before_add",
+      "inject_seq": 5,
+      "offset": 3,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-004-delete-before-add",
+        "event_time": "2026-01-01T00:00:03.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 0,
+        "version": 2
+      },
+      "state_change": "tombstone_recorded"
+    },
+    {
+      "actual_status": "stale",
+      "category": "delete_before_add",
+      "description": "迟到的 add v1 不能复活已 tombstone 的关系",
+      "errors": [
+        "OLD_VERSION"
+      ],
+      "event_id": "evt-005-add-old-after-delete",
+      "expected_matched": true,
+      "expected_status": "stale",
+      "fault_type": "delete_before_add",
+      "inject_seq": 6,
+      "offset": 4,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-005-add-old-after-delete",
+        "event_time": "2026-01-01T00:00:04.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "out_of_order_merge",
+      "description": "新关系先到 add v3",
+      "errors": [],
+      "event_id": "evt-006-add-v3",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "out_of_order_merge",
+      "inject_seq": 7,
+      "offset": 0,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 2,
+        "event_id": "evt-006-add-v3",
+        "event_time": "2026-01-01T00:00:05.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 3
+      },
+      "state_change": "activated"
+    },
+    {
+      "actual_status": "stale",
+      "category": "out_of_order_merge",
+      "description": "较旧 add v2 晚到，被版本控制拒绝",
+      "errors": [
+        "OLD_VERSION"
+      ],
+      "event_id": "evt-007-add-v2-late",
+      "expected_matched": true,
+      "expected_status": "stale",
+      "fault_type": "out_of_order_merge",
+      "inject_seq": 8,
+      "offset": 1,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 2,
+        "event_id": "evt-007-add-v2-late",
+        "event_time": "2026-01-01T00:00:06.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 2
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "reciprocity_change",
+      "description": "新增反向边形成互惠关系",
+      "errors": [],
+      "event_id": "evt-008-reciprocal-add",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "reciprocity_update",
+      "inject_seq": 9,
+      "offset": 2,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 0,
+        "event_id": "evt-008-reciprocal-add",
+        "event_time": "2026-01-01T00:00:07.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 34,
+        "version": 1
+      },
+      "state_change": "activated"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "reciprocity_change",
+      "description": "删除反向边撤销互惠关系",
+      "errors": [],
+      "event_id": "evt-009-reciprocal-delete",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "reciprocity_update",
+      "inject_seq": 10,
+      "offset": 3,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 0,
+        "event_id": "evt-009-reciprocal-delete",
+        "event_time": "2026-01-01T00:00:08.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 34,
+        "version": 2
+      },
+      "state_change": "deactivated"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "newer_version_supersedes",
+      "description": "delete v2 先建立 tombstone",
+      "errors": [],
+      "event_id": "evt-010-delete-v2-first",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "out_of_order_merge",
+      "inject_seq": 11,
+      "offset": 0,
+      "partition": 0,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 4,
+        "event_id": "evt-010-delete-v2-first",
+        "event_time": "2026-01-01T00:00:09.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 0,
+        "version": 2
+      },
+      "state_change": "tombstone_recorded"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "newer_version_supersedes",
+      "description": "更高版本 add v3 后到并恢复关系",
+      "errors": [],
+      "event_id": "evt-011-add-v3-newer",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "out_of_order_merge",
+      "inject_seq": 12,
+      "offset": 1,
+      "partition": 0,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 4,
+        "event_id": "evt-011-add-v3-newer",
+        "event_time": "2026-01-01T00:00:10.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 3
+      },
+      "state_change": "activated"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "version_conflict",
+      "description": "先到 add v5",
+      "errors": [],
+      "event_id": "evt-012-version-conflict-a",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "version_conflict",
+      "inject_seq": 13,
+      "offset": 5,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 5,
+        "event_id": "evt-012-version-conflict-a",
+        "event_time": "2026-01-01T00:00:11.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 5
+      },
+      "state_change": "activated"
+    },
+    {
+      "actual_status": "version_conflict",
+      "category": "version_conflict",
+      "description": "同版本不同 event_id 被拒绝，不能覆盖原状态",
+      "errors": [
+        "SAME_VERSION_CONFLICT"
+      ],
+      "event_id": "evt-013-version-conflict-b",
+      "expected_matched": true,
+      "expected_status": "version_conflict",
+      "fault_type": "version_conflict",
+      "inject_seq": 14,
+      "offset": 6,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 5,
+        "event_id": "evt-013-version-conflict-b",
+        "event_time": "2026-01-01T00:00:12.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 0,
+        "version": 5
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "delete_tombstone",
+      "description": "正常新增一条合成关系",
+      "errors": [],
+      "event_id": "evt-014-normal-add",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "delete",
+      "inject_seq": 15,
+      "offset": 7,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 6,
+        "event_id": "evt-014-normal-add",
+        "event_time": "2026-01-01T00:00:13.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "activated"
+    },
+    {
+      "actual_status": "accepted",
+      "category": "delete_tombstone",
+      "description": "删除刚新增的合成关系并保留 tombstone",
+      "errors": [],
+      "event_id": "evt-015-normal-delete",
+      "expected_matched": true,
+      "expected_status": "accepted",
+      "fault_type": "delete",
+      "inject_seq": 16,
+      "offset": 8,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 6,
+        "event_id": "evt-015-normal-delete",
+        "event_time": "2026-01-01T00:00:14.000Z",
+        "is_synthetic": true,
+        "operation": "delete",
+        "src": 0,
+        "version": 2
+      },
+      "state_change": "deactivated"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "缺少 version 字段",
+      "errors": [
+        "MISSING_FIELD:version"
+      ],
+      "event_id": "evt-invalid-missing-version",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_missing_field",
+      "inject_seq": 17,
+      "offset": 9,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-missing-version",
+        "event_time": "2026-01-01T00:00:15.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "缺少 event_id 字段",
+      "errors": [
+        "MISSING_FIELD:event_id"
+      ],
+      "event_id": null,
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_missing_field",
+      "inject_seq": 18,
+      "offset": 10,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_time": "2026-01-01T00:00:15.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "缺少 is_synthetic 标志",
+      "errors": [
+        "MISSING_FIELD:is_synthetic"
+      ],
+      "event_id": "evt-invalid-missing-version",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_missing_field",
+      "inject_seq": 19,
+      "offset": 11,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-missing-version",
+        "event_time": "2026-01-01T00:00:15.000Z",
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_operation",
+      "description": "operation 不是 add/delete",
+      "errors": [
+        "INVALID_OPERATION"
+      ],
+      "event_id": "evt-invalid-operation",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_operation",
+      "inject_seq": 20,
+      "offset": 12,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-operation",
+        "event_time": "2026-01-01T00:00:16.000Z",
+        "is_synthetic": true,
+        "operation": "update",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "负节点 ID",
+      "errors": [
+        "INVALID_SRC"
+      ],
+      "event_id": "evt-invalid-negative-src",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_endpoint",
+      "inject_seq": 21,
+      "offset": 4,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-negative-src",
+        "event_time": "2026-01-01T00:00:17.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": -1,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "自环关系端点",
+      "errors": [
+        "SELF_LOOP"
+      ],
+      "event_id": "evt-invalid-self-loop",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_endpoint",
+      "inject_seq": 22,
+      "offset": 5,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 0,
+        "event_id": "evt-invalid-self-loop",
+        "event_time": "2026-01-01T00:00:18.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "src 是字符串而不是整数",
+      "errors": [
+        "INVALID_SRC"
+      ],
+      "event_id": "evt-invalid-string-src",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_endpoint",
+      "inject_seq": 23,
+      "offset": 13,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-string-src",
+        "event_time": "2026-01-01T00:00:19.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": "0",
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "version 不是正整数",
+      "errors": [
+        "INVALID_VERSION"
+      ],
+      "event_id": "evt-invalid-version-zero",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_version",
+      "inject_seq": 24,
+      "offset": 14,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-version-zero",
+        "event_time": "2026-01-01T00:00:20.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 0
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "event_time 不是 ISO-8601 UTC",
+      "errors": [
+        "INVALID_EVENT_TIME"
+      ],
+      "event_id": "evt-invalid-event-time",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_event_time",
+      "inject_seq": 25,
+      "offset": 15,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-event-time",
+        "event_time": "2026/01/01 00:00:00",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "dataset 不在允许的图数据集内",
+      "errors": [
+        "UNSUPPORTED_DATASET"
+      ],
+      "event_id": "evt-invalid-dataset",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_dataset",
+      "inject_seq": 26,
+      "offset": 6,
+      "partition": 1,
+      "raw_event": {
+        "dataset": "twitter",
+        "dst": 1,
+        "event_id": "evt-invalid-dataset",
+        "event_time": "2026-01-01T00:00:22.000Z",
+        "is_synthetic": true,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    },
+    {
+      "actual_status": "invalid",
+      "category": "invalid_endpoint_or_missing_field",
+      "description": "is_synthetic 不是 true",
+      "errors": [
+        "IS_SYNTHETIC_MUST_BE_TRUE"
+      ],
+      "event_id": "evt-invalid-not-synthetic",
+      "expected_matched": true,
+      "expected_status": "invalid",
+      "fault_type": "invalid_synthetic_flag",
+      "inject_seq": 27,
+      "offset": 16,
+      "partition": 2,
+      "raw_event": {
+        "dataset": "livejournal_e1",
+        "dst": 1,
+        "event_id": "evt-invalid-not-synthetic",
+        "event_time": "2026-01-01T00:00:23.000Z",
+        "is_synthetic": false,
+        "operation": "add",
+        "src": 0,
+        "version": 1
+      },
+      "state_change": "none"
+    }
+  ],
+  "experiment_type": "synthetic_fault_injection",
+  "fault_groups": [
+    {
+      "category": "delete_before_add",
+      "event_count": 2,
+      "event_ids": [
+        "evt-004-delete-before-add",
+        "evt-005-add-old-after-delete"
+      ],
+      "expected_all_matched": true,
+      "label": "删除先于新增到达",
+      "status_counts": {
+        "accepted": 1,
+        "stale": 1
+      }
+    },
+    {
+      "category": "delete_tombstone",
+      "event_count": 3,
+      "event_ids": [
+        "evt-002-delete-existing",
+        "evt-014-normal-add",
+        "evt-015-normal-delete"
+      ],
+      "expected_all_matched": true,
+      "label": "删除事件与 tombstone",
+      "status_counts": {
+        "accepted": 3
+      }
+    },
+    {
+      "category": "invalid_endpoint_or_missing_field",
+      "event_count": 10,
+      "event_ids": [
+        "evt-invalid-missing-version",
+        null,
+        "evt-invalid-missing-version",
+        "evt-invalid-negative-src",
+        "evt-invalid-self-loop",
+        "evt-invalid-string-src",
+        "evt-invalid-version-zero",
+        "evt-invalid-event-time",
+        "evt-invalid-dataset",
+        "evt-invalid-not-synthetic"
+      ],
+      "expected_all_matched": true,
+      "label": "非法端点/缺失字段/类型错误",
+      "status_counts": {
+        "invalid": 10
+      }
+    },
+    {
+      "category": "invalid_operation",
+      "event_count": 1,
+      "event_ids": [
+        "evt-invalid-operation"
+      ],
+      "expected_all_matched": true,
+      "label": "非法 operation",
+      "status_counts": {
+        "invalid": 1
+      }
+    },
+    {
+      "category": "newer_version_supersedes",
+      "event_count": 2,
+      "event_ids": [
+        "evt-010-delete-v2-first",
+        "evt-011-add-v3-newer"
+      ],
+      "expected_all_matched": true,
+      "label": "更高版本覆盖旧删除状态",
+      "status_counts": {
+        "accepted": 2
+      }
+    },
+    {
+      "category": "old_version_late",
+      "event_count": 1,
+      "event_ids": [
+        "evt-003-old-add-after-delete"
+      ],
+      "expected_all_matched": true,
+      "label": "旧版本晚于新版本到达",
+      "status_counts": {
+        "stale": 1
+      }
+    },
+    {
+      "category": "out_of_order_merge",
+      "event_count": 2,
+      "event_ids": [
+        "evt-006-add-v3",
+        "evt-007-add-v2-late"
+      ],
+      "expected_all_matched": true,
+      "label": "乱序版本合并",
+      "status_counts": {
+        "accepted": 1,
+        "stale": 1
+      }
+    },
+    {
+      "category": "reciprocity_change",
+      "event_count": 2,
+      "event_ids": [
+        "evt-008-reciprocal-add",
+        "evt-009-reciprocal-delete"
+      ],
+      "expected_all_matched": true,
+      "label": "互惠关系增量更新",
+      "status_counts": {
+        "accepted": 2
+      }
+    },
+    {
+      "category": "same_add_repeated",
+      "event_count": 2,
+      "event_ids": [
+        "evt-001-add-existing",
+        "evt-001-add-existing"
+      ],
+      "expected_all_matched": true,
+      "label": "同一 add 重复发送",
+      "status_counts": {
+        "accepted": 1,
+        "duplicate": 1
+      }
+    },
+    {
+      "category": "same_delete_repeated",
+      "event_count": 1,
+      "event_ids": [
+        "evt-002-delete-existing"
+      ],
+      "expected_all_matched": true,
+      "label": "同一 delete 重复发送",
+      "status_counts": {
+        "duplicate": 1
+      }
+    },
+    {
+      "category": "version_conflict",
+      "event_count": 2,
+      "event_ids": [
+        "evt-012-version-conflict-a",
+        "evt-013-version-conflict-b"
+      ],
+      "expected_all_matched": true,
+      "label": "同版本冲突拒绝",
+      "status_counts": {
+        "accepted": 1,
+        "version_conflict": 1
+      }
+    }
+  ],
+  "generated_at": "2026-12-31T03:52:06Z",
+  "graph_scope": "sample",
+  "graph_type": "directed",
+  "missing_required_categories": [],
+  "module": "module_7_incremental_graph",
+  "note": "所有合法事件 is_synthetic=true，事件时间为固定实验注入时间；非法事件中有意包含缺失字段、错误类型和 is_synthetic=false 作为负例。",
+  "required_categories": [
+    "same_add_repeated",
+    "same_delete_repeated",
+    "delete_before_add",
+    "old_version_late",
+    "out_of_order_merge",
+    "delete_tombstone",
+    "reciprocity_change",
+    "invalid_endpoint_or_missing_field"
+  ],
+  "run_id": "module7-20261231T035206Z",
+  "schema_version": "1.0",
+  "status": "PASS",
+  "synthetic_events_only": true,
+  "tag": "livejournal_e1",
+  "total_events": 28
+}
