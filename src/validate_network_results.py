@@ -535,8 +535,146 @@ def validate_spark_lab_result(payload: dict, results_root: Path) -> list[str]:
     return errors
 
 
+def validate_aggregation_result(payload: dict, results_root: Path) -> list[str]:
+    errors: list[str] = []
+    result = payload.get("result") or {}
+    metrics = result.get("metrics") or {}
+    checks = result.get("checks") or {}
+    files = result.get("files") or {}
+    tag = payload.get("tag")
+    dataset = payload.get("dataset")
+    scope = payload.get("scope") or {}
+
+    required_metrics = {
+        "triangles",
+        "clustering",
+        "degree_assortativity",
+        "reciprocity",
+        "community_connections",
+        "shortest_paths",
+    }
+    missing_metrics = sorted(required_metrics - set(metrics))
+    if missing_metrics:
+        errors.append("aggregation: 缺少指标 %s" % missing_metrics)
+        return errors
+
+    for name, metric in metrics.items():
+        if not isinstance(metric, dict):
+            errors.append("aggregation: metrics.%s 必须是对象" % name)
+            continue
+        for field in ("scope", "formula", "explanation", "social_meaning", "method"):
+            if not isinstance(metric.get(field), str) or not metric[field].strip():
+                errors.append("aggregation: metrics.%s.%s 不能为空" % (name, field))
+
+    if dataset == "facebook":
+        if scope.get("graph_scope") != "full":
+            errors.append("aggregation: Facebook 必须是 full 全量口径")
+        if metrics["triangles"].get("value", {}).get("measurement_mode") != "exact_full":
+            errors.append("aggregation: Facebook 三角形必须是 exact_full")
+        if metrics["reciprocity"].get("status") != "not_applicable":
+            errors.append("aggregation: Facebook 互惠率必须标为 not_applicable")
+    elif dataset == "livejournal" and tag == "livejournal_e1":
+        if scope.get("graph_scope") != "sample" or scope.get("sample_frac") != 0.01:
+            errors.append("aggregation: LiveJournal 必须是 1% 样本口径")
+        expected_mode = "exact_within_1pct_edge_sample_not_full_estimate"
+        if (
+            metrics["triangles"].get("value", {}).get("measurement_mode")
+            != expected_mode
+        ):
+            errors.append("aggregation: LiveJournal 三角形必须标明样本内精确值")
+    else:
+        errors.append("aggregation: 仅支持 facebook / livejournal_e1")
+
+    clustering = metrics["clustering"].get("value") or {}
+    average_clustering = clustering.get("average_local_clustering")
+    if not _finite_number(average_clustering) or not 0 <= average_clustering <= 1:
+        errors.append("aggregation: average_local_clustering 必须在 0 到 1 之间")
+    transitivity = clustering.get("global_transitivity")
+    if not _finite_number(transitivity) or not 0 <= transitivity <= 1:
+        errors.append("aggregation: global_transitivity 必须在 0 到 1 之间")
+
+    community = metrics["community_connections"].get("value") or {}
+    try:
+        if (
+            int(community["undirected_internal_edges"])
+            + int(community["undirected_cross_community_edges"])
+            != int(community["undirected_total_edges"])
+        ):
+            errors.append("aggregation: 无向社区内外边数之和不等于总边数")
+        if dataset == "livejournal":
+            if (
+                int(community["directed_internal_edges"])
+                + int(community["directed_cross_community_edges"])
+                != int(community["directed_total_edges"])
+            ):
+                errors.append("aggregation: 有向社区内外边数之和不等于总边数")
+    except (KeyError, TypeError, ValueError):
+        errors.append("aggregation: 社区边数拆分字段缺失或非法")
+
+    reciprocity_metric = metrics["reciprocity"]
+    if dataset == "livejournal":
+        reciprocity = reciprocity_metric.get("value") or {}
+        try:
+            directed = int(reciprocity["directed_edges"])
+            reciprocal_ordered = int(reciprocity["reciprocal_ordered_edges"])
+            reciprocal_pairs = int(reciprocity["reciprocal_pairs"])
+            if reciprocal_ordered != 2 * reciprocal_pairs:
+                errors.append("aggregation: 互惠有序边数必须等于 2 × 互惠对数")
+            if directed <= 0:
+                errors.append("aggregation: 互惠率分母必须大于 0")
+            elif not math.isclose(
+                float(reciprocity["rate"]),
+                reciprocal_ordered / directed,
+                rel_tol=0.0,
+                abs_tol=1e-9,
+            ):
+                errors.append("aggregation: 互惠率与分子分母不一致")
+        except (KeyError, TypeError, ValueError):
+            errors.append("aggregation: 互惠率分子分母缺失或非法")
+
+    paths = metrics["shortest_paths"].get("value") or {}
+    landmarks = paths.get("landmarks")
+    reach = paths.get("mean_reachable_fraction")
+    if not isinstance(landmarks, int) or landmarks <= 0:
+        errors.append("aggregation: 最短路径地标数必须为正整数")
+    if not _finite_number(reach) or not 0 <= reach <= 1:
+        errors.append("aggregation: 平均可达比例必须在 0 到 1 之间")
+    finite_pairs = paths.get("finite_pairs")
+    if not isinstance(finite_pairs, int) or finite_pairs < 0:
+        errors.append("aggregation: finite_pairs 必须是非负整数")
+    elif finite_pairs > 0 and not _finite_number(paths.get("mean_finite_distance")):
+        errors.append("aggregation: 存在可达节点时必须有有限路径平均长度")
+
+    if checks.get("all_passed") is not True:
+        errors.append("aggregation: checks.all_passed 不是 true")
+
+    for key in (
+        "community_density_top",
+        "cross_community_edges_top",
+        "path_samples",
+        "clustering_by_degree",
+    ):
+        relative = files.get(key)
+        path = _safe_result_path(relative, results_root)
+        if path is None or not path.is_file():
+            errors.append("aggregation: %s 文件不存在或路径不安全" % key)
+            continue
+        try:
+            rows = _read_csv(path)
+        except (OSError, UnicodeDecodeError, csv.Error) as exc:
+            errors.append("aggregation: %s 无法读取：%s" % (key, exc))
+            continue
+        if not rows:
+            errors.append("aggregation: %s 为空" % key)
+            continue
+        if not {"dataset", "tag", "scope"} <= set(rows[0]):
+            errors.append("aggregation: %s 缺少 dataset/tag/scope" % key)
+    return errors
+
+
 MODULE_VALIDATORS = {
     "bowtie": validate_bowtie_result,
+    "aggregation": validate_aggregation_result,
     "propagation": validate_propagation_result,
     "spark_lab": validate_spark_lab_result,
 }

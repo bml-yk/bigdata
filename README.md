@@ -94,6 +94,7 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 | 网络全景 | A | `src/dashboard_pages/overview.py` | 已实现：真实网络视图、图例与口径、全局指标解释 |
 | 有向领结结构 | 组长 | `src/dashboard_pages/bowtie.py` | 已实现：LiveJournal 1% 边抽样领结、区域规模、互惠率与跨区域有向连接 |
 | 信息传播模拟 | C | `src/dashboard_pages/propagation.py` | 已实现：五策略独立级联模拟、传播曲线、目标轮次、种子效率、覆盖重叠和种子明细 |
+| 社交关系聚集特征 | B | `src/dashboard_pages/aggregation.py` | 已实现：三角形、聚类、同配、互惠、社区密度、跨社区比例和固定地标路径 |
 | 节点与影响力 | C | `src/dashboard_pages/influence.py` | 已实现：重点节点一跳邻居图、度数/PageRank 对比、参数与范围标签 |
 | 圈层与社区 | B | `src/dashboard_pages/community.py` | 已实现：Louvain/LPA 社区对比、覆盖范围与结构指标 |
 | 连接与核心结构 | B | `src/dashboard_pages/core.py` | 已实现：连通分量、k-core 与全量/抽样口径 |
@@ -119,6 +120,14 @@ PageRank 的节点级 Parquet 位于 `data/parquet/<tag>/ads/pagerank_scores/`�
 LiveJournal 正式 PageRank 使用完整 1% 边抽样 DWD（853,397 节点、689,865 条原始边、
 684,659 条去重边，107 轮收敛，Top1 为节点 96832）；A 的 220 节点图是展示子集，
 页面会区分全范围统计与视图内排名，详见 `docs/C节点影响力.md`。
+
+“社交关系聚集特征”页当前读取：
+
+- 正式汇总：`results/aggregation/facebook_summary.json`、
+  `results/aggregation/livejournal_e1_summary.json`；
+- 社区密度、跨社区边、按度数聚类和地标路径明细：`results/aggregation/*_*.csv`；
+- Facebook 为全量精确指标；LiveJournal 只使用 `livejournal_e1` 1% 边抽样，
+  三角形与聚类是样本无向投影内精确值，不外推全图。
 
 “信息传播模拟”页当前读取：
 
@@ -171,6 +180,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `src/dashboard_pages/propagation.py` | 模块 3 大屏页面：传播曲线、最终覆盖、目标轮次、种子效率、重叠热图与重跑器 | 已实现 |
 | `src/network_lab/spark_experiments.py` | 模块 6 七因素受控 Spark 矩阵、Event Log 解析与正式结果 | 已跑通，16 配置 ×（1 预热 + 3 正式） |
 | `src/dashboard_pages/spark_lab.py` | 模块 6 实验室页面：配置对比、Shuffle/Spill/GC、任务分位数和原因解释 | 已实现 |
+| `src/network_lab/aggregation.py` | 模块 4 三角形、聚类、同配、互惠、社区密度/跨社区边和固定地标路径 | 已跑通 `facebook` / `livejournal_e1` |
+| `src/dashboard_pages/aggregation.py` | 模块 4 大屏页面：指标解释、公式、范围、社区密度和路径抽样图 | 已实现 |
 | `validate_network_results.py` | 校验模块 1—7 的统一结果信封及已实现模块的完整性 | 已跑通 |
 
 公共模块：
