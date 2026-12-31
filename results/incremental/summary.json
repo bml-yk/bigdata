@@ -1,0 +1,439 @@
+{
+  "algorithm_version": "module7-streaming-v2.0",
+  "baseline_metrics": {
+    "accepted_adds": 0,
+    "accepted_deletes": 0,
+    "accepted_events": 0,
+    "active_edges": 11483,
+    "base_active_edges": 11483,
+    "community_cross_edges": 11458,
+    "community_internal_edges": 25,
+    "community_status": "available",
+    "duplicate_events": 0,
+    "in_degree_sum": 11483,
+    "invalid_by_reason": {},
+    "invalid_events": 0,
+    "node_count": 16974,
+    "out_degree_sum": 11483,
+    "reciprocal_edges": 14,
+    "reciprocal_pairs": 7,
+    "recorded_relations": 11483,
+    "stale_events": 0,
+    "state_digest": "772842331496d4cdf8e75e8a63a9948ddf44bf7d5af7725400412d2ec63d5496",
+    "tombstone_count": 0,
+    "total_events": 0,
+    "valid_events": 0,
+    "version_conflict_events": 0
+  },
+  "checkpoint": {
+    "after_restart_metrics": {
+      "accepted_adds": 6,
+      "accepted_deletes": 5,
+      "accepted_events": 11,
+      "active_edges": 11485,
+      "base_active_edges": 11483,
+      "community_cross_edges": 11460,
+      "community_internal_edges": 25,
+      "community_status": "available",
+      "duplicate_events": 2,
+      "in_degree_sum": 11485,
+      "invalid_by_reason": {
+        "INVALID_EVENT_ID": 1,
+        "INVALID_EVENT_TIME": 1,
+        "INVALID_OPERATION": 1,
+        "INVALID_SRC": 2,
+        "INVALID_VERSION": 2,
+        "IS_SYNTHETIC_MUST_BE_TRUE": 2,
+        "SELF_LOOP": 1,
+        "UNSUPPORTED_DATASET": 1
+      },
+      "invalid_events": 11,
+      "node_count": 16972,
+      "out_degree_sum": 11485,
+      "reciprocal_edges": 14,
+      "reciprocal_pairs": 7,
+      "recorded_relations": 11489,
+      "stale_events": 3,
+      "state_digest": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "tombstone_count": 4,
+      "total_events": 28,
+      "valid_events": 17,
+      "version_conflict_events": 1
+    },
+    "before_restart_metrics": {
+      "accepted_adds": 5,
+      "accepted_deletes": 4,
+      "accepted_events": 9,
+      "active_edges": 11485,
+      "base_active_edges": 11483,
+      "community_cross_edges": 11460,
+      "community_internal_edges": 25,
+      "community_status": "available",
+      "duplicate_events": 2,
+      "in_degree_sum": 11485,
+      "invalid_by_reason": {},
+      "invalid_events": 0,
+      "node_count": 16972,
+      "out_degree_sum": 11485,
+      "reciprocal_edges": 14,
+      "reciprocal_pairs": 7,
+      "recorded_relations": 11488,
+      "stale_events": 3,
+      "state_digest": "971a994e2a19c9ac4cd3b067ba9afd8c478e71bf7ef7d62365b865995e46d496",
+      "tombstone_count": 3,
+      "total_events": 14,
+      "valid_events": 14,
+      "version_conflict_events": 0
+    },
+    "checkpoint_dir": "runtime_temp_not_committed",
+    "checkpoint_schema_version": "1.0",
+    "commit_window": {
+      "applicable": true,
+      "applied_events": 0,
+      "description": "状态快照已保存但 Spark 尚未提交 Kafka offset 的窗口：回退 Spark offset Checkpoint 到第一阶段快照，保留完整状态快照与 processed_kafka_offsets 位点账本，重放第二阶段 Kafka 记录。",
+      "duplicate_events_after": 2,
+      "duplicate_events_before": 2,
+      "failure_boundary": "state_checkpoint_saved_before_spark_offset_commit",
+      "metrics_unchanged": true,
+      "micro_batches": 1,
+      "processed_kafka_offsets_after": 28,
+      "processed_kafka_offsets_before": 28,
+      "query_id": "4940c707-c1bf-411c-b03c-ad42df8e631d",
+      "replayed_kafka_records": 14,
+      "skipped_already_processed_offsets": 14,
+      "state_digest_after": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "state_digest_before": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "total_events_after": 28,
+      "total_events_before": 28,
+      "verified": true
+    },
+    "local_batch_ids": [
+      0,
+      1
+    ],
+    "local_checkpoint_bytes": 172524,
+    "local_verified": true,
+    "processed_kafka_offsets": {
+      "0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "1": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "2": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "3": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "processed_kafka_offsets_count": 28,
+    "spark_executed": true,
+    "spark_restart_verified": true,
+    "spark_state_checkpoint_bytes": 172584,
+    "structure": {
+      "offset_checkpoint": "Spark Structured Streaming checkpoint (offset/WAL)",
+      "state_checkpoint": "manifest.json + state.json.gz（完整状态快照 + processed_kafka_offsets 已处理位点账本 + 计数器）"
+    }
+  },
+  "dataset": "livejournal",
+  "evidence_files": [
+    "results/incremental/summary.json",
+    "results/incremental/reconciliation.json",
+    "results/incremental/fault_scenarios.json",
+    "results/incremental/top_degree_nodes.csv",
+    "results/incremental/kafka_reproduction_log.txt"
+  ],
+  "fault_experiment_status": "PASS",
+  "fault_injection": {
+    "accepted_events": 11,
+    "duplicate_events": 2,
+    "invalid_events": 11,
+    "partition_counts": {
+      "0": 7,
+      "1": 7,
+      "2": 10,
+      "3": 4
+    },
+    "stale_events": 3,
+    "state_changed_edges": 2,
+    "status": "PASS",
+    "tombstone_count": 4,
+    "total_injected": 28,
+    "version_conflict_events": 1
+  },
+  "generated_at": "2026-12-31T08:47:16Z",
+  "graph_scope": "sample",
+  "graph_type": "directed",
+  "input_scale": {
+    "baseline_edges_after_cleaning": 11483,
+    "baseline_nodes_after_cleaning": 16974,
+    "clean_edges": 684659,
+    "community_nodes_unassigned": 0,
+    "community_rows_matched": 16974,
+    "duplicate_edges_removed": 0,
+    "filter_rule": "src < 20000",
+    "filtered_clean_edges": 11483,
+    "input_edge_dir": "data/parquet/livejournal_e1/edges",
+    "input_parquet_files": 1,
+    "max_src_or_dst": 4847546,
+    "min_src_or_dst": 0,
+    "raw_rows_read": 689865,
+    "self_loops_removed": 5206,
+    "tag_clean_edges_before_filter": 684659
+  },
+  "inputs": [
+    "data/parquet/livejournal_e1/edges",
+    "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+  ],
+  "kafka": {
+    "bootstrap_servers": "127.0.0.1:9092",
+    "broker_used": true,
+    "client_library": "kafka-python 2.0.2",
+    "limitation": "Kafka 连通验证使用本地单节点 Apache Kafka 3.7.0 KRaft broker（127.0.0.1:9092）；未连接远程多 broker 集群。",
+    "mode": "kafka",
+    "offset_replay": {
+      "end_offsets": {
+        "0": 7,
+        "1": 7,
+        "2": 10,
+        "3": 4
+      },
+      "from_offsets": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "inject_seq_complete": true,
+      "partition_counts": {
+        "0": 7,
+        "1": 7,
+        "2": 10,
+        "3": 4
+      },
+      "records": 28,
+      "replay_metrics_match_batch": true,
+      "replay_state_digest": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "replay_state_digest_matches_batch": true,
+      "transport": "kafka",
+      "verified": true
+    },
+    "partition_key": "dataset|src|dst",
+    "partitions": 4,
+    "producer_acks": "all",
+    "producer_records": 28,
+    "replication_factor": 1,
+    "spark_connector": "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1",
+    "spark_source": "kafka",
+    "topic": "module7-relation-events-module7-20261231t084716z",
+    "topic_created": true
+  },
+  "kafka_used": true,
+  "known_limitations": [
+    "本实验使用真实 livejournal_e1 1% 边抽样上的确定性 src<20000 受控子图，非随机抽样，不能外推全量 LiveJournal。",
+    "所有新增/删除事件均为合成故障注入，不代表真实历史关系变化或真实未来关系。",
+    "Kafka 连通验证使用本地单节点 Apache Kafka 3.7.0 KRaft broker，未连接远程多 broker 集群。",
+    "已完成受控的两阶段停机重启与“状态快照已保存但 Spark offset 未提交”提交窗口重放验证（基于原子状态快照 + processed_kafka_offsets 位点账本）；不宣称在任意分布式并发、多写入者竞争或所有故障点下严格 exactly-once。",
+    "Spark JSON permissive 解析会将被错误类型占位的字段解析为 null，因此 Spark 路径的 invalid_by_reason 细项与批处理可能不同；对账按 invalid_events 总数及全部状态/指标比较，均为零差异。",
+    "社区内部/跨社区边计数基于固定 LPA 社区归属；未实现动态社区重划分，不宣称动态社区流批一致。",
+    "节点数定义为当前有效边端点集合，不含孤立节点；基线边表来自清理后的 Parquet 边文件。"
+  ],
+  "module": "module_7_incremental_graph",
+  "offset_replay": {
+    "end_offsets": {
+      "0": 7,
+      "1": 7,
+      "2": 10,
+      "3": 4
+    },
+    "from_offsets": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "inject_seq_complete": true,
+    "partition_counts": {
+      "0": 7,
+      "1": 7,
+      "2": 10,
+      "3": 4
+    },
+    "records": 28,
+    "replay_metrics_match_batch": true,
+    "replay_state_digest": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+    "replay_state_digest_matches_batch": true,
+    "transport": "kafka",
+    "verified": true
+  },
+  "parameters": {
+    "community_algorithm": "lpa",
+    "event_time_origin": "2026-01-01T00:00:00.000Z",
+    "fault_scenario_split_index": 14,
+    "max_src": 20000,
+    "partitions": 4,
+    "random_seed": null,
+    "spark_master": "local[2]",
+    "spark_source": "kafka",
+    "topic_mode": "kafka",
+    "transport": "kafka"
+  },
+  "protocol": {
+    "event_fields": [
+      "event_id",
+      "dataset",
+      "operation",
+      "src",
+      "dst",
+      "version",
+      "event_time",
+      "is_synthetic"
+    ],
+    "module": "module_7_incremental_graph",
+    "operations": [
+      "add",
+      "delete"
+    ],
+    "relation_partition_key": "dataset|src|dst",
+    "schema_version": "1.0",
+    "synthetic_flag_required": true
+  },
+  "reconciliation": {
+    "completeness": "complete",
+    "different_fields": 0,
+    "file": "results/incremental/reconciliation.json",
+    "status": "PASS",
+    "stream_source": "spark_structured_streaming_stop_restart",
+    "total_differences": 0
+  },
+  "run_command": ".venv\\Scripts\\python.exe -m src.streaming.pipeline --with-spark --source kafka --bootstrap-server 127.0.0.1:9092",
+  "run_id": "module7-20261231T084716Z",
+  "runtime_prerequisites": [
+    "运行前需先启动本地 Apache Kafka 3.7.0 KRaft 单节点 broker（127.0.0.1:9092），并安装 kafka-python==2.0.2；Spark Kafka 连接器通过 Maven 坐标 org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 加载。"
+  ],
+  "sample": {
+    "mode": "deterministic_src_prefix_filter",
+    "random_seed": null,
+    "ratio_of_tag_clean_edges": 0.01677185,
+    "rule": "src < 20000"
+  },
+  "sample_frac": 0.01,
+  "sample_mode": "edge",
+  "schema_version": "1.0",
+  "status": "PASS",
+  "stream_metrics": {
+    "accepted_adds": 6,
+    "accepted_deletes": 5,
+    "accepted_events": 11,
+    "active_edges": 11485,
+    "base_active_edges": 11483,
+    "community_cross_edges": 11460,
+    "community_internal_edges": 25,
+    "community_status": "available",
+    "duplicate_events": 2,
+    "in_degree_sum": 11485,
+    "invalid_by_reason": {
+      "INVALID_EVENT_ID": 1,
+      "INVALID_EVENT_TIME": 1,
+      "INVALID_OPERATION": 1,
+      "INVALID_SRC": 2,
+      "INVALID_VERSION": 2,
+      "IS_SYNTHETIC_MUST_BE_TRUE": 2,
+      "SELF_LOOP": 1,
+      "UNSUPPORTED_DATASET": 1
+    },
+    "invalid_events": 11,
+    "node_count": 16972,
+    "out_degree_sum": 11485,
+    "reciprocal_edges": 14,
+    "reciprocal_pairs": 7,
+    "recorded_relations": 11489,
+    "stale_events": 3,
+    "state_digest": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+    "tombstone_count": 4,
+    "total_events": 28,
+    "valid_events": 17,
+    "version_conflict_events": 1
+  },
+  "streaming": {
+    "micro_batches": 2,
+    "resumed_from_checkpoint": true,
+    "service_available": null,
+    "service_available_note": "页面在渲染时实时检查 Kafka broker 是否可达；静态结果文件不再固定写死 service_available=false。",
+    "spark": {
+      "commit_window": {
+        "applicable": true,
+        "applied_events": 0,
+        "description": "状态快照已保存但 Spark 尚未提交 Kafka offset 的窗口：回退 Spark offset Checkpoint 到第一阶段快照，保留完整状态快照与 processed_kafka_offsets 位点账本，重放第二阶段 Kafka 记录。",
+        "duplicate_events_after": 2,
+        "duplicate_events_before": 2,
+        "failure_boundary": "state_checkpoint_saved_before_spark_offset_commit",
+        "metrics_unchanged": true,
+        "micro_batches": 1,
+        "processed_kafka_offsets_after": 28,
+        "processed_kafka_offsets_before": 28,
+        "query_id": "4940c707-c1bf-411c-b03c-ad42df8e631d",
+        "replayed_kafka_records": 14,
+        "skipped_already_processed_offsets": 14,
+        "state_digest_after": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+        "state_digest_before": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+        "total_events_after": 28,
+        "total_events_before": 28,
+        "verified": true
+      },
+      "executed": true,
+      "kafka_bootstrap_servers": "127.0.0.1:9092",
+      "kafka_topic": "module7-relation-events-module7-20261231t084716z",
+      "micro_batches": 2,
+      "offset_checkpoint": "runtime_temp_not_committed",
+      "outcome_sequence_match": true,
+      "phase1": {
+        "query_id": "4940c707-c1bf-411c-b03c-ad42df8e631d",
+        "run_id": "4071fccd-ec35-46ca-89fa-5762a85df3b0",
+        "source": "kafka"
+      },
+      "phase1_batch_id": 0,
+      "phase1_rows": 14,
+      "phase2": {
+        "query_id": "4940c707-c1bf-411c-b03c-ad42df8e631d",
+        "run_id": "971fc9ae-3442-4426-b189-f921da3c29c3",
+        "source": "kafka"
+      },
+      "phase2_batch_id": 1,
+      "phase2_rows": 14,
+      "restart_verified": true,
+      "resumed_from_checkpoint": true,
+      "source": "spark_structured_streaming_kafka",
+      "spark_connector": "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1",
+      "starting_offsets": "earliest",
+      "state_checkpoint": "runtime_temp_not_committed"
+    }
+  },
+  "synthetic_event_experiment": true,
+  "tag": "livejournal_e1"
+}
