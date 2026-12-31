@@ -169,7 +169,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `src/network_lab/bowtie.py` | 计算 LiveJournal 有向领结、区域统计、跨区域流向和节点归属 | 已跑通 `livejournal_e1` |
 | `src/network_lab/propagation.py` | 模块 3 独立级联模拟、五类种子、Jaccard 重叠与完整结果输出 | 已跑通 `facebook` / `livejournal_e1` |
 | `src/dashboard_pages/propagation.py` | 模块 3 大屏页面：传播曲线、最终覆盖、目标轮次、种子效率、重叠热图与重跑器 | 已实现 |
-| `src/network_lab/link_prediction.py` | 模块 5 拓扑留出关系预测：训练/验证拆分、负样本、五算法、AUC/P@K/Recall@K 与解释 | 已跑通 `facebook` / `livejournal_e1` |
+| `src/network_lab/link_prediction.py` | 模块 5 拓扑留出关系预测：3 组独立划分、随机/困难负样本、五算法、AUC/P@K/Recall@K、PPR 收敛诊断与解释 | 已跑通 `facebook` / `livejournal_e1` |
 | `src/dashboard_pages/link_prediction.py` | 模块 5 页面：候选范围、评测表、分数分布和可解释推荐示例 | 已实现 |
 | `src/network_lab/spark_experiments.py` | 模块 6 七因素受控 Spark 矩阵、Event Log 解析与正式结果 | 已跑通，16 配置 ×（1 预热 + 3 正式） |
 | `src/dashboard_pages/spark_lab.py` | 模块 6 实验室页面：配置对比、Shuffle/Spill/GC、任务分位数和原因解释 | 已实现 |

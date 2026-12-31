@@ -67,6 +67,60 @@ def _load_csv(tag: str, kind: str) -> pd.DataFrame:
         return pd.DataFrame()
 
 
+def _load_explanation_records(tag: str) -> list[dict]:
+    path = LINK_PREDICTION_DIR / ("%s_explanations.csv" % tag)
+    if not path.is_file():
+        return []
+    try:
+        frame = pd.read_csv(path, encoding="utf-8-sig")
+    except (
+        OSError,
+        UnicodeDecodeError,
+        pd.errors.EmptyDataError,
+        pd.errors.ParserError,
+    ):
+        return []
+    records = []
+    for row in frame.to_dict(orient="records"):
+        neighbors = row.get("common_neighbors")
+        records.append(
+            {
+                "algorithm": row.get("algorithm"),
+                "algorithm_label": row.get("algorithm_label"),
+                "rank": int(row.get("rank")),
+                "candidate_id": row.get("candidate_id"),
+                "src": int(row.get("src")),
+                "dst": int(row.get("dst")),
+                "score": float(row.get("score")),
+                "is_positive_validation_edge": bool(
+                    row.get("is_positive_validation_edge")
+                ),
+                "hit": bool(row.get("hit")),
+                "common_neighbors_count": int(
+                    row.get("common_neighbors_count")
+                ),
+                "union_size": int(row.get("union_size")),
+                "common_neighbors": []
+                if pd.isna(neighbors) or not str(neighbors)
+                else [int(value) for value in str(neighbors).split(";")],
+                "local_feature_values": json.loads(
+                    row.get("local_feature_values_json") or "{}"
+                ),
+                "contributions": json.loads(
+                    row.get("contributions_json") or "[]"
+                ),
+                "ppr_iterations": None
+                if pd.isna(row.get("ppr_iterations"))
+                else int(row.get("ppr_iterations")),
+                "ppr_converged": None
+                if pd.isna(row.get("ppr_converged"))
+                else bool(row.get("ppr_converged")),
+                "reason": row.get("reason"),
+            }
+        )
+    return records
+
+
 def _scope_text(summary: dict) -> str:
     scope = summary.get("scope") or {}
     tag = summary.get("tag") or "未标注"
@@ -85,10 +139,10 @@ def _scope_text(summary: dict) -> str:
     return base + " · 无向好友图 · 每条训练边在 PPR 中双向通行"
 
 
-def _metric_table(summary: dict) -> pd.DataFrame:
+def _metric_table(summary: dict, subset: str = "overall") -> pd.DataFrame:
     result = summary.get("result") or {}
     parameters = summary.get("parameters") or {}
-    algorithms = result.get("algorithms") or []
+    algorithms = (result.get("evaluation_subsets") or {}).get(subset, [])
     by_name = {
         item.get("algorithm"): item
         for item in algorithms
@@ -102,16 +156,16 @@ def _metric_table(summary: dict) -> pd.DataFrame:
             continue
         row = {
             "算法": item.get("label", ALGORITHM_LABELS[algorithm]),
-            "AUC": round(float(item.get("auc", 0.0)), 4),
+            "AUC均值": round(float((item.get("auc") or {}).get("mean", 0.0)), 4),
+            "AUC标准差": round(float((item.get("auc") or {}).get("std", 0.0)), 4),
         }
         for k in k_values:
-            precision = (item.get("precision_at_k") or {}).get(str(k))
-            recall = (item.get("recall_at_k") or {}).get(str(k))
+            precision = ((item.get("precision_at_k") or {}).get(str(k)) or {}).get("mean")
+            recall = ((item.get("recall_at_k") or {}).get(str(k)) or {}).get("mean")
             row["P@%d" % k] = None if precision is None else round(float(precision), 4)
             row["R@%d" % k] = None if recall is None else round(float(recall), 4)
-        distribution = item.get("score_distribution") or {}
-        row["中位分数"] = distribution.get("p50")
-        row["零分候选数"] = distribution.get("zero_count")
+        zero_count = (item.get("score_zero_count") or {}).get("mean")
+        row["平均零分候选数"] = None if zero_count is None else round(float(zero_count), 2)
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -121,8 +175,8 @@ def build_auc_figure(metrics: pd.DataFrame) -> go.Figure:
     fig = px.bar(
         ordered,
         x="算法",
-        y="AUC",
-        text="AUC",
+        y="AUC均值",
+        text="AUC均值",
         title="拓扑留出实验：五种算法的 ROC AUC（同一抽样候选集）",
         color="算法",
         color_discrete_sequence=[
@@ -165,33 +219,48 @@ def _render_candidate_summary(summary: dict) -> None:
     result = summary.get("result") or {}
     candidate = result.get("candidate_summary") or {}
     columns = st.columns(3)
-    columns[0].metric(
-        "清洗后原图边", ui.format_integer(candidate.get("original_clean_edges"))
-    )
-    columns[1].metric("训练边", ui.format_integer(candidate.get("train_edges")))
-    columns[2].metric(
-        "全部验证正边",
-        ui.format_integer(candidate.get("validation_positive_edges_total")),
-    )
+    columns[0].metric("清洗后原图边", ui.format_integer(candidate.get("original_clean_edges")))
+    columns[1].metric("每组训练边", ui.format_integer(candidate.get("train_edges")))
+    columns[2].metric("重复划分数", ui.format_integer(candidate.get("replicates")))
     columns = st.columns(3)
     columns[0].metric(
-        "本实验候选正边",
+        "每组候选正边",
         ui.format_integer(candidate.get("evaluated_positive_candidates")),
     )
     columns[1].metric(
-        "抽样负样本", ui.format_integer(candidate.get("negative_candidates"))
+        "每组随机/困难负样本",
+        "%s / %s"
+        % (
+            ui.format_integer(candidate.get("random_negative_candidates")),
+            ui.format_integer(candidate.get("hard_negative_candidates")),
+        ),
     )
     columns[2].metric(
-        "候选总数", ui.format_integer(candidate.get("candidate_total"))
+        "全部重复候选观测",
+        ui.format_integer(candidate.get("candidate_total_across_replicates")),
     )
     st.caption(
-        "候选范围：抽样候选集内（验证正边随机子集 + 原图非边随机负样本）；"
-        "训练边与全部验证正边之和等于清洗后原图边。"
+        "候选范围：每组由验证正边随机子集、随机非边和困难非边组成；"
+        "困难负样本优先取训练图二跳非边，不足时从同训练支撑度层补充。"
+        "全部评测均在每组抽样候选集内，并跨 %s 组独立划分报告均值与标准差。"
+        % ui.format_integer(candidate.get("replicates"))
     )
 
 
 def _render_metrics(summary: dict) -> None:
-    metrics = _metric_table(summary)
+    result = summary.get("result") or {}
+    labels = result.get("evaluation_subset_labels") or {
+        "overall": "全部候选",
+        "random_negative": "随机负样本",
+        "hard_negative": "困难负样本",
+    }
+    subset = st.selectbox(
+        "评测候选集合",
+        options=list(labels),
+        format_func=lambda value: labels.get(value, value),
+        key="link_prediction_subset_%s" % summary.get("tag"),
+    )
+    metrics = _metric_table(summary, subset)
     if metrics.empty:
         ui.empty_state(
             "results/link_prediction/%s_metrics.csv" % summary.get("tag")
@@ -206,19 +275,42 @@ def _render_metrics(summary: dict) -> None:
         "Precision@K 的分母为 K，Recall@K 的分母为该抽样候选集中的全部验证正边。"
         % "、".join(str(value) for value in parameters.get("k_values") or [])
     )
-    ppr = (summary.get("result") or {}).get("ppr_summary") or {}
+    ppr = result.get("ppr_diagnostics") or {}
     if ppr:
         st.caption(
-            "PPR：评估 %s 个源节点，%s 个在容差 %s 内收敛；"
-            "其余按固定最多 %s 轮停止，候选平均迭代 %s 轮。"
+            "PPR：共 %s 个源节点观测，%s 个在容差 %s 内收敛，未收敛 %s 个；"
+            "统一最大迭代 %s 轮，平均迭代 %s 轮。"
             % (
-                ui.format_integer(ppr.get("sources_evaluated")),
-                ui.format_integer(ppr.get("sources_converged")),
+                ui.format_integer(ppr.get("source_observations")),
+                ui.format_integer(ppr.get("converged_source_observations")),
                 ppr.get("tolerance"),
+                ui.format_integer(ppr.get("unconverged_source_observations")),
                 ppr.get("max_iter"),
-                ppr.get("mean_iterations_per_candidate_source"),
+                ppr.get("mean_iterations_per_source_observation"),
             )
         )
+        converged_metrics = ppr.get("converged_subset_metrics") or []
+        unconverged_metrics = ppr.get("unconverged_subset_metrics") or []
+        if converged_metrics:
+            auc = converged_metrics[0].get("auc") or {}
+            st.caption(
+                "PPR 收敛候选子集 AUC：%s ± %s（%s 组可评测）。"
+                % (
+                    ui.format_decimal(auc.get("mean")),
+                    ui.format_decimal(auc.get("std")),
+                    converged_metrics[0].get("replicates"),
+                )
+            )
+        else:
+            st.caption("PPR 收敛子集：没有同时包含正负样本且达到 K 要求的可评测组。")
+        if unconverged_metrics:
+            auc = unconverged_metrics[0].get("auc") or {}
+            st.caption(
+                "PPR 未收敛候选子集 AUC：%s ± %s（按统一上限停止，结果仅作固定预算诊断）。"
+                % (ui.format_decimal(auc.get("mean")), ui.format_decimal(auc.get("std")))
+            )
+        else:
+            st.caption("PPR 未收敛子集：没有可独立评测的正负候选组合。")
 
 
 def _render_distributions(tag: str, summary: dict) -> None:
@@ -234,7 +326,7 @@ def _render_distributions(tag: str, summary: dict) -> None:
 
 def _render_examples(summary: dict) -> None:
     result = summary.get("result") or {}
-    examples = result.get("examples") or []
+    examples = _load_explanation_records(summary.get("tag")) or result.get("examples") or []
     if not isinstance(examples, list) or not examples:
         ui.empty_state(
             "results/link_prediction/%s_examples.csv" % summary.get("tag")
@@ -379,6 +471,16 @@ def render(dataset: str) -> None:
             ((summary.get("parameters") or {}).get("ppr") or {}).get("tolerance"),
         )
     )
+    st.caption(
+        "重复设置：独立划分 %s 组；每组负样本/候选正边比例：随机=%s、困难=%s；"
+        "每组候选正边上限=%s。"
+        % (
+            (summary.get("parameters") or {}).get("replicates"),
+            (summary.get("parameters") or {}).get("negative_ratio"),
+            (summary.get("parameters") or {}).get("hard_negative_ratio"),
+            (summary.get("parameters") or {}).get("max_evaluated_positives"),
+        )
+    )
     _render_metrics(summary)
     _render_distributions(tag, summary)
     _render_examples(summary)
@@ -388,5 +490,6 @@ def render(dataset: str) -> None:
             "results/link_prediction/%s_metrics.csv" % tag,
             "results/link_prediction/%s_scores.csv" % tag,
             "results/link_prediction/%s_examples.csv" % tag,
+            "results/link_prediction/%s_explanations.csv" % tag,
         ]
     )

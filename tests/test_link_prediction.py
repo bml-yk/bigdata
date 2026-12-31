@@ -32,6 +32,7 @@ from src.network_lab.link_prediction import (  # noqa: E402
     compute_auc,
     evaluate_score_frame,
     run_link_prediction,
+    sample_hard_negative_pairs,
     sample_negative_pairs,
     score_local_features,
     score_personalized_pagerank,
@@ -310,7 +311,10 @@ def test_candidate_set_has_no_train_validation_or_negative_overlap():
     pd.testing.assert_frame_equal(first.candidates, second.candidates)
     assert first.candidates["candidate_id"].is_unique
     assert set(first.candidates["label"]) == {0, 1}
-    assert len(first.positives) == 3 and len(first.negatives) == 3
+    assert len(first.positives) == 3
+    assert len(first.random_negatives) == 3
+    assert len(first.hard_negatives) == 3
+    assert len(first.negatives) == 6
 
     train_pairs = set(map(tuple, first.train_edges.to_numpy()))
     validation_pairs = set(map(tuple, first.validation_edges.to_numpy()))
@@ -321,6 +325,11 @@ def test_candidate_set_has_no_train_validation_or_negative_overlap():
     assert positive_pairs <= validation_pairs
     assert negative_pairs.isdisjoint(original_pairs)
     assert negative_pairs.isdisjoint(positive_pairs)
+    assert set(first.hard_negatives["negative_type"]) <= {
+        "hard_two_hop",
+        "hard_degree_stratum",
+    }
+    assert set(first.random_negatives["negative_type"]) == {"random"}
     assert (
         first.candidates[["candidate_id"]].assign(key=first.candidates["candidate_id"])
         .duplicated("candidate_id")
@@ -392,6 +401,9 @@ def test_end_to_end_contract_metrics_files_and_validator(tmp_path):
     assert payload["result"]["label"] == "拓扑留出关系预测实验"
     assert payload["result"]["not_future_prediction"] is True
     assert payload["result"]["evaluation_scope"] == "sampled_candidate_set"
+    assert payload["result"]["metric_aggregation"] == (
+        "mean_std_min_max_across_independent_replicates"
+    )
     assert [item["algorithm"] for item in payload["result"]["algorithms"]] == list(
         ALGORITHM_ORDER
     )
@@ -399,19 +411,34 @@ def test_end_to_end_contract_metrics_files_and_validator(tmp_path):
     summary = payload["result"]["candidate_summary"]
     assert summary["train_edges"] + summary["validation_positive_edges_total"] == 20
     assert summary["evaluated_positive_candidates"] == 3
-    assert summary["negative_candidates"] == 3
-    assert summary["candidate_total"] == 6
+    assert summary["random_negative_candidates"] == 3
+    assert summary["hard_negative_candidates"] == 3
+    assert summary["negative_candidates"] == 6
+    assert summary["candidate_total"] == 9
+    assert summary["replicates"] == 3
+    assert summary["candidate_total_across_replicates"] == 27
+    assert set(payload["result"]["evaluation_subsets"]) == {
+        "overall", "random_negative", "hard_negative"
+    }
+    assert "ppr_diagnostics" in payload["result"]
+    assert "converged_subset_metrics" in payload["result"]["ppr_diagnostics"]
 
     output_dir = results_root / "link_prediction"
-    for kind in ("summary.json", "metrics.csv", "scores.csv", "examples.csv"):
+    for kind in (
+        "summary.json", "metrics.csv", "scores.csv",
+        "examples.csv", "explanations.csv",
+    ):
         assert (output_dir / f"facebook_{kind}").is_file()
     metrics = pd.read_csv(output_dir / "facebook_metrics.csv", encoding="utf-8-sig")
     scores = pd.read_csv(output_dir / "facebook_scores.csv", encoding="utf-8-sig")
     examples = pd.read_csv(output_dir / "facebook_examples.csv", encoding="utf-8-sig")
-    assert len(metrics) == 5
+    assert len(metrics) == 45
     assert set(metrics["algorithm"]) == set(ALGORITHM_ORDER)
-    assert (metrics["candidate_total"] == 6).all()
-    assert len(scores) == 6
+    assert set(metrics["evaluation_subset"]) == {
+        "overall", "random_negative", "hard_negative"
+    }
+    assert (metrics[metrics["evaluation_subset"] == "overall"]["candidate_total"] == 9).all()
+    assert len(scores) == 27
     assert len(examples) == 10
     assert {"precision_at_2", "recall_at_2", "precision_at_3", "recall_at_3"} <= set(
         metrics.columns
@@ -492,11 +519,12 @@ def test_link_prediction_page_renders_results_and_interactions(tmp_path):
     labels = {metric.label for metric in app.metric}
     assert {
         "清洗后原图边",
-        "训练边",
-        "本实验候选正边",
-        "抽样负样本",
-        "候选总数",
+        "每组训练边",
+        "每组候选正边",
+        "每组随机/困难负样本",
+        "全部重复候选观测",
     } <= labels
+    assert any(item.label == "评测候选集合" for item in app.selectbox)
     assert any(item.label == "选择算法" for item in app.selectbox)
     assert any(item.label == "点击查看关系原因" for item in app.selectbox)
     assert len(app.dataframe) >= 2

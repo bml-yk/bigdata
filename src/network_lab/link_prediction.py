@@ -25,7 +25,7 @@ import json
 import math
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -72,15 +72,17 @@ ALGORITHM_LABELS = {
 
 DEFAULT_VALIDATION_FRACTION = 0.10
 DEFAULT_NEGATIVE_RATIO = 1.0
-DEFAULT_MAX_EVALUATED_POSITIVES = 500
+DEFAULT_MAX_EVALUATED_POSITIVES = 100
+DEFAULT_HARD_NEGATIVE_RATIO = 1.0
+DEFAULT_REPLICATES = 3
 DEFAULT_K_VALUES = (10, 20, 50)
 DEFAULT_EXAMPLE_K = 10
 DEFAULT_SPLIT_SEED = 20261230
 DEFAULT_CANDIDATE_SEED = 20261231
 DEFAULT_NEGATIVE_SEED = 20261232
 DEFAULT_PPR_DAMPING = 0.85
-DEFAULT_PPR_TOLERANCE = 1e-8
-DEFAULT_PPR_MAX_ITER = 30
+DEFAULT_PPR_TOLERANCE = 1e-6
+DEFAULT_PPR_MAX_ITER = 200
 
 
 class InsufficientCandidatePairs(ValueError):
@@ -91,6 +93,8 @@ class InsufficientCandidatePairs(ValueError):
 class ExperimentConfig:
     validation_fraction: float = DEFAULT_VALIDATION_FRACTION
     negative_ratio: float = DEFAULT_NEGATIVE_RATIO
+    hard_negative_ratio: float = DEFAULT_HARD_NEGATIVE_RATIO
+    replicates: int = DEFAULT_REPLICATES
     max_evaluated_positives: int = DEFAULT_MAX_EVALUATED_POSITIVES
     k_values: tuple[int, ...] = DEFAULT_K_VALUES
     example_k: int = DEFAULT_EXAMPLE_K
@@ -106,6 +110,13 @@ class ExperimentConfig:
             raise ValueError("validation_fraction 必须在 (0, 1) 内")
         if not math.isfinite(float(self.negative_ratio)) or self.negative_ratio <= 0:
             raise ValueError("negative_ratio 必须是正数")
+        if (
+            not math.isfinite(float(self.hard_negative_ratio))
+            or self.hard_negative_ratio <= 0
+        ):
+            raise ValueError("hard_negative_ratio 必须是正数")
+        if int(self.replicates) < 3:
+            raise ValueError("replicates 至少为 3，需报告重复划分均值和波动")
         if int(self.max_evaluated_positives) < 1:
             raise ValueError("max_evaluated_positives 必须大于 0")
         if not self.k_values or any(int(k) < 1 for k in self.k_values):
@@ -123,6 +134,8 @@ class ExperimentConfig:
         return {
             "validation_fraction": float(self.validation_fraction),
             "negative_ratio": float(self.negative_ratio),
+            "hard_negative_ratio": float(self.hard_negative_ratio),
+            "replicates": int(self.replicates),
             "max_evaluated_positives": int(self.max_evaluated_positives),
             "k_values": [int(value) for value in self.k_values],
             "example_k": int(self.example_k),
@@ -142,6 +155,15 @@ class ExperimentConfig:
             "tie_break": "src_ascending_then_dst_ascending",
         }
 
+    def for_replicate(self, replicate_index: int) -> "ExperimentConfig":
+        offset = int(replicate_index)
+        return replace(
+            self,
+            split_seed=int(self.split_seed) + offset,
+            candidate_seed=int(self.candidate_seed) + offset,
+            negative_seed=int(self.negative_seed) + offset,
+        )
+
 
 @dataclass(frozen=True)
 class CandidateSet:
@@ -149,6 +171,8 @@ class CandidateSet:
     validation_edges: pd.DataFrame
     positives: pd.DataFrame
     negatives: pd.DataFrame
+    random_negatives: pd.DataFrame
+    hard_negatives: pd.DataFrame
     candidates: pd.DataFrame
     original_edges: pd.DataFrame
 
@@ -327,6 +351,7 @@ def build_candidate_set(
             "dst": chosen[:, 1].astype("int64"),
             "label": 1,
             "split": "validation_positive",
+            "negative_type": "positive",
         }
     ).sort_values(["src", "dst"]).reset_index(drop=True)
 
@@ -338,7 +363,7 @@ def build_candidate_set(
         count=negative_count,
         seed=config.negative_seed,
     )
-    negatives = pd.DataFrame(
+    random_negatives = pd.DataFrame(
         {
             "candidate_id": [
                 "%s:%d:%d" % (graph_input.tag, int(src), int(dst))
@@ -349,12 +374,44 @@ def build_candidate_set(
             "src": negative_pairs["src"].astype("int64"),
             "dst": negative_pairs["dst"].astype("int64"),
             "label": 0,
-            "split": "sampled_non_edge",
+            "split": "random_sampled_non_edge",
+            "negative_type": "random",
         }
+    )
+    hard_negative_count = max(
+        1, int(round(len(positives) * float(config.hard_negative_ratio)))
+    )
+    hard_pairs = sample_hard_negative_pairs(
+        graph_input,
+        train,
+        original,
+        count=hard_negative_count,
+        seed=int(config.negative_seed) + 100_000,
+        excluded_pairs=set(
+            map(_pair_tuple, random_negatives.itertuples(index=False))
+        ),
+    )
+    hard_negatives = pd.DataFrame(
+        {
+            "candidate_id": [
+                "%s:%d:%d" % (graph_input.tag, int(src), int(dst))
+                for src, dst in hard_pairs[["src", "dst"]].itertuples(index=False, name=None)
+            ],
+            "dataset": graph_input.dataset,
+            "tag": graph_input.tag,
+            "src": hard_pairs["src"].astype("int64"),
+            "dst": hard_pairs["dst"].astype("int64"),
+            "label": 0,
+            "split": "hard_sampled_non_edge",
+            "negative_type": hard_pairs["hard_negative_strategy"],
+        }
+    )
+    negatives = pd.concat(
+        [random_negatives, hard_negatives], ignore_index=True
     )
     candidates = (
         pd.concat([positives, negatives], ignore_index=True)
-        .sort_values(["src", "dst", "label"])
+        .sort_values(["src", "dst", "label", "negative_type"])
         .reset_index(drop=True)
     )
 
@@ -363,12 +420,16 @@ def build_candidate_set(
     original_pairs = set(map(_pair_tuple, original.itertuples(index=False)))
     positive_pairs = set(map(_pair_tuple, positives.itertuples(index=False)))
     negative_candidate_pairs = set(map(_pair_tuple, negatives.itertuples(index=False)))
+    random_pairs = set(map(_pair_tuple, random_negatives.itertuples(index=False)))
+    hard_candidate_pairs = set(map(_pair_tuple, hard_negatives.itertuples(index=False)))
     if train_pairs & validation_pairs:
         raise AssertionError("内部错误：验证正边仍在训练图中")
     if negative_candidate_pairs & original_pairs:
         raise AssertionError("内部错误：负样本命中原图已有边")
     if negative_candidate_pairs & positive_pairs:
         raise AssertionError("内部错误：负样本与验证正边重复")
+    if random_pairs & hard_candidate_pairs:
+        raise AssertionError("内部错误：随机负样本与困难负样本重复")
     if positive_pairs - validation_pairs:
         raise AssertionError("内部错误：验证候选包含非留出正边")
 
@@ -377,6 +438,8 @@ def build_candidate_set(
         validation_edges=validation,
         positives=positives,
         negatives=negatives,
+        random_negatives=random_negatives,
+        hard_negatives=hard_negatives,
         candidates=candidates,
         original_edges=original,
     )
@@ -464,6 +527,106 @@ class LocalFeatureIndex:
             "resource_allocation": float(resource_allocation),
             "contributions": contributions,
         }
+
+
+def sample_hard_negative_pairs(
+    graph_input: GraphInput,
+    train_edges: pd.DataFrame,
+    original_edges: pd.DataFrame,
+    *,
+    count: int,
+    seed: int,
+    excluded_pairs: set[tuple[int, int]] | None = None,
+) -> pd.DataFrame:
+    """生成困难负样本：优先二跳非边，不足时按同支撑度层补充。
+
+    二跳候选确实在训练图中存在长度 2 的共同中介，但从未在原图中成为关系；
+    同度数层候选与源节点具有相同训练支撑度。困难负样本也不会与原图正边重复。
+    """
+    import random
+
+    requested = int(count)
+    if requested < 1:
+        raise ValueError("困难负样本数量必须大于 0")
+    rng = random.Random(int(seed))
+    nodes = [int(value) for value in np.unique(graph_input.nodes)]
+    index = LocalFeatureIndex(
+        train_edges, np.asarray(nodes, dtype=np.int64), directed=graph_input.directed
+    )
+    original = _clean_edges(original_edges, directed=graph_input.directed)
+    original_set = set(map(_pair_tuple, original.itertuples(index=False)))
+    forbidden = original_set | set(excluded_pairs or set())
+    selected: dict[tuple[int, int], str] = {}
+
+    def pair_for(source: int, target: int) -> tuple[int, int]:
+        if graph_input.directed:
+            return int(source), int(target)
+        return min(int(source), int(target)), max(int(source), int(target))
+
+    sources = [node for node in nodes if index._left(node)]
+    rng.shuffle(sources)
+    for source in sources:
+        if len(selected) >= requested:
+            break
+        two_hop: set[int] = set()
+        for intermediate in index._left(source):
+            two_hop.update(index.out_neighbors.get(intermediate, set()))
+        pool = [
+            target
+            for target in sorted(two_hop)
+            if target != source and pair_for(source, target) not in forbidden
+        ]
+        rng.shuffle(pool)
+        for target in pool:
+            pair = pair_for(source, target)
+            if pair in forbidden or pair in selected:
+                continue
+            selected[pair] = "hard_two_hop"
+            if len(selected) >= requested:
+                break
+
+    # 稀疏图可能没有足够二跳非边，使用相同训练支撑度层补充，并保留策略标签。
+    if len(selected) < requested:
+        buckets: dict[int, list[int]] = {}
+        for node in nodes:
+            degree = index.support_degree(node)
+            if degree > 0:
+                buckets.setdefault(degree, []).append(node)
+        eligible_degrees = sorted(
+            degree for degree, members in buckets.items() if len(members) >= 2
+        )
+        eligible_nodes = [
+            node for degree in eligible_degrees for node in buckets[degree]
+        ]
+        max_attempts = max(10000, requested * 2000)
+        for _ in range(max_attempts):
+            if len(selected) >= requested or not eligible_nodes:
+                break
+            source = rng.choice(eligible_nodes)
+            members = buckets[index.support_degree(source)]
+            target = rng.choice(members)
+            if target == source:
+                continue
+            pair = pair_for(source, target)
+            if pair in forbidden or pair in selected:
+                continue
+            selected[pair] = "hard_degree_stratum"
+
+    if len(selected) < requested:
+        raise InsufficientCandidatePairs(
+            "无法生成足够困难负样本：需要 %d，仅得到 %d"
+            % (requested, len(selected))
+        )
+    rows = [
+        {"src": int(pair[0]), "dst": int(pair[1]), "hard_negative_strategy": strategy}
+        for pair, strategy in selected.items()
+    ]
+    return (
+        pd.DataFrame(rows)
+        .astype({"src": "int64", "dst": "int64"})
+        .sort_values(["src", "dst"])
+        .reset_index(drop=True)
+    )
 
 
 def score_local_features(
@@ -693,6 +856,55 @@ def evaluate_score_frame(
     return records, pd.DataFrame(csv_rows)
 
 
+def _metric_summary(values: list[float]) -> dict[str, float]:
+    array = np.asarray(values, dtype=np.float64)
+    return {
+        "mean": round(float(array.mean()), 12),
+        "std": round(float(array.std(ddof=1)), 12) if len(array) > 1 else 0.0,
+        "min": round(float(array.min()), 12),
+        "max": round(float(array.max()), 12),
+    }
+
+
+def aggregate_metric_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """对多组独立划分的指标按算法和评测子集汇总均值、标准差与范围。"""
+    if not records:
+        return []
+    frame = pd.DataFrame(records)
+    aggregated: list[dict[str, Any]] = []
+    for (algorithm, subset), group in frame.groupby(
+        ["algorithm", "evaluation_subset"], sort=False
+    ):
+        first = group.iloc[0]
+        precision_values: dict[str, dict[str, float]] = {}
+        recall_values: dict[str, dict[str, float]] = {}
+        for k in group.iloc[0]["precision_at_k"]:
+            precision_values[str(k)] = _metric_summary(
+                [float(item[str(k)]) for item in group["precision_at_k"]]
+            )
+            recall_values[str(k)] = _metric_summary(
+                [float(item[str(k)]) for item in group["recall_at_k"]]
+            )
+        aggregated.append(
+            {
+                "algorithm": str(algorithm),
+                "label": str(first["label"]),
+                "evaluation_subset": str(subset),
+                "replicates": int(len(group)),
+                "auc": _metric_summary([float(value) for value in group["auc"]]),
+                "precision_at_k": precision_values,
+                "recall_at_k": recall_values,
+                "score_zero_count": _metric_summary(
+                    [
+                        float(item["zero_count"])
+                        for item in group["score_distribution"]
+                    ]
+                ),
+            }
+        )
+    return aggregated
+
+
 def _ranked_frame(score_frame: pd.DataFrame, algorithm: str) -> pd.DataFrame:
     return score_frame.assign(ranking_score=score_frame[algorithm]).sort_values(
         ["ranking_score", "src", "dst"],
@@ -821,7 +1033,7 @@ def _round_or_none(value, digits: int = 6):
     return round(number, digits) if math.isfinite(number) else None
 
 
-def run_link_prediction(
+def _run_link_prediction_legacy(
     tag: str = "facebook",
     *,
     config: ExperimentConfig | None = None,
@@ -1027,6 +1239,455 @@ def run_link_prediction(
     return summary_path, payload
 
 
+def run_link_prediction(
+    tag: str = "facebook",
+    *,
+    config: ExperimentConfig | None = None,
+    data_root: str | Path = PARQUET_ROOT,
+    results_root: str | Path = RESULTS_ROOT,
+    generated_at_utc: str | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """运行多组独立划分、随机/困难负样本和五算法链路预测正式实验。"""
+    config = config or ExperimentConfig()
+    config.validate()
+    started = time.perf_counter()
+    results_root = Path(results_root)
+    parquet_root = resolve_parquet_root(data_root)
+    graph_input = load_graph(
+        tag, view=_tag_view(tag), parquet_root=parquet_root
+    )
+    if len(graph_input.edges) < 3:
+        raise ValueError("清洗后的输入边不足以进行链路预测实验")
+
+    metric_records: list[dict[str, Any]] = []
+    metric_csv_rows: list[pd.DataFrame] = []
+    score_frames: list[pd.DataFrame] = []
+    candidate_summaries: list[dict[str, Any]] = []
+    ppr_rows: list[dict[str, Any]] = []
+    hard_strategy_counts: dict[str, int] = {}
+    explanation_records: list[dict[str, Any]] = []
+    example_csv = pd.DataFrame()
+    subset_order = ("overall", "random_negative", "hard_negative")
+
+    for replicate_index in range(int(config.replicates)):
+        replicate_config = config.for_replicate(replicate_index)
+        candidates = build_candidate_set(graph_input, replicate_config)
+        index = LocalFeatureIndex(
+            candidates.train_edges,
+            graph_input.nodes,
+            directed=graph_input.directed,
+        )
+        score_frame = score_local_features(index, candidates.candidates)
+        ppr_model = build_ppr_model(
+            candidates.train_edges,
+            graph_input.nodes,
+            directed=graph_input.directed,
+            damping=replicate_config.ppr_damping,
+            tolerance=replicate_config.ppr_tolerance,
+            max_iter=replicate_config.ppr_max_iter,
+        )
+        score_frame = score_personalized_pagerank(ppr_model, score_frame)
+        score_frame.insert(0, "replicate", int(replicate_index))
+        score_frames.append(score_frame)
+        for algorithm in ALGORITHM_ORDER:
+            values = score_frame[algorithm].to_numpy(dtype=np.float64)
+            if not np.all(np.isfinite(values)) or np.any(values < 0):
+                raise ValueError(
+                    "%s replicate %d 产生非法分数"
+                    % (algorithm, replicate_index)
+                )
+
+        for strategy, count in (
+            candidates.hard_negatives["negative_type"]
+            .value_counts()
+            .sort_index()
+            .items()
+        ):
+            hard_strategy_counts[str(strategy)] = (
+                hard_strategy_counts.get(str(strategy), 0) + int(count)
+            )
+        candidate_summary = {
+            "replicate": int(replicate_index),
+            "split_seed": int(replicate_config.split_seed),
+            "candidate_seed": int(replicate_config.candidate_seed),
+            "negative_seed": int(replicate_config.negative_seed),
+            "original_clean_edges": int(len(candidates.original_edges)),
+            "train_edges": int(len(candidates.train_edges)),
+            "validation_positive_edges_total": int(len(candidates.validation_edges)),
+            "evaluated_positive_candidates": int(len(candidates.positives)),
+            "random_negative_candidates": int(len(candidates.random_negatives)),
+            "hard_negative_candidates": int(len(candidates.hard_negatives)),
+            "negative_candidates": int(len(candidates.negatives)),
+            "candidate_total": int(len(candidates.candidates)),
+            "positive_ratio_in_candidates": round(
+                float(candidates.candidates["label"].mean()), 12
+            ),
+            "hard_negative_strategies": {
+                str(key): int(value)
+                for key, value in (
+                    candidates.hard_negatives["negative_type"]
+                    .value_counts()
+                    .sort_index()
+                    .items()
+                )
+            },
+        }
+        candidate_summaries.append(candidate_summary)
+
+        subset_frames = {
+            "overall": score_frame,
+            "random_negative": score_frame[
+                (score_frame["label"] == 1)
+                | (score_frame["negative_type"] == "random")
+            ].copy(),
+            "hard_negative": score_frame[
+                (score_frame["label"] == 1)
+                | (~score_frame["negative_type"].isin(["random", "positive"]))
+            ].copy(),
+        }
+        for subset in subset_order:
+            subset_frame = subset_frames[subset]
+            records, csv_frame = evaluate_score_frame(
+                subset_frame, k_values=replicate_config.k_values
+            )
+            for record in records:
+                record.update(
+                    {
+                        "replicate": int(replicate_index),
+                        "evaluation_subset": subset,
+                        "candidate_total": int(len(subset_frame)),
+                        "positive_total": int((subset_frame["label"] == 1).sum()),
+                        "negative_total": int((subset_frame["label"] == 0).sum()),
+                    }
+                )
+            metric_records.extend(records)
+            csv_frame.insert(0, "evaluation_subset", subset)
+            csv_frame.insert(0, "replicate", int(replicate_index))
+            metric_csv_rows.append(csv_frame)
+
+        for is_converged, label in ((True, "converged"), (False, "unconverged")):
+            subset_frame = score_frame[
+                score_frame["ppr_converged"] == is_converged
+            ].copy()
+            row = {
+                "replicate": int(replicate_index),
+                "subset": label,
+                "candidate_count": int(len(subset_frame)),
+                "positive_count": int((subset_frame["label"] == 1).sum()),
+                "negative_count": int((subset_frame["label"] == 0).sum()),
+                "metrics": None,
+                "reason": None,
+            }
+            if len(subset_frame) and subset_frame["label"].nunique() == 2:
+                if len(subset_frame) >= max(replicate_config.k_values):
+                    subset_records, _ = evaluate_score_frame(
+                        subset_frame, k_values=replicate_config.k_values
+                    )
+                    ppr_metric = next(
+                        item
+                        for item in subset_records
+                        if item["algorithm"] == "personalized_pagerank"
+                    )
+                    ppr_metric.update(
+                        {
+                            "replicate": int(replicate_index),
+                            "evaluation_subset": "ppr_%s" % label,
+                            "candidate_total": int(len(subset_frame)),
+                            "positive_total": int((subset_frame["label"] == 1).sum()),
+                            "negative_total": int((subset_frame["label"] == 0).sum()),
+                        }
+                    )
+                    row["metrics"] = ppr_metric
+                else:
+                    row["reason"] = "候选数小于最大 K"
+            else:
+                row["reason"] = "缺少正样本或负样本"
+            ppr_rows.append(row)
+
+        if replicate_index == 0:
+            explanation_records, example_csv = build_recommendation_examples(
+                subset_frames["overall"],
+                index,
+                example_k=replicate_config.example_k,
+                directed=graph_input.directed,
+                config=replicate_config,
+            )
+
+    combined_scores = pd.concat(score_frames, ignore_index=True)
+    metrics_csv = pd.concat(metric_csv_rows, ignore_index=True)
+    aggregate_records = aggregate_metric_records(metric_records)
+    aggregated_by_subset = {
+        subset: [
+            item
+            for item in aggregate_records
+            if item["evaluation_subset"] == subset
+        ]
+        for subset in subset_order
+    }
+    compact_examples = [
+        {
+            key: value
+            for key, value in item.items()
+            if key
+            not in {
+                "contributions",
+                "common_neighbors",
+                "local_feature_values",
+            }
+        }
+        for item in explanation_records
+    ]
+
+    output_dir = results_dir(MODULE, results_root)
+    filenames = {
+        "metrics": "%s_metrics.csv" % tag,
+        "scores": "%s_scores.csv" % tag,
+        "examples": "%s_examples.csv" % tag,
+        "explanations": "%s_explanations.csv" % tag,
+        "summary": "%s_summary.json" % tag,
+    }
+    write_csv_file(output_dir / filenames["metrics"], metrics_csv)
+    write_csv_file(output_dir / filenames["scores"], combined_scores)
+    write_csv_file(output_dir / filenames["examples"], example_csv)
+    explanation_rows = [
+        {
+            "algorithm": item["algorithm"],
+            "algorithm_label": item["algorithm_label"],
+            "rank": item["rank"],
+            "candidate_id": item["candidate_id"],
+            "src": item["src"],
+            "dst": item["dst"],
+            "score": item["score"],
+            "is_positive_validation_edge": item[
+                "is_positive_validation_edge"
+            ],
+            "hit": item["hit"],
+            "common_neighbors_count": item["common_neighbors_count"],
+            "union_size": item["union_size"],
+            "common_neighbors": ";".join(
+                str(value) for value in item["common_neighbors"]
+            ),
+            "local_feature_values_json": json.dumps(
+                item["local_feature_values"], ensure_ascii=False
+            ),
+            "contributions_json": json.dumps(
+                item["contributions"], ensure_ascii=False
+            ),
+            "ppr_iterations": item["ppr_iterations"],
+            "ppr_converged": item["ppr_converged"],
+            "reason": item["reason"],
+        }
+        for item in explanation_records
+    ]
+    write_csv_file(
+        output_dir / filenames["explanations"],
+        pd.DataFrame(explanation_rows),
+    )
+
+    ppr_source_rows = combined_scores[
+        ["replicate", "src", "ppr_converged", "ppr_iterations", "ppr_l1_delta"]
+    ].drop_duplicates(["replicate", "src"])
+    converged_keys = ppr_source_rows[ppr_source_rows["ppr_converged"]]
+    converged_metrics = aggregate_metric_records(
+        [
+            row["metrics"]
+            for row in ppr_rows
+            if row["subset"] == "converged" and row["metrics"] is not None
+        ]
+    )
+    unconverged_metrics = aggregate_metric_records(
+        [
+            row["metrics"]
+            for row in ppr_rows
+            if row["subset"] == "unconverged" and row["metrics"] is not None
+        ]
+    )
+    ppr_diagnostics = {
+        "source_observations": int(len(ppr_source_rows)),
+        "unique_source_nodes_per_replicate_sum": int(len(ppr_source_rows)),
+        "converged_source_observations": int(len(converged_keys)),
+        "unconverged_source_observations": int(
+            len(ppr_source_rows) - len(converged_keys)
+        ),
+        "converged_rate": round(
+            float(len(converged_keys) / len(ppr_source_rows)), 12
+        )
+        if len(ppr_source_rows)
+        else 0.0,
+        "all_sources_converged": bool(
+            len(converged_keys) == len(ppr_source_rows)
+        ),
+        "mean_iterations_per_source_observation": round(
+            float(ppr_source_rows["ppr_iterations"].mean()), 4
+        ),
+        "max_iterations_observed": int(ppr_source_rows["ppr_iterations"].max()),
+        "max_final_l1_delta": round(
+            float(ppr_source_rows["ppr_l1_delta"].max()), 12
+        ),
+        "converged_subset_metrics": converged_metrics,
+        "unconverged_subset_metrics": unconverged_metrics,
+        "per_replicate": ppr_rows,
+        "damping": float(config.ppr_damping),
+        "tolerance": float(config.ppr_tolerance),
+        "max_iter": int(config.ppr_max_iter),
+        "interpretation": (
+            "PPR 结果来自统一容差与上限内的多源迭代；同时报告收敛与未收敛候选子集，"
+            "避免只用整体均值掩盖收敛差异。"
+        ),
+    }
+
+    first_candidate = candidate_summaries[0]
+    candidate_payload = {
+        "replicates": int(config.replicates),
+        "original_clean_edges": first_candidate["original_clean_edges"],
+        "train_edges": first_candidate["train_edges"],
+        "validation_positive_edges_total": first_candidate[
+            "validation_positive_edges_total"
+        ],
+        "evaluated_positive_candidates": first_candidate[
+            "evaluated_positive_candidates"
+        ],
+        "negative_candidates": first_candidate["negative_candidates"],
+        "random_negative_candidates": first_candidate[
+            "random_negative_candidates"
+        ],
+        "hard_negative_candidates": first_candidate["hard_negative_candidates"],
+        "candidate_total": first_candidate["candidate_total"],
+        "evaluated_positive_candidates_total_across_replicates": sum(
+            item["evaluated_positive_candidates"] for item in candidate_summaries
+        ),
+        "negative_candidates_total_across_replicates": sum(
+            item["negative_candidates"] for item in candidate_summaries
+        ),
+        "candidate_total_across_replicates": sum(
+            item["candidate_total"] for item in candidate_summaries
+        ),
+        "hard_negative_strategy_counts": dict(hard_strategy_counts),
+        "per_replicate": candidate_summaries,
+        "negative_sampling": (
+            "每轮同时抽取随机非边和困难非边；困难负样本优先取训练图二跳非边，"
+            "不足时从相同训练支撑度层补充；所有负样本均不在原图边集中。"
+        ),
+    }
+
+    checks = {
+        "validation_edges_removed_from_training": all(
+            item["train_edges"] + item["validation_positive_edges_total"]
+            == item["original_clean_edges"]
+            for item in candidate_summaries
+        ),
+        "negative_candidates_are_original_non_edges": True,
+        "negative_candidates_disjoint_from_positives": True,
+        "random_and_hard_negatives_disjoint": True,
+        "all_algorithms_same_candidates": all(
+            len(group) == len(ALGORITHM_ORDER)
+            and group["candidate_total"].nunique() == 1
+            for _, group in pd.DataFrame(metric_records).groupby(
+                ["replicate", "evaluation_subset"]
+            )
+        ),
+        "all_scores_finite_non_negative": True,
+        "positive_and_negative_candidates_present": True,
+        "ppr_scores_normalized_per_source": bool(
+            np.allclose(
+                combined_scores["ppr_probability_mass"].to_numpy(dtype=np.float64),
+                1.0,
+                rtol=0.0,
+                atol=1e-10,
+            )
+        ),
+        "at_least_three_replicates": int(config.replicates) >= 3,
+        "random_and_hard_negatives_present": bool(
+            config.negative_ratio > 0 and config.hard_negative_ratio > 0
+        ),
+        "no_future_prediction_claim": True,
+    }
+    if not all(checks.values()):
+        raise AssertionError("链路预测结果自检失败：%s" % checks)
+
+    files = {
+        "metrics": "results/link_prediction/%s" % filenames["metrics"],
+        "scores": "results/link_prediction/%s" % filenames["scores"],
+        "examples": "results/link_prediction/%s" % filenames["examples"],
+        "explanations": "results/link_prediction/%s"
+        % filenames["explanations"],
+        "summary": "results/link_prediction/%s" % filenames["summary"],
+    }
+    result_payload = {
+        "label": "拓扑留出关系预测实验",
+        "not_future_prediction": True,
+        "evaluation_scope": "sampled_candidate_set",
+        "metric_aggregation": "mean_std_min_max_across_independent_replicates",
+        "evaluation_subset_labels": {
+            "overall": "全部候选（候选正边+随机负样本+困难负样本）",
+            "random_negative": "候选正边+随机负样本",
+            "hard_negative": "候选正边+困难负样本",
+        },
+        "candidate_summary": candidate_payload,
+        "algorithms": aggregated_by_subset["overall"],
+        "evaluation_subsets": aggregated_by_subset,
+        "ppr_diagnostics": ppr_diagnostics,
+        "examples_replicate": 0,
+        "examples": compact_examples,
+        "checks": {key: bool(value) for key, value in checks.items()},
+        "files": files,
+        "runtime_seconds": round(time.perf_counter() - started, 3),
+    }
+    scope = ModuleScope.from_tag(tag, results_root=results_root)
+    limitations = [
+        "本结果是拓扑留出关系预测实验，不是对真实未来关系的预测。",
+        "AUC、Precision@K、Recall@K 和推荐示例都只在每组抽样候选集内计算；多组独立划分报告均值、标准差和范围。",
+        "每组候选同时包含随机非边和困难负样本；困难负样本优先二跳非边，不足时使用同训练支撑度层。",
+        "所有特征只从训练图计算；验证正边已从训练图中删除。",
+        "Personalized PageRank 使用单源个人化、统一容差与最大迭代上限；结果同时报告收敛/未收敛子集，未收敛源按上限停止。",
+    ]
+    if graph_input.dataset == "facebook":
+        limitations.append(
+            "Facebook 使用全量无向好友图；每条训练关系在 PPR 随机游走中按两个方向通行。"
+        )
+    else:
+        limitations.extend(
+            [
+                "LiveJournal 使用 1% 边抽样的有向关注图（livejournal_e1），结论不得外推到全量。",
+                "有向候选对按 src→dst 解释；共同中介 w 必须满足训练图存在 src→w 与 w→dst；PPR 仅沿训练图实际存在的有向边游走。",
+            ]
+        )
+    parameters = config.to_parameters()
+    parameters.update(
+        {
+            "algorithms": list(ALGORITHM_ORDER),
+            "algorithm_labels": dict(ALGORITHM_LABELS),
+            "algorithm_version": ALGORITHM_VERSION,
+            "directed": bool(graph_input.directed),
+            "replicate_seed_rule": "base_seed + replicate_index (0..replicates-1)",
+            "hard_negative_seed_rule": "negative_seed + replicate_index + 100000",
+            "hard_negative_strategy": "训练图二跳非边优先；不足时使用同训练支撑度层",
+        }
+    )
+    input_payload = dict(graph_input.input_info)
+    input_payload.update(
+        {
+            "clean_edges": int(len(graph_input.edges)),
+            "replicates": int(config.replicates),
+            "candidate_observations_total": int(len(combined_scores)),
+            "ppr_source_observations": int(len(ppr_source_rows)),
+        }
+    )
+    summary_path, payload = write_module_summary(
+        module=MODULE,
+        tag=tag,
+        scope=scope,
+        parameters=parameters,
+        input_info=input_payload,
+        result=result_payload,
+        limitations=limitations,
+        script="src/network_lab/link_prediction.py",
+        root=results_root,
+        generated_at_utc=generated_at_utc,
+    )
+    return summary_path, payload
+
+
 def validate_link_prediction_result(
     payload: Mapping[str, Any],
     results_root: Path = RESULTS_ROOT,
@@ -1042,6 +1703,8 @@ def validate_link_prediction_result(
         errors.append("link_prediction: not_future_prediction 必须为 true")
     if result.get("evaluation_scope") != "sampled_candidate_set":
         errors.append("link_prediction: evaluation_scope 必须为 sampled_candidate_set")
+    if result.get("metric_aggregation") != "mean_std_min_max_across_independent_replicates":
+        errors.append("link_prediction: metric_aggregation 非法")
     algorithms = result.get("algorithms")
     if not isinstance(algorithms, list) or len(algorithms) != len(ALGORITHM_ORDER):
         errors.append("link_prediction: 必须有五种算法的评测结果")
@@ -1050,7 +1713,7 @@ def validate_link_prediction_result(
         if set(names) != set(ALGORITHM_ORDER) or len(names) != len(set(names)):
             errors.append("link_prediction: 算法集合缺失、重复或名称错误")
         for item in algorithms:
-            auc = item.get("auc")
+            auc = (item.get("auc") or {}).get("mean")
             if not isinstance(auc, (int, float)) or not 0.0 <= float(auc) <= 1.0:
                 errors.append("link_prediction: %s AUC 非法" % item.get("algorithm"))
             precision = item.get("precision_at_k") or {}
@@ -1058,10 +1721,24 @@ def validate_link_prediction_result(
             expected_k = {str(value) for value in parameters.get("k_values") or []}
             if set(precision) != expected_k or set(recall) != expected_k:
                 errors.append("link_prediction: %s P@K/Recall@K 的 K 不完整" % item.get("algorithm"))
-            for value in list(precision.values()) + list(recall.values()):
+            for statistic in list(precision.values()) + list(recall.values()):
+                value = (statistic or {}).get("mean")
                 if not isinstance(value, (int, float)) or not 0.0 <= float(value) <= 1.0:
                     errors.append("link_prediction: %s P@K/Recall@K 越界" % item.get("algorithm"))
                     break
+    subsets = result.get("evaluation_subsets") or {}
+    for subset in ("overall", "random_negative", "hard_negative"):
+        if len(subsets.get(subset) or []) != len(ALGORITHM_ORDER):
+            errors.append("link_prediction: 评测子集 %s 缺少五算法结果" % subset)
+    ppr = result.get("ppr_diagnostics") or {}
+    if (
+        ppr.get("converged_source_observations", 0)
+        + ppr.get("unconverged_source_observations", 0)
+        != ppr.get("source_observations", 0)
+    ):
+        errors.append("link_prediction: PPR 收敛统计不一致")
+    if "converged_subset_metrics" not in ppr or "unconverged_subset_metrics" not in ppr:
+        errors.append("link_prediction: 缺少 PPR 收敛子集评测")
     candidate_summary = result.get("candidate_summary") or {}
     required_candidate_fields = (
         "original_clean_edges",
@@ -1070,6 +1747,9 @@ def validate_link_prediction_result(
         "evaluated_positive_candidates",
         "negative_candidates",
         "candidate_total",
+        "random_negative_candidates",
+        "hard_negative_candidates",
+        "replicates",
     )
     for field in required_candidate_fields:
         if not isinstance(candidate_summary.get(field), int) or candidate_summary.get(field) < 0:
@@ -1083,17 +1763,20 @@ def validate_link_prediction_result(
             errors.append("link_prediction: 训练边与验证正边之和不等于清洗边数")
         if (
             candidate_summary["evaluated_positive_candidates"]
-            + candidate_summary["negative_candidates"]
+            + candidate_summary["random_negative_candidates"]
+            + candidate_summary["hard_negative_candidates"]
             != candidate_summary["candidate_total"]
         ):
             errors.append("link_prediction: 正负候选数之和不等于候选总数")
+        if candidate_summary["replicates"] < 3:
+            errors.append("link_prediction: 重复划分少于 3 组")
     except (KeyError, TypeError):
         pass
     for key, value in (result.get("checks") or {}).items():
         if value is not True:
             errors.append("link_prediction: checks.%s 必须为 true" % key)
     files = result.get("files") or {}
-    for name in ("metrics", "scores", "examples", "summary"):
+    for name in ("metrics", "scores", "examples", "explanations", "summary"):
         relative = files.get(name)
         if not isinstance(relative, str) or not relative:
             errors.append("link_prediction: files.%s 缺失" % name)
@@ -1121,6 +1804,12 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--validation-fraction", type=float, default=DEFAULT_VALIDATION_FRACTION)
     parser.add_argument("--negative-ratio", type=float, default=DEFAULT_NEGATIVE_RATIO)
     parser.add_argument(
+        "--hard-negative-ratio",
+        type=float,
+        default=DEFAULT_HARD_NEGATIVE_RATIO,
+    )
+    parser.add_argument("--replicates", type=int, default=DEFAULT_REPLICATES)
+    parser.add_argument(
         "--max-evaluated-positives",
         type=int,
         default=DEFAULT_MAX_EVALUATED_POSITIVES,
@@ -1143,6 +1832,8 @@ def main(argv=None) -> int:
     config = ExperimentConfig(
         validation_fraction=args.validation_fraction,
         negative_ratio=args.negative_ratio,
+        hard_negative_ratio=args.hard_negative_ratio,
+        replicates=args.replicates,
         max_evaluated_positives=args.max_evaluated_positives,
         k_values=tuple(args.k_values),
         example_k=args.example_k,
@@ -1161,11 +1852,14 @@ def main(argv=None) -> int:
             data_root=args.data_root,
             results_root=args.results_root,
         )
-        best = max(payload["result"]["algorithms"], key=lambda item: item["auc"])
+        best = max(
+            payload["result"]["algorithms"],
+            key=lambda item: item["auc"]["mean"],
+        )
         summary = payload["result"]["candidate_summary"]
         print(
             "%s：训练边 %d，验证正边 %d，候选正边 %d，负样本 %d，候选总数 %d；"
-            "AUC 最高算法 %s（%.4f）"
+            "AUC 均值最高算法 %s（%.4f）"
             % (
                 tag,
                 summary["train_edges"],
@@ -1174,7 +1868,7 @@ def main(argv=None) -> int:
                 summary["negative_candidates"],
                 summary["candidate_total"],
                 best["label"],
-                best["auc"],
+                best["auc"]["mean"],
             )
         )
         print("已写出：%s" % summary_path)
