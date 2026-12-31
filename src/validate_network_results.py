@@ -189,7 +189,31 @@ def validate_propagation_result(payload: dict, results_root: Path) -> list[str]:
         errors.append("propagation: max_rounds 必须大于 0")
     if base_seed < 0:
         errors.append("propagation: base_seed 不能为负数")
+    if params.get("run_kind") != "official" or params.get("official_result") is not True:
+        errors.append("propagation: 正式结果必须标记 run_kind=official、official_result=true")
+    if params.get("persistence") != "results/propagation/":
+        errors.append("propagation: 正式结果 persistence 必须为 results/propagation/")
+    expected_view = "undirected_projection" if payload.get("dataset") == "facebook" else "directed"
+    if params.get("graph_view") != expected_view:
+        errors.append("propagation: graph_view 必须为 %s" % expected_view)
+    input_info = payload.get("input") or {}
+    if not input_info.get("input_paths"):
+        errors.append("propagation: input.input_paths 缺失")
+    if input_info.get("graph_view") != expected_view:
+        errors.append("propagation: input.graph_view 与图口径不一致")
+    metric_sources = input_info.get("node_metric_sources") or {}
+    for source_name in (
+        "degree",
+        "pagerank",
+        "core_number",
+        "community_assignments",
+        "cross_community",
+    ):
+        if not isinstance(metric_sources.get(source_name), str) or not metric_sources.get(source_name):
+            errors.append("propagation: node_metric_sources.%s 缺失" % source_name)
 
+    if result.get("run_kind") != "official" or result.get("official_result") is not True:
+        errors.append("propagation: result 必须标记 run_kind=official、official_result=true")
     if not isinstance(strategies, list) or len(strategies) != 5:
         errors.append("propagation: result.strategies 必须是 5 个策略")
     else:

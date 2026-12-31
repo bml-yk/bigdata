@@ -11,9 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import networkx as nx
-import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
@@ -24,6 +22,7 @@ from src.network_lab.framework import (  # noqa: E402
     PARQUET_ROOT,
     RESULTS_ROOT,
     assignments_dir,
+    load_directed_graph,
     write_csv_file,
     write_module_summary,
     write_parquet_part,
@@ -323,53 +322,27 @@ def read_directed_parquet(
     parquet_root: Path = PARQUET_ROOT,
     max_edges: int = DEFAULT_MAX_EDGES,
 ) -> tuple[list[int], pd.DataFrame, dict]:
-    edges_path = Path(parquet_root) / tag / "edges"
-    vertices_path = Path(parquet_root) / tag / "vertices"
-    if not edges_path.exists():
-        raise FileNotFoundError(f"找不到边表：{edges_path}")
-    if not vertices_path.exists():
-        raise FileNotFoundError(f"找不到顶点表：{vertices_path}")
-
-    edge_table = pq.read_table(edges_path, columns=["src", "dst"])
-    raw_edges = int(edge_table.num_rows)
+    """Read through framework.load_graph and keep the module's input summary shape."""
+    graph = load_directed_graph(tag, parquet_root=parquet_root)
+    raw_edges = int(graph.input_info["input_edge_rows"])
     if raw_edges > int(max_edges):
         raise RuntimeError(
             f"输入 {tag} 有 {raw_edges:,} 条边，超过本机精确路径上限 {max_edges:,}。"
             "请改用 livejournal_e1；本脚本不会静默缩小输入。"
         )
-    raw_frame = edge_table.to_pandas()
-    raw_frame["src"] = pd.to_numeric(raw_frame["src"], errors="raise").astype("int64")
-    raw_frame["dst"] = pd.to_numeric(raw_frame["dst"], errors="raise").astype("int64")
-    unique_edges = raw_frame.drop_duplicates(["src", "dst"])
-    duplicates_removed = raw_edges - int(len(unique_edges))
-    self_loops_removed = int((unique_edges["src"] == unique_edges["dst"]).sum())
-    simple_edges = unique_edges.loc[
-        unique_edges["src"] != unique_edges["dst"]
-    ].sort_values(["src", "dst"]).reset_index(drop=True)
-
-    vertex_table = pq.read_table(vertices_path, columns=["id"])
-    vertex_ids = pd.to_numeric(
-        vertex_table.to_pandas()["id"],
-        errors="raise",
-    ).astype("int64").to_numpy()
-    endpoint_ids = np.concatenate(
-        [
-            simple_edges["src"].to_numpy(dtype="int64"),
-            simple_edges["dst"].to_numpy(dtype="int64"),
-        ]
-    )
-    node_values = np.unique(np.concatenate([vertex_ids, endpoint_ids])).tolist()
     input_info = {
         "raw_directed_edge_rows": raw_edges,
-        "duplicate_directed_edges_removed": duplicates_removed,
-        "self_loops_removed": self_loops_removed,
-        "simple_directed_edges_after_cleaning": int(len(simple_edges)),
-        "vertices": int(len(node_values)),
+        "duplicate_directed_edges_removed": int(
+            graph.input_info["duplicate_edges_removed"]
+        ),
+        "self_loops_removed": int(graph.input_info["self_loops_removed"]),
+        "simple_directed_edges_after_cleaning": int(graph.input_info["edges"]),
+        "vertices": int(graph.input_info["vertices"]),
         "missing_endpoint_nodes_added": int(
-            len(np.unique(endpoint_ids)) - len(np.intersect1d(vertex_ids, endpoint_ids))
+            graph.input_info["missing_endpoint_nodes_added"]
         ),
     }
-    return node_values, simple_edges, input_info
+    return graph.nodes.tolist(), graph.edges.copy(), input_info
 
 
 def run_bowtie(

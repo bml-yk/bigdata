@@ -12,12 +12,14 @@ import pandas as pd
 import pytest
 
 from src.network_lab import framework
+from src.network_lab.framework import GraphInput
 from src.network_lab.propagation import (
     STRATEGIES,
     NodeMetrics,
-    _prepare_graph,
+    build_prepared_graph,
     compute_cross_community_score,
     run_experiment,
+    run_interactive_propagation,
     run_propagation,
     select_fixed_seed_sets,
     simulate_independent_cascade,
@@ -29,6 +31,37 @@ from src.validate_network_results import (
 
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def _make_graph(tag: str, nodes, edges, *, directed: bool):
+    node_values = np.asarray(sorted({int(value) for value in nodes}), dtype=np.int64)
+    edge_frame = pd.DataFrame(list(edges), columns=["src", "dst"]).astype("int64")
+    view = "directed" if directed else "undirected_projection"
+    info = {
+        "tag": tag,
+        "dataset": tag.split("_", 1)[0],
+        "view": view,
+        "directed": bool(directed),
+        "graph_type": view,
+        "vertices": int(len(node_values)),
+        "input_edge_rows": int(len(edge_frame)),
+        "self_loops_removed": 0,
+        "duplicate_edges_removed": 0,
+        "edges": int(len(edge_frame)),
+        "missing_endpoint_nodes_added": 0,
+        "input_paths": [],
+    }
+    return build_prepared_graph(
+        GraphInput(
+            tag=tag,
+            dataset=tag.split("_", 1)[0],
+            view=view,
+            directed=bool(directed),
+            nodes=node_values,
+            edges=edge_frame,
+            input_info=info,
+        )
+    )
 
 
 def _metrics(n_nodes: int, **overrides) -> NodeMetrics:
@@ -125,7 +158,7 @@ def _write_fixture(
 
 
 def test_single_edge_probability_one_and_zero():
-    graph = _prepare_graph("livejournal_e1", [0, 1], [(0, 1)], directed=True)
+    graph = _make_graph("livejournal_e1", [0, 1], [(0, 1)], directed=True)
     draws = np.array([0.8], dtype=float)
 
     active_one, curve, rounds, reason = simulate_independent_cascade(
@@ -146,7 +179,7 @@ def test_single_edge_probability_one_and_zero():
 
 
 def test_star_graph_waits_one_round_before_new_nodes_propagate():
-    graph = _prepare_graph(
+    graph = _make_graph(
         "facebook",
         list(range(5)),
         [(0, 1), (0, 2), (0, 3), (0, 4)],
@@ -167,7 +200,7 @@ def test_star_graph_waits_one_round_before_new_nodes_propagate():
 
 
 def test_directed_follow_edge_cannot_propagate_backwards():
-    graph = _prepare_graph("livejournal_e1", [1, 2], [(1, 2)], directed=True)
+    graph = _make_graph("livejournal_e1", [1, 2], [(1, 2)], directed=True)
     draws = np.zeros(len(graph.arc_src), dtype=float)
 
     active, curve, rounds, _ = simulate_independent_cascade(
@@ -190,7 +223,7 @@ def test_two_communities_and_cross_community_seed_tie_break():
         (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (3, 4),
         (4, 5), (4, 6), (4, 7), (5, 6), (5, 7), (6, 7),
     ]
-    graph = _prepare_graph("facebook", nodes, edges, directed=False)
+    graph = _make_graph("facebook", nodes, edges, directed=False)
     community = np.array(["A"] * 4 + ["B"] * 4, dtype=object)
     scores = compute_cross_community_score(graph, community)
     assert scores[3] == 1 and scores[4] == 1
@@ -218,7 +251,7 @@ def test_two_communities_and_cross_community_seed_tie_break():
 
 
 def test_five_strategies_same_seed_count_common_random_and_reproducible():
-    graph = _prepare_graph(
+    graph = _make_graph(
         "facebook",
         list(range(6)),
         [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)],
@@ -263,7 +296,7 @@ def test_five_strategies_same_seed_count_common_random_and_reproducible():
 
 
 def test_target_rounds_show_not_reached_when_probability_zero():
-    graph = _prepare_graph(
+    graph = _make_graph(
         "facebook", [0, 1, 2, 3], [(0, 1), (1, 2), (2, 3)], directed=False
     )
     output = run_experiment(
@@ -308,6 +341,12 @@ def test_end_to_end_result_contract_and_validator(tmp_path):
     assert payload["module"] == "propagation"
     assert payload["dataset"] == "facebook"
     assert payload["scope"]["graph_scope"] == "full"
+    assert payload["parameters"]["run_kind"] == "official"
+    assert payload["parameters"]["official_result"] is True
+    assert payload["parameters"]["graph_view"] == "undirected_projection"
+    assert payload["input"]["graph_view"] == "undirected_projection"
+    assert payload["result"]["run_kind"] == "official"
+    assert payload["result"]["official_result"] is True
     assert payload["result"]["not_real_history"] is True
     assert payload["result"]["label"] == "独立级联传播模拟"
     assert all(payload["result"]["checks"].values())
@@ -442,6 +481,41 @@ def test_page_builders_have_five_curves_heatmap_and_seed_details(tmp_path):
     assert {"排名", "节点 ID", "社区", "无向度", "PageRank", "核心数"} <= set(details.columns)
 
 
+def test_interactive_run_is_ephemeral_and_marked_non_official(tmp_path):
+    parquet_root, results_root = _write_fixture(tmp_path)
+    run_propagation(
+        "facebook",
+        probability=0.5,
+        seed_count=2,
+        repeats=3,
+        max_rounds=5,
+        base_seed=11,
+        data_root=parquet_root,
+        results_root=results_root,
+        generated_at_utc="2026-12-31T00:00:00+00:00",
+    )
+    official_path = results_root / "propagation" / "facebook_summary.json"
+    official_before = official_path.read_text(encoding="utf-8")
+    result = run_interactive_propagation(
+        "facebook",
+        probability=0.4,
+        seed_count=2,
+        repeats=4,
+        max_rounds=5,
+        base_seed=99,
+        data_root=parquet_root,
+        results_root=results_root,
+        generated_at_utc="2026-12-31T01:00:00+00:00",
+    )
+    framework.validate_result_envelope(result.summary)
+    assert result.summary["parameters"]["run_kind"] == "interactive"
+    assert result.summary["parameters"]["official_result"] is False
+    assert result.summary["parameters"]["persistence"] == "session_memory_only"
+    assert result.summary["result"]["official_result"] is False
+    assert result.summary["result"]["files"] == {}
+    assert official_path.read_text(encoding="utf-8") == official_before
+
+
 def test_propagation_page_run_form_recomputes_isolated_results(tmp_path):
     from streamlit.testing.v1 import AppTest
 
@@ -466,6 +540,8 @@ def test_propagation_page_run_form_recomputes_isolated_results(tmp_path):
         "page.RESULTS_ROOT = Path(%r)\n"
         "page.render('facebook')\n"
     ) % (str(ROOT), str(parquet_root), str(results_root))
+    official_path = results_root / "propagation" / "facebook_summary.json"
+    official_before = official_path.read_text(encoding="utf-8")
     app = AppTest.from_string(script, default_timeout=60).run()
     assert not app.exception
 
@@ -474,8 +550,15 @@ def test_propagation_page_run_form_recomputes_isolated_results(tmp_path):
     app.button[0].click().run()
 
     assert not app.exception
+    assert official_path.read_text(encoding="utf-8") == official_before
     loaded = framework.load_module_summary(
         module="propagation", tag="facebook", root=results_root
     )
     assert loaded is not None
-    assert loaded["parameters"]["repeats"] == 4
+    assert loaded["parameters"]["repeats"] == 3
+    assert loaded["parameters"]["run_kind"] == "official"
+    metrics = {item.label: item.value for item in app.metric}
+    assert metrics["重复次数"] == "4"
+    info_text = " ".join(item.value for item in app.info)
+    assert "交互重跑" in info_text and "不覆盖" in info_text
+    assert any("交互临时结果" in item.value for item in app.caption)

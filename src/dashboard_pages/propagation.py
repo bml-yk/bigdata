@@ -336,13 +336,44 @@ def _render_strategy_table(strategies: pd.DataFrame) -> None:
     st.dataframe(table, hide_index=True, width="stretch")
 
 
+def _render_provenance(summary: dict) -> None:
+    params = summary.get("parameters") or {}
+    provenance = summary.get("provenance") or {}
+    result = summary.get("result") or {}
+    official = bool(result.get("official_result", params.get("run_kind") == "official"))
+    label = "正式结果（已提交）" if official else "交互临时结果（仅当前会话）"
+    st.caption(
+        "结果性质：%s；生成时间：%s；脚本：%s"
+        % (
+            label,
+            provenance.get("generated_at_utc", "暂无结果"),
+            provenance.get("script", "暂无结果"),
+        )
+    )
+    with st.expander("查看溯源信息", expanded=False):
+        st.json(
+            {
+                "run_kind": params.get("run_kind", "official"),
+                "official_result": official,
+                "dataset": summary.get("dataset"),
+                "tag": summary.get("tag"),
+                "scope": summary.get("scope"),
+                "parameters": params,
+                "input": summary.get("input"),
+                "provenance": provenance,
+                "files": result.get("files") or {},
+            }
+        )
+
+
 def _render_run_form(tag: str, summary: dict) -> None:
     params = summary.get("parameters") or {}
     nodes = int((summary.get("input") or {}).get("vertices") or 1)
-    with st.expander("按当前数据重新运行完整独立级联模拟", expanded=False):
+    with st.expander("按新参数重新运行临时模拟（不覆盖正式结果）", expanded=False):
         st.caption(
-            "运行会先完成全部重复实验，再写入 results/propagation/ 并刷新页面；"
-            "运行期间不会显示占位曲线。需要本机存在 Parquet 输入及 PageRank、k-core、社区归属资产。"
+            "交互重跑会在内存中完成全部重复实验，仅保存在当前页面会话，不写入或覆盖 "
+            "results/propagation/ 正式结果；运行期间不会先显示占位曲线。"
+            "需要本机存在 Parquet 输入及 PageRank、k-core、社区归属资产。"
         )
         with st.form(key="propagation_run_form_%s" % tag):
             columns = st.columns(5)
@@ -389,9 +420,9 @@ def _render_run_form(tag: str, summary: dict) -> None:
             )
             submitted = st.form_submit_button("运行完整模拟")
         if submitted:
-            with st.status("正在运行完整独立级联传播模拟……", expanded=True) as status:
+            with st.status("正在运行临时独立级联传播模拟（不覆盖正式结果）……", expanded=True) as status:
                 try:
-                    from src.network_lab.propagation import run_propagation
+                    from src.network_lab.propagation import run_interactive_propagation
 
                     def report(message: str) -> None:
                         status.update(label=message, state="running")
@@ -400,7 +431,7 @@ def _render_run_form(tag: str, summary: dict) -> None:
                         "BIGDATA_PROPAGATION_DATA_ROOT", str(framework.PARQUET_ROOT)
                     )
                     assets_root = os.environ.get("BIGDATA_PROPAGATION_ASSETS_ROOT")
-                    _, payload = run_propagation(
+                    result = run_interactive_propagation(
                         tag,
                         probability=float(probability),
                         seed_count=int(seed_count),
@@ -412,7 +443,7 @@ def _render_run_form(tag: str, summary: dict) -> None:
                         results_root=RESULTS_ROOT,
                         progress=report,
                     )
-                except Exception as exc:  # 页面错误隔离，不显示假结果
+                except Exception as exc:
                     status.update(label="模拟失败", state="error", expanded=True)
                     st.error(
                         "无法完成独立级联传播模拟：%s: %s"
@@ -420,12 +451,13 @@ def _render_run_form(tag: str, summary: dict) -> None:
                     )
                     st.caption(
                         "请先在本机生成 Parquet 输入及 PageRank、k-core、社区归属分析层资产；"
-                        "缺失资产时不会用度数冒充 PageRank 或核心数。"
+                        "缺失资产时不会用度数冒充 PageRank 或核心数，正式结果保持不变。"
                     )
                 else:
-                    status.update(label="完整模拟已完成", state="complete", expanded=False)
+                    status.update(label="临时模拟已完成（未覆盖正式结果）", state="complete", expanded=False)
+                    st.session_state["propagation_interactive_%s" % tag] = result
                     st.session_state["propagation_flash_%s" % tag] = (
-                        "完整模拟已写入 results/propagation/，重复 %d 次，种子 K=%d。"
+                        "已完成交互临时重跑，不覆盖正式结果；重复 %d 次，种子 K=%d。"
                         % (int(repeats), int(seed_count))
                     )
                     st.rerun()
@@ -444,21 +476,46 @@ def render(dataset: str) -> None:
     if st.session_state.get(flash_key):
         st.success(st.session_state.pop(flash_key))
 
-    summary = load_summary(tag)
-    if summary is None:
+    official_summary = load_summary(tag)
+    interactive_key = "propagation_interactive_%s" % tag
+    interactive = st.session_state.get(interactive_key)
+    if official_summary is None and interactive is None:
         ui.empty_state("results/propagation/%s_summary.json" % tag)
         return
-    strategies = load_result_csv(tag, "strategies")
-    curves = load_result_csv(tag, "curves")
-    targets = load_result_csv(tag, "targets")
-    overlap = load_result_csv(tag, "overlap")
-    seeds = load_result_csv(tag, "seeds")
+    if interactive is not None:
+        summary = interactive.summary
+        strategies = interactive.strategies
+        curves = interactive.curves
+        targets = interactive.targets
+        overlap = interactive.overlap
+        seeds = interactive.seeds
+        is_interactive = True
+    else:
+        summary = official_summary
+        strategies = load_result_csv(tag, "strategies")
+        curves = load_result_csv(tag, "curves")
+        targets = load_result_csv(tag, "targets")
+        overlap = load_result_csv(tag, "overlap")
+        seeds = load_result_csv(tag, "seeds")
+        is_interactive = False
+
+    if is_interactive:
+        st.info(
+            "当前展示：本次交互重跑（临时结果，仅保存在当前会话，不覆盖已提交的正式结果）。"
+        )
+        if st.button("恢复显示正式结果", key="propagation_restore_%s" % tag):
+            st.session_state.pop(interactive_key, None)
+            st.rerun()
+    else:
+        st.caption("当前展示：已提交的正式结果（只读）；页面重跑不会覆盖这些文件。")
+
     degree_metric = (
         summary.get("parameters", {}).get("degree_seed_metric")
         or ("out_degree" if (summary.get("scope") or {}).get("graph_type") == "directed" else "projected_degree")
     )
 
     _render_parameters(summary, strategies)
+    _render_provenance(summary)
     _render_strategy_table(strategies)
     _render_run_form(tag, summary)
 
@@ -542,10 +599,15 @@ def render(dataset: str) -> None:
                     "k-core 为无向投影。"
                 )
 
-    ui.source_caption(
-        [
-            "results/propagation/%s_summary.json" % tag,
-            "results/propagation/%s_curves.csv" % tag,
-            "results/propagation/%s_overlap.csv" % tag,
-        ]
-    )
+    if is_interactive:
+        st.caption(
+            "当前展示为本次会话的交互临时结果，未写入 results/propagation/；正式结果文件保持不变。"
+        )
+    else:
+        ui.source_caption(
+            [
+                "results/propagation/%s_summary.json" % tag,
+                "results/propagation/%s_curves.csv" % tag,
+                "results/propagation/%s_overlap.csv" % tag,
+            ]
+        )

@@ -29,10 +29,14 @@
     "common_random_numbers": "同一 replicate 内五种策略共享同一组预先抽取的边阈值",
     "edge_attempt_rule": "已激活节点首次进入前沿时对每条出边尝试一次；同轮新增节点下一轮才继续传播",
     "stop_rule": "无新增节点、覆盖全图或达到 max_rounds 时停止",
+    "graph_view": "directed",
     "community_algorithm": "lpa",
     "cross_community_rule": "有向图中指向不同社区邻居的出边数",
     "rng": "numpy.random.Generator(PCG64)",
-    "std_ddof": 1
+    "std_ddof": 1,
+    "run_kind": "official",
+    "official_result": true,
+    "persistence": "results/propagation/"
   },
   "input": {
     "vertices": 853397,
@@ -43,6 +47,8 @@
     "duplicate_edges_removed": 0,
     "directed": true,
     "graph_type": "directed",
+    "graph_view": "directed",
+    "missing_endpoint_nodes_added": 0,
     "input_paths": [
       "data/parquet/livejournal_e1/edges",
       "data/parquet/livejournal_e1/vertices"
@@ -57,13 +63,15 @@
   },
   "provenance": {
     "script": "src/network_lab/propagation.py",
-    "generated_at_utc": "2026-12-31T03:31:08+00:00",
+    "generated_at_utc": "2026-12-31T05:22:49+00:00",
     "python_version": "3.11.9"
   },
   "result": {
     "label": "独立级联传播模拟",
     "not_real_history": true,
     "model": "independent_cascade",
+    "run_kind": "official",
+    "official_result": true,
     "round_axis": [
       0,
       1,
@@ -494,14 +502,17 @@
       "repeats": 30,
       "max_rounds": 30,
       "base_seed": 42,
-      "community_algorithm": "lpa"
+      "community_algorithm": "lpa",
+      "run_kind": "official",
+      "official_result": true
     },
-    "runtime_seconds": 3.021
+    "runtime_seconds": 3.007
   },
   "limitations": [
     "本结果是独立级联传播模拟，基于统一传播概率的合成随机实验，不是平台真实历史转发。",
     "LiveJournal 按有向关注边 source→target 传播；正式结果是 1% 边抽样，不得外推为 LiveJournal 全图。",
     "所有策略共用同一传播概率和同一重复编号下的边阈值；随机策略每个重复选取一组新的 K 个种子。",
-    "PageRank、k-core 与社区归属均来自当前分析层输入；跨社区策略依赖所选社区划分。"
+    "PageRank、k-core 与社区归属均来自当前分析层输入；跨社区策略依赖所选社区划分。",
+    "正式结果写入 results/propagation/；页面交互重跑只保存在当前会话，不覆盖正式结果。"
   ]
 }

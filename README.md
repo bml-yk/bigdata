@@ -124,6 +124,7 @@ LiveJournal 正式 PageRank 使用完整 1% 边抽样 DWD（853,397 节点、689
 - 正式汇总：`results/propagation/<tag>_summary.json`；
 - 明细与图表：`results/propagation/<tag>_*.csv`（策略汇总、传播曲线、每次运行、目标轮次、Jaccard 重叠、胜出次数、种子明细）；
 - 页面明确标注“独立级联传播模拟”，不表示平台真实历史转发；
+- 页面交互重跑只在会话内存中计算并标记为 `run_kind=interactive` / `official_result=false`，不写入或覆盖 `results/propagation/` 正式结果；页面可展开查看参数、输入来源和生成时间等溯源信息；
 - 正式结果为 Facebook `p=0.05` 与 LiveJournal 1% 边抽样 `p=0.10`，每个数据集内五种策略共用同一 `p`，`K=20`、30 次重复、最大 30 轮、基础种子 42。
 
 口径说明：

@@ -47,16 +47,29 @@ PageRank、k-core 或社区归属缺失时，对应策略不会被度数、随�
 - `repeats >= 3` 强制开启，保证随机策略至少有三组种子集合；正式结果为 30 次重复；
 - 每次运行都保存，不只保存均值。
 
+### 正式结果与交互重跑的隔离
+
+- 正式结果只能由 `src/network_lab/propagation.py` 的 `run_propagation` 写入 `results/propagation/`，结果标记为 `run_kind=official`、`official_result=true`；
+- 页面上的参数重跑调用 `run_interactive_propagation`，结果只保存在当前浏览器/Streamlit 会话内存中，标记为 `run_kind=interactive`、`official_result=false`、`persistence=session_memory_only`，`files` 为空，不写入或覆盖正式结果文件；
+- 页面会明确显示当前展示的是“正式结果（只读）”还是“交互临时结果（不覆盖正式结果）”，并提供“恢复显示正式结果”按钮；
+- 正式结果信封的 `parameters`、`input`、`provenance`、`files` 及页面“查看溯源信息”区域记录了输入路径、节点指标来源、参数、随机种子、脚本、生成时间和数据口径；结果 JSON 不写机器绝对路径。
+
 ## 五、代码与结果文件
 
 代码：
 
 ```text
+src/network_lab/framework.py            公共图读取入口 load_graph(directed / undirected_projection) 与结果信封
 src/network_lab/propagation.py          独立级联模型、种子选择、实验聚合与结果输出
 src/dashboard_pages/propagation.py      C 的传播页面，实现 render(dataset)
 tests/test_propagation.py               小图、复现、契约与页面测试
 src/validate_network_results.py         已增加 propagation 专项完整性校验
 ```
+
+所有网络实验模块必须通过 `src/network_lab/framework.py` 的
+`load_graph(tag, view="directed" | "undirected_projection", parquet_root=...)` 读取节点和边；
+该入口统一处理自环删除、重复边清理、无向投影规范化、输入清理计数和逻辑来源路径。
+传播模块中 Facebook 使用 `undirected_projection`，LiveJournal 使用 `directed`；模块 1 领结也已切换到这个公共入口，不能再各自解析 Parquet。
 
 每个数据集的结果位于 `results/propagation/`：
 
@@ -133,7 +146,7 @@ src/validate_network_results.py         已增加 propagation 专项完整性校
 
 如果 Parquet 输入位于其他目录，可使用 `--data-root <data/parquet>`；需要把输入与节点级派生资产分开存放时，再使用 `--assets-root`。结果中只写机器无关的逻辑路径。
 
-大屏页面的按需重跑默认读取 `framework.PARQUET_ROOT`；如数据在外部目录，可设置环境变量 `BIGDATA_PROPAGATION_DATA_ROOT`（可选 `BIGDATA_PROPAGATION_ASSETS_ROOT` 单独指向分析层），不把本机路径写入结果文件。
+大屏页面的按需重跑默认读取 `framework.PARQUET_ROOT`；如数据在外部目录，可设置环境变量 `BIGDATA_PROPAGATION_DATA_ROOT`（可选 `BIGDATA_PROPAGATION_ASSETS_ROOT` 单独指向分析层）。交互重跑只保存在会话内存中，不写正式结果；正式结果仍由上面的命令行写入 `results/propagation/`。
 
 测试与校验：
 
@@ -151,7 +164,8 @@ src/validate_network_results.py         已增加 propagation 专项完整性校
 2. 阈值模型、真实事件时间和帖子内容均不在本模块第一阶段范围内；
 3. LiveJournal 结果只适用于 `livejournal_e1` 1% 边抽样，不能外推为全图；
 4. 跨社区策略依赖当前 Louvain/LPA 社区划分；社区划分改变时种子集合会改变；
-5. 页面按需重跑要求本机存在完整 Parquet 输入和 PageRank、k-core、社区归属资产；缺少时明确失败，不生成占位或随机曲线。
+5. 页面按需重跑要求本机存在完整 Parquet 输入和 PageRank、k-core、社区归属资产；缺少时明确失败，不生成占位或随机曲线，也不会覆盖正式结果；
+6. 交互临时结果只保存在当前页面会话，刷新或切换后需重新运行，正式结论只引用 `results/propagation/` 中已提交且通过校验的 official 结果。
 
 ## 九、交接给 6 号和 7 号
 

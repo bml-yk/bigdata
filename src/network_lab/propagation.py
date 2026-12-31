@@ -42,9 +42,15 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.network_lab.framework import (  # noqa: E402
+    GRAPH_VIEW_DIRECTED,
+    GRAPH_VIEW_UNDIRECTED_PROJECTION,
+    GraphInput,
     ModuleScope,
     PARQUET_ROOT,
     RESULTS_ROOT,
+    build_result_envelope,
+    load_graph,
+    resolve_parquet_root,
     results_dir,
     write_csv_file,
     write_module_summary,
@@ -121,79 +127,52 @@ class ExperimentOutput:
     checks: dict
 
 
-def _infer_directed(tag: str) -> bool:
-    base = str(tag).split("_", 1)[0]
-    if base == "facebook":
-        return False
-    if base == "livejournal":
-        return True
+@dataclass(frozen=True)
+class InteractivePropagationResult:
+    """Ephemeral page rerun result; never written into official results."""
+
+    summary: dict
+    strategies: pd.DataFrame
+    curves: pd.DataFrame
+    runs: pd.DataFrame
+    run_curves: pd.DataFrame
+    targets: pd.DataFrame
+    overlap: pd.DataFrame
+    wins: pd.DataFrame
+    seeds: pd.DataFrame
+
+
+def _graph_view_for_tag(tag: str) -> str:
+    dataset = str(tag).split("_", 1)[0]
+    if dataset == "facebook":
+        return GRAPH_VIEW_UNDIRECTED_PROJECTION
+    if dataset == "livejournal":
+        return GRAPH_VIEW_DIRECTED
     raise ValueError("仅支持已登记的 facebook / livejournal_e1 tag：%s" % tag)
 
 
-def _resolve_parquet_root(raw_path: str | Path) -> Path:
-    candidate = Path(raw_path).expanduser().resolve()
-    if (candidate / "data" / "parquet").is_dir():
-        candidate = candidate / "data" / "parquet"
-    elif (
-        (candidate / "parquet").is_dir()
-        and not (candidate / "facebook").is_dir()
-        and not (candidate / "livejournal_e1").is_dir()
-    ):
-        candidate = candidate / "parquet"
-    if not candidate.is_dir():
-        raise FileNotFoundError("找不到 Parquet 根目录：%s" % candidate)
-    return candidate
-
-
-def _logical_input_dir(tag: str, name: str) -> str:
-    return "data/parquet/%s/%s" % (tag, name)
-
-
-def _prepare_graph(
-    tag: str,
-    node_ids,
-    edge_pairs,
-    *,
-    directed: bool,
-    input_paths: list[str] | None = None,
-) -> PreparedGraph:
-    """Normalise a graph according to the shared directed/undirected contract."""
-    nodes = np.unique(np.asarray(node_ids, dtype=np.int64))
-    if len(nodes) == 0:
-        raise ValueError("传播模拟至少需要一个节点")
-
-    if edge_pairs is None:
-        edges = np.empty((0, 2), dtype=np.int64)
-    else:
-        edges = np.asarray(edge_pairs, dtype=np.int64)
-        if edges.ndim != 2 or edges.shape[1] != 2:
-            raise ValueError("边表必须是 N × 2 的整数数组")
-    if len(edges):
-        endpoints = np.unique(edges.reshape(-1))
-        missing = np.setdiff1d(endpoints, nodes, assume_unique=True)
-        if len(missing):
-            raise ValueError("边引用未声明节点，例如：%s" % missing[:5].tolist())
-
-    self_mask = edges[:, 0] == edges[:, 1] if len(edges) else np.zeros(0, dtype=bool)
-    self_loops_removed = int(np.count_nonzero(self_mask))
-    clean_edges = edges[~self_mask] if len(edges) else np.empty((0, 2), dtype=np.int64)
-
-    if directed:
-        unique_edges = (
-            np.unique(clean_edges, axis=0)
-            if len(clean_edges)
-            else np.empty((0, 2), dtype=np.int64)
-        )
-        duplicate_edges_removed = int(len(clean_edges) - len(unique_edges))
-        edge_count = int(len(unique_edges))
-        if edge_count:
-            src_ids = unique_edges[:, 0]
-            dst_ids = unique_edges[:, 1]
-            src_idx = np.searchsorted(nodes, src_ids).astype(np.int64)
-            dst_idx = np.searchsorted(nodes, dst_ids).astype(np.int64)
-            out_degree = np.bincount(src_idx, minlength=len(nodes)).astype(np.int64)
-            in_degree = np.bincount(dst_idx, minlength=len(nodes)).astype(np.int64)
-            unordered = np.sort(unique_edges, axis=1)
+def build_prepared_graph(graph_input: GraphInput) -> PreparedGraph:
+    """Build propagation CSR adjacency from the public cleaned graph input."""
+    if not isinstance(graph_input, GraphInput):
+        raise TypeError("graph_input 必须是 framework.GraphInput")
+    nodes = np.asarray(graph_input.nodes, dtype=np.int64)
+    edge_frame = graph_input.edges
+    if not isinstance(edge_frame, pd.DataFrame) or not {"src", "dst"}.issubset(edge_frame.columns):
+        raise TypeError("GraphInput.edges 必须包含 src、dst 列")
+    if graph_input.directed:
+        src_ids = edge_frame["src"].to_numpy(dtype=np.int64)
+        dst_ids = edge_frame["dst"].to_numpy(dtype=np.int64)
+        src_idx = np.searchsorted(nodes, src_ids).astype(np.int64)
+        dst_idx = np.searchsorted(nodes, dst_ids).astype(np.int64)
+        if len(src_ids) and not (
+            np.array_equal(nodes[src_idx], src_ids)
+            and np.array_equal(nodes[dst_idx], dst_ids)
+        ):
+            raise ValueError("GraphInput 边表包含未声明节点")
+        out_degree = np.bincount(src_idx, minlength=len(nodes)).astype(np.int64)
+        in_degree = np.bincount(dst_idx, minlength=len(nodes)).astype(np.int64)
+        if len(src_ids):
+            unordered = np.sort(np.column_stack([src_ids, dst_ids]), axis=1)
             unordered_unique = np.unique(unordered, axis=0)
             u_idx = np.searchsorted(nodes, unordered_unique[:, 0]).astype(np.int64)
             v_idx = np.searchsorted(nodes, unordered_unique[:, 1]).astype(np.int64)
@@ -202,43 +181,27 @@ def _prepare_graph(
                 + np.bincount(v_idx, minlength=len(nodes))
             ).astype(np.int64)
         else:
-            src_idx = np.empty(0, dtype=np.int64)
-            dst_idx = np.empty(0, dtype=np.int64)
-            out_degree = np.zeros(len(nodes), dtype=np.int64)
-            in_degree = np.zeros(len(nodes), dtype=np.int64)
             projected_degree = np.zeros(len(nodes), dtype=np.int64)
-    else:
-        canonical = (
-            np.sort(clean_edges, axis=1)
-            if len(clean_edges)
-            else np.empty((0, 2), dtype=np.int64)
-        )
-        unique_edges = (
-            np.unique(canonical, axis=0)
-            if len(canonical)
-            else np.empty((0, 2), dtype=np.int64)
-        )
-        duplicate_edges_removed = int(len(clean_edges) - len(unique_edges))
-        edge_count = int(len(unique_edges))
-        if edge_count:
-            low_idx = np.searchsorted(nodes, unique_edges[:, 0]).astype(np.int64)
-            high_idx = np.searchsorted(nodes, unique_edges[:, 1]).astype(np.int64)
-            projected_degree = (
-                np.bincount(low_idx, minlength=len(nodes))
-                + np.bincount(high_idx, minlength=len(nodes))
-            ).astype(np.int64)
-            arc_src = np.concatenate([low_idx, high_idx])
-            arc_dst = np.concatenate([high_idx, low_idx])
-        else:
-            projected_degree = np.zeros(len(nodes), dtype=np.int64)
-            arc_src = np.empty(0, dtype=np.int64)
-            arc_dst = np.empty(0, dtype=np.int64)
-        out_degree = None
-        in_degree = None
-
-    if directed:
         arc_src = src_idx
         arc_dst = dst_idx
+    else:
+        low_ids = edge_frame["src"].to_numpy(dtype=np.int64)
+        high_ids = edge_frame["dst"].to_numpy(dtype=np.int64)
+        low_idx = np.searchsorted(nodes, low_ids).astype(np.int64)
+        high_idx = np.searchsorted(nodes, high_ids).astype(np.int64)
+        if len(low_ids) and not (
+            np.array_equal(nodes[low_idx], low_ids)
+            and np.array_equal(nodes[high_idx], high_ids)
+        ):
+            raise ValueError("GraphInput 边表包含未声明节点")
+        out_degree = None
+        in_degree = None
+        projected_degree = (
+            np.bincount(low_idx, minlength=len(nodes))
+            + np.bincount(high_idx, minlength=len(nodes))
+        ).astype(np.int64)
+        arc_src = np.concatenate([low_idx, high_idx])
+        arc_dst = np.concatenate([high_idx, low_idx])
 
     arc_count = int(len(arc_src))
     if arc_count:
@@ -254,23 +217,12 @@ def _prepare_graph(
     indptr[0] = 0
     np.cumsum(counts, out=indptr[1:])
 
-    input_info = {
-        "tag": tag,
-        "dataset": str(tag).split("_", 1)[0],
-        "vertices": int(len(nodes)),
-        "input_edge_rows": int(len(edges)),
-        "edges": edge_count,
-        "simulation_arcs": arc_count,
-        "self_loops_removed": self_loops_removed,
-        "duplicate_edges_removed": duplicate_edges_removed,
-        "directed": bool(directed),
-        "graph_type": "directed" if directed else "undirected",
-        "input_paths": list(input_paths or []),
-    }
+    input_info = dict(graph_input.input_info)
+    input_info["simulation_arcs"] = arc_count
     return PreparedGraph(
-        tag=tag,
-        dataset=str(tag).split("_", 1)[0],
-        directed=directed,
+        tag=graph_input.tag,
+        dataset=graph_input.dataset,
+        directed=bool(graph_input.directed),
         nodes=nodes,
         arc_src=arc_src,
         arc_dst=arc_dst,
@@ -284,46 +236,16 @@ def _prepare_graph(
     )
 
 
-def load_prepared_graph(tag: str, *, parquet_root: Path = PARQUET_ROOT) -> PreparedGraph:
-    """Read cleaned DWD parquet and build a propagation-ready graph."""
-    parquet_root = Path(parquet_root)
-    directed = _infer_directed(tag)
-    edges_dir = parquet_root / tag / "edges"
-    vertices_dir = parquet_root / tag / "vertices"
-    if not edges_dir.is_dir():
-        raise FileNotFoundError("找不到输入边表：%s" % edges_dir)
-
-    edge_table = pq.read_table(str(edges_dir), columns=["src", "dst"])
-    src = np.asarray(edge_table["src"].to_numpy(zero_copy_only=False), dtype=np.int64)
-    dst = np.asarray(edge_table["dst"].to_numpy(zero_copy_only=False), dtype=np.int64)
-    edge_pairs = (
-        np.column_stack([src, dst]) if len(src) else np.empty((0, 2), dtype=np.int64)
-    )
-
-    if vertices_dir.is_dir():
-        vertex_table = pq.read_table(str(vertices_dir), columns=["id"])
-        node_ids = np.unique(
-            np.asarray(vertex_table["id"].to_numpy(zero_copy_only=False), dtype=np.int64)
-        )
-    else:
-        node_ids = (
-            np.unique(edge_pairs.reshape(-1))
-            if len(edge_pairs)
-            else np.empty(0, dtype=np.int64)
-        )
-    if len(node_ids) == 0:
-        raise ValueError("输入图没有节点：%s" % tag)
-
-    input_paths = [_logical_input_dir(tag, "edges")]
-    if vertices_dir.is_dir():
-        input_paths.append(_logical_input_dir(tag, "vertices"))
-    return _prepare_graph(
-        tag,
-        node_ids,
-        edge_pairs,
-        directed=directed,
-        input_paths=input_paths,
-    )
+def load_prepared_graph(
+    tag: str,
+    *,
+    parquet_root: str | Path = PARQUET_ROOT,
+    view: str | None = None,
+) -> PreparedGraph:
+    """Load via the single public graph reader and build propagation CSR."""
+    selected_view = view or _graph_view_for_tag(tag)
+    graph_input = load_graph(tag, view=selected_view, parquet_root=parquet_root)
+    return build_prepared_graph(graph_input)
 
 
 def _asset_candidates(
@@ -1070,7 +992,6 @@ def _rounded(value, digits: int = 6):
 
 
 def _build_result_payload(
-    tag: str,
     output: ExperimentOutput,
     *,
     files: Mapping[str, str],
@@ -1080,6 +1001,7 @@ def _build_result_payload(
     max_rounds: int,
     base_seed: int,
     community_algorithm: str,
+    run_kind: str,
 ) -> dict:
     target_lookup: dict[tuple[str, int], dict] = {
         (row.strategy, int(row.target_percent)): row
@@ -1135,6 +1057,8 @@ def _build_result_payload(
         "label": "独立级联传播模拟",
         "not_real_history": True,
         "model": "independent_cascade",
+        "run_kind": run_kind,
+        "official_result": run_kind == "official",
         "round_axis": list(range(int(max_rounds) + 1)),
         "target_coverages": list(TARGET_COVERAGES),
         "strategies": strategy_records,
@@ -1149,30 +1073,33 @@ def _build_result_payload(
             "max_rounds": int(max_rounds),
             "base_seed": int(base_seed),
             "community_algorithm": str(community_algorithm),
+            "run_kind": run_kind,
+            "official_result": run_kind == "official",
         },
     }
 
 
-def run_propagation(
+def _prepare_propagation_run(
     tag: str,
     *,
-    probability: float = DEFAULT_PROBABILITY,
-    seed_count: int = DEFAULT_SEED_COUNT,
-    repeats: int = DEFAULT_REPEATS,
-    max_rounds: int = DEFAULT_MAX_ROUNDS,
-    base_seed: int = DEFAULT_BASE_SEED,
-    data_root: str | Path = PARQUET_ROOT,
-    assets_root: str | Path | None = None,
-    results_root: str | Path = RESULTS_ROOT,
-    community_algorithm: str | None = None,
-    generated_at_utc: str | None = None,
-    progress: Callable[[str], None] | None = None,
-) -> tuple[Path, dict]:
-    """Run and persist one complete propagation experiment for ``tag``."""
+    probability: float,
+    seed_count: int,
+    repeats: int,
+    max_rounds: int,
+    base_seed: int,
+    data_root: str | Path,
+    assets_root: str | Path | None,
+    results_root: str | Path,
+    community_algorithm: str | None,
+    run_kind: str,
+    progress: Callable[[str], None] | None,
+) -> dict:
+    if run_kind not in ("official", "interactive"):
+        raise ValueError("run_kind 必须是 official 或 interactive")
     started = time.perf_counter()
-    parquet_root = _resolve_parquet_root(data_root)
+    parquet_root = resolve_parquet_root(data_root)
     asset_root = (
-        parquet_root if assets_root is None else _resolve_parquet_root(assets_root)
+        parquet_root if assets_root is None else resolve_parquet_root(assets_root)
     )
     results_root = Path(results_root)
     scope = ModuleScope.from_tag(tag, results_root=results_root)
@@ -1195,8 +1122,123 @@ def run_propagation(
         base_seed=base_seed,
         progress=progress,
     )
+    parameters = {
+        "model": "independent_cascade",
+        "probability": float(probability),
+        "seed_count": int(seed_count),
+        "repeats": int(repeats),
+        "max_rounds": int(max_rounds),
+        "base_seed": int(base_seed),
+        "replicate_seed_rule": "base_seed + replicate - 1",
+        "target_coverages": list(TARGET_COVERAGES),
+        "degree_seed_metric": metrics.degree_metric,
+        "tie_break": "node_id ascending",
+        "random_seed_sets": int(repeats),
+        "common_random_numbers": "同一 replicate 内五种策略共享同一组预先抽取的边阈值",
+        "edge_attempt_rule": (
+            "已激活节点首次进入前沿时对每条出边尝试一次；同轮新增节点下一轮才继续传播"
+        ),
+        "stop_rule": "无新增节点、覆盖全图或达到 max_rounds 时停止",
+        "graph_view": graph.input_info.get("view"),
+        "community_algorithm": algorithm,
+        "cross_community_rule": (
+            "有向图中指向不同社区邻居的出边数"
+            if graph.directed
+            else "无向图中跨社区邻居边数"
+        ),
+        "rng": "numpy.random.Generator(PCG64)",
+        "std_ddof": 1,
+        "run_kind": run_kind,
+        "official_result": run_kind == "official",
+        "persistence": (
+            "results/propagation/" if run_kind == "official" else "session_memory_only"
+        ),
+    }
+    input_payload = {
+        "vertices": int(graph.input_info["vertices"]),
+        "input_edge_rows": int(graph.input_info["input_edge_rows"]),
+        "edges": int(graph.input_info["edges"]),
+        "simulation_arcs": int(graph.input_info["simulation_arcs"]),
+        "self_loops_removed": int(graph.input_info["self_loops_removed"]),
+        "duplicate_edges_removed": int(graph.input_info["duplicate_edges_removed"]),
+        "directed": bool(graph.directed),
+        "graph_type": graph.input_info["graph_type"],
+        "graph_view": graph.input_info.get("view"),
+        "missing_endpoint_nodes_added": int(
+            graph.input_info.get("missing_endpoint_nodes_added", 0)
+        ),
+        "input_paths": list(graph.input_info["input_paths"]),
+        "node_metric_sources": dict(metrics.sources),
+    }
+    limitations = [
+        "本结果是独立级联传播模拟，基于统一传播概率的合成随机实验，不是平台真实历史转发。",
+        "所有策略共用同一传播概率和同一重复编号下的边阈值；随机策略每个重复选取一组新的 K 个种子。",
+        "PageRank、k-core 与社区归属均来自当前分析层输入；跨社区策略依赖所选社区划分。",
+    ]
+    if graph.dataset == "facebook":
+        limitations.insert(
+            1,
+            "Facebook 按全量无向好友关系双向传播；当前口径不外推到其他图。",
+        )
+    else:
+        limitations.insert(
+            1,
+            "LiveJournal 按有向关注边 source→target 传播；正式结果是 1% 边抽样，不得外推为 LiveJournal 全图。",
+        )
+    if run_kind == "official":
+        limitations.append(
+            "正式结果写入 results/propagation/；页面交互重跑只保存在当前会话，不覆盖正式结果。"
+        )
+    else:
+        limitations.append(
+            "本次为页面交互重跑的临时结果，只保存在当前会话，不写入或覆盖 results/propagation/ 正式结果。"
+        )
+    return {
+        "tag": tag,
+        "scope": scope,
+        "graph": graph,
+        "metrics": metrics,
+        "output": output,
+        "algorithm": algorithm,
+        "parameters": parameters,
+        "input_payload": input_payload,
+        "limitations": limitations,
+        "runtime_seconds": round(time.perf_counter() - started, 3),
+    }
 
-    output_dir = results_dir("propagation", results_root)
+
+def run_propagation(
+    tag: str,
+    *,
+    probability: float = DEFAULT_PROBABILITY,
+    seed_count: int = DEFAULT_SEED_COUNT,
+    repeats: int = DEFAULT_REPEATS,
+    max_rounds: int = DEFAULT_MAX_ROUNDS,
+    base_seed: int = DEFAULT_BASE_SEED,
+    data_root: str | Path = PARQUET_ROOT,
+    assets_root: str | Path | None = None,
+    results_root: str | Path = RESULTS_ROOT,
+    community_algorithm: str | None = None,
+    generated_at_utc: str | None = None,
+    progress: Callable[[str], None] | None = None,
+) -> tuple[Path, dict]:
+    """Run and persist the official propagation result files for ``tag``."""
+    run = _prepare_propagation_run(
+        tag,
+        probability=probability,
+        seed_count=seed_count,
+        repeats=repeats,
+        max_rounds=max_rounds,
+        base_seed=base_seed,
+        data_root=data_root,
+        assets_root=assets_root,
+        results_root=results_root,
+        community_algorithm=community_algorithm,
+        run_kind="official",
+        progress=progress,
+    )
+    output = run["output"]
+    output_dir = results_dir("propagation", Path(results_root))
     filenames = {
         "strategies": "%s_strategies.csv" % tag,
         "curves": "%s_curves.csv" % tag,
@@ -1221,7 +1263,6 @@ def run_propagation(
     }
     logical_files["summary"] = "results/propagation/%s_summary.json" % tag
     result_payload = _build_result_payload(
-        tag,
         output,
         files=logical_files,
         probability=probability,
@@ -1229,77 +1270,90 @@ def run_propagation(
         repeats=repeats,
         max_rounds=max_rounds,
         base_seed=base_seed,
-        community_algorithm=algorithm,
+        community_algorithm=run["algorithm"],
+        run_kind="official",
     )
-    result_payload["runtime_seconds"] = round(time.perf_counter() - started, 3)
-
-    parameters = {
-        "model": "independent_cascade",
-        "probability": float(probability),
-        "seed_count": int(seed_count),
-        "repeats": int(repeats),
-        "max_rounds": int(max_rounds),
-        "base_seed": int(base_seed),
-        "replicate_seed_rule": "base_seed + replicate - 1",
-        "target_coverages": list(TARGET_COVERAGES),
-        "degree_seed_metric": metrics.degree_metric,
-        "tie_break": "node_id ascending",
-        "random_seed_sets": int(repeats),
-        "common_random_numbers": "同一 replicate 内五种策略共享同一组预先抽取的边阈值",
-        "edge_attempt_rule": (
-            "已激活节点首次进入前沿时对每条出边尝试一次；同轮新增节点下一轮才继续传播"
-        ),
-        "stop_rule": "无新增节点、覆盖全图或达到 max_rounds 时停止",
-        "community_algorithm": algorithm,
-        "cross_community_rule": (
-            "有向图中指向不同社区邻居的出边数"
-            if graph.directed
-            else "无向图中跨社区邻居边数"
-        ),
-        "rng": "numpy.random.Generator(PCG64)",
-        "std_ddof": 1,
-    }
-    input_payload = {
-        "vertices": int(graph.input_info["vertices"]),
-        "input_edge_rows": int(graph.input_info["input_edge_rows"]),
-        "edges": int(graph.input_info["edges"]),
-        "simulation_arcs": int(graph.input_info["simulation_arcs"]),
-        "self_loops_removed": int(graph.input_info["self_loops_removed"]),
-        "duplicate_edges_removed": int(graph.input_info["duplicate_edges_removed"]),
-        "directed": bool(graph.directed),
-        "graph_type": graph.input_info["graph_type"],
-        "input_paths": list(graph.input_info["input_paths"]),
-        "node_metric_sources": dict(metrics.sources),
-    }
-    limitations = [
-        "本结果是独立级联传播模拟，基于统一传播概率的合成随机实验，不是平台真实历史转发。",
-        "所有策略共用同一传播概率和同一重复编号下的边阈值；随机策略每个重复选取一组新的 K 个种子。",
-        "PageRank、k-core 与社区归属均来自当前分析层输入；跨社区策略依赖所选社区划分。",
-    ]
-    if graph.dataset == "facebook":
-        limitations.insert(
-            1,
-            "Facebook 按全量无向好友关系双向传播；当前口径不外推到其他图。",
-        )
-    else:
-        limitations.insert(
-            1,
-            "LiveJournal 按有向关注边 source→target 传播；正式结果是 1% 边抽样，不得外推为 LiveJournal 全图。",
-        )
-
+    result_payload["runtime_seconds"] = run["runtime_seconds"]
     summary_path, payload = write_module_summary(
         module="propagation",
         tag=tag,
-        scope=scope,
-        parameters=parameters,
-        input_info=input_payload,
+        scope=run["scope"],
+        parameters=run["parameters"],
+        input_info=run["input_payload"],
         result=result_payload,
-        limitations=limitations,
+        limitations=run["limitations"],
         script="src/network_lab/propagation.py",
-        root=results_root,
+        root=Path(results_root),
         generated_at_utc=generated_at_utc,
     )
     return summary_path, payload
+
+
+def run_interactive_propagation(
+    tag: str,
+    *,
+    probability: float = DEFAULT_PROBABILITY,
+    seed_count: int = DEFAULT_SEED_COUNT,
+    repeats: int = DEFAULT_REPEATS,
+    max_rounds: int = DEFAULT_MAX_ROUNDS,
+    base_seed: int = DEFAULT_BASE_SEED,
+    data_root: str | Path = PARQUET_ROOT,
+    assets_root: str | Path | None = None,
+    results_root: str | Path = RESULTS_ROOT,
+    community_algorithm: str | None = None,
+    generated_at_utc: str | None = None,
+    progress: Callable[[str], None] | None = None,
+) -> InteractivePropagationResult:
+    """Compute a page rerun in memory without touching official result files."""
+    run = _prepare_propagation_run(
+        tag,
+        probability=probability,
+        seed_count=seed_count,
+        repeats=repeats,
+        max_rounds=max_rounds,
+        base_seed=base_seed,
+        data_root=data_root,
+        assets_root=assets_root,
+        results_root=results_root,
+        community_algorithm=community_algorithm,
+        run_kind="interactive",
+        progress=progress,
+    )
+    output = run["output"]
+    result_payload = _build_result_payload(
+        output,
+        files={},
+        probability=probability,
+        seed_count=seed_count,
+        repeats=repeats,
+        max_rounds=max_rounds,
+        base_seed=base_seed,
+        community_algorithm=run["algorithm"],
+        run_kind="interactive",
+    )
+    result_payload["runtime_seconds"] = run["runtime_seconds"]
+    envelope = build_result_envelope(
+        module="propagation",
+        scope=run["scope"],
+        parameters=run["parameters"],
+        input_info=run["input_payload"],
+        result=result_payload,
+        limitations=run["limitations"],
+        script="src/network_lab/propagation.py",
+        status="success",
+        generated_at_utc=generated_at_utc,
+    )
+    return InteractivePropagationResult(
+        summary=envelope,
+        strategies=output.strategies,
+        curves=output.curves,
+        runs=output.runs,
+        run_curves=output.run_curves,
+        targets=output.targets,
+        overlap=output.overlap,
+        wins=output.wins,
+        seeds=output.seeds,
+    )
 
 
 def parse_args() -> argparse.Namespace:
