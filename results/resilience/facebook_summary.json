@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "module": "resilience",
+  "dataset": "facebook",
+  "tag": "facebook",
+  "scope": {
+    "graph_scope": "full",
+    "graph_type": "undirected",
+    "sample_frac": 1.0,
+    "sample_mode": null
+  },
+  "status": "success",
+  "parameters": {
+    "fractions": [
+      0.0,
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "removed_count_rule": "int(nodes * fraction + 0.5)，四舍五入；四策略同数量",
+    "random_seeds": [
+      20261230,
+      20261231,
+      20270101
+    ],
+    "pagerank": {
+      "alpha": 0.85,
+      "tol": 1e-10,
+      "max_iter": 200
+    },
+    "bridge_formula": "bridge_score = cross_community_neighbors + distinct_other_communities + cross_community_neighbors / degree(degree>0 else 0)",
+    "tie_breaker": "node_id_ascending",
+    "landmark_seed": 20261230,
+    "landmark_count": 12,
+    "landmark_rule": "基线最大连通分量内按 landmark_seed 均匀抽样，实验全程固定",
+    "landmark_ids": [
+      673,
+      785,
+      1021,
+      2288,
+      2321,
+      2786,
+      2842,
+      3006,
+      3429,
+      3494,
+      3622,
+      4006
+    ],
+    "view_max_nodes": 420,
+    "view_max_edges": 1400,
+    "view_neighbor_slots": 200,
+    "layout_seed": 7
+  },
+  "input": {
+    "input_edge_rows": 88234,
+    "self_loops_removed": 0,
+    "duplicate_edges_removed": 0,
+    "nodes": 4039,
+    "edges": 88234,
+    "load_seconds": 0.261,
+    "input_edges_path": "data/parquet/facebook/edges",
+    "input_vertices_path": "data/parquet/facebook/vertices"
+  },
+  "provenance": {
+    "script": "src/network_lab/resilience.py",
+    "generated_at_utc": "2026-12-31T05:24:20+00:00",
+    "python_version": "3.11.9"
+  },
+  "result": {
+    "experiment_count": 25,
+    "baseline": {
+      "remaining_nodes": 4039,
+      "largest_cc_nodes": 4039,
+      "largest_cc_ratio": 1.0,
+      "effective_nodes": 4039,
+      "communities_evaluated": 16,
+      "communities_split": 0,
+      "community_split_ratio": 0.0,
+      "landmark_pairs_total": 66,
+      "landmark_pairs_reachable": 66,
+      "reachable_pair_ratio": 1.0,
+      "finite_path_mean": 4.3636,
+      "runtime_seconds": 0.339
+    },
+    "community_source": {
+      "algorithm": "louvain",
+      "implementation": "python-louvain best_partition",
+      "seed": 1,
+      "source": "module2_recomputed_verified_by_results/facebook_louvain_assignments_summary.json",
+      "verification": {
+        "communities_match": true,
+        "largest_match": true,
+        "modularity_match": true,
+        "computed_communities": 16,
+        "expected_communities": 16,
+        "computed_largest": 548,
+        "expected_largest": 548,
+        "computed_modularity": 0.834174,
+        "expected_modularity": 0.834174,
+        "source_summary": "results/facebook_louvain_assignments_summary.json"
+      }
+    },
+    "pagerank_source": {
+      "source": "模块 2 在删除实验同一无向投影图上自算 PageRank（numpy 幂迭代）",
+      "experiment_graph": {
+        "graph_type": "undirected_simple_projection",
+        "nodes": 4039,
+        "edges": 88234
+      },
+      "parameters": {
+        "alpha": 0.85,
+        "tol": 1e-10,
+        "max_iter": 200
+      },
+      "convergence": {
+        "iterations": 99,
+        "converged": true,
+        "final_l1_delta": 9.112790359008631e-11,
+        "dangling_nodes": 0
+      },
+      "scope_check": {
+        "same_scope": true,
+        "reason": "同口径：无向图、同节点集与边集"
+      },
+      "top20_verification": {
+        "compared": 20,
+        "exact_match": true,
+        "overlap": 20,
+        "first_mismatch_rank": null,
+        "available": true,
+        "reference_file": "results/facebook_pagerank_top20.csv",
+        "note": "同口径（无向对称转移）；容差与迭代上限已与 C 对齐"
+      }
+    },
+    "runtime_seconds_total": 25.524,
+    "files": {
+      "summary": "results/resilience/facebook_summary.json",
+      "experiments": "results/resilience/facebook_experiments.csv",
+      "views_dir": "results/resilience/facebook/views"
+    }
+  },
+  "limitations": [
+    "连通性实验在无向简单投影上进行，不能表述为有向强连通结论。",
+    "最短路径为固定地标对的抽样近似，可连通比例与有限路径均值必须同时阅读。",
+    "前后对比图是受节点/边上限约束的裁剪视图，只展示被删节点前缀及其邻居。",
+    "PageRank 在删除实验的同一无向投影图上以确定性幂迭代计算（99 轮收敛、l1 残差 9.11e-11），并与同口径的 C Top20 交叉校验：重合 20/20、完全一致=是。"
+  ]
+}

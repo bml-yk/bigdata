@@ -5,6 +5,9 @@ pandas==3.1.2
 numpy==2.4.6
 pyarrow==26.0.1
 networkx==3.6.1
+# networkx 3.6 的 PageRank 等算法在无 scipy 时会报错；E 模块已改为 numpy 幂迭代，
+# 此处仍显式声明以保证干净环境/其他 networkx 算法可用（CI 曾因缺少 scipy 失败）。
+scipy==1.17.1
 python-louvain==0.16
 matplotlib==3.11.2
 jsonschema==4.26.0
