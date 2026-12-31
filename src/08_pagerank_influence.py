@@ -13,14 +13,15 @@ Parquet，把得分并入网络视图；页面只读取正式汇总与 A 的图�
 
 数据范围：
     - facebook：facebook 全量无向好友图（对称转移）；
-    - livejournal_e1：若 DWD 边表存在，则计算 1% 边抽样有向图；
-      若本机只有 A 的公开局部视图，则只计算该视图（livejournal_e1 下的
-      220 节点 / 220 边局部有向图），并明确标记为展示视图范围。
+    - livejournal_e1：默认且正式口径为 1% 边抽样 DWD 有向图；
+      只有显式指定 --livejournal-source auto/view 时才允许回退到 A 的
+      公开局部展示视图，并明确标记为非正式展示视图范围。
 
 用法：
     .venv\\Scripts\\python.exe src\\08_pagerank_influence.py --dataset all
     .venv\\Scripts\\python.exe src\\08_pagerank_influence.py --dataset facebook
-    .venv\\Scripts\\python.exe src\\08_pagerank_influence.py --dataset livejournal
+    .venv\\Scripts\\python.exe src\\08_pagerank_influence.py --dataset livejournal --livejournal-source parquet
+    .venv\\Scripts\\python.exe src\\08_pagerank_influence.py --dataset livejournal --data-root C:\\Bigdata\\data\\parquet
 """
 from __future__ import annotations
 
@@ -49,7 +50,7 @@ RESULTS_ROOT = PROJECT_ROOT / "results"
 GRAPH_VIEWS_ROOT = RESULTS_ROOT / "graph_views"
 
 DEFAULT_DAMPING = 0.85
-DEFAULT_MAX_ITER = 100
+DEFAULT_MAX_ITER = 200
 DEFAULT_TOL = 1e-10
 DEFAULT_TOPK = 20
 
@@ -72,8 +73,31 @@ class GraphInput:
     input_view_id: str | None = None
 
 
-def _rel(path: Path) -> str:
-    return Path(path).resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+def _logical_path(path: Path) -> str:
+    """返回机器无关的项目或 Parquet 逻辑路径，支持外部 --data-root。"""
+    resolved = Path(path).resolve()
+    for base, prefix in (
+        (PROJECT_ROOT.resolve(), Path()),
+        (PARQUET_ROOT.resolve(), Path("data") / "parquet"),
+    ):
+        try:
+            relative = resolved.relative_to(base)
+        except ValueError:
+            continue
+        return (prefix / relative).as_posix()
+    raise ValueError("路径不在项目或 Parquet 根目录内：%s" % path)
+
+
+def configure_data_root(raw_path: str | Path) -> Path:
+    """配置 Parquet 数据根目录，允许指向 data/parquet 或其仓库根目录。"""
+    global PARQUET_ROOT
+    candidate = Path(raw_path).expanduser().resolve()
+    if (candidate / "data" / "parquet").is_dir():
+        candidate = candidate / "data" / "parquet"
+    if not candidate.is_dir():
+        raise FileNotFoundError("找不到 Parquet 数据根目录：%s" % candidate)
+    PARQUET_ROOT = candidate
+    return candidate
 
 
 def _write_json(path: Path, payload: dict) -> None:
@@ -119,7 +143,11 @@ def _load_dwd_graph(tag: str, *, directed: bool, tag_for_scope: str | None = Non
             directed=False,
             input_kind="dwd_parquet",
             scope_label="全量无向 Facebook 好友图（facebook_combined；每条无向边作为双向转移）",
-            input_paths=(_rel(edges_dir), _rel(vertices_dir)) if vertices_dir.is_dir() else (_rel(edges_dir),),
+            input_paths=(
+                (_logical_path(edges_dir), _logical_path(vertices_dir))
+                if vertices_dir.is_dir()
+                else (_logical_path(edges_dir),)
+            ),
         )
 
     return GraphInput(
@@ -134,7 +162,11 @@ def _load_dwd_graph(tag: str, *, directed: bool, tag_for_scope: str | None = Non
         directed=True,
         input_kind="dwd_parquet",
         scope_label=tag_for_scope or "livejournal_e1 的 1% 边抽样有向图",
-        input_paths=(_rel(edges_dir), _rel(vertices_dir)) if vertices_dir.is_dir() else (_rel(edges_dir),),
+        input_paths=(
+            (_logical_path(edges_dir), _logical_path(vertices_dir))
+            if vertices_dir.is_dir()
+            else (_logical_path(edges_dir),)
+        ),
     )
 
 
@@ -199,14 +231,14 @@ def _load_public_livejournal_view() -> GraphInput:
                 "（%s 节点 / %s 边，经视觉裁剪）；仅代表当前视图内排序，"
                 "不代表 1%% 全样本或全图" % (len(nodes), len(view.get("edges") or []))
             ),
-            input_paths=(_rel(view_path),),
+            input_paths=(_logical_path(view_path),),
             visual_sample=bool(scope.get("visual_sample", True)),
             input_view_id=str(entry.get("id") or view.get("view_id") or ""),
         )
     raise FileNotFoundError("A 的 LiveJournal 图视图中没有可用的节点网络")
 
 
-def load_livejournal_input(source: str = "auto") -> GraphInput:
+def load_livejournal_input(source: str = "parquet") -> GraphInput:
     edges_dir = PARQUET_ROOT / "livejournal_e1" / "edges"
     if source == "parquet" or (source == "auto" and edges_dir.is_dir()):
         return _load_dwd_graph("livejournal_e1", directed=True)
@@ -358,7 +390,7 @@ def write_top_csv(dataset: str, filename: str, ranked: list[tuple[int, float]]) 
 def run_dataset(
     dataset: str,
     *,
-    livejournal_source: str = "auto",
+    livejournal_source: str = "parquet",
     damping: float = DEFAULT_DAMPING,
     max_iter: int = DEFAULT_MAX_ITER,
     tolerance: float = DEFAULT_TOL,
@@ -428,8 +460,8 @@ def run_dataset(
         "score_max": float(max(score_values)),
         "score_mean": float(scores_sum / len(score_values)),
         "top_node": {"node_id": int(ranked[0][0]), "score": float(ranked[0][1])},
-        "scores_path": _rel(target),
-        "top_csv": _rel(top_path),
+        "scores_path": _logical_path(target),
+        "top_csv": _logical_path(top_path),
         "runtime_seconds": round(time.perf_counter() - started, 3),
         "note": (
             "Facebook 按无向好友关系计算；得分只表示当前全图与当前参数下的相对中心性。"
@@ -446,7 +478,16 @@ def run_dataset(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="计算并保存节点级 PageRank")
     parser.add_argument("--dataset", choices=["all", "facebook", "livejournal"], default="all")
-    parser.add_argument("--livejournal-source", choices=["auto", "view", "parquet"], default="auto")
+    parser.add_argument(
+        "--livejournal-source",
+        choices=["parquet", "auto", "view"],
+        default="parquet",
+        help="默认 parquet 强制读取完整 DWD；auto/view 仅用于明确接受展示视图回退的场景",
+    )
+    parser.add_argument(
+        "--data-root",
+        help="Parquet 根目录（data/parquet），也可传包含该目录的仓库根目录",
+    )
     parser.add_argument("--damping", type=float, default=DEFAULT_DAMPING)
     parser.add_argument("--max-iter", type=int, default=DEFAULT_MAX_ITER)
     parser.add_argument("--tolerance", type=float, default=DEFAULT_TOL)
@@ -456,6 +497,8 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    if args.data_root is not None:
+        configure_data_root(args.data_root)
     datasets = ["facebook", "livejournal"] if args.dataset == "all" else [args.dataset]
     for dataset in datasets:
         summary = run_dataset(

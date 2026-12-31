@@ -131,7 +131,8 @@ def _run_real(dataset):
 def test_influence_page_renders_real_pagerank_and_a_graph_views(dataset):
     at = _run_real(dataset)
     assert not at.exception
-    labels = {metric.label for metric in at.metric}
+    metrics = {metric.label: metric.value for metric in at.metric}
+    labels = set(metrics)
     assert {"PageRank", "计算节点数", "计算边数", "最高 PageRank", "最高节点"} <= labels
     assert "节点与影响力" in {item.value for item in at.subheader}
     assert len(at.selectbox) >= 2
@@ -142,8 +143,11 @@ def test_influence_page_renders_real_pagerank_and_a_graph_views(dataset):
         assert "全量无向 Facebook" in captions
         assert any(label.startswith("无向度") for label in labels)
     else:
-        assert "1%" in captions
-        assert "仅代表当前视图内排序" in captions
+        assert "livejournal_e1 的 1% 边抽样有向图" in captions
+        assert "完整计算范围" in captions
+        assert metrics["计算节点数"] == "853,397"
+        assert metrics["计算边数"] == "684,659"
+        assert metrics["最高节点"] == "96,832"
         assert "出度（视图内）" in labels and "入度（视图内）" in labels
 
 

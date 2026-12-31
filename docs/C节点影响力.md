@@ -14,7 +14,7 @@ C 负责节点级 PageRank、重点节点选择、度数/PageRank 对比和“�
 实现位于 `src/08_pagerank_influence.py`，采用确定性的标准幂迭代：
 
 - 阻尼系数 `damping_factor=0.85`，重置概率 `reset_probability=0.15`；
-- 最大迭代 100，收敛阈值 `1e-10`，记录实际迭代数和最终 L1 变化量；
+- 最大迭代 200，收敛阈值 `1e-10`，记录实际迭代数和最终 L1 变化量；
 - 自环删除、邻接去重；悬挂节点质量按均匀分布分摊到全部节点；
 - 最终得分归一化为总和 1，不把易失效的名次写入 Parquet；
 - 输出只含 `node_id:int64` 与 `score:double`，两列均非空。
@@ -24,11 +24,19 @@ C 负责节点级 PageRank、重点节点选择、度数/PageRank 对比和“�
 | 数据集/tag | 使用的图 | PageRank 方向口径 | 可解释范围 |
 |---|---|---|---|
 | `facebook` / `facebook` | 全量 4,039 节点、88,234 条无向边 | 每条无向边对称转移 | Facebook 全图当前参数下的相对中心性 |
-| `livejournal` / `livejournal_e1` | 当前为 A 公开的 220 节点 / 220 条有向边局部视图；它源于 `livejournal_e1` 的 1% 边抽样并经视觉裁剪 | 沿 `source→target` 关注方向传播，反向边仅在原图存在时保留 | **仅当前局部视图内排序**，不代表 1% 全样本或 LiveJournal 全图 |
+| `livejournal` / `livejournal_e1` | 完整 1% 边抽样 DWD：853,397 节点、689,865 条原始有向边，删除 5,206 条自环后保留 684,659 条唯一边 | 沿 `source→target` 关注方向传播，反向边仅在原图存在时保留 | LiveJournal 1% 边抽样有向图；不得外推为 LiveJournal 全图 |
 
-LiveJournal 脚本优先使用 `data/parquet/livejournal_e1/edges` 的 1% DWD 边表；
-当本机没有这份 Parquet 时，才回退到 A 的公开局部图视图，并在汇总 JSON 中写入
-`input_kind=a_public_local_view`、`visual_sample=true` 和限定说明。
+LiveJournal 正式运行默认且必须使用 `data/parquet/livejournal_e1/edges` 与
+`vertices` 的 1% DWD；`--livejournal-source parquet` 会强制该口径，缺少数据时直接失败。
+`auto`/`view` 仅保留给明确接受展示视图诊断回退的场景，此时汇总写入
+`input_kind=a_public_local_view`、`visual_sample=true` 和“不代表 1% 全样本”的限定，
+不得作为正式结果提交。
+
+当前正式结果：
+
+- Facebook：4,039 节点 / 88,234 边，99 轮收敛，Top1 为节点 3437；
+- LiveJournal 1%：853,397 节点 / 684,659 去重边，107 轮收敛（阈值 `1e-10`），
+  悬挂节点 343,080，Top1 为节点 96832，得分 `0.000115077359`。
 
 ## 分析层输出
 
@@ -56,7 +64,9 @@ results/livejournal_e1_pagerank_top20.csv
 ```powershell
 .\.venv\Scripts\python.exe .\src\08_pagerank_influence.py --dataset all
 .\.venv\Scripts\python.exe .\src\08_pagerank_influence.py --dataset facebook
-.\.venv\Scripts\python.exe .\src\08_pagerank_influence.py --dataset livejournal
+.\.venv\Scripts\python.exe .\src\08_pagerank_influence.py --dataset livejournal --livejournal-source parquet
+# 数据不在当前仓库时，可直接指向主仓库的 data/parquet（不会把绝对路径写入结果）
+.\.venv\Scripts\python.exe .\src\08_pagerank_influence.py --dataset livejournal --livejournal-source parquet --data-root C:\Bigdata\data\parquet
 ```
 
 ## 接入 A 的图视图
@@ -86,6 +96,8 @@ A 的 `_optional_numeric_map` 会自动读取 `score` 并写入节点 `attribute
 6. 明确说明度数只数直接连接，PageRank 还考虑邻居质量和有向传播，排名仅是当前范围/参数下的相对排序。
 
 Facebook 的度数标为“无向度”；LiveJournal 的局部图分别显示视图内入度、出度。
+LiveJournal 顶部统计与节点 `attributes.pagerank` 来自完整 1% 有向图；A 的展示图是
+该样本内的 220 节点视觉子集，因此页面将顶部全范围结果与“视图内排名 / Top 10”分开标注。
 如果 A 的图视图没有并入 B 的 `core_number`，页面显示“暂无结果”，不会填 0 或模拟值。
 
 ## 测试与已知限制
@@ -99,7 +111,6 @@ Facebook 的度数标为“无向度”；LiveJournal 的局部图分别显示�
 
 已知限制：
 
-- 本机缺少 `livejournal_e1` 的 DWD Parquet，当前 LiveJournal PageRank 仅覆盖公开局部视图；
-  不能把其结果写成 1% 全样本或全图排名；
+- LiveJournal PageRank 的正式输入是 1% 边抽样，不是全量 LiveJournal；结论限定在该抽样有向图内；
 - 当前检入的图视图尚未带入 B 的节点级 `core_number`，因此真实页面中的 k-core 指标会显示“暂无结果”；
   等 A 在具备 B 分析层 Parquet 的环境重生成图视图后会自动出现，不需要修改 C 页面。

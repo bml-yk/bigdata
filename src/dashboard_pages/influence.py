@@ -447,6 +447,10 @@ def render(dataset: str) -> None:
         key="c_influence_view_%s" % dataset,
     )
     entry, view = candidates[selected_view_index]
+    st.caption(
+        "说明：下方交互图是 A 的有限展示视图；所选节点的 PageRank 分数取自上述完整计算范围，"
+        "视图内排名与 Top 10 只在该展示子集内比较，不替代顶部全范围结果。"
+    )
     total = len(_eligible_nodes(view))
     ranks = _rank_map(view)
 

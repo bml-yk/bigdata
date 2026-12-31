@@ -117,6 +117,33 @@ def test_run_dataset_writes_contract_assets(tmp_path, monkeypatch):
     assert (tmp_path / "results" / "facebook_pagerank_summary.json").is_file()
 
 
+def test_committed_summaries_are_formal_and_converged():
+    facebook = json.loads(
+        (ROOT / "results" / "facebook_pagerank_summary.json").read_text(encoding="utf-8")
+    )
+    livejournal = json.loads(
+        (ROOT / "results" / "livejournal_e1_pagerank_summary.json").read_text(encoding="utf-8")
+    )
+
+    assert facebook["input_kind"] == "dwd_parquet"
+    assert facebook["visual_sample"] is False
+    assert facebook["nodes"] == 4039 and facebook["edges"] == 88234
+    assert facebook["converged"] is True
+
+    assert livejournal["input_kind"] == "dwd_parquet"
+    assert livejournal["visual_sample"] is False
+    assert livejournal["scope"] == "sample"
+    assert livejournal["sample_frac"] == 0.01
+    assert livejournal["graph_type"] == "directed"
+    assert livejournal["nodes"] == 853397
+    assert livejournal["input_edge_rows"] == 689865
+    assert livejournal["edges"] == 684659
+    assert livejournal["iterations"] == 107
+    assert livejournal["max_iterations"] >= 120
+    assert livejournal["converged"] is True
+    assert livejournal["top_node"]["node_id"] == 96832
+
+
 def _write_tiny_public_lj_view(root: Path):
     ds_dir = root / "results" / "graph_views" / "livejournal"
     (ds_dir / "local").mkdir(parents=True)
@@ -188,6 +215,18 @@ def test_livejournal_fallback_is_explicitly_scoped_to_public_view(tmp_path, monk
         (tmp_path / "results" / "graph_views" / "livejournal" / "local" / "hub.json").read_text(encoding="utf-8")
     )
     assert stored_view == view  # C 的脚本不直接写 A 的图视图
+
+
+def test_external_data_root_keeps_summary_paths_machine_independent(tmp_path, monkeypatch):
+    monkeypatch.setattr(pagerank, "PARQUET_ROOT", pagerank.PARQUET_ROOT)
+    external_root = tmp_path / "external"
+    parquet_root = external_root / "data" / "parquet"
+    edge_dir = parquet_root / "livejournal_e1" / "edges"
+    edge_dir.mkdir(parents=True)
+
+    assert pagerank.configure_data_root(external_root) == parquet_root.resolve()
+    assert pagerank._logical_path(edge_dir) == "data/parquet/livejournal_e1/edges"
+    assert pagerank.DEFAULT_MAX_ITER >= 120
 
 
 @pytest.mark.parametrize("damping", [0.0, 1.0, -0.2])

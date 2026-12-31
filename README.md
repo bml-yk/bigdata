@@ -112,8 +112,9 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 - k-core：图视图合并后的节点 `attributes.core_number`；未提供时显示“暂无结果”。
 
 PageRank 的节点级 Parquet 位于 `data/parquet/<tag>/ads/pagerank_scores/`，不提交到 Git。
-当前 LiveJournal PageRank 只在 A 公开的局部展示视图内计算，不代表 `livejournal_e1` 全样本或全图；
-详见 `docs/C节点影响力.md`。
+LiveJournal 正式 PageRank 使用完整 1% 边抽样 DWD（853,397 节点、689,865 条原始边、
+684,659 条去重边，107 轮收敛，Top1 为节点 96832）；A 的 220 节点图是展示子集，
+页面会区分全范围统计与视图内排名，详见 `docs/C节点影响力.md`。
 
 口径说明：
 
