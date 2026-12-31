@@ -374,7 +374,10 @@ def test_aggregation_page_renders_real_temp_outputs(tmp_path, monkeypatch):
         "输入节点", "无向投影边", "三角形数量", "平均局部聚类",
         "度数同配性", "有向互惠率", "跨社区比例", "地标平均可达比例",
     } <= set(metrics)
-    assert metrics["有向互惠率"] == "不适用（无向图）"
+    assert metrics["有向互惠率"] == "不适用"
+    assert "有向互惠率不适用" in " ".join(
+        item.value for item in at.caption
+    )
     assert len(at.get("plotly_chart")) >= 2
     assert any("社区密度" in item.label for item in at.expander)
     text = " ".join(item.value for item in at.caption)

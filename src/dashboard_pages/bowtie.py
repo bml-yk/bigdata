@@ -103,7 +103,7 @@ def build_bowtie_figure(summary: dict) -> go.Figure:
                 "y": ys,
                 "pad": 24,
                 "thickness": 28,
-                "line": {"color": "#dbeafe", "width": 1},
+                "line": {"color": "#94A3B8", "width": 1},
             },
             link={
                 "source": sources,
@@ -251,7 +251,7 @@ def render(dataset: str) -> None:
         st.error("领结分区节点数之和与输入节点数不一致，结果不可用于正式展示。")
         return
 
-    st.subheader("有向领结结构：LiveJournal")
+    ui.page_heading("有向领结结构：LiveJournal")
     ui.scope_line(_scope_text(summary))
     st.caption(
         "SCC 为有向强连通分量；其余区域按能否进入主 SCC、能否由主 SCC 到达，"
@@ -266,11 +266,7 @@ def render(dataset: str) -> None:
 
     _render_region_metrics(summary)
     st.markdown("#### 领结结构图")
-    st.plotly_chart(
-        build_bowtie_figure(summary),
-        width="stretch",
-        theme=None,
-    )
+    ui.render_plotly(build_bowtie_figure(summary))
     st.caption(
         f"共识别 {ui.format_integer(result_body.get('scc_count'))} 个强连通分量；"
         "箭头的宽度表示相邻区域之间的有向边数。"
@@ -279,11 +275,7 @@ def render(dataset: str) -> None:
     left, right = st.columns([1.5, 1], gap="large")
     with left:
         st.markdown("#### 跨区域有向连接矩阵")
-        st.plotly_chart(
-            build_flow_heatmap(summary),
-            width="stretch",
-            theme=None,
-        )
+        ui.render_plotly(build_flow_heatmap(summary))
     with right:
         st.markdown("#### 跨区域连接方向")
         _render_direction_findings(summary)

@@ -55,10 +55,7 @@ def _read_csv(filename):
 
 
 def _plot_chart(fig):
-    try:
-        st.plotly_chart(fig, width="stretch", theme=None)
-    except TypeError:
-        st.plotly_chart(fig, use_container_width=True)
+    ui.render_plotly(fig)
 
 
 def _metric_value(metric):
@@ -146,25 +143,36 @@ def build_community_density_figure(frame, limit=10):
     counts = [_number(value) or 0 for value in frame["node_count"]]
     fig = go.Figure(
         go.Bar(
-            x=labels,
-            y=densities,
+            x=densities,
+            y=labels,
+            orientation="h",
             marker={
                 "color": densities,
-                "colorscale": "Viridis",
+                "colorscale": [
+                    [0.0, "#BFDBFE"],
+                    [0.55, "#60A5FA"],
+                    [1.0, "#2563EB"],
+                ],
                 "showscale": False,
             },
-            text=[ui.format_integer(value) for value in counts],
+            text=["%.4f" % value for value in densities],
+            textposition="outside",
+            cliponaxis=False,
             customdata=counts,
             hovertemplate=(
-                "社区 %{x}<br>无向密度 %{y:.6f}<br>节点数 %{customdata:,}"
+                "社区 %{y}<br>无向密度 %{x:.6f}<br>节点数 %{customdata:,}"
                 "<extra></extra>"
             ),
         )
     )
     fig.update_layout(
         title="规模最大的 Top %d 社区内部连接密度" % len(labels),
-        xaxis={"title": "社区 ID", "type": "category"},
-        yaxis={"title": "社区内部连接密度", "range": [0, 1.02]},
+        xaxis={"title": "社区内部连接密度", "range": [0, 1.14]},
+        yaxis={
+            "title": "社区 ID",
+            "type": "category",
+            "autorange": "reversed",
+        },
         showlegend=False,
     )
     return ui.style_figure(fig, height=380)
@@ -248,7 +256,7 @@ def render(dataset):
     result = load_summary(dataset)
     if result is None:
         if not ui.is_formal_mode():
-            st.subheader("社交关系聚集特征")
+            ui.page_heading("社交关系聚集特征")
         ui.empty_state(
             "results/aggregation/%s_summary.json"
             % TAG_BY_DATASET[dataset]
@@ -266,7 +274,7 @@ def render(dataset):
     community = _metric_value(metrics.get("community_connections")) or {}
     paths = _metric_value(metrics.get("shortest_paths")) or {}
 
-    st.subheader("社交关系聚集特征")
+    ui.page_heading("社交关系聚集特征")
     ui.scope_line(
         result["input"].get("graph_scope_label")
         or result.get("scope", {}).get("graph_type")
@@ -304,11 +312,14 @@ def render(dataset):
     second[1].metric(
         "有向互惠率",
         (
-            "不适用（无向图）"
+            "不适用"
             if reciprocity_metric.get("status") == "not_applicable"
             else ui.format_percent(reciprocity.get("rate"))
         ),
+        delta_color="off",
     )
+    if reciprocity_metric.get("status") == "not_applicable":
+        st.caption("有向互惠率不适用：Facebook 为无向图，没有方向。")
     second[2].metric(
         "跨社区比例",
         ui.format_percent(
@@ -324,26 +335,30 @@ def render(dataset):
         ui.format_percent(paths.get("mean_reachable_fraction")),
     )
 
-    st.caption(
-        "口径说明：%s" % ", ".join(
-            "%s=%s" % item
-            for item in (
-                result.get("scope", {}).items()
-            )
-            if item[0] in {"graph_scope", "graph_type", "sample_frac", "sample_mode"}
-        )
-    )
     node_source = result["result"].get("community_source") or {}
-    st.caption(
-        "社区口径：%s（来源：%s）｜路径地标：%s 个，种子 %s，来源 %s"
-        % (
-            node_source.get("algorithm", "未标注"),
-            node_source.get("source", "未标注"),
-            ui.format_integer(paths.get("landmarks")),
-            paths.get("landmark_seed", "未标注"),
-            paths.get("source_component", "未标注"),
+    with st.expander("查看数据口径与计算参数", expanded=False):
+        st.caption(
+            "口径：%s" % ", ".join(
+                "%s=%s" % item
+                for item in result.get("scope", {}).items()
+                if item[0] in {
+                    "graph_scope",
+                    "graph_type",
+                    "sample_frac",
+                    "sample_mode",
+                }
+            )
         )
-    )
+        st.caption(
+            "社区口径：%s（来源：%s）｜路径地标：%s 个，种子 %s，来源 %s"
+            % (
+                node_source.get("algorithm", "未标注"),
+                node_source.get("source", "未标注"),
+                ui.format_integer(paths.get("landmarks")),
+                paths.get("landmark_seed", "未标注"),
+                paths.get("source_component", "未标注"),
+            )
+        )
 
     left, right = st.columns([1.15, 1], gap="large")
     with left:

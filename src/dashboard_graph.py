@@ -9,6 +9,8 @@ from pathlib import Path
 
 import plotly.graph_objects as go
 
+from src import dashboard_ui as ui
+
 
 PALETTE = (
     "#4e79a7",
@@ -135,7 +137,7 @@ def build_network_figure(view: dict, grouping_id: str | None = None) -> go.Figur
                 x=xs,
                 y=ys,
                 mode="lines",
-                line={"color": "rgba(148,163,184,0.28)", "width": 0.7},
+                line={"color": "rgba(100,116,139,0.38)", "width": 0.8},
                 hoverinfo="skip",
                 showlegend=False,
             )
@@ -233,7 +235,7 @@ def build_network_figure(view: dict, grouping_id: str | None = None) -> go.Figur
                         "symbol": "arrow",
                         "angle": angles,
                         "size": 8,
-                        "color": "rgba(56,189,248,0.75)",
+                        "color": "rgba(37,99,235,0.76)",
                     },
                     hoverinfo="skip",
                     showlegend=False,
@@ -241,12 +243,17 @@ def build_network_figure(view: dict, grouping_id: str | None = None) -> go.Figur
             )
 
     fig.update_layout(
-        height=650,
-        margin={"l": 0, "r": 0, "t": 12, "b": 10},
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": "#dbeafe"},
-        hoverlabel={"font_size": 12},
+        height=560,
+        margin={"l": 8, "r": 8, "t": 14, "b": 10},
+        paper_bgcolor=ui.THEME["card"],
+        plot_bgcolor=ui.THEME["card"],
+        font={"color": ui.THEME["body"], "size": 12},
+        hoverlabel={
+            "font_size": 12,
+            "bgcolor": "#FFFFFF",
+            "bordercolor": ui.THEME["border"],
+            "font_color": ui.THEME["text"],
+        },
         legend={
             "orientation": "h",
             "yanchor": "bottom",

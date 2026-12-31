@@ -239,14 +239,6 @@ def _render_candidate_summary(summary: dict) -> None:
         "全部重复候选观测",
         ui.format_integer(candidate.get("candidate_total_across_replicates")),
     )
-    st.caption(
-        "候选范围：每组由验证正边随机子集、随机非边和困难非边组成；"
-        "困难负样本优先取训练图二跳非边，不足时从同训练支撑度层补充。"
-        "全部评测均在每组抽样候选集内，并跨 %s 组独立划分报告均值与标准差。"
-        % ui.format_integer(candidate.get("replicates"))
-    )
-
-
 def _render_metrics(summary: dict) -> None:
     result = summary.get("result") or {}
     labels = result.get("evaluation_subset_labels") or {
@@ -268,7 +260,7 @@ def _render_metrics(summary: dict) -> None:
         return
     st.subheader("评测结果")
     st.dataframe(metrics, hide_index=True, width="stretch")
-    st.plotly_chart(build_auc_figure(metrics), width="stretch", theme=None)
+    ui.render_plotly(build_auc_figure(metrics))
     parameters = summary.get("parameters") or {}
     st.caption(
         "AUC 使用并列平均秩；P@K/Recall@K 的 K=%s。"
@@ -320,7 +312,7 @@ def _render_distributions(tag: str, summary: dict) -> None:
         ui.empty_state("results/link_prediction/%s_scores.csv" % tag)
         return
     st.subheader("分数分布")
-    st.plotly_chart(figure, width="stretch", theme=None)
+    ui.render_plotly(figure)
     st.caption("每个点对应同一抽样候选对；五列分数在同一训练图和同一候选集上计算。")
 
 
@@ -435,52 +427,61 @@ def render(dataset: str) -> None:
         ui.empty_state("results/link_prediction/%s_summary.json" % tag)
         return
 
-    st.subheader("拓扑留出关系预测实验 · %s" % DATASET_NAMES[dataset])
+    ui.page_heading("拓扑留出关系预测实验 · %s" % DATASET_NAMES[dataset])
     st.warning(
         "这是拓扑留出关系预测实验，用于检验算法在留出关系上的排序能力，"
         "不是对真实未来关系的预测。"
     )
     ui.scope_line(_scope_text(summary))
     input_info = summary.get("input") or {}
-    st.caption(
-        "输入清洗：原始边 %s，删除自环 %s，删除重复边 %s，清洗后唯一边 %s。"
-        % (
-            ui.format_integer(input_info.get("input_edge_rows")),
-            ui.format_integer(input_info.get("self_loops_removed")),
-            ui.format_integer(input_info.get("duplicate_edges_removed")),
-            ui.format_integer(input_info.get("edges")),
-        )
-    )
     status = summary.get("status")
     if status == "success":
         st.success("实验状态：已完成；五种算法使用同一训练图和同一抽样候选集")
     else:
         st.warning("实验状态：%s" % status)
     _render_candidate_summary(summary)
-    st.caption(
-        "参数：验证留出 %s，负样本/候选正边比例 %s，split_seed=%s，"
-        "PPR damping=%s、max_iter=%s、tol=%s。"
-        % (
-            ui.format_percent(
-                (summary.get("parameters") or {}).get("validation_fraction")
-            ),
-            (summary.get("parameters") or {}).get("negative_ratio"),
-            (summary.get("parameters") or {}).get("split_seed"),
-            ((summary.get("parameters") or {}).get("ppr") or {}).get("damping"),
-            ((summary.get("parameters") or {}).get("ppr") or {}).get("max_iter"),
-            ((summary.get("parameters") or {}).get("ppr") or {}).get("tolerance"),
-        )
+    candidate = (
+        (summary.get("result") or {}).get("candidate_summary") or {}
     )
-    st.caption(
-        "重复设置：独立划分 %s 组；每组负样本/候选正边比例：随机=%s、困难=%s；"
-        "每组候选正边上限=%s。"
-        % (
-            (summary.get("parameters") or {}).get("replicates"),
-            (summary.get("parameters") or {}).get("negative_ratio"),
-            (summary.get("parameters") or {}).get("hard_negative_ratio"),
-            (summary.get("parameters") or {}).get("max_evaluated_positives"),
+    parameters = summary.get("parameters") or {}
+    with st.expander("查看数据口径与计算参数", expanded=False):
+        st.caption(
+            "输入清洗：原始边 %s，删除自环 %s，删除重复边 %s，清洗后唯一边 %s。"
+            % (
+                ui.format_integer(input_info.get("input_edge_rows")),
+                ui.format_integer(input_info.get("self_loops_removed")),
+                ui.format_integer(input_info.get("duplicate_edges_removed")),
+                ui.format_integer(input_info.get("edges")),
+            )
         )
-    )
+        st.caption(
+            "参数：验证留出 %s，负样本/候选正边比例 %s，split_seed=%s，"
+            "PPR damping=%s、max_iter=%s、tol=%s。"
+            % (
+                ui.format_percent(parameters.get("validation_fraction")),
+                parameters.get("negative_ratio"),
+                parameters.get("split_seed"),
+                (parameters.get("ppr") or {}).get("damping"),
+                (parameters.get("ppr") or {}).get("max_iter"),
+                (parameters.get("ppr") or {}).get("tolerance"),
+            )
+        )
+        st.caption(
+            "重复设置：独立划分 %s 组；每组负样本/候选正边比例：随机=%s、困难=%s；"
+            "每组候选正边上限=%s。"
+            % (
+                parameters.get("replicates"),
+                parameters.get("negative_ratio"),
+                parameters.get("hard_negative_ratio"),
+                parameters.get("max_evaluated_positives"),
+            )
+        )
+        st.caption(
+            "候选范围：每组由验证正边随机子集、随机非边和困难非边组成；"
+            "困难负样本优先取训练图二跳非边，不足时从同训练支撑度层补充。"
+            "全部评测均在每组抽样候选集内，并跨 %s 组独立划分报告均值与标准差。"
+            % ui.format_integer(candidate.get("replicates"))
+        )
     _render_metrics(summary)
     _render_distributions(tag, summary)
     _render_examples(summary)

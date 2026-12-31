@@ -14,10 +14,7 @@ from . import _b_shared as shared
 
 
 def _plot_chart(fig):
-    try:
-        st.plotly_chart(fig, width="stretch", theme=None)
-    except TypeError:
-        st.plotly_chart(fig, use_container_width=True)
+    ui.render_plotly(fig)
 
 
 def _core_layer_figure(df, title, scope_caption):
@@ -47,7 +44,7 @@ def _core_layer_figure(df, title, scope_caption):
     if scope_caption:
         fig.add_annotation(
             text=scope_caption, xref="paper", yref="paper", x=0, y=1.08,
-            showarrow=False, font=dict(size=11, color="#cbd5e1"), align="left",
+            showarrow=False, font=dict(size=11, color="#475569"), align="left",
         )
     return ui.style_figure(fig, height=380)
 
@@ -109,34 +106,44 @@ def _render_facebook():
     kcore = shared.read_json("facebook_kcore_summary.json")
     if not components or not kcore:
         if not ui.is_formal_mode():
-            st.subheader("连接与核心结构")
+            ui.page_heading("连接与核心结构")
         ui.empty_state([
             "results/facebook_components_summary.json",
             "results/facebook_kcore_summary.json",
         ])
         return
 
-    st.subheader("连接与核心结构")
+    ui.page_heading("连接与核心结构")
     ui.scope_line("全量无向 Facebook 好友图（facebook_combined）｜k-core：无向投影｜弱连通：无向连通（与弱连通等价）｜抽样比例：100%")
 
     weak = components.get("weak") or {}
     cols = st.columns(4)
-    cols[0].metric("节点 / 边", "%s / %s" % (
-        ui.format_integer(components.get("nodes")), ui.format_integer(components.get("input_edges")),
-    ))
-    cols[1].metric("最大 core", ui.format_integer(kcore.get("max_core")))
-    cols[2].metric("最大 core 节点数", "%s（%s）" % (
-        ui.format_integer(kcore.get("max_core_nodes")), ui.format_percent(kcore.get("max_core_ratio")),
-    ))
-    cols[3].metric("弱连通分量数", "%s（最大占 %s）" % (
-        ui.format_integer(weak.get("count")), ui.format_percent(weak.get("biggest_ratio")),
-    ))
-    st.caption(
-        "Facebook 是无向好友图：弱连通与无向连通等价，最大弱连通分量覆盖 100%% 节点；"
-        "强连通在该口径下没有分析意义，未计算。"
-        "k-core 在全图无向投影上计算（自环 %s，无向边 %s 条）。"
-        % (ui.format_integer(kcore.get("self_loops_removed")), ui.format_integer(kcore.get("undirected_edges")))
+    cols[0].metric(
+        "节点数",
+        ui.format_integer(components.get("nodes")),
+        delta="边数 %s" % ui.format_integer(components.get("input_edges")),
     )
+    cols[1].metric("最大 core", ui.format_integer(kcore.get("max_core")))
+    cols[2].metric(
+        "最大 core 节点数",
+        ui.format_integer(kcore.get("max_core_nodes")),
+        delta="占比 %s" % ui.format_percent(kcore.get("max_core_ratio")),
+    )
+    cols[3].metric(
+        "弱连通分量数",
+        ui.format_integer(weak.get("count")),
+        delta="最大占 %s" % ui.format_percent(weak.get("biggest_ratio")),
+    )
+    with st.expander("查看数据口径与计算参数", expanded=False):
+        st.caption(
+            "Facebook 是无向好友图：弱连通与无向连通等价，最大弱连通分量覆盖 100%% 节点；"
+            "强连通在该口径下没有分析意义，未计算。"
+            "k-core 在全图无向投影上计算（自环 %s，无向边 %s 条）。"
+            % (
+                ui.format_integer(kcore.get("self_loops_removed")),
+                ui.format_integer(kcore.get("undirected_edges")),
+            )
+        )
 
     manifest = shared.load_manifest("facebook")
     if manifest is not None or not ui.is_formal_mode():
@@ -168,14 +175,14 @@ def _render_livejournal():
     e1 = shared.read_json("livejournal_e1_components_summary.json")
     if not full or not e1:
         if not ui.is_formal_mode():
-            st.subheader("连接与核心结构")
+            ui.page_heading("连接与核心结构")
         ui.empty_state([
             "results/livejournal_components_summary.json",
             "results/livejournal_e1_components_summary.json",
         ])
         return
 
-    st.subheader("连接与核心结构")
+    ui.page_heading("连接与核心结构")
     ui.scope_line("全量 LiveJournal 为有向关注网络；k-core 与 LPA 相关分析仅使用 livejournal_e1（1% 边抽样）的无向简单投影，两者数字不得混用。")
 
     full_base = shared.read_json("livejournal_summary.json") or {}
@@ -187,46 +194,56 @@ def _render_livejournal():
     cols[0].metric("最大出度", ui.format_integer(full_base.get("max_out_degree")))
     cols[1].metric("最大入度", ui.format_integer(full_base.get("max_in_degree")))
     cols[2].metric("平均出度", ui.format_decimal(full_base.get("avg_out_degree")))
-    cols[3].metric("弱连通分量数", "%s（最大占 %s）" % (
-        ui.format_integer(full_weak.get("count")), ui.format_percent(full_weak.get("biggest_ratio")),
-    ))
-    st.caption(
-        "全量弱连通：最大弱连通分量 %s 节点（%s），节点总数 %s；"
-        "全量强连通未运行（跳过原因：%s），不能拿 1%% 抽样的强连通数字充当全量结论。"
-        % (
-            ui.format_integer(full_weak.get("biggest")),
-            ui.format_percent(full_weak.get("biggest_ratio")),
-            ui.format_integer(full.get("nodes")),
-            full.get("strong_skip_reason") or "未记录",
-        )
+    cols[3].metric(
+        "弱连通分量数",
+        ui.format_integer(full_weak.get("count")),
+        delta="最大占 %s" % ui.format_percent(full_weak.get("biggest_ratio")),
     )
+    with st.expander("查看数据口径与计算参数", expanded=False):
+        st.caption(
+            "全量弱连通：最大弱连通分量 %s 节点（%s），节点总数 %s；"
+            "全量强连通未运行（跳过原因：%s），不能拿 1%% 抽样的强连通数字充当全量结论。"
+            % (
+                ui.format_integer(full_weak.get("biggest")),
+                ui.format_percent(full_weak.get("biggest_ratio")),
+                ui.format_integer(full.get("nodes")),
+                full.get("strong_skip_reason") or "未记录",
+            )
+        )
+        st.caption(
+            "抽样口径：1%% 边抽样（原始有向边 %s，无向简单投影 %s 边，删自环 %s）｜"
+            "算法：Spark 连通分量 / networkx k-core"
+            % (
+                ui.format_integer(e1.get("directed_edges")),
+                ui.format_integer(e1.get("undirected_projection_edges")),
+                ui.format_integer((e1.get("kcore") or {}).get("self_loops_removed")),
+            )
+        )
 
     st.markdown("##### livejournal_e1（1% 边抽样，无向投影）")
-    st.caption(
-        "抽样口径：1%% 边抽样（原始有向边 %s，无向简单投影 %s 边，删自环 %s）｜算法：Spark 连通分量 / networkx k-core"
-        % (
-            ui.format_integer(e1.get("directed_edges")),
-            ui.format_integer(e1.get("undirected_projection_edges")),
-            ui.format_integer((e1.get("kcore") or {}).get("self_loops_removed")),
-        )
-    )
     weak = e1.get("weak") or {}
     strong = e1.get("strong") or {}
     cols = st.columns(4)
     cols[0].metric("弱连通分量数", ui.format_integer(weak.get("count")))
-    cols[1].metric("最大弱分量", "%s（%s）" % (
-        ui.format_integer(weak.get("biggest")), ui.format_percent(weak.get("biggest_ratio")),
-    ))
+    cols[1].metric(
+        "最大弱分量",
+        ui.format_integer(weak.get("biggest")),
+        delta="占比 %s" % ui.format_percent(weak.get("biggest_ratio")),
+    )
     cols[2].metric("强连通分量数", ui.format_integer(strong.get("count")))
-    cols[3].metric("最大强分量", "%s（%s）" % (
-        ui.format_integer(strong.get("biggest")), ui.format_percent(strong.get("biggest_ratio")),
-    ))
+    cols[3].metric(
+        "最大强分量",
+        ui.format_integer(strong.get("biggest")),
+        delta="占比 %s" % ui.format_percent(strong.get("biggest_ratio")),
+    )
     cols = st.columns(3)
     cols[0].metric("最大强分量 / 最大弱分量", ui.format_decimal(e1.get("strong_over_weak")))
     cols[1].metric("最大 core", ui.format_integer(e1_kcore.get("max_core")))
-    cols[2].metric("最大 core 节点数", "%s（%s）" % (
-        ui.format_integer(e1_kcore.get("max_core_nodes")), ui.format_percent(e1_kcore.get("max_core_ratio")),
-    ))
+    cols[2].metric(
+        "最大 core 节点数",
+        ui.format_integer(e1_kcore.get("max_core_nodes")),
+        delta="占比 %s" % ui.format_percent(e1_kcore.get("max_core_ratio")),
+    )
 
     manifest = shared.load_manifest("livejournal")
     if manifest is not None or not ui.is_formal_mode():

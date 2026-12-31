@@ -65,6 +65,14 @@ def _render_reconciliation(reconciliation: dict) -> None:
 def render(dataset: str) -> None:
     payload = page_interface.load_page_payload(dataset)
     if payload is None:
+        if dataset == "facebook":
+            ui.page_heading("模块 7：增量图更新与故障恢复")
+            ui.scope_line("LiveJournal 1% 边抽样 · 合成事件实验")
+            st.info(
+                "增量图更新与故障恢复使用 LiveJournal 1% 边抽样的受控实例。"
+                "当前选择了 Facebook，请切换到 LiveJournal 查看。"
+            )
+            return
         ui.empty_state(
             source=list(page_interface.SOURCE_FILES),
             message="暂无结果",
@@ -78,7 +86,7 @@ def render(dataset: str) -> None:
     fault_stats = summary.get("fault_injection") or {}
     checkpoint = summary.get("checkpoint") or {}
 
-    st.subheader("模块 7：增量图更新与故障恢复")
+    ui.page_heading("模块 7：增量图更新与故障恢复")
     st.markdown(
         "**合成事件实验**：本页展示关系新增/删除模拟事件的版本合并、"
         "Checkpoint 重启恢复与流批对账结果，不代表真实历史关系变化。"

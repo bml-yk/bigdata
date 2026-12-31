@@ -13,10 +13,7 @@ from . import _b_shared as shared
 
 
 def _plot_chart(fig):
-    try:
-        st.plotly_chart(fig, width="stretch", theme=None)
-    except TypeError:
-        st.plotly_chart(fig, use_container_width=True)
+    ui.render_plotly(fig)
 
 
 def _render_network_section(dataset, manifest):
@@ -95,11 +92,11 @@ def _render_facebook():
     community = shared.read_json("facebook_community_summary.json")
     if not community:
         if not ui.is_formal_mode():
-            st.subheader("圈层与社区")
+            ui.page_heading("圈层与社区")
         ui.empty_state("results/facebook_community_summary.json")
         return
 
-    st.subheader("圈层与社区")
+    ui.page_heading("圈层与社区")
     ui.scope_line("全量无向 Facebook 好友图（facebook_combined）与 10 个 ego 网络｜算法：Louvain（python-louvain）｜抽样比例：100%")
 
     circles_summary = shared.read_json("facebook_circles_summary.json") or {}
@@ -127,18 +124,19 @@ def _render_facebook():
     cols[3].metric("ego 平均模块度", ui.format_decimal(circles_summary.get("mean_modularity")))
 
     if memberships:
-        st.caption(
-            "节点级归属已落盘：人工圈子 %s 条（完整多归属，%s 个多归属节点）；"
-            "全图 Louvain 归属覆盖 %s/%s 节点（seed=%s）；ego Louvain 归属覆盖 10 个 ego、每个节点恰好一次（seed=%s）。"
-            % (
-                ui.format_integer(memberships.get("total_kept_memberships")),
-                ui.format_integer(memberships.get("total_multi_membership_nodes")),
-                ui.format_integer(louvain_assign.get("covered_nodes")),
-                ui.format_integer(louvain_assign.get("nodes")),
-                louvain_assign.get("seed", ui.MISSING_TEXT),
-                ego_assign.get("seed", ui.MISSING_TEXT),
+        with st.expander("查看数据口径与计算参数", expanded=False):
+            st.caption(
+                "节点级归属已落盘：人工圈子 %s 条（完整多归属，%s 个多归属节点）；"
+                "全图 Louvain 归属覆盖 %s/%s 节点（seed=%s）；ego Louvain 归属覆盖 10 个 ego、每个节点恰好一次（seed=%s）。"
+                % (
+                    ui.format_integer(memberships.get("total_kept_memberships")),
+                    ui.format_integer(memberships.get("total_multi_membership_nodes")),
+                    ui.format_integer(louvain_assign.get("covered_nodes")),
+                    ui.format_integer(louvain_assign.get("nodes")),
+                    louvain_assign.get("seed", ui.MISSING_TEXT),
+                    ego_assign.get("seed", ui.MISSING_TEXT),
+                )
             )
-        )
 
     manifest = shared.load_manifest("facebook")
     if manifest is not None or not ui.is_formal_mode():
@@ -210,11 +208,11 @@ def _render_livejournal():
     summary = shared.read_json("livejournal_e1_lpa_summary.json")
     if not summary:
         if not ui.is_formal_mode():
-            st.subheader("圈层与社区")
+            ui.page_heading("圈层与社区")
         ui.empty_state("results/livejournal_e1_lpa_summary.json")
         return
 
-    st.subheader("圈层与社区")
+    ui.page_heading("圈层与社区")
     diagnostics = shared.read_json("livejournal_e1_lpa_diagnostics.json") or {}
     assignments = shared.read_json("livejournal_e1_lpa_assignments_summary.json") or {}
     ui.scope_line(
@@ -231,10 +229,11 @@ def _render_livejournal():
     cols = st.columns(4)
     cols[0].metric("样本节点", ui.format_integer(summary.get("nodes")))
     cols[1].metric("LPA 社区数", ui.format_integer(summary.get("communities")))
-    cols[2].metric("最大社区", "%s（%s）" % (
+    cols[2].metric(
+        "最大社区",
         ui.format_integer(summary.get("largest_community")),
-        ui.format_percent(summary.get("largest_ratio")),
-    ))
+        delta="占样本 %s" % ui.format_percent(summary.get("largest_ratio")),
+    )
     cols[3].metric("单节点社区比例", ui.format_percent(summary.get("singleton_community_ratio")))
 
     cols = st.columns(3)
@@ -244,28 +243,29 @@ def _render_livejournal():
     cols[2].metric("确定性复现（同配置）" if diagnostics.get("stability_type") == "deterministic_repeat" else "确定性复现",
                    "是" if diagnostics.get("stability_type") == "deterministic_repeat" else ui.MISSING_TEXT)
 
-    st.caption(
-        "说明：GraphFrames LPA 无随机种子参数；%s 次独立运行结果一致仅表示固定初始标签、同一 Spark 配置"
-        "（shuffle_partitions=%s）下的确定性复现，改变分区数可能得到不同社区数，不能表述为跨配置或随机稳定性。"
-        "当前结果高度碎片化；全量 LiveJournal 的 LPA 未运行，不能外推。"
-        % (
-            summary.get("repeat", 5),
-            summary.get("shuffle_partitions", diagnostics.get("shuffle_partitions", ui.MISSING_TEXT)),
-        )
-    )
-    if assignments:
+    with st.expander("查看数据口径与计算参数", expanded=False):
         st.caption(
-            "节点级归属已落盘：覆盖 %s/%s 节点（%s），共 %s 个社区；"
-            "跨社区有向边 %s 条（%s 个社区对），保留原始方向。"
+            "说明：GraphFrames LPA 无随机种子参数；%s 次独立运行结果一致仅表示固定初始标签、同一 Spark 配置"
+            "（shuffle_partitions=%s）下的确定性复现，改变分区数可能得到不同社区数，不能表述为跨配置或随机稳定性。"
+            "当前结果高度碎片化；全量 LiveJournal 的 LPA 未运行，不能外推。"
             % (
-                ui.format_integer(assignments.get("covered_nodes")),
-                ui.format_integer(assignments.get("nodes")),
-                ui.format_percent(assignments.get("coverage")),
-                ui.format_integer(assignments.get("communities")),
-                ui.format_integer(assignments.get("cross_community_directed_edges")),
-                ui.format_integer(assignments.get("inter_community_edge_pairs")),
+                summary.get("repeat", 5),
+                summary.get("shuffle_partitions", diagnostics.get("shuffle_partitions", ui.MISSING_TEXT)),
             )
         )
+        if assignments:
+            st.caption(
+                "节点级归属已落盘：覆盖 %s/%s 节点（%s），共 %s 个社区；"
+                "跨社区有向边 %s 条（%s 个社区对），保留原始方向。"
+                % (
+                    ui.format_integer(assignments.get("covered_nodes")),
+                    ui.format_integer(assignments.get("nodes")),
+                    ui.format_percent(assignments.get("coverage")),
+                    ui.format_integer(assignments.get("communities")),
+                    ui.format_integer(assignments.get("cross_community_directed_edges")),
+                    ui.format_integer(assignments.get("inter_community_edge_pairs")),
+                )
+            )
 
     manifest = shared.load_manifest("livejournal")
     if manifest is not None or not ui.is_formal_mode():
