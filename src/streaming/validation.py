@@ -230,6 +230,39 @@ def validate_result_bundle(results_dir: Path | str) -> dict[str, Any]:
         errors.append("reconciliation: spark_streaming_stop_restart 未验证")
     elif spark_check.get("source") != "kafka":
         errors.append("reconciliation: spark_streaming_stop_restart 不是 Kafka source")
+    commit_check = check_map.get("commit_window_idempotency")
+    if not isinstance(commit_check, dict) or commit_check.get("status") != "PASS":
+        errors.append("reconciliation: commit_window_idempotency 检查未通过")
+    else:
+        if commit_check.get("verified") is not True:
+            errors.append("reconciliation: 提交窗口幂等验证未标记 verified")
+        if not commit_check.get("skipped_already_processed_offsets"):
+            errors.append("reconciliation: 提交窗口重放未跳过已处理 Kafka offset")
+        if commit_check.get("applied_events") != 0:
+            errors.append("reconciliation: 提交窗口重放不应再次应用事件")
+        if (
+            commit_check.get("total_events_before")
+            != commit_check.get("total_events_after")
+            or commit_check.get("duplicate_events_before")
+            != commit_check.get("duplicate_events_after")
+        ):
+            errors.append(
+                "reconciliation: 提交窗口重放改变了 total_events/duplicate_events"
+            )
+    checkpoint = summary.get("checkpoint") or {}
+    stream_metrics = summary.get("stream_metrics") or {}
+    processed_offsets = checkpoint.get("processed_kafka_offsets")
+    if not isinstance(processed_offsets, dict) or not processed_offsets:
+        errors.append("summary: 缺少 processed_kafka_offsets 位点账本")
+    elif checkpoint.get("processed_kafka_offsets_count") != stream_metrics.get(
+        "total_events"
+    ):
+        errors.append(
+            "summary: processed_kafka_offsets_count 与流式 total_events 不一致"
+        )
+    commit_info = checkpoint.get("commit_window")
+    if not isinstance(commit_info, dict) or commit_info.get("verified") is not True:
+        errors.append("summary: checkpoint.commit_window 未验证通过")
 
     return {
         "valid": not errors,

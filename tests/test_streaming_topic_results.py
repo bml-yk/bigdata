@@ -98,6 +98,17 @@ def test_committed_result_bundle_is_valid_and_has_zero_differences():
     checks = {item["name"]: item for item in result["reconciliation"]["checks"]}
     assert checks["kafka_offset_replay"]["status"] == "PASS"
     assert checks["spark_streaming_stop_restart"]["source"] == "kafka"
+    commit_check = checks["commit_window_idempotency"]
+    assert commit_check["status"] == "PASS"
+    assert commit_check["verified"] is True
+    assert commit_check["skipped_already_processed_offsets"] == commit_check["replayed_kafka_records"]
+    assert commit_check["applied_events"] == 0
+    assert commit_check["total_events_before"] == commit_check["total_events_after"]
+    assert commit_check["duplicate_events_before"] == commit_check["duplicate_events_after"]
+    assert (
+        summary["checkpoint"]["processed_kafka_offsets_count"]
+        == summary["stream_metrics"]["total_events"]
+    )
 
 
 def test_page_payload_and_top_rows():

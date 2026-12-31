@@ -63,6 +63,11 @@ class IncrementalGraphState:
 
         self.edges: dict[tuple[int, int], EdgeState] = {}
         self.seen_event_ids: set[str] = set()
+        # Kafka 传输层位点账本：与边状态/计数一起原子保存。若状态快照已落盘
+        # 但 Spark 尚未提交 offset 就崩溃，重启后 Spark 会重放同一批 Kafka
+        # 记录；命中账本时在进入状态机前直接跳过，确保 total_events 和
+        # duplicate_events 不会因提交窗口重放而二次增长。
+        self.processed_kafka_offsets: dict[int, set[int]] = {}
         self.in_degree: dict[int, int] = {}
         self.out_degree: dict[int, int] = {}
         self.active_nodes: set[int] = set()
@@ -313,6 +318,34 @@ class IncrementalGraphState:
         return [self.apply_event(event) for event in events]
 
     # ------------------------------------------------------------------
+    # Kafka 已处理位点账本（提交窗口幂等）
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _validate_kafka_position(partition: Any, offset: Any) -> tuple[int, int]:
+        if not isinstance(partition, int) or isinstance(partition, bool) or partition < 0:
+            raise ValueError("Kafka partition 必须是非负整数")
+        if not isinstance(offset, int) or isinstance(offset, bool) or offset < 0:
+            raise ValueError("Kafka offset 必须是非负整数")
+        return int(partition), int(offset)
+
+    def is_kafka_offset_processed(self, partition: int, offset: int) -> bool:
+        partition, offset = self._validate_kafka_position(partition, offset)
+        return offset in self.processed_kafka_offsets.get(partition, set())
+
+    def mark_kafka_offset_processed(self, partition: int, offset: int) -> None:
+        partition, offset = self._validate_kafka_position(partition, offset)
+        self.processed_kafka_offsets.setdefault(partition, set()).add(offset)
+
+    def processed_kafka_offset_count(self) -> int:
+        return sum(len(offsets) for offsets in self.processed_kafka_offsets.values())
+
+    def processed_kafka_offsets_snapshot(self) -> dict[str, list[int]]:
+        return {
+            str(partition): sorted(offsets)
+            for partition, offsets in sorted(self.processed_kafka_offsets.items())
+        }
+
+    # ------------------------------------------------------------------
     # 指标与快照
     # ------------------------------------------------------------------
     def metrics(self) -> dict[str, Any]:
@@ -393,6 +426,7 @@ class IncrementalGraphState:
             ),
             "edges": edges,
             "seen_event_ids": sorted(self.seen_event_ids),
+            "processed_kafka_offsets": self.processed_kafka_offsets_snapshot(),
             "counters": {
                 "active_edges": self.active_edges,
                 "tombstone_count": self.tombstone_count,
@@ -477,6 +511,29 @@ class IncrementalGraphState:
         ):
             raise StateSnapshotError("seen_event_ids 结构错误")
         state.seen_event_ids = set(seen_ids)
+
+        processed_offsets = snapshot.get("processed_kafka_offsets") or {}
+        if not isinstance(processed_offsets, Mapping):
+            raise StateSnapshotError("processed_kafka_offsets 结构错误")
+        for partition_key, offsets_raw in processed_offsets.items():
+            try:
+                partition = int(partition_key)
+            except (TypeError, ValueError) as exc:
+                raise StateSnapshotError(
+                    "processed_kafka_offsets 分区号非法"
+                ) from exc
+            if partition < 0 or not isinstance(offsets_raw, list):
+                raise StateSnapshotError("processed_kafka_offsets 分区内容非法")
+            clean_offsets: set[int] = set()
+            for offset in offsets_raw:
+                if (
+                    not isinstance(offset, int)
+                    or isinstance(offset, bool)
+                    or offset < 0
+                ):
+                    raise StateSnapshotError("processed_kafka_offsets offset 非法")
+                clean_offsets.add(int(offset))
+            state.processed_kafka_offsets[partition] = clean_offsets
 
         counters = snapshot.get("counters")
         if not isinstance(counters, Mapping):

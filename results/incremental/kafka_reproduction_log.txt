@@ -1,0 +1,61 @@
+模块 7 真实 Kafka + Spark Structured Streaming 独立复现日志（脱敏归档）
+========================================================================
+run_id: module7-20261231T084716Z
+generated_at_utc: 2026-12-31T08:47:16Z
+reproduced_at_local: 2026-12-31T16:47:16+08:00 -> 2026-12-31T16:48:05+08:00
+exit_code: 0
+working_directory: <repo root>
+command: .venv\Scripts\python.exe -m src.streaming.pipeline --with-spark --source kafka --bootstrap-server 127.0.0.1:9092
+environment: Windows / Python 3.11.9 / JDK 17 / Spark 3.5.1 / kafka-python 2.0.2
+kafka_runtime: Apache Kafka 3.7.0 KRaft single-node broker 127.0.0.1:9092
+spark_connector: org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
+raw_log_note: 完整原始日志保留在本机 .env/kafka_reproduction_full.log（含 Spark 本地绝对路径与关闭钩子堆栈，未提交 Git）
+
+[流水线摘要]
+status: PASS
+fault_experiment_status: PASS
+kafka.mode: kafka | broker_used: True | bootstrap: 127.0.0.1:9092
+kafka.topic: module7-relation-events-module7-20261231t084716z | partitions: 4 | topic_created: True
+kafka.producer_records: 28 | partition_counts: {"0": 7, "1": 7, "2": 10, "3": 4}
+kafka.end_offsets: {"0": 7, "1": 7, "2": 10, "3": 4}
+offset_replay: transport=kafka records=28 verified=True state_digest_match=True metrics_match=True
+spark.source: spark_structured_streaming_kafka | micro_batches: 2 | resumed_from_checkpoint: True | restart_verified: True
+spark.phase1: query_id=4940c707-c1bf-411c-b03c-ad42df8e631d source=kafka rows=14 batch_id=0
+spark.phase2: query_id=4940c707-c1bf-411c-b03c-ad42df8e631d source=kafka rows=14 batch_id=1
+
+[提交窗口幂等验证：状态快照已保存但 Spark 尚未提交 Kafka offset]
+commit_window.failure_boundary: state_checkpoint_saved_before_spark_offset_commit
+commit_window.replayed_kafka_records: 14
+commit_window.skipped_already_processed_offsets: 14
+commit_window.applied_events: 0
+commit_window.total_events_before: 28
+commit_window.total_events_after: 28
+commit_window.duplicate_events_before: 2
+commit_window.duplicate_events_after: 2
+commit_window.processed_kafka_offsets_before: 28
+commit_window.processed_kafka_offsets_after: 28
+commit_window.metrics_unchanged: True
+commit_window.verified: True
+commit_window.query_id: 4940c707-c1bf-411c-b03c-ad42df8e631d
+commit_window.state_digest_before: 434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea
+commit_window.state_digest_after: 434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea
+checkpoint.processed_kafka_offsets_count: 28
+checkpoint.processed_kafka_offsets: {"0": [0, 1, 2, 3, 4, 5, 6], "1": [0, 1, 2, 3, 4, 5, 6], "2": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "3": [0, 1, 2, 3]}
+
+[流批对账]
+reconciliation.status: PASS | completeness: complete | total_differences: 0 | different_fields: 0
+stream_metrics.total_events: 28 | active_edges: 11485 | node_count: 16972 | duplicate_events: 2 | stale_events: 3 | invalid_events: 11 | version_conflict_events: 1
+check.local_checkpoint_stop_restart: status=PASS verified=True details={"total_differences": 0}
+check.spark_streaming_stop_restart: status=PASS verified=True details={"source": "kafka", "total_differences": 0}
+check.spark_outcome_sequence_match: status=PASS verified=None details={"expected": 28, "matched": 28}
+check.commit_window_idempotency: status=PASS verified=True details={"applicable": true, "applied_events": 0, "description": "状态快照已保存但 Spark 尚未提交 Kafka offset 的窗口：回退 Spark offset Checkpoint 到第一阶段快照，保留完整状态快照与 processed_kafka_offsets 位点账本，重放第二阶段 Kafka 记录。", "duplicate_events_after": 2, "duplicate_events_before": 2, "failure_boundary": "state_checkpoint_saved_before_spark_offset_commit", "metrics_unchanged": true, "micro_batches": 1, "processed_kafka_offsets_after": 28, "processed_kafka_offsets_before": 28, "query_id": "4940c707-c1bf-411c-b03c-ad42df8e631d", "replayed_kafka_records": 14, "skipped_already_processed_offsets": 14, "state_digest_after": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea", "state_digest_before": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea", "total_events_after": 28, "total_events_before": 28}
+check.kafka_offset_replay: status=PASS verified=None details={"end_offsets": {"0": 7, "1": 7, "2": 10, "3": 4}, "from_offsets": {"0": 0, "1": 0, "2": 0, "3": 0}, "records": 28, "replay_metrics_match_batch": true, "replay_state_digest_matches_batch": true, "transport": "kafka"}
+check.fault_scenario_expected_outcomes: status=PASS verified=None details={"total_events": 28}
+
+[交付结果文件 SHA-256]
+summary.json: 611213322b5ab3a89a61acd7eb01eb6a1f81bd0db88ac1b0a031e7bad100fdaa
+reconciliation.json: df4af4d0d232be237aba3750288c2448d7e5c8cc53ac205c8463b30db3cc7a5a
+fault_scenarios.json: 6bcbd072e3d2b39a0d507a28ea7b3606e7c5971712545005a2bdd8c62dc49cf1
+top_degree_nodes.csv: 370a4facd9207e0fcb65e51bc9d96f4eeddda2600f7c4a3ee753440ad00fa9b0
+
+说明：本文件是一次真实 Kafka + Spark 独立复现的脱敏证据；CI 仅执行不依赖外部 Kafka 的 pytest 与结果校验，不能替代本日志。

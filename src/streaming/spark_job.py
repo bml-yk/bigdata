@@ -112,16 +112,40 @@ def _process_batch(
         mode = "initialized_from_baseline"
 
     outcomes = []
+    skipped_processed_offsets = []
+    applied_events = 0
     for row in rows:
         seq = row.pop("_inject_seq", None)
-        result = state.apply_event(row)
-        outcomes.append(
-            {
-                "inject_seq": seq,
-                "event_id": result.get("event_id"),
-                "status": result.get("status"),
-            }
+        kafka_partition = row.pop("_kafka_partition", None)
+        kafka_offset = row.pop("_kafka_offset", None)
+        row.pop("_kafka_timestamp", None)
+        has_kafka_position = (
+            isinstance(kafka_partition, int)
+            and not isinstance(kafka_partition, bool)
+            and isinstance(kafka_offset, int)
+            and not isinstance(kafka_offset, bool)
         )
+        if has_kafka_position and state.is_kafka_offset_processed(
+            kafka_partition, kafka_offset
+        ):
+            # 状态快照已保存但 Spark 尚未提交 offset 时崩溃，重启后同一批
+            # Kafka 记录会重放；已入账的 (partition, offset) 必须整体跳过，
+            # 不能进入 apply_event，否则 total_events/duplicate_events 会翻倍。
+            skipped_processed_offsets.append([kafka_partition, kafka_offset])
+            continue
+        applied_events += 1
+        result = state.apply_event(row)
+        if has_kafka_position:
+            state.mark_kafka_offset_processed(kafka_partition, kafka_offset)
+        outcome_record = {
+            "inject_seq": seq,
+            "event_id": result.get("event_id"),
+            "status": result.get("status"),
+        }
+        if has_kafka_position:
+            outcome_record["kafka_partition"] = kafka_partition
+            outcome_record["kafka_offset"] = kafka_offset
+        outcomes.append(outcome_record)
 
     manifest = manager.save(
         state,
@@ -129,6 +153,9 @@ def _process_batch(
         metadata={
             "source": "spark_structured_streaming",
             "rows_in_batch": len(rows),
+            "applied_events": applied_events,
+            "skipped_already_processed_offsets": len(skipped_processed_offsets),
+            "processed_kafka_offsets_total": state.processed_kafka_offset_count(),
             "mode": mode,
         },
     )
@@ -136,6 +163,10 @@ def _process_batch(
         "epoch_id": int(epoch_id),
         "mode": mode,
         "rows": len(rows),
+        "applied_events": applied_events,
+        "skipped_already_processed_offsets": len(skipped_processed_offsets),
+        "skipped_positions": skipped_processed_offsets,
+        "processed_kafka_offsets_total": state.processed_kafka_offset_count(),
         "outcomes": outcomes,
         "metrics": state.metrics(),
         "manifest_batch_id": manifest["batch_id"],
@@ -219,8 +250,14 @@ def run_spark_phase(
                 F.from_json(F.col("value").cast("string"), spark_event_schema()).alias(
                     "event"
                 ),
+                F.col("partition").cast("long").alias("_kafka_partition"),
+                F.col("offset").cast("long").alias("_kafka_offset"),
                 F.col("timestamp").alias("_kafka_timestamp"),
-            ).select("event.*")
+            ).select(
+                "event.*",
+                "_kafka_partition",
+                "_kafka_offset",
+            )
         else:
             df = (
                 spark.readStream.schema(spark_event_schema())

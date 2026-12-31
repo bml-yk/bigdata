@@ -51,6 +51,21 @@ def test_incremental_page_renders_real_results():
     assert any("注入模拟事件（测试）" == button.label for button in app.button)
 
 
+def test_incremental_page_injection_button_respects_disable_flag(monkeypatch):
+    monkeypatch.setenv("MODULE7_DISABLE_INJECTION", "1")
+    app = _run_script(
+        "from src.dashboard_pages.incremental import render\n"
+        "render('livejournal')\n"
+    )
+    assert not app.exception
+    button = [
+        item for item in app.button if item.label == "注入模拟事件（测试）"
+    ][0]
+    assert getattr(button, "disabled", False) is True
+    text = " ".join(item.value for item in app.caption)
+    assert "MODULE7_DISABLE_INJECTION" in text or "不可用" in text
+
+
 def test_incremental_page_hides_missing_result_in_formal_mode(tmp_path, monkeypatch):
     monkeypatch.setattr(page_interface, "INCREMENTAL_DIR", tmp_path)
     app = _run_script(

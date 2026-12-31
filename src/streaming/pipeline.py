@@ -422,6 +422,13 @@ def run_experiment(
         main_recon = local_recon
         phase1_info: dict[str, Any] = {}
         phase2_info: dict[str, Any] = {}
+        spark_offsets_after_phase1_snapshot: Path | None = None
+        commit_window_info: dict[str, Any] = {
+            "applicable": False,
+            "verified": False,
+            "description": "未运行真实 Kafka + Spark 提交窗口回放验证。",
+        }
+        commit_window_verified = False
 
         if with_spark:
             if kafka_used:
@@ -445,6 +452,15 @@ def run_experiment(
                 )
                 phase1_state = spark_state_checkpoint.load()
                 phase1_manifest = spark_state_checkpoint.read_manifest()
+                # 保存“第一阶段 offset 已提交、第二阶段尚未处理”的 Spark offset
+                # Checkpoint 副本，用于稍后模拟：状态快照已保存但 Spark 尚未提交
+                # 下一批 Kafka offset 时进程崩溃，重启后重放同一批事件。
+                spark_offsets_after_phase1_snapshot = (
+                    run_dir / "checkpoint" / "spark_offsets_after_phase1_snapshot"
+                )
+                if spark_offsets_after_phase1_snapshot.exists():
+                    shutil.rmtree(spark_offsets_after_phase1_snapshot)
+                shutil.copytree(spark_offset_checkpoint, spark_offsets_after_phase1_snapshot)
 
                 # 第一阶段的 Spark 查询已停止后，再向同一 Kafka topic 追加第二段事件。
                 records_phase2 = _kafka_records_for_indices(
@@ -594,6 +610,98 @@ def run_experiment(
                         "spark_connector": SPARK_KAFKA_PACKAGE,
                     }
                 )
+                # 提交窗口崩溃恢复验证：把 Spark offset Checkpoint 回退到第一阶段
+                # 结束时的副本（此时第二阶段 offset 尚未提交），但状态快照保留
+                # 完整状态与 processed_kafka_offsets 账本。Spark 会从 offset 副本
+                # 重放第二阶段 Kafka 记录；状态机应整体跳过已入账位点，所有指标
+                # （尤其 total_events/duplicate_events）与摘要保持不变。
+                assert spark_offsets_after_phase1_snapshot is not None
+                commit_window_checkpoint = (
+                    run_dir / "checkpoint" / "spark_offsets_commit_window"
+                )
+                if commit_window_checkpoint.exists():
+                    shutil.rmtree(commit_window_checkpoint)
+                shutil.copytree(
+                    spark_offsets_after_phase1_snapshot, commit_window_checkpoint
+                )
+                commit_window_batch_log = (
+                    run_dir / "spark_logs" / "commit_window_batch_log.jsonl"
+                )
+                if commit_window_batch_log.exists():
+                    commit_window_batch_log.unlink()
+                before_metrics = final_stream_state.metrics()
+                before_digest = final_stream_state.edge_state_digest()
+                before_ledger_count = final_stream_state.processed_kafka_offset_count()
+                commit_window_phase = spark_runner(
+                    repo_root=repo_root,
+                    input_dir=spark_input_dir,
+                    checkpoint_dir=commit_window_checkpoint,
+                    state_checkpoint_dir=spark_state_checkpoint.checkpoint_dir,
+                    baseline_config_path=baseline_config_path,
+                    batch_log_path=commit_window_batch_log,
+                    source="kafka",
+                    kafka_config=kafka_config,
+                    query_name="module7_commit_window",
+                    timeout_seconds=240,
+                )
+                after_commit_state = spark_state_checkpoint.load()
+                after_metrics = after_commit_state.metrics()
+                after_digest = after_commit_state.edge_state_digest()
+                after_ledger_count = (
+                    after_commit_state.processed_kafka_offset_count()
+                )
+                commit_logs: list[dict[str, Any]] = []
+                if commit_window_batch_log.is_file():
+                    for line in commit_window_batch_log.read_text(
+                        encoding="utf-8"
+                    ).splitlines():
+                        text = line.strip()
+                        if text:
+                            commit_logs.append(json.loads(text))
+                skipped_commit_records = sum(
+                    int(entry.get("skipped_already_processed_offsets") or 0)
+                    for entry in commit_logs
+                )
+                applied_commit_records = sum(
+                    int(entry.get("applied_events") or 0) for entry in commit_logs
+                )
+                commit_window_verified = bool(
+                    len(records_phase2) > 0
+                    and skipped_commit_records == len(records_phase2)
+                    and applied_commit_records == 0
+                    and after_metrics == before_metrics
+                    and after_digest == before_digest
+                    and after_ledger_count == before_ledger_count
+                    and after_metrics["total_events"] == len(events)
+                    and after_metrics["duplicate_events"]
+                    == before_metrics["duplicate_events"]
+                )
+                commit_window_info = {
+                    "applicable": True,
+                    "description": (
+                        "状态快照已保存但 Spark 尚未提交 Kafka offset 的窗口："
+                        "回退 Spark offset Checkpoint 到第一阶段快照，保留完整状态"
+                        "快照与 processed_kafka_offsets 位点账本，重放第二阶段 Kafka 记录。"
+                    ),
+                    "failure_boundary": "state_checkpoint_saved_before_spark_offset_commit",
+                    "replayed_kafka_records": len(records_phase2),
+                    "skipped_already_processed_offsets": skipped_commit_records,
+                    "applied_events": applied_commit_records,
+                    "micro_batches": len(commit_logs),
+                    "query_id": commit_window_phase.get("query_id"),
+                    "total_events_before": before_metrics["total_events"],
+                    "total_events_after": after_metrics["total_events"],
+                    "duplicate_events_before": before_metrics["duplicate_events"],
+                    "duplicate_events_after": after_metrics["duplicate_events"],
+                    "state_digest_before": before_digest,
+                    "state_digest_after": after_digest,
+                    "metrics_unchanged": after_metrics == before_metrics,
+                    "processed_kafka_offsets_before": before_ledger_count,
+                    "processed_kafka_offsets_after": after_ledger_count,
+                    "verified": commit_window_verified,
+                }
+                spark_info["commit_window"] = commit_window_info
+                final_stream_state = after_commit_state
             else:
                 spark_info["kafka_source_note"] = (
                     "离线模式使用本地分区 Topic + Spark JSON file source；"
@@ -740,6 +848,7 @@ def run_experiment(
             and spark_restart_verified
             and spark_outcomes_match
             and kafka_used
+            and (commit_window_verified if (kafka_used and with_spark) else True)
         )
         overall_status = "PASS" if completeness_ok else "INCOMPLETE"
 
@@ -774,6 +883,24 @@ def run_experiment(
                 ),
                 "matched": len(event_trace) if spark_outcomes_match else 0,
                 "expected": len(event_trace),
+            },
+            {
+                "name": "commit_window_idempotency",
+                "status": (
+                    "PASS"
+                    if commit_window_verified
+                    else (
+                        "FAIL"
+                        if (kafka_used and with_spark)
+                        else "NOT_RUN"
+                    )
+                ),
+                "verified": commit_window_verified,
+                **{
+                    key: value
+                    for key, value in commit_window_info.items()
+                    if key != "verified"
+                },
             },
             {
                 "name": "kafka_offset_replay",
@@ -932,8 +1059,18 @@ def run_experiment(
                 "checkpoint_schema_version": PROTOCOL_VERSION,
                 "structure": {
                     "offset_checkpoint": "Spark Structured Streaming checkpoint (offset/WAL)",
-                    "state_checkpoint": "manifest.json + state.json.gz (完整状态快照)",
+                    "state_checkpoint": (
+                        "manifest.json + state.json.gz（完整状态快照 + "
+                        "processed_kafka_offsets 已处理位点账本 + 计数器）"
+                    ),
                 },
+                "processed_kafka_offsets": (
+                    final_stream_state.processed_kafka_offsets_snapshot()
+                ),
+                "processed_kafka_offsets_count": (
+                    final_stream_state.processed_kafka_offset_count()
+                ),
+                "commit_window": commit_window_info,
                 "local_batch_ids": [0, 1],
                 "local_verified": local_checkpoint_verified,
                 "local_checkpoint_bytes": local_checkpoint.read_manifest().get(
@@ -962,7 +1099,11 @@ def run_experiment(
                 },
                 "micro_batches": spark_info.get("micro_batches"),
                 "resumed_from_checkpoint": spark_info.get("resumed_from_checkpoint"),
-                "service_available": False,
+                "service_available": None,
+                "service_available_note": (
+                    "页面在渲染时实时检查 Kafka broker 是否可达；"
+                    "静态结果文件不再固定写死 service_available=false。"
+                ),
             },
             "reconciliation": {
                 "status": main_recon["status"],
@@ -983,6 +1124,7 @@ def run_experiment(
                 "results/incremental/reconciliation.json",
                 "results/incremental/fault_scenarios.json",
                 "results/incremental/top_degree_nodes.csv",
+                "results/incremental/kafka_reproduction_log.txt",
             ],
             "run_command": (
                 ".venv\\Scripts\\python.exe -m src.streaming.pipeline --with-spark "
@@ -1017,6 +1159,8 @@ def run_experiment(
                     if kafka_used
                     else "当前为离线模式，未连接 Kafka broker，结果状态标记为 INCOMPLETE。"
                 ),
+                "已完成受控的两阶段停机重启与“状态快照已保存但 Spark offset 未提交”提交窗口重放验证（基于原子状态快照 + processed_kafka_offsets 位点账本）；不宣称在任意分布式并发、多写入者竞争或所有故障点下严格 exactly-once。",
+                "Spark JSON permissive 解析会将被错误类型占位的字段解析为 null，因此 Spark 路径的 invalid_by_reason 细项与批处理可能不同；对账按 invalid_events 总数及全部状态/指标比较，均为零差异。",
                 "社区内部/跨社区边计数基于固定 LPA 社区归属；未实现动态社区重划分，不宣称动态社区流批一致。",
                 "节点数定义为当前有效边端点集合，不含孤立节点；基线边表来自清理后的 Parquet 边文件。",
             ],
@@ -1084,6 +1228,12 @@ def main(argv: list[str] | None = None) -> int:
                 "kafka_mode": summary["kafka"]["mode"],
                 "kafka_broker_used": summary["kafka"]["broker_used"],
                 "kafka_offset_replay": summary["offset_replay"]["verified"],
+                "commit_window_verified": summary["checkpoint"]["commit_window"].get(
+                    "verified"
+                ),
+                "processed_kafka_offsets_count": summary["checkpoint"].get(
+                    "processed_kafka_offsets_count"
+                ),
                 "results_dir": "results/incremental",
             },
             ensure_ascii=False,

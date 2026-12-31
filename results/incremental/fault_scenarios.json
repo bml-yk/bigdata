@@ -909,7 +909,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-31T08:24:21Z",
+  "generated_at": "2026-12-31T08:47:16Z",
   "graph_scope": "sample",
   "graph_type": "directed",
   "missing_required_categories": [],
@@ -925,7 +925,7 @@
     "reciprocity_change",
     "invalid_endpoint_or_missing_field"
   ],
-  "run_id": "module7-20261231T082421Z",
+  "run_id": "module7-20261231T084716Z",
   "schema_version": "1.0",
   "status": "PASS",
   "synthetic_events_only": true,

@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from src.streaming import injection_service
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 INCREMENTAL_DIR = ROOT / "results" / "incremental"
 

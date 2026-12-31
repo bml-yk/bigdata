@@ -167,9 +167,13 @@ def render(dataset: str) -> None:
             (checkpoint.get("after_restart_metrics") or {}).get("active_edges")
         ),
     )
+    commit_window = checkpoint.get("commit_window") or {}
     st.caption(
         "Checkpoint 结构：manifest.json（sha256、state_digest、batch_id）+ "
-        "state.json.gz（完整边状态、去重集合与计数）；Spark offset/WAL Checkpoint 独立保存。"
+        "state.json.gz（完整边状态、去重集合、processed_kafka_offsets 已处理位点账本与计数）；"
+        f"已处理 Kafka offset 账本 {checkpoint.get('processed_kafka_offsets_count')} 条；"
+        f"提交窗口（状态快照已保存但 Spark 未提交 offset）幂等验证："
+        f"{'已验证' if commit_window.get('verified') else '未验证'}。"
     )
 
     st.markdown("#### 当前边状态与批处理基准差异")
@@ -181,24 +185,73 @@ def render(dataset: str) -> None:
     )
 
     st.markdown("#### 事件流状态与注入控制（测试）")
-    service_available = bool(
-        (summary.get("streaming") or {}).get("service_available", False)
-    )
-    st.caption("当前展示最近一次已完成的离线实验；流式服务未运行，注入按钮保持禁用。")
+    injection_status = page_interface.injection_service.get_status(summary)
+    service_available = bool(injection_status.get("available"))
+    if service_available:
+        st.caption(
+            "事件流服务状态：Kafka 测试注入通道可用（测试写操作，仅写入独立演示 topic，"
+            "不修改正式实验结果）；日志账本与页面回显仅用于合成事件实验。"
+        )
+    else:
+        st.caption(
+            f"事件流服务状态：不可用（{injection_status.get('message') or '未知原因'}）；"
+            "核心大屏仍可正常打开，注入按钮保持禁用。"
+        )
     group_labels = [
         group.get("label") or group.get("category")
         for group in (fault_scenarios.get("fault_groups") or [])
     ]
+    selected_label = None
     if group_labels:
-        st.selectbox(
+        selected_label = st.selectbox(
             "模拟故障类型",
             options=group_labels,
             key=f"module7_fault_type_{dataset}",
         )
-    st.button(
+    last_injection = page_interface.injection_service.read_last_injection()
+    if last_injection:
+        st.caption(
+            "最近一次页面注入："
+            f"{last_injection.get('label') or last_injection.get('fault_type')} · "
+            f"topic={last_injection.get('topic')} · "
+            f"写入 {last_injection.get('published_count', 0)} 条 · "
+            f"结果={'成功' if last_injection.get('ok') else '失败'} · "
+            f"时间={last_injection.get('injected_at')}"
+        )
+    clicked = st.button(
         "注入模拟事件（测试）",
         disabled=not service_available,
         key=f"module7_inject_button_{dataset}",
+    )
+    if clicked:
+        if not service_available:
+            st.warning("Kafka 测试注入通道不可用，未写入任何事件。")
+        else:
+            result = page_interface.injection_service.inject_fault_event(
+                selected_label,
+                summary=summary,
+            )
+            if result.get("ok"):
+                st.success(
+                    f"已向 Kafka 演示 topic {result.get('topic')} 注入 "
+                    f"{result.get('published_count')} 条合成测试事件。"
+                )
+                for record in result.get("records") or []:
+                    st.caption(
+                        f"event_id={record.get('event_id')} · "
+                        f"operation={record.get('operation')} · "
+                        f"version={record.get('version')} · "
+                        f"partition={record.get('partition')} · "
+                        f"offset={record.get('offset')} · "
+                        f"is_synthetic={record.get('is_synthetic')}"
+                    )
+            else:
+                st.warning(
+                    f"测试事件注入失败：{result.get('error') or '未知错误'}"
+                )
+    st.caption(
+        "注入按钮仅在 Kafka broker 可达且未设置 MODULE7_DISABLE_INJECTION 时启用；"
+        "写入事件固定为合成测试事件。"
     )
     st.caption(
         "重跑实验：.venv\\Scripts\\python.exe -m src.streaming.pipeline "

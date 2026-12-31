@@ -57,6 +57,28 @@
       "status": "PASS"
     },
     {
+      "applicable": true,
+      "applied_events": 0,
+      "description": "状态快照已保存但 Spark 尚未提交 Kafka offset 的窗口：回退 Spark offset Checkpoint 到第一阶段快照，保留完整状态快照与 processed_kafka_offsets 位点账本，重放第二阶段 Kafka 记录。",
+      "duplicate_events_after": 2,
+      "duplicate_events_before": 2,
+      "failure_boundary": "state_checkpoint_saved_before_spark_offset_commit",
+      "metrics_unchanged": true,
+      "micro_batches": 1,
+      "name": "commit_window_idempotency",
+      "processed_kafka_offsets_after": 28,
+      "processed_kafka_offsets_before": 28,
+      "query_id": "4940c707-c1bf-411c-b03c-ad42df8e631d",
+      "replayed_kafka_records": 14,
+      "skipped_already_processed_offsets": 14,
+      "state_digest_after": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "state_digest_before": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "status": "PASS",
+      "total_events_after": 28,
+      "total_events_before": 28,
+      "verified": true
+    },
+    {
       "end_offsets": {
         "0": 7,
         "1": 7,
@@ -85,7 +107,7 @@
   "completeness": "complete",
   "dataset": "livejournal",
   "different_fields": 0,
-  "generated_at": "2026-12-31T08:24:21Z",
+  "generated_at": "2026-12-31T08:47:16Z",
   "items": [
     {
       "batch": 11485,
@@ -185,7 +207,7 @@
     }
   ],
   "module": "module_7_incremental_graph",
-  "run_id": "module7-20261231T082421Z",
+  "run_id": "module7-20261231T084716Z",
   "schema_version": "1.0",
   "status": "PASS",
   "stream_metrics": {
