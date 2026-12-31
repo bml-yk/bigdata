@@ -1,0 +1,2169 @@
+{
+  "schema_version": "1.0",
+  "module": "node_profile_overlay",
+  "dataset": "facebook",
+  "tag": "facebook",
+  "view_id": "facebook_ego_414",
+  "view_nodes_sha256": "83f17846447a313f9e78835e657caa3b9ee295e4efd31ccf10dfbccf8a552ab4",
+  "view_scope": {
+    "tag": "facebook",
+    "scope": "full",
+    "visual_sample": true,
+    "selection": "从 ego 414 开始，按邻居在原 ego 图中的度降序做确定性连通扩展；上限 220 节点、1500 边",
+    "sample_frac": 1.0,
+    "ego": 414
+  },
+  "provenance": {
+    "script": "src/build_node_profile_overlays.py",
+    "inputs": [
+      "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego",
+      "data/parquet/facebook/ads/core_assignments"
+    ]
+  },
+  "nodes": {
+    "107": {
+      "core_number": {
+        "value": 70,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "173": {
+      "core_number": {
+        "value": 6,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community3",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "34": {
+      "core_number": {
+        "value": 5,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community3",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "348": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "363": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "370": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "373": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "374": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "376": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "378": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "391": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "394": {
+      "core_number": {
+        "value": 27,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "395": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "400": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "412": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "422": {
+      "core_number": {
+        "value": 22,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "423": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "427": {
+      "core_number": {
+        "value": 6,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "428": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "431": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "434": {
+      "core_number": {
+        "value": 26,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "436": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "438": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "461": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "465": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "475": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "480": {
+      "core_number": {
+        "value": 6,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "483": {
+      "core_number": {
+        "value": 35,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "492": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "496": {
+      "core_number": {
+        "value": 29,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "500": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "506": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "513": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "514": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "515": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "524": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "542": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "544": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "553": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "556": {
+      "core_number": {
+        "value": 30,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "558": {
+      "core_number": {
+        "value": 17,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "559": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "561": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "563": {
+      "core_number": {
+        "value": 30,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "566": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "567": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "573": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "574": {
+      "core_number": {
+        "value": 9,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "575": {
+      "core_number": {
+        "value": 12,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "578": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "579": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "580": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "583": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "584": {
+      "core_number": {
+        "value": 10,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "586": {
+      "core_number": {
+        "value": 7,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "587": {
+      "core_number": {
+        "value": 9,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "589": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "590": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "591": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "592": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "593": {
+      "core_number": {
+        "value": 5,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "594": {
+      "core_number": {
+        "value": 5,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "596": {
+      "core_number": {
+        "value": 25,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "597": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "598": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "599": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "600": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "601": {
+      "core_number": {
+        "value": 21,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "603": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "604": {
+      "core_number": {
+        "value": 28,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "605": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "606": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "609": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "610": {
+      "core_number": {
+        "value": 5,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "611": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "612": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "614": {
+      "core_number": {
+        "value": 28,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "615": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "616": {
+      "core_number": {
+        "value": 10,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "617": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "618": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "619": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "620": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "622": {
+      "core_number": {
+        "value": 10,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "623": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "626": {
+      "core_number": {
+        "value": 13,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "627": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "629": {
+      "core_number": {
+        "value": 11,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "630": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "631": {
+      "core_number": {
+        "value": 9,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "633": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "634": {
+      "core_number": {
+        "value": 13,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "635": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "636": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "637": {
+      "core_number": {
+        "value": 31,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "639": {
+      "core_number": {
+        "value": 10,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "640": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "641": {
+      "core_number": {
+        "value": 27,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "643": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "644": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "645": {
+      "core_number": {
+        "value": 24,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "646": {
+      "core_number": {
+        "value": 11,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "647": {
+      "core_number": {
+        "value": 17,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "648": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "649": {
+      "core_number": {
+        "value": 5,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community3",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "651": {
+      "core_number": {
+        "value": 29,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "652": {
+      "core_number": {
+        "value": 4,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "653": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "654": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "655": {
+      "core_number": {
+        "value": 6,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "656": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "657": {
+      "core_number": {
+        "value": 6,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "658": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "659": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "661": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "662": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "663": {
+      "core_number": {
+        "value": 8,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "664": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "666": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "667": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "669": {
+      "core_number": {
+        "value": 29,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "670": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "671": {
+      "core_number": {
+        "value": 5,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "673": {
+      "core_number": {
+        "value": 4,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "675": {
+      "core_number": {
+        "value": 19,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community2",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "676": {
+      "core_number": {
+        "value": 18,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "677": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "678": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "679": {
+      "core_number": {
+        "value": 7,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "680": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "682": {
+      "core_number": {
+        "value": 10,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "683": {
+      "core_number": {
+        "value": 28,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community0",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "684": {
+      "core_number": {
+        "value": 15,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    },
+    "685": {
+      "core_number": {
+        "value": 14,
+        "scope": "undirected_projection",
+        "source": "data/parquet/facebook/ads/core_assignments"
+      },
+      "memberships": {
+        "louvain_ego": {
+          "value": "ego414:community1",
+          "algorithm": "louvain_ego",
+          "tag": "facebook",
+          "ego": 414,
+          "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain_ego"
+        }
+      }
+    }
+  }
+}
