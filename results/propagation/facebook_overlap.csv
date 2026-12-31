@@ -1,0 +1,26 @@
+﻿dataset,tag,strategy_a,strategy_a_label,strategy_b,strategy_b_label,mean_jaccard,std_jaccard,min_jaccard,max_jaccard,replicates
+facebook,facebook,degree,度数最高,degree,度数最高,1.0,0.0,1.0,1.0,30
+facebook,facebook,degree,度数最高,pagerank,PageRank 最高,0.9639890091935045,0.005750340686003194,0.9489528795811518,0.9767441860465116,30
+facebook,facebook,degree,度数最高,kcore,k-core 最高,0.831204052127659,0.2052510051383864,0.27293577981651373,1.0,30
+facebook,facebook,degree,度数最高,cross_community,跨社区连接最高,0.9578009007840789,0.04924066567779108,0.8627717391304348,1.0,30
+facebook,facebook,degree,度数最高,random,随机种子,0.9499393715722694,0.06138197631870115,0.6997711670480549,0.9972764412165229,30
+facebook,facebook,pagerank,PageRank 最高,degree,度数最高,0.9639890091935045,0.005750340686003194,0.9489528795811518,0.9767441860465116,30
+facebook,facebook,pagerank,PageRank 最高,pagerank,PageRank 最高,1.0,0.0,1.0,1.0,30
+facebook,facebook,pagerank,PageRank 最高,kcore,k-core 最高,0.8010265399270581,0.19789681473117593,0.2646797153024911,0.9694013303769401,30
+facebook,facebook,pagerank,PageRank 最高,cross_community,跨社区连接最高,0.9234456480021488,0.04792897882217656,0.8310542567269519,0.9698354661791591,30
+facebook,facebook,pagerank,PageRank 最高,random,随机种子,0.9286100624891621,0.06433221772859755,0.6771479185119574,0.9938380281690141,30
+facebook,facebook,kcore,k-core 最高,degree,度数最高,0.831204052127659,0.2052510051383864,0.27293577981651373,1.0,30
+facebook,facebook,kcore,k-core 最高,pagerank,PageRank 最高,0.8010265399270581,0.19789681473117593,0.2646797153024911,0.9694013303769401,30
+facebook,facebook,kcore,k-core 最高,kcore,k-core 最高,1.0,0.0,1.0,1.0,30
+facebook,facebook,kcore,k-core 最高,cross_community,跨社区连接最高,0.865451856944258,0.21008554625569717,0.30528476141611083,1.0,30
+facebook,facebook,kcore,k-core 最高,random,随机种子,0.8485449027162077,0.19984341682461682,0.2882751937984496,0.9972764412165229,30
+facebook,facebook,cross_community,跨社区连接最高,degree,度数最高,0.9578009007840789,0.04924066567779108,0.8627717391304348,1.0,30
+facebook,facebook,cross_community,跨社区连接最高,pagerank,PageRank 最高,0.9234456480021488,0.04792897882217656,0.8310542567269519,0.9698354661791591,30
+facebook,facebook,cross_community,跨社区连接最高,kcore,k-core 最高,0.865451856944258,0.21008554625569717,0.30528476141611083,1.0,30
+facebook,facebook,cross_community,跨社区连接最高,cross_community,跨社区连接最高,1.0,0.0,1.0,1.0,30
+facebook,facebook,cross_community,跨社区连接最高,random,随机种子,0.9429244542748206,0.06465838947197235,0.6931097008159565,0.9972764412165229,30
+facebook,facebook,random,随机种子,degree,度数最高,0.9499393715722694,0.06138197631870115,0.6997711670480549,0.9972764412165229,30
+facebook,facebook,random,随机种子,pagerank,PageRank 最高,0.9286100624891621,0.06433221772859755,0.6771479185119574,0.9938380281690141,30
+facebook,facebook,random,随机种子,kcore,k-core 最高,0.8485449027162077,0.19984341682461682,0.2882751937984496,0.9972764412165229,30
+facebook,facebook,random,随机种子,cross_community,跨社区连接最高,0.9429244542748206,0.06465838947197235,0.6931097008159565,0.9972764412165229,30
+facebook,facebook,random,随机种子,random,随机种子,1.0,0.0,1.0,1.0,30

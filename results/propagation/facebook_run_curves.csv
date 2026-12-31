@@ -1,0 +1,2481 @@
+﻿dataset,tag,strategy,strategy_label,replicate,round,cumulative_nodes,cumulative_coverage,new_nodes,stopped
+facebook,facebook,degree,度数最高,1,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,1,1,329,0.08145580589254767,309,False
+facebook,facebook,degree,度数最高,1,2,873,0.216142609556821,544,False
+facebook,facebook,degree,度数最高,1,3,1358,0.3362218370883882,485,False
+facebook,facebook,degree,度数最高,1,4,1711,0.42361970784847736,353,False
+facebook,facebook,degree,度数最高,1,5,1941,0.4805644961624164,230,False
+facebook,facebook,degree,度数最高,1,6,2067,0.5117603367170092,126,False
+facebook,facebook,degree,度数最高,1,7,2129,0.527110670958158,62,False
+facebook,facebook,degree,度数最高,1,8,2151,0.5325575637534044,22,False
+facebook,facebook,degree,度数最高,1,9,2163,0.5355285961871751,12,False
+facebook,facebook,degree,度数最高,1,10,2169,0.5370141124040604,6,False
+facebook,facebook,degree,度数最高,1,11,2170,0.537261698440208,1,True
+facebook,facebook,pagerank,PageRank 最高,1,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,1,1,280,0.06932409012131716,260,False
+facebook,facebook,pagerank,PageRank 最高,1,2,738,0.1827184946769002,458,False
+facebook,facebook,pagerank,PageRank 最高,1,3,1422,0.35206734340183216,684,False
+facebook,facebook,pagerank,PageRank 最高,1,4,1835,0.45432037633077493,413,False
+facebook,facebook,pagerank,PageRank 最高,1,5,2061,0.5102748205001237,226,False
+facebook,facebook,pagerank,PageRank 最高,1,6,2170,0.537261698440208,109,False
+facebook,facebook,pagerank,PageRank 最高,1,7,2229,0.5518692745729141,59,False
+facebook,facebook,pagerank,PageRank 最高,1,8,2252,0.557563753404308,23,False
+facebook,facebook,pagerank,PageRank 最高,1,9,2262,0.5600396137657836,10,False
+facebook,facebook,pagerank,PageRank 最高,1,10,2265,0.5607823718742263,3,True
+facebook,facebook,kcore,k-core 最高,1,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,1,1,133,0.03292894280762565,113,False
+facebook,facebook,kcore,k-core 最高,1,2,309,0.07650408516959643,176,False
+facebook,facebook,kcore,k-core 最高,1,3,424,0.10497647932656598,115,False
+facebook,facebook,kcore,k-core 最高,1,4,489,0.12106957167615746,65,False
+facebook,facebook,kcore,k-core 最高,1,5,529,0.13097301312205992,40,False
+facebook,facebook,kcore,k-core 最高,1,6,560,0.1386481802426343,31,False
+facebook,facebook,kcore,k-core 最高,1,7,635,0.1572171329537014,75,False
+facebook,facebook,kcore,k-core 最高,1,8,831,0.20574399603862342,196,False
+facebook,facebook,kcore,k-core 最高,1,9,986,0.24411983164149542,155,False
+facebook,facebook,kcore,k-core 最高,1,10,1132,0.28026739291903935,146,False
+facebook,facebook,kcore,k-core 最高,1,11,1265,0.313196335726665,133,False
+facebook,facebook,kcore,k-core 最高,1,12,1371,0.3394404555583065,106,False
+facebook,facebook,kcore,k-core 最高,1,13,1511,0.3741025006189651,140,False
+facebook,facebook,kcore,k-core 最高,1,14,1630,0.40356523892052487,119,False
+facebook,facebook,kcore,k-core 最高,1,15,1746,0.432285219113642,116,False
+facebook,facebook,kcore,k-core 最高,1,16,1833,0.45382520425847983,87,False
+facebook,facebook,kcore,k-core 最高,1,17,1870,0.4629858875959396,37,False
+facebook,facebook,kcore,k-core 最高,1,18,1883,0.4662045060658579,13,False
+facebook,facebook,kcore,k-core 最高,1,19,1889,0.46769002228274326,6,False
+facebook,facebook,kcore,k-core 最高,1,20,1893,0.4686803664273335,4,False
+facebook,facebook,kcore,k-core 最高,1,21,1894,0.46892795246348107,1,True
+facebook,facebook,cross_community,跨社区连接最高,1,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,1,1,253,0.06263926714533301,233,False
+facebook,facebook,cross_community,跨社区连接最高,1,2,729,0.18049022035157217,476,False
+facebook,facebook,cross_community,跨社区连接最高,1,3,1216,0.3010646199554345,487,False
+facebook,facebook,cross_community,跨社区连接最高,1,4,1529,0.3785590492696212,313,False
+facebook,facebook,cross_community,跨社区连接最高,1,5,1721,0.426095568209953,192,False
+facebook,facebook,cross_community,跨社区连接最高,1,6,1815,0.44936865560782374,94,False
+facebook,facebook,cross_community,跨社区连接最高,1,7,1859,0.46026244119831644,44,False
+facebook,facebook,cross_community,跨社区连接最高,1,8,1879,0.46521416192126763,20,False
+facebook,facebook,cross_community,跨社区连接最高,1,9,1890,0.4679376083188908,11,False
+facebook,facebook,cross_community,跨社区连接最高,1,10,1893,0.4686803664273335,3,False
+facebook,facebook,cross_community,跨社区连接最高,1,11,1894,0.46892795246348107,1,False
+facebook,facebook,cross_community,跨社区连接最高,1,12,1895,0.4691755384996286,1,False
+facebook,facebook,cross_community,跨社区连接最高,1,13,1896,0.46942312453577617,1,True
+facebook,facebook,random,随机种子,1,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,1,1,64,0.015845506313443922,44,False
+facebook,facebook,random,随机种子,1,2,262,0.06486754147066105,198,False
+facebook,facebook,random,随机种子,1,3,643,0.1591978212428819,381,False
+facebook,facebook,random,随机种子,1,4,1013,0.2508046546174796,370,False
+facebook,facebook,random,随机种子,1,5,1229,0.3042832384253528,216,False
+facebook,facebook,random,随机种子,1,6,1420,0.351572171329537,191,False
+facebook,facebook,random,随机种子,1,7,1656,0.4100024758603615,236,False
+facebook,facebook,random,随机种子,1,8,1905,0.47165139886110424,249,False
+facebook,facebook,random,随机种子,1,9,2030,0.5025996533795494,125,False
+facebook,facebook,random,随机种子,1,10,2074,0.5134934389700421,44,False
+facebook,facebook,random,随机种子,1,11,2101,0.5201782619460262,27,False
+facebook,facebook,random,随机种子,1,12,2108,0.5219113641990591,7,False
+facebook,facebook,random,随机种子,1,13,2109,0.5221589502352068,1,False
+facebook,facebook,random,随机种子,1,14,2111,0.5226541223075019,2,True
+facebook,facebook,degree,度数最高,2,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,2,1,356,0.08814062886853181,336,False
+facebook,facebook,degree,度数最高,2,2,934,0.23124535776182223,578,False
+facebook,facebook,degree,度数最高,2,3,1404,0.347610794751176,470,False
+facebook,facebook,degree,度数最高,2,4,1727,0.42758108442683834,323,False
+facebook,facebook,degree,度数最高,2,5,1938,0.47982173805397377,211,False
+facebook,facebook,degree,度数最高,2,6,2063,0.510769992572419,125,False
+facebook,facebook,degree,度数最高,2,7,2133,0.5281010151027482,70,False
+facebook,facebook,degree,度数最高,2,8,2153,0.5330527358256995,20,False
+facebook,facebook,degree,度数最高,2,9,2163,0.5355285961871751,10,False
+facebook,facebook,degree,度数最高,2,10,2165,0.5360237682594702,2,True
+facebook,facebook,pagerank,PageRank 最高,2,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,2,1,298,0.07378063877197326,278,False
+facebook,facebook,pagerank,PageRank 最高,2,2,688,0.17033919286952215,390,False
+facebook,facebook,pagerank,PageRank 最高,2,3,1381,0.3419163159197821,693,False
+facebook,facebook,pagerank,PageRank 最高,2,4,1815,0.44936865560782374,434,False
+facebook,facebook,pagerank,PageRank 最高,2,5,2037,0.5043327556325823,222,False
+facebook,facebook,pagerank,PageRank 最高,2,6,2153,0.5330527358256995,116,False
+facebook,facebook,pagerank,PageRank 最高,2,7,2214,0.5481554840307007,61,False
+facebook,facebook,pagerank,PageRank 最高,2,8,2228,0.5516216885367665,14,False
+facebook,facebook,pagerank,PageRank 最高,2,9,2233,0.5528596187175043,5,False
+facebook,facebook,pagerank,PageRank 最高,2,10,2234,0.5531072047536519,1,True
+facebook,facebook,kcore,k-core 最高,2,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,2,1,159,0.039366179747462246,139,False
+facebook,facebook,kcore,k-core 最高,2,2,301,0.07452339688041594,142,False
+facebook,facebook,kcore,k-core 最高,2,3,417,0.10324337707353305,116,False
+facebook,facebook,kcore,k-core 最高,2,4,490,0.12131715771230503,73,False
+facebook,facebook,kcore,k-core 最高,2,5,520,0.12874473879673187,30,False
+facebook,facebook,kcore,k-core 最高,2,6,571,0.1413716266402575,51,False
+facebook,facebook,kcore,k-core 最高,2,7,699,0.17306263926714532,128,False
+facebook,facebook,kcore,k-core 最高,2,8,876,0.21688536766526367,177,False
+facebook,facebook,kcore,k-core 最高,2,9,1054,0.2609556820995296,178,False
+facebook,facebook,kcore,k-core 最高,2,10,1213,0.30032186184699183,159,False
+facebook,facebook,kcore,k-core 最高,2,11,1395,0.345382520425848,182,False
+facebook,facebook,kcore,k-core 最高,2,12,1526,0.3778162911611785,131,False
+facebook,facebook,kcore,k-core 最高,2,13,1677,0.4152017826194603,151,False
+facebook,facebook,kcore,k-core 最高,2,14,1859,0.46026244119831644,182,False
+facebook,facebook,kcore,k-core 最高,2,15,1970,0.48774449121069574,111,False
+facebook,facebook,kcore,k-core 最高,2,16,2041,0.5053230997771726,71,False
+facebook,facebook,kcore,k-core 最高,2,17,2091,0.5177024015845506,50,False
+facebook,facebook,kcore,k-core 最高,2,18,2123,0.5256251547412726,32,False
+facebook,facebook,kcore,k-core 最高,2,19,2144,0.5308244615003713,21,False
+facebook,facebook,kcore,k-core 最高,2,20,2157,0.5340430799702897,13,False
+facebook,facebook,kcore,k-core 最高,2,21,2161,0.53503342411488,4,False
+facebook,facebook,kcore,k-core 最高,2,22,2165,0.5360237682594702,4,True
+facebook,facebook,cross_community,跨社区连接最高,2,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,2,1,272,0.06734340183213666,252,False
+facebook,facebook,cross_community,跨社区连接最高,2,2,773,0.19138400594206487,501,False
+facebook,facebook,cross_community,跨社区连接最高,2,3,1284,0.3179004704134687,511,False
+facebook,facebook,cross_community,跨社区连接最高,2,4,1600,0.39613765783609806,316,False
+facebook,facebook,cross_community,跨社区连接最高,2,5,1788,0.4426838326318396,188,False
+facebook,facebook,cross_community,跨社区连接最高,2,6,1901,0.470661054716514,113,False
+facebook,facebook,cross_community,跨社区连接最高,2,7,1986,0.49170586778905667,85,False
+facebook,facebook,cross_community,跨社区连接最高,2,8,2030,0.5025996533795494,44,False
+facebook,facebook,cross_community,跨社区连接最高,2,9,2063,0.510769992572419,33,False
+facebook,facebook,cross_community,跨社区连接最高,2,10,2094,0.5184451596929933,31,False
+facebook,facebook,cross_community,跨社区连接最高,2,11,2124,0.5258727407774202,30,False
+facebook,facebook,cross_community,跨社区连接最高,2,12,2144,0.5308244615003713,20,False
+facebook,facebook,cross_community,跨社区连接最高,2,13,2157,0.5340430799702897,13,False
+facebook,facebook,cross_community,跨社区连接最高,2,14,2161,0.53503342411488,4,False
+facebook,facebook,cross_community,跨社区连接最高,2,15,2165,0.5360237682594702,4,True
+facebook,facebook,random,随机种子,2,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,2,1,69,0.017083436494181727,49,False
+facebook,facebook,random,随机种子,2,2,303,0.07501856895271107,234,False
+facebook,facebook,random,随机种子,2,3,763,0.18890814558058924,460,False
+facebook,facebook,random,随机种子,2,4,1182,0.2926466947264174,419,False
+facebook,facebook,random,随机种子,2,5,1447,0.35825699430552116,265,False
+facebook,facebook,random,随机种子,2,6,1675,0.4147066105471651,228,False
+facebook,facebook,random,随机种子,2,7,1861,0.46075761327061154,186,False
+facebook,facebook,random,随机种子,2,8,1978,0.4897251794998762,117,False
+facebook,facebook,random,随机种子,2,9,2072,0.512998266897747,94,False
+facebook,facebook,random,随机种子,2,10,2124,0.5258727407774202,52,False
+facebook,facebook,random,随机种子,2,11,2154,0.533300321861847,30,False
+facebook,facebook,random,随机种子,2,12,2165,0.5360237682594702,11,False
+facebook,facebook,random,随机种子,2,13,2170,0.537261698440208,5,False
+facebook,facebook,random,随机种子,2,14,2172,0.5377568705125031,2,False
+facebook,facebook,random,随机种子,2,15,2174,0.5382520425847982,2,True
+facebook,facebook,degree,度数最高,3,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,3,1,327,0.08096063382025254,307,False
+facebook,facebook,degree,度数最高,3,2,859,0.21267640505075514,532,False
+facebook,facebook,degree,度数最高,3,3,1324,0.32780391185937113,465,False
+facebook,facebook,degree,度数最高,3,4,1701,0.42114384748700173,377,False
+facebook,facebook,degree,度数最高,3,5,1913,0.4736320871502847,212,False
+facebook,facebook,degree,度数最高,3,6,2009,0.49740034662045063,96,False
+facebook,facebook,degree,度数最高,3,7,2051,0.5077989601386482,42,False
+facebook,facebook,degree,度数最高,3,8,2066,0.5115127506808615,15,False
+facebook,facebook,degree,度数最高,3,9,2080,0.5149789551869275,14,False
+facebook,facebook,degree,度数最高,3,10,2092,0.5179499876206982,12,False
+facebook,facebook,degree,度数最高,3,11,2099,0.5196830898737311,7,False
+facebook,facebook,degree,度数最高,3,12,2109,0.5221589502352068,10,False
+facebook,facebook,degree,度数最高,3,13,2115,0.5236444664520921,6,False
+facebook,facebook,degree,度数最高,3,14,2120,0.5248823966328299,5,False
+facebook,facebook,degree,度数最高,3,15,2123,0.5256251547412726,3,False
+facebook,facebook,degree,度数最高,3,16,2125,0.5261203268135677,2,False
+facebook,facebook,degree,度数最高,3,17,2126,0.5263679128497153,1,True
+facebook,facebook,pagerank,PageRank 最高,3,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,3,1,273,0.06759098786828423,253,False
+facebook,facebook,pagerank,PageRank 最高,3,2,687,0.1700916068333746,414,False
+facebook,facebook,pagerank,PageRank 最高,3,3,1397,0.3458776924981431,710,False
+facebook,facebook,pagerank,PageRank 最高,3,4,1841,0.4558058925476603,444,False
+facebook,facebook,pagerank,PageRank 最高,3,5,2047,0.5068086159940579,206,False
+facebook,facebook,pagerank,PageRank 最高,3,6,2146,0.5313196335726665,99,False
+facebook,facebook,pagerank,PageRank 最高,3,7,2182,0.5402327308739787,36,False
+facebook,facebook,pagerank,PageRank 最高,3,8,2195,0.543451349343897,13,False
+facebook,facebook,pagerank,PageRank 最高,3,9,2202,0.54518445159693,7,False
+facebook,facebook,pagerank,PageRank 最高,3,10,2204,0.5456796236692251,2,False
+facebook,facebook,pagerank,PageRank 最高,3,11,2205,0.5459272097053726,1,False
+facebook,facebook,pagerank,PageRank 最高,3,12,2206,0.5461747957415202,1,True
+facebook,facebook,kcore,k-core 最高,3,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,3,1,149,0.03689031938598663,129,False
+facebook,facebook,kcore,k-core 最高,3,2,314,0.07774201535033425,165,False
+facebook,facebook,kcore,k-core 最高,3,3,442,0.10943302797722208,128,False
+facebook,facebook,kcore,k-core 最高,3,4,525,0.12998266897746968,83,False
+facebook,facebook,kcore,k-core 最高,3,5,581,0.1438474870017331,56,False
+facebook,facebook,kcore,k-core 最高,3,6,654,0.16192126764050507,73,False
+facebook,facebook,kcore,k-core 最高,3,7,814,0.20153503342411488,160,False
+facebook,facebook,kcore,k-core 最高,3,8,1081,0.26764050507551373,267,False
+facebook,facebook,kcore,k-core 最高,3,9,1243,0.30774944293141865,162,False
+facebook,facebook,kcore,k-core 最高,3,10,1351,0.3344887348353553,108,False
+facebook,facebook,kcore,k-core 最高,3,11,1443,0.3572666501609309,92,False
+facebook,facebook,kcore,k-core 最高,3,12,1532,0.3793018073780639,89,False
+facebook,facebook,kcore,k-core 最高,3,13,1635,0.4048031691012627,103,False
+facebook,facebook,kcore,k-core 最高,3,14,1712,0.4238672938846249,77,False
+facebook,facebook,kcore,k-core 最高,3,15,1790,0.4431790047041347,78,False
+facebook,facebook,kcore,k-core 最高,3,16,1862,0.4610051993067591,72,False
+facebook,facebook,kcore,k-core 最高,3,17,1887,0.46719485021044815,25,False
+facebook,facebook,kcore,k-core 最高,3,18,1892,0.4684327803911859,5,True
+facebook,facebook,cross_community,跨社区连接最高,3,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,3,1,258,0.0638771973260708,238,False
+facebook,facebook,cross_community,跨社区连接最高,3,2,779,0.19286952215895023,521,False
+facebook,facebook,cross_community,跨社区连接最高,3,3,1299,0.3216142609556821,520,False
+facebook,facebook,cross_community,跨社区连接最高,3,4,1632,0.40406041099282003,333,False
+facebook,facebook,cross_community,跨社区连接最高,3,5,1798,0.4451596929933152,166,False
+facebook,facebook,cross_community,跨社区连接最高,3,6,1860,0.460510027234464,62,False
+facebook,facebook,cross_community,跨社区连接最高,3,7,1883,0.4662045060658579,23,False
+facebook,facebook,cross_community,跨社区连接最高,3,8,1889,0.46769002228274326,6,False
+facebook,facebook,cross_community,跨社区连接最高,3,9,1892,0.4684327803911859,3,True
+facebook,facebook,random,随机种子,3,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,3,1,54,0.01336964595196831,34,False
+facebook,facebook,random,随机种子,3,2,170,0.042089626145085414,116,False
+facebook,facebook,random,随机种子,3,3,520,0.12874473879673187,350,False
+facebook,facebook,random,随机种子,3,4,973,0.24090121317157712,453,False
+facebook,facebook,random,随机种子,3,5,1448,0.3585045803416687,475,False
+facebook,facebook,random,随机种子,3,6,1764,0.43674176776429807,316,False
+facebook,facebook,random,随机种子,3,7,1917,0.47462243129487497,153,False
+facebook,facebook,random,随机种子,3,8,1990,0.49269621193364693,73,False
+facebook,facebook,random,随机种子,3,9,2036,0.5040851695964348,46,False
+facebook,facebook,random,随机种子,3,10,2064,0.5110175786085664,28,False
+facebook,facebook,random,随机种子,3,11,2090,0.5174548155484031,26,False
+facebook,facebook,random,随机种子,3,12,2107,0.5216637781629117,17,False
+facebook,facebook,random,随机种子,3,13,2125,0.5261203268135677,18,False
+facebook,facebook,random,随机种子,3,14,2136,0.5288437732111909,11,False
+facebook,facebook,random,随机种子,3,15,2145,0.5310720475365189,9,False
+facebook,facebook,random,随机种子,3,16,2149,0.5320623916811091,4,False
+facebook,facebook,random,随机种子,3,17,2152,0.5328051497895518,3,False
+facebook,facebook,random,随机种子,3,18,2154,0.533300321861847,2,False
+facebook,facebook,random,随机种子,3,19,2155,0.5335479078979946,1,False
+facebook,facebook,random,随机种子,3,20,2156,0.5337954939341422,1,True
+facebook,facebook,degree,度数最高,4,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,4,1,328,0.0812082198564001,308,False
+facebook,facebook,degree,度数最高,4,2,862,0.21341916315919782,534,False
+facebook,facebook,degree,度数最高,4,3,1305,0.3230997771725675,443,False
+facebook,facebook,degree,度数最高,4,4,1636,0.40505075513741023,331,False
+facebook,facebook,degree,度数最高,4,5,1849,0.4577865808368408,213,False
+facebook,facebook,degree,度数最高,4,6,1956,0.48427828670462986,107,False
+facebook,facebook,degree,度数最高,4,7,2006,0.4966575885120079,50,False
+facebook,facebook,degree,度数最高,4,8,2033,0.5033424114879921,27,False
+facebook,facebook,degree,度数最高,4,9,2048,0.5070562020302055,15,False
+facebook,facebook,degree,度数最高,4,10,2058,0.5095320623916811,10,False
+facebook,facebook,degree,度数最高,4,11,2066,0.5115127506808615,8,False
+facebook,facebook,degree,度数最高,4,12,2069,0.5122555087893043,3,False
+facebook,facebook,degree,度数最高,4,13,2071,0.5127506808615994,2,False
+facebook,facebook,degree,度数最高,4,14,2074,0.5134934389700421,3,True
+facebook,facebook,pagerank,PageRank 最高,4,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,4,1,279,0.06907650408516959,259,False
+facebook,facebook,pagerank,PageRank 最高,4,2,690,0.17083436494181728,411,False
+facebook,facebook,pagerank,PageRank 最高,4,3,1312,0.3248328794256004,622,False
+facebook,facebook,pagerank,PageRank 最高,4,4,1705,0.422134191631592,393,False
+facebook,facebook,pagerank,PageRank 最高,4,5,1937,0.4795741520178262,232,False
+facebook,facebook,pagerank,PageRank 最高,4,6,2052,0.5080465461747957,115,False
+facebook,facebook,pagerank,PageRank 最高,4,7,2104,0.5209210200544689,52,False
+facebook,facebook,pagerank,PageRank 最高,4,8,2127,0.5266154988858628,23,False
+facebook,facebook,pagerank,PageRank 最高,4,9,2143,0.5305768754642238,16,False
+facebook,facebook,pagerank,PageRank 最高,4,10,2149,0.5320623916811091,6,False
+facebook,facebook,pagerank,PageRank 最高,4,11,2156,0.5337954939341422,7,False
+facebook,facebook,pagerank,PageRank 最高,4,12,2158,0.5342906660064373,2,False
+facebook,facebook,pagerank,PageRank 最高,4,13,2160,0.5347858380787324,2,False
+facebook,facebook,pagerank,PageRank 最高,4,14,2163,0.5355285961871751,3,True
+facebook,facebook,kcore,k-core 最高,4,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,4,1,147,0.036395147313691506,127,False
+facebook,facebook,kcore,k-core 最高,4,2,332,0.08219856400099035,185,False
+facebook,facebook,kcore,k-core 最高,4,3,488,0.1208219856400099,156,False
+facebook,facebook,kcore,k-core 最高,4,4,624,0.15449368655607823,136,False
+facebook,facebook,kcore,k-core 最高,4,5,798,0.1975736568457539,174,False
+facebook,facebook,kcore,k-core 最高,4,6,941,0.23297846001485517,143,False
+facebook,facebook,kcore,k-core 最高,4,7,1021,0.25278534290666005,80,False
+facebook,facebook,kcore,k-core 最高,4,8,1135,0.28101015102748206,114,False
+facebook,facebook,kcore,k-core 最高,4,9,1243,0.30774944293141865,108,False
+facebook,facebook,kcore,k-core 最高,4,10,1329,0.32904184204010894,86,False
+facebook,facebook,kcore,k-core 最高,4,11,1377,0.3409259717751919,48,False
+facebook,facebook,kcore,k-core 最高,4,12,1400,0.3466204506065858,23,False
+facebook,facebook,kcore,k-core 最高,4,13,1409,0.3488487249319138,9,False
+facebook,facebook,kcore,k-core 最高,4,14,1415,0.3503342411487992,6,False
+facebook,facebook,kcore,k-core 最高,4,15,1421,0.35181975736568455,6,False
+facebook,facebook,kcore,k-core 最高,4,16,1424,0.35256251547412726,3,False
+facebook,facebook,kcore,k-core 最高,4,17,1430,0.3540480316910126,6,False
+facebook,facebook,kcore,k-core 最高,4,18,1432,0.3545432037633077,2,False
+facebook,facebook,kcore,k-core 最高,4,19,1434,0.3550383758356029,2,False
+facebook,facebook,kcore,k-core 最高,4,20,1437,0.35578113394404554,3,True
+facebook,facebook,cross_community,跨社区连接最高,4,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,4,1,285,0.07056202030205497,265,False
+facebook,facebook,cross_community,跨社区连接最高,4,2,815,0.20178261946026244,530,False
+facebook,facebook,cross_community,跨社区连接最高,4,3,1306,0.32334736320871504,491,False
+facebook,facebook,cross_community,跨社区连接最高,4,4,1586,0.39267145333003217,280,False
+facebook,facebook,cross_community,跨社区连接最高,4,5,1747,0.43253280514978953,161,False
+facebook,facebook,cross_community,跨社区连接最高,4,6,1823,0.4513493438970042,76,False
+facebook,facebook,cross_community,跨社区连接最高,4,7,1857,0.4597672691260213,34,False
+facebook,facebook,cross_community,跨社区连接最高,4,8,1873,0.46372864570438227,16,False
+facebook,facebook,cross_community,跨社区连接最高,4,9,1883,0.4662045060658579,10,False
+facebook,facebook,cross_community,跨社区连接最高,4,10,1887,0.46719485021044815,4,False
+facebook,facebook,cross_community,跨社区连接最高,4,11,1893,0.4686803664273335,6,False
+facebook,facebook,cross_community,跨社区连接最高,4,12,1895,0.4691755384996286,2,False
+facebook,facebook,cross_community,跨社区连接最高,4,13,1897,0.4696707105719237,2,False
+facebook,facebook,cross_community,跨社区连接最高,4,14,1900,0.47041346868036643,3,True
+facebook,facebook,random,随机种子,4,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,4,1,82,0.020302054964100025,62,False
+facebook,facebook,random,随机种子,4,2,355,0.08789304283238425,273,False
+facebook,facebook,random,随机种子,4,3,786,0.19460262441198317,431,False
+facebook,facebook,random,随机种子,4,4,1112,0.27531567219608816,326,False
+facebook,facebook,random,随机种子,4,5,1345,0.33300321861846993,233,False
+facebook,facebook,random,随机种子,4,6,1557,0.3854914582817529,212,False
+facebook,facebook,random,随机种子,4,7,1724,0.42683832631839563,167,False
+facebook,facebook,random,随机种子,4,8,1859,0.46026244119831644,135,False
+facebook,facebook,random,随机种子,4,9,1967,0.48700173310225303,108,False
+facebook,facebook,random,随机种子,4,10,2053,0.5082941322109433,86,False
+facebook,facebook,random,随机种子,4,11,2092,0.5179499876206982,39,False
+facebook,facebook,random,随机种子,4,12,2116,0.5238920524882397,24,False
+facebook,facebook,random,随机种子,4,13,2130,0.5273582569943055,14,False
+facebook,facebook,random,随机种子,4,14,2138,0.529338945283486,8,False
+facebook,facebook,random,随机种子,4,15,2142,0.5303292894280762,4,False
+facebook,facebook,random,随机种子,4,16,2146,0.5313196335726665,4,True
+facebook,facebook,degree,度数最高,5,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,5,1,336,0.0831889081455806,316,False
+facebook,facebook,degree,度数最高,5,2,869,0.21515226541223076,533,False
+facebook,facebook,degree,度数最高,5,3,1339,0.33151770240158457,470,False
+facebook,facebook,degree,度数最高,5,4,1693,0.41916315919782127,354,False
+facebook,facebook,degree,度数最高,5,5,1896,0.46942312453577617,203,False
+facebook,facebook,degree,度数最高,5,6,1997,0.49442931418667985,101,False
+facebook,facebook,degree,度数最高,5,7,2048,0.5070562020302055,51,False
+facebook,facebook,degree,度数最高,5,8,2073,0.5132458529338946,25,False
+facebook,facebook,degree,度数最高,5,9,2085,0.5162168853676653,12,False
+facebook,facebook,degree,度数最高,5,10,2096,0.5189403317652884,11,False
+facebook,facebook,degree,度数最高,5,11,2106,0.521416192126764,10,False
+facebook,facebook,degree,度数最高,5,12,2112,0.5229017083436495,6,False
+facebook,facebook,degree,度数最高,5,13,2114,0.5233968804159446,2,False
+facebook,facebook,degree,度数最高,5,14,2118,0.5243872245605348,4,False
+facebook,facebook,degree,度数最高,5,15,2120,0.5248823966328299,2,True
+facebook,facebook,pagerank,PageRank 最高,5,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,5,1,261,0.06461995543451349,241,False
+facebook,facebook,pagerank,PageRank 最高,5,2,652,0.16142609556820994,391,False
+facebook,facebook,pagerank,PageRank 最高,5,3,1345,0.33300321861846993,693,False
+facebook,facebook,pagerank,PageRank 最高,5,4,1801,0.44590245110175786,456,False
+facebook,facebook,pagerank,PageRank 最高,5,5,2022,0.5006189650903689,221,False
+facebook,facebook,pagerank,PageRank 最高,5,6,2126,0.5263679128497153,104,False
+facebook,facebook,pagerank,PageRank 最高,5,7,2174,0.5382520425847982,48,False
+facebook,facebook,pagerank,PageRank 最高,5,8,2195,0.543451349343897,21,False
+facebook,facebook,pagerank,PageRank 最高,5,9,2206,0.5461747957415202,11,False
+facebook,facebook,pagerank,PageRank 最高,5,10,2214,0.5481554840307007,8,False
+facebook,facebook,pagerank,PageRank 最高,5,11,2223,0.5503837583560287,9,False
+facebook,facebook,pagerank,PageRank 最高,5,12,2226,0.5511265164644714,3,True
+facebook,facebook,kcore,k-core 最高,5,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,5,1,175,0.043327556325823226,155,False
+facebook,facebook,kcore,k-core 最高,5,2,317,0.07848477345877693,142,False
+facebook,facebook,kcore,k-core 最高,5,3,445,0.11017578608566476,128,False
+facebook,facebook,kcore,k-core 最高,5,4,546,0.13518197573656845,101,False
+facebook,facebook,kcore,k-core 最高,5,5,724,0.17925229017083436,178,False
+facebook,facebook,kcore,k-core 最高,5,6,949,0.23495914830403566,225,False
+facebook,facebook,kcore,k-core 最高,5,7,1115,0.2760584303045308,166,False
+facebook,facebook,kcore,k-core 最高,5,8,1270,0.3144342659074028,155,False
+facebook,facebook,kcore,k-core 最高,5,9,1386,0.3431542461005199,116,False
+facebook,facebook,kcore,k-core 最高,5,10,1447,0.35825699430552116,61,False
+facebook,facebook,kcore,k-core 最高,5,11,1477,0.36568457538994803,30,False
+facebook,facebook,kcore,k-core 最高,5,12,1507,0.37311215647437485,30,False
+facebook,facebook,kcore,k-core 最高,5,13,1558,0.38573904431790046,51,False
+facebook,facebook,kcore,k-core 最高,5,14,1661,0.4112404060410993,103,False
+facebook,facebook,kcore,k-core 最高,5,15,1747,0.43253280514978953,86,False
+facebook,facebook,kcore,k-core 最高,5,16,1832,0.4535776182223323,85,False
+facebook,facebook,kcore,k-core 最高,5,17,1914,0.47387967318643226,82,False
+facebook,facebook,kcore,k-core 最高,5,18,1957,0.4845258727407774,43,False
+facebook,facebook,kcore,k-core 最高,5,19,1979,0.48997276553602376,22,False
+facebook,facebook,kcore,k-core 最高,5,20,1985,0.4914582817529091,6,True
+facebook,facebook,cross_community,跨社区连接最高,5,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,5,1,279,0.06907650408516959,259,False
+facebook,facebook,cross_community,跨社区连接最高,5,2,807,0.19980193117108194,528,False
+facebook,facebook,cross_community,跨社区连接最高,5,3,1329,0.32904184204010894,522,False
+facebook,facebook,cross_community,跨社区连接最高,5,4,1672,0.41396385243872247,343,False
+facebook,facebook,cross_community,跨社区连接最高,5,5,1865,0.4617479574152018,193,False
+facebook,facebook,cross_community,跨社区连接最高,5,6,1963,0.48601138895766277,98,False
+facebook,facebook,cross_community,跨社区连接最高,5,7,2028,0.5021044813072543,65,False
+facebook,facebook,cross_community,跨社区连接最高,5,8,2061,0.5102748205001237,33,False
+facebook,facebook,cross_community,跨社区连接最高,5,9,2076,0.5139886110423372,15,False
+facebook,facebook,cross_community,跨社区连接最高,5,10,2092,0.5179499876206982,16,False
+facebook,facebook,cross_community,跨社区连接最高,5,11,2110,0.5224065362713542,18,False
+facebook,facebook,cross_community,跨社区连接最高,5,12,2122,0.5253775687051251,12,False
+facebook,facebook,cross_community,跨社区连接最高,5,13,2129,0.527110670958158,7,False
+facebook,facebook,cross_community,跨社区连接最高,5,14,2133,0.5281010151027482,4,False
+facebook,facebook,cross_community,跨社区连接最高,5,15,2134,0.5283486011388958,1,True
+facebook,facebook,random,随机种子,5,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,5,1,60,0.014855162168853677,40,False
+facebook,facebook,random,随机种子,5,2,219,0.05422134191631592,159,False
+facebook,facebook,random,随机种子,5,3,605,0.14978955186927456,386,False
+facebook,facebook,random,随机种子,5,4,1094,0.270859123545432,489,False
+facebook,facebook,random,随机种子,5,5,1496,0.37038871007675167,402,False
+facebook,facebook,random,随机种子,5,6,1743,0.43154246100519933,247,False
+facebook,facebook,random,随机种子,5,7,1874,0.4639762317405298,131,False
+facebook,facebook,random,随机种子,5,8,1925,0.47660311958405543,51,False
+facebook,facebook,random,随机种子,5,9,1977,0.48947759346372866,52,False
+facebook,facebook,random,随机种子,5,10,2006,0.4966575885120079,29,False
+facebook,facebook,random,随机种子,5,11,2023,0.5008665511265165,17,False
+facebook,facebook,random,随机种子,5,12,2037,0.5043327556325823,14,False
+facebook,facebook,random,随机种子,5,13,2048,0.5070562020302055,11,False
+facebook,facebook,random,随机种子,5,14,2055,0.5087893042832384,7,False
+facebook,facebook,random,随机种子,5,15,2064,0.5110175786085664,9,False
+facebook,facebook,random,随机种子,5,16,2072,0.512998266897747,8,False
+facebook,facebook,random,随机种子,5,17,2073,0.5132458529338946,1,True
+facebook,facebook,degree,度数最高,6,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,6,1,314,0.07774201535033425,294,False
+facebook,facebook,degree,度数最高,6,2,864,0.21391433523149295,550,False
+facebook,facebook,degree,度数最高,6,3,1338,0.33127011636543696,474,False
+facebook,facebook,degree,度数最高,6,4,1698,0.420401089378559,360,False
+facebook,facebook,degree,度数最高,6,5,1947,0.4820500123793018,249,False
+facebook,facebook,degree,度数最高,6,6,2079,0.5147313691507799,132,False
+facebook,facebook,degree,度数最高,6,7,2142,0.5303292894280762,63,False
+facebook,facebook,degree,度数最高,6,8,2172,0.5377568705125031,30,False
+facebook,facebook,degree,度数最高,6,9,2179,0.539489972765536,7,False
+facebook,facebook,degree,度数最高,6,10,2186,0.5412230750185689,7,False
+facebook,facebook,degree,度数最高,6,11,2190,0.5422134191631592,4,False
+facebook,facebook,degree,度数最高,6,12,2192,0.5427085912354543,2,False
+facebook,facebook,degree,度数最高,6,13,2193,0.5429561772716018,1,False
+facebook,facebook,degree,度数最高,6,14,2195,0.543451349343897,2,False
+facebook,facebook,degree,度数最高,6,15,2196,0.5436989353800445,1,False
+facebook,facebook,degree,度数最高,6,16,2197,0.5439465214161922,1,True
+facebook,facebook,pagerank,PageRank 最高,6,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,6,1,251,0.06214409507303788,231,False
+facebook,facebook,pagerank,PageRank 最高,6,2,647,0.16018816538747216,396,False
+facebook,facebook,pagerank,PageRank 最高,6,3,1345,0.33300321861846993,698,False
+facebook,facebook,pagerank,PageRank 最高,6,4,1829,0.45283486011388957,484,False
+facebook,facebook,pagerank,PageRank 最高,6,5,2074,0.5134934389700421,245,False
+facebook,facebook,pagerank,PageRank 最高,6,6,2187,0.5414706610547165,113,False
+facebook,facebook,pagerank,PageRank 最高,6,7,2235,0.5533547907897994,48,False
+facebook,facebook,pagerank,PageRank 最高,6,8,2256,0.5585540975488983,21,False
+facebook,facebook,pagerank,PageRank 最高,6,9,2261,0.5597920277296361,5,False
+facebook,facebook,pagerank,PageRank 最高,6,10,2268,0.561525129982669,7,False
+facebook,facebook,pagerank,PageRank 最高,6,11,2272,0.5625154741272592,4,False
+facebook,facebook,pagerank,PageRank 最高,6,12,2274,0.5630106461995543,2,False
+facebook,facebook,pagerank,PageRank 最高,6,13,2275,0.5632582322357019,1,False
+facebook,facebook,pagerank,PageRank 最高,6,14,2277,0.563753404307997,2,False
+facebook,facebook,pagerank,PageRank 最高,6,15,2278,0.5640009903441446,1,False
+facebook,facebook,pagerank,PageRank 最高,6,16,2279,0.5642485763802921,1,True
+facebook,facebook,kcore,k-core 最高,6,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,6,1,142,0.0351572171329537,122,False
+facebook,facebook,kcore,k-core 最高,6,2,283,0.07006684822975984,141,False
+facebook,facebook,kcore,k-core 最高,6,3,421,0.1042337212181233,138,False
+facebook,facebook,kcore,k-core 最高,6,4,531,0.13146818519435505,110,False
+facebook,facebook,kcore,k-core 最高,6,5,621,0.15375092844763555,90,False
+facebook,facebook,kcore,k-core 最高,6,6,786,0.19460262441198317,165,False
+facebook,facebook,kcore,k-core 最高,6,7,1027,0.2542708591235454,241,False
+facebook,facebook,kcore,k-core 最高,6,8,1236,0.30601634067838573,209,False
+facebook,facebook,kcore,k-core 最高,6,9,1387,0.3434018321366675,151,False
+facebook,facebook,kcore,k-core 最高,6,10,1513,0.3745976726912602,126,False
+facebook,facebook,kcore,k-core 最高,6,11,1664,0.41198316414954195,151,False
+facebook,facebook,kcore,k-core 最高,6,12,1826,0.4520921020054469,162,False
+facebook,facebook,kcore,k-core 最高,6,13,1950,0.4827927704877445,124,False
+facebook,facebook,kcore,k-core 最高,6,14,2063,0.510769992572419,113,False
+facebook,facebook,kcore,k-core 最高,6,15,2135,0.5285961871750433,72,False
+facebook,facebook,kcore,k-core 最高,6,16,2169,0.5370141124040604,34,False
+facebook,facebook,kcore,k-core 最高,6,17,2181,0.5399851448378311,12,False
+facebook,facebook,kcore,k-core 最高,6,18,2184,0.5407279029462738,3,False
+facebook,facebook,kcore,k-core 最高,6,19,2188,0.541718247090864,4,False
+facebook,facebook,kcore,k-core 最高,6,20,2191,0.5424610051993067,3,False
+facebook,facebook,kcore,k-core 最高,6,21,2192,0.5427085912354543,1,False
+facebook,facebook,kcore,k-core 最高,6,22,2193,0.5429561772716018,1,False
+facebook,facebook,kcore,k-core 最高,6,23,2195,0.543451349343897,2,False
+facebook,facebook,kcore,k-core 最高,6,24,2196,0.5436989353800445,1,False
+facebook,facebook,kcore,k-core 最高,6,25,2197,0.5439465214161922,1,True
+facebook,facebook,cross_community,跨社区连接最高,6,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,6,1,251,0.06214409507303788,231,False
+facebook,facebook,cross_community,跨社区连接最高,6,2,792,0.19608814062886853,541,False
+facebook,facebook,cross_community,跨社区连接最高,6,3,1323,0.3275563258232236,531,False
+facebook,facebook,cross_community,跨社区连接最高,6,4,1686,0.4174300569447883,363,False
+facebook,facebook,cross_community,跨社区连接最高,6,5,1917,0.47462243129487497,231,False
+facebook,facebook,cross_community,跨社区连接最高,6,6,2046,0.5065610299579104,129,False
+facebook,facebook,cross_community,跨社区连接最高,6,7,2115,0.5236444664520921,69,False
+facebook,facebook,cross_community,跨社区连接最高,6,8,2145,0.5310720475365189,30,False
+facebook,facebook,cross_community,跨社区连接最高,6,9,2169,0.5370141124040604,24,False
+facebook,facebook,cross_community,跨社区连接最高,6,10,2180,0.5397375588016836,11,False
+facebook,facebook,cross_community,跨社区连接最高,6,11,2184,0.5407279029462738,4,False
+facebook,facebook,cross_community,跨社区连接最高,6,12,2188,0.541718247090864,4,False
+facebook,facebook,cross_community,跨社区连接最高,6,13,2191,0.5424610051993067,3,False
+facebook,facebook,cross_community,跨社区连接最高,6,14,2192,0.5427085912354543,1,False
+facebook,facebook,cross_community,跨社区连接最高,6,15,2193,0.5429561772716018,1,False
+facebook,facebook,cross_community,跨社区连接最高,6,16,2195,0.543451349343897,2,False
+facebook,facebook,cross_community,跨社区连接最高,6,17,2196,0.5436989353800445,1,False
+facebook,facebook,cross_community,跨社区连接最高,6,18,2197,0.5439465214161922,1,True
+facebook,facebook,random,随机种子,6,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,6,1,79,0.01955929685565734,59,False
+facebook,facebook,random,随机种子,6,2,345,0.08541718247090864,266,False
+facebook,facebook,random,随机种子,6,3,878,0.2173805397375588,533,False
+facebook,facebook,random,随机种子,6,4,1329,0.32904184204010894,451,False
+facebook,facebook,random,随机种子,6,5,1607,0.39787076008913097,278,False
+facebook,facebook,random,随机种子,6,6,1765,0.4369893538004457,158,False
+facebook,facebook,random,随机种子,6,7,1855,0.4592720970537262,90,False
+facebook,facebook,random,随机种子,6,8,1929,0.4775934637286457,74,False
+facebook,facebook,random,随机种子,6,9,2006,0.4966575885120079,77,False
+facebook,facebook,random,随机种子,6,10,2058,0.5095320623916811,52,False
+facebook,facebook,random,随机种子,6,11,2108,0.5219113641990591,50,False
+facebook,facebook,random,随机种子,6,12,2144,0.5308244615003713,36,False
+facebook,facebook,random,随机种子,6,13,2166,0.5362713542956177,22,False
+facebook,facebook,random,随机种子,6,14,2180,0.5397375588016836,14,False
+facebook,facebook,random,随机种子,6,15,2187,0.5414706610547165,7,False
+facebook,facebook,random,随机种子,6,16,2190,0.5422134191631592,3,False
+facebook,facebook,random,随机种子,6,17,2194,0.5432037633077494,4,False
+facebook,facebook,random,随机种子,6,18,2197,0.5439465214161922,3,False
+facebook,facebook,random,随机种子,6,19,2198,0.5441941074523396,1,False
+facebook,facebook,random,随机种子,6,20,2199,0.5444416934884873,1,False
+facebook,facebook,random,随机种子,6,21,2201,0.5449368655607824,2,False
+facebook,facebook,random,随机种子,6,22,2202,0.54518445159693,1,False
+facebook,facebook,random,随机种子,6,23,2203,0.5454320376330775,1,True
+facebook,facebook,degree,度数最高,7,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,7,1,339,0.08393166625402328,319,False
+facebook,facebook,degree,度数最高,7,2,930,0.230255013617232,591,False
+facebook,facebook,degree,度数最高,7,3,1416,0.3505818271849468,486,False
+facebook,facebook,degree,度数最高,7,4,1806,0.44714038128249567,390,False
+facebook,facebook,degree,度数最高,7,5,2018,0.49962862094577865,212,False
+facebook,facebook,degree,度数最高,7,6,2125,0.5261203268135677,107,False
+facebook,facebook,degree,度数最高,7,7,2162,0.5352810101510275,37,False
+facebook,facebook,degree,度数最高,7,8,2181,0.5399851448378311,19,False
+facebook,facebook,degree,度数最高,7,9,2186,0.5412230750185689,5,True
+facebook,facebook,pagerank,PageRank 最高,7,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,7,1,280,0.06932409012131716,260,False
+facebook,facebook,pagerank,PageRank 最高,7,2,724,0.17925229017083436,444,False
+facebook,facebook,pagerank,PageRank 最高,7,3,1414,0.35008665511265163,690,False
+facebook,facebook,pagerank,PageRank 最高,7,4,1908,0.4723941569695469,494,False
+facebook,facebook,pagerank,PageRank 最高,7,5,2123,0.5256251547412726,215,False
+facebook,facebook,pagerank,PageRank 最高,7,6,2201,0.5449368655607824,78,False
+facebook,facebook,pagerank,PageRank 最高,7,7,2237,0.5538499628620945,36,False
+facebook,facebook,pagerank,PageRank 最高,7,8,2252,0.557563753404308,15,False
+facebook,facebook,pagerank,PageRank 最高,7,9,2255,0.5583065115127507,3,True
+facebook,facebook,kcore,k-core 最高,7,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,7,1,164,0.04060410992820005,144,False
+facebook,facebook,kcore,k-core 最高,7,2,300,0.07427581084426839,136,False
+facebook,facebook,kcore,k-core 最高,7,3,418,0.10349096310968062,118,False
+facebook,facebook,kcore,k-core 最高,7,4,506,0.12527853429066602,88,False
+facebook,facebook,kcore,k-core 最高,7,5,614,0.15201782619460263,108,False
+facebook,facebook,kcore,k-core 最高,7,6,788,0.19509779648427827,174,False
+facebook,facebook,kcore,k-core 最高,7,7,1048,0.2594701658826442,260,False
+facebook,facebook,kcore,k-core 最高,7,8,1234,0.30552116860609063,186,False
+facebook,facebook,kcore,k-core 最高,7,9,1344,0.3327556325823224,110,False
+facebook,facebook,kcore,k-core 最高,7,10,1432,0.3545432037633077,88,False
+facebook,facebook,kcore,k-core 最高,7,11,1489,0.36865560782371876,57,False
+facebook,facebook,kcore,k-core 最高,7,12,1523,0.37707353305273583,34,False
+facebook,facebook,kcore,k-core 最高,7,13,1544,0.38227283981183463,21,False
+facebook,facebook,kcore,k-core 最高,7,14,1577,0.39044317900470416,33,False
+facebook,facebook,kcore,k-core 最高,7,15,1679,0.4156969546917554,102,False
+facebook,facebook,kcore,k-core 最高,7,16,1816,0.4496162416439713,137,False
+facebook,facebook,kcore,k-core 最高,7,17,1950,0.4827927704877445,134,False
+facebook,facebook,kcore,k-core 最高,7,18,2087,0.5167120574399604,137,False
+facebook,facebook,kcore,k-core 最高,7,19,2152,0.5328051497895518,65,False
+facebook,facebook,kcore,k-core 最高,7,20,2175,0.5384996286209458,23,False
+facebook,facebook,kcore,k-core 最高,7,21,2183,0.5404803169101263,8,False
+facebook,facebook,kcore,k-core 最高,7,22,2185,0.5409754889824214,2,False
+facebook,facebook,kcore,k-core 最高,7,23,2186,0.5412230750185689,1,True
+facebook,facebook,cross_community,跨社区连接最高,7,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,7,1,251,0.06214409507303788,231,False
+facebook,facebook,cross_community,跨社区连接最高,7,2,786,0.19460262441198317,535,False
+facebook,facebook,cross_community,跨社区连接最高,7,3,1300,0.3218618469918297,514,False
+facebook,facebook,cross_community,跨社区连接最高,7,4,1697,0.42015350334241147,397,False
+facebook,facebook,cross_community,跨社区连接最高,7,5,1904,0.4714038128249567,207,False
+facebook,facebook,cross_community,跨社区连接最高,7,6,2007,0.49690517454815547,103,False
+facebook,facebook,cross_community,跨社区连接最高,7,7,2057,0.5092844763555335,50,False
+facebook,facebook,cross_community,跨社区连接最高,7,8,2107,0.5216637781629117,50,False
+facebook,facebook,cross_community,跨社区连接最高,7,9,2140,0.5298341173557811,33,False
+facebook,facebook,cross_community,跨社区连接最高,7,10,2165,0.5360237682594702,25,False
+facebook,facebook,cross_community,跨社区连接最高,7,11,2178,0.5392423867293885,13,False
+facebook,facebook,cross_community,跨社区连接最高,7,12,2182,0.5402327308739787,4,False
+facebook,facebook,cross_community,跨社区连接最高,7,13,2184,0.5407279029462738,2,False
+facebook,facebook,cross_community,跨社区连接最高,7,14,2185,0.5409754889824214,1,False
+facebook,facebook,cross_community,跨社区连接最高,7,15,2186,0.5412230750185689,1,True
+facebook,facebook,random,随机种子,7,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,7,1,62,0.015350334241148799,42,False
+facebook,facebook,random,随机种子,7,2,235,0.0581827184946769,173,False
+facebook,facebook,random,随机种子,7,3,570,0.14112404060410993,335,False
+facebook,facebook,random,随机种子,7,4,912,0.22579846496657588,342,False
+facebook,facebook,random,随机种子,7,5,1366,0.33820252537756873,454,False
+facebook,facebook,random,随机种子,7,6,1750,0.43327556325823224,384,False
+facebook,facebook,random,随机种子,7,7,1918,0.4748700173310225,168,False
+facebook,facebook,random,随机种子,7,8,1982,0.49071552364446647,64,False
+facebook,facebook,random,随机种子,7,9,2003,0.49591483040356527,21,False
+facebook,facebook,random,随机种子,7,10,2018,0.49962862094577865,15,False
+facebook,facebook,random,随机种子,7,11,2032,0.5030948254518445,14,False
+facebook,facebook,random,随机种子,7,12,2040,0.505075513741025,8,False
+facebook,facebook,random,随机种子,7,13,2057,0.5092844763555335,17,False
+facebook,facebook,random,随机种子,7,14,2077,0.5142361970784848,20,False
+facebook,facebook,random,随机种子,7,15,2121,0.5251299826689775,44,False
+facebook,facebook,random,随机种子,7,16,2153,0.5330527358256995,32,False
+facebook,facebook,random,随机种子,7,17,2178,0.5392423867293885,25,False
+facebook,facebook,random,随机种子,7,18,2191,0.5424610051993067,13,False
+facebook,facebook,random,随机种子,7,19,2195,0.543451349343897,4,False
+facebook,facebook,random,随机种子,7,20,2197,0.5439465214161922,2,False
+facebook,facebook,random,随机种子,7,21,2198,0.5441941074523396,1,False
+facebook,facebook,random,随机种子,7,22,2199,0.5444416934884873,1,True
+facebook,facebook,degree,度数最高,8,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,8,1,322,0.07972270363951472,302,False
+facebook,facebook,degree,度数最高,8,2,883,0.21861846991829662,561,False
+facebook,facebook,degree,度数最高,8,3,1377,0.3409259717751919,494,False
+facebook,facebook,degree,度数最高,8,4,1706,0.42238177766773954,329,False
+facebook,facebook,degree,度数最高,8,5,1931,0.47808863580094085,225,False
+facebook,facebook,degree,度数最高,8,6,2058,0.5095320623916811,127,False
+facebook,facebook,degree,度数最高,8,7,2118,0.5243872245605348,60,False
+facebook,facebook,degree,度数最高,8,8,2148,0.5318148056449616,30,False
+facebook,facebook,degree,度数最高,8,9,2163,0.5355285961871751,15,False
+facebook,facebook,degree,度数最高,8,10,2176,0.5387472146570933,13,False
+facebook,facebook,degree,度数最高,8,11,2180,0.5397375588016836,4,True
+facebook,facebook,pagerank,PageRank 最高,8,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,8,1,271,0.06709581579598911,251,False
+facebook,facebook,pagerank,PageRank 最高,8,2,687,0.1700916068333746,416,False
+facebook,facebook,pagerank,PageRank 最高,8,3,1383,0.34241148799207727,696,False
+facebook,facebook,pagerank,PageRank 最高,8,4,1804,0.44664520921020057,421,False
+facebook,facebook,pagerank,PageRank 最高,8,5,2024,0.5011141371626641,220,False
+facebook,facebook,pagerank,PageRank 最高,8,6,2145,0.5310720475365189,121,False
+facebook,facebook,pagerank,PageRank 最高,8,7,2196,0.5436989353800445,51,False
+facebook,facebook,pagerank,PageRank 最高,8,8,2222,0.5501361723198812,26,False
+facebook,facebook,pagerank,PageRank 最高,8,9,2235,0.5533547907897994,13,False
+facebook,facebook,pagerank,PageRank 最高,8,10,2245,0.5558306511512751,10,False
+facebook,facebook,pagerank,PageRank 最高,8,11,2248,0.5565734092597178,3,True
+facebook,facebook,kcore,k-core 最高,8,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,8,1,156,0.03862342163901956,136,False
+facebook,facebook,kcore,k-core 最高,8,2,326,0.08071304778410497,170,False
+facebook,facebook,kcore,k-core 最高,8,3,471,0.11661302302550136,145,False
+facebook,facebook,kcore,k-core 最高,8,4,546,0.13518197573656845,75,False
+facebook,facebook,kcore,k-core 最高,8,5,574,0.14211438474870017,28,False
+facebook,facebook,kcore,k-core 最高,8,6,587,0.14533300321861847,13,False
+facebook,facebook,kcore,k-core 最高,8,7,591,0.1463233473632087,4,False
+facebook,facebook,kcore,k-core 最高,8,8,593,0.14681851943550384,2,False
+facebook,facebook,kcore,k-core 最高,8,9,594,0.1470661054716514,1,False
+facebook,facebook,kcore,k-core 最高,8,10,595,0.14731369150779897,1,True
+facebook,facebook,cross_community,跨社区连接最高,8,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,8,1,253,0.06263926714533301,233,False
+facebook,facebook,cross_community,跨社区连接最高,8,2,753,0.18643228521911365,500,False
+facebook,facebook,cross_community,跨社区连接最高,8,3,1284,0.3179004704134687,531,False
+facebook,facebook,cross_community,跨社区连接最高,8,4,1589,0.3934142114384749,305,False
+facebook,facebook,cross_community,跨社区连接最高,8,5,1769,0.4379796979450359,180,False
+facebook,facebook,cross_community,跨社区连接最高,8,6,1865,0.4617479574152018,96,False
+facebook,facebook,cross_community,跨社区连接最高,8,7,1913,0.4736320871502847,48,False
+facebook,facebook,cross_community,跨社区连接最高,8,8,1933,0.47858380787323596,20,False
+facebook,facebook,cross_community,跨社区连接最高,8,9,1940,0.48031691012626887,7,False
+facebook,facebook,cross_community,跨社区连接最高,8,10,1947,0.4820500123793018,7,False
+facebook,facebook,cross_community,跨社区连接最高,8,11,1949,0.48254518445159694,2,True
+facebook,facebook,random,随机种子,8,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,8,1,44,0.010893785590492696,24,False
+facebook,facebook,random,随机种子,8,2,188,0.04654617479574152,144,False
+facebook,facebook,random,随机种子,8,3,553,0.1369150779896014,365,False
+facebook,facebook,random,随机种子,8,4,957,0.23693983659321613,404,False
+facebook,facebook,random,随机种子,8,5,1287,0.31864322852191135,330,False
+facebook,facebook,random,随机种子,8,6,1580,0.3911859371131468,293,False
+facebook,facebook,random,随机种子,8,7,1787,0.44243624659569203,207,False
+facebook,facebook,random,随机种子,8,8,1923,0.47610794751176033,136,False
+facebook,facebook,random,随机种子,8,9,1992,0.4931913840059421,69,False
+facebook,facebook,random,随机种子,8,10,2028,0.5021044813072543,36,False
+facebook,facebook,random,随机种子,8,11,2047,0.5068086159940579,19,False
+facebook,facebook,random,随机种子,8,12,2055,0.5087893042832384,8,False
+facebook,facebook,random,随机种子,8,13,2062,0.5105224065362713,7,False
+facebook,facebook,random,随机种子,8,14,2064,0.5110175786085664,2,True
+facebook,facebook,degree,度数最高,9,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,9,1,343,0.08492201039861352,323,False
+facebook,facebook,degree,度数最高,9,2,910,0.22530329289428075,567,False
+facebook,facebook,degree,度数最高,9,3,1356,0.3357266650160931,446,False
+facebook,facebook,degree,度数最高,9,4,1703,0.42163901955929683,347,False
+facebook,facebook,degree,度数最高,9,5,1916,0.4743748452587274,213,False
+facebook,facebook,degree,度数最高,9,6,2032,0.5030948254518445,116,False
+facebook,facebook,degree,度数最高,9,7,2103,0.5206734340183213,71,False
+facebook,facebook,degree,度数最高,9,8,2147,0.531567219608814,44,False
+facebook,facebook,degree,度数最高,9,9,2168,0.5367665263679129,21,False
+facebook,facebook,degree,度数最高,9,10,2184,0.5407279029462738,16,False
+facebook,facebook,degree,度数最高,9,11,2198,0.5441941074523396,14,False
+facebook,facebook,degree,度数最高,9,12,2205,0.5459272097053726,7,False
+facebook,facebook,degree,度数最高,9,13,2207,0.5464223817776678,2,True
+facebook,facebook,pagerank,PageRank 最高,9,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,9,1,268,0.06635305768754642,248,False
+facebook,facebook,pagerank,PageRank 最高,9,2,737,0.18247090864075266,469,False
+facebook,facebook,pagerank,PageRank 最高,9,3,1397,0.3458776924981431,660,False
+facebook,facebook,pagerank,PageRank 最高,9,4,1802,0.4461500371379054,405,False
+facebook,facebook,pagerank,PageRank 最高,9,5,2002,0.49566724436741766,200,False
+facebook,facebook,pagerank,PageRank 最高,9,6,2124,0.5258727407774202,122,False
+facebook,facebook,pagerank,PageRank 最高,9,7,2186,0.5412230750185689,62,False
+facebook,facebook,pagerank,PageRank 最高,9,8,2220,0.549641000247586,34,False
+facebook,facebook,pagerank,PageRank 最高,9,9,2243,0.55533547907898,23,False
+facebook,facebook,pagerank,PageRank 最高,9,10,2261,0.5597920277296361,18,False
+facebook,facebook,pagerank,PageRank 最高,9,11,2270,0.5620203020549641,9,False
+facebook,facebook,pagerank,PageRank 最高,9,12,2276,0.5635058182718494,6,False
+facebook,facebook,pagerank,PageRank 最高,9,13,2280,0.5644961624164397,4,True
+facebook,facebook,kcore,k-core 最高,9,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,9,1,165,0.04085169596434761,145,False
+facebook,facebook,kcore,k-core 最高,9,2,318,0.07873235949492449,153,False
+facebook,facebook,kcore,k-core 最高,9,3,432,0.10695716761574647,114,False
+facebook,facebook,kcore,k-core 最高,9,4,506,0.12527853429066602,74,False
+facebook,facebook,kcore,k-core 最高,9,5,593,0.14681851943550384,87,False
+facebook,facebook,kcore,k-core 最高,9,6,833,0.20623916811091855,240,False
+facebook,facebook,kcore,k-core 最高,9,7,998,0.24709086407526615,165,False
+facebook,facebook,kcore,k-core 最高,9,8,1159,0.2869522158950235,161,False
+facebook,facebook,kcore,k-core 最高,9,9,1352,0.33473632087150285,193,False
+facebook,facebook,kcore,k-core 最高,9,10,1558,0.38573904431790046,206,False
+facebook,facebook,kcore,k-core 最高,9,11,1737,0.43005694478831397,179,False
+facebook,facebook,kcore,k-core 最高,9,12,1836,0.4545679623669225,99,False
+facebook,facebook,kcore,k-core 最高,9,13,1882,0.46595692002971034,46,False
+facebook,facebook,kcore,k-core 最高,9,14,1896,0.46942312453577617,14,False
+facebook,facebook,kcore,k-core 最高,9,15,1904,0.4714038128249567,8,False
+facebook,facebook,kcore,k-core 最高,9,16,1905,0.47165139886110424,1,True
+facebook,facebook,cross_community,跨社区连接最高,9,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,9,1,265,0.06561029957910373,245,False
+facebook,facebook,cross_community,跨社区连接最高,9,2,772,0.19113641990591732,507,False
+facebook,facebook,cross_community,跨社区连接最高,9,3,1264,0.31294874969051745,492,False
+facebook,facebook,cross_community,跨社区连接最高,9,4,1595,0.39489972765536024,331,False
+facebook,facebook,cross_community,跨社区连接最高,9,5,1766,0.43723693983659323,171,False
+facebook,facebook,cross_community,跨社区连接最高,9,6,1849,0.4577865808368408,83,False
+facebook,facebook,cross_community,跨社区连接最高,9,7,1881,0.4657093339935628,32,False
+facebook,facebook,cross_community,跨社区连接最高,9,8,1894,0.46892795246348107,13,False
+facebook,facebook,cross_community,跨社区连接最高,9,9,1903,0.4711562267888091,9,False
+facebook,facebook,cross_community,跨社区连接最高,9,10,1906,0.4718989848972518,3,True
+facebook,facebook,random,随机种子,9,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,9,1,61,0.015102748205001237,41,False
+facebook,facebook,random,随机种子,9,2,236,0.05843030453082446,175,False
+facebook,facebook,random,随机种子,9,3,515,0.12750680861599406,279,False
+facebook,facebook,random,随机种子,9,4,877,0.21713295370141125,362,False
+facebook,facebook,random,随机种子,9,5,1258,0.3114632334736321,381,False
+facebook,facebook,random,随机种子,9,6,1501,0.3716266402574895,243,False
+facebook,facebook,random,随机种子,9,7,1659,0.41074523396880414,158,False
+facebook,facebook,random,随机种子,9,8,1773,0.43897004208962614,114,False
+facebook,facebook,random,随机种子,9,9,1865,0.4617479574152018,92,False
+facebook,facebook,random,随机种子,9,10,1899,0.4701658826442189,34,False
+facebook,facebook,random,随机种子,9,11,1909,0.4726417430056945,10,False
+facebook,facebook,random,随机种子,9,12,1914,0.47387967318643226,5,False
+facebook,facebook,random,随机种子,9,13,1918,0.4748700173310225,4,True
+facebook,facebook,degree,度数最高,10,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,10,1,359,0.0888833869769745,339,False
+facebook,facebook,degree,度数最高,10,2,917,0.2270363951473137,558,False
+facebook,facebook,degree,度数最高,10,3,1393,0.34488734835355284,476,False
+facebook,facebook,degree,度数最高,10,4,1743,0.43154246100519933,350,False
+facebook,facebook,degree,度数最高,10,5,1936,0.4793265659816786,193,False
+facebook,facebook,degree,度数最高,10,6,2045,0.5063134439217628,109,False
+facebook,facebook,degree,度数最高,10,7,2109,0.5221589502352068,64,False
+facebook,facebook,degree,度数最高,10,8,2128,0.5268630849220104,19,False
+facebook,facebook,degree,度数最高,10,9,2134,0.5283486011388958,6,False
+facebook,facebook,degree,度数最高,10,10,2136,0.5288437732111909,2,False
+facebook,facebook,degree,度数最高,10,11,2137,0.5290913592473384,1,False
+facebook,facebook,degree,度数最高,10,12,2138,0.529338945283486,1,False
+facebook,facebook,degree,度数最高,10,13,2139,0.5295865313196336,1,False
+facebook,facebook,degree,度数最高,10,14,2140,0.5298341173557811,1,False
+facebook,facebook,degree,度数最高,10,15,2141,0.5300817033919287,1,True
+facebook,facebook,pagerank,PageRank 最高,10,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,10,1,297,0.0735330527358257,277,False
+facebook,facebook,pagerank,PageRank 最高,10,2,820,0.20302054964100025,523,False
+facebook,facebook,pagerank,PageRank 最高,10,3,1512,0.37435008665511266,692,False
+facebook,facebook,pagerank,PageRank 最高,10,4,1905,0.47165139886110424,393,False
+facebook,facebook,pagerank,PageRank 最高,10,5,2087,0.5167120574399604,182,False
+facebook,facebook,pagerank,PageRank 最高,10,6,2164,0.5357761822233226,77,False
+facebook,facebook,pagerank,PageRank 最高,10,7,2203,0.5454320376330775,39,False
+facebook,facebook,pagerank,PageRank 最高,10,8,2212,0.5476603119584056,9,False
+facebook,facebook,pagerank,PageRank 最高,10,9,2216,0.5486506561029958,4,False
+facebook,facebook,pagerank,PageRank 最高,10,10,2217,0.5488982421391434,1,False
+facebook,facebook,pagerank,PageRank 最高,10,11,2218,0.5491458281752909,1,False
+facebook,facebook,pagerank,PageRank 最高,10,12,2219,0.5493934142114385,1,False
+facebook,facebook,pagerank,PageRank 最高,10,13,2220,0.549641000247586,1,False
+facebook,facebook,pagerank,PageRank 最高,10,14,2221,0.5498885862837336,1,False
+facebook,facebook,pagerank,PageRank 最高,10,15,2222,0.5501361723198812,1,True
+facebook,facebook,kcore,k-core 最高,10,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,10,1,165,0.04085169596434761,145,False
+facebook,facebook,kcore,k-core 最高,10,2,328,0.0812082198564001,163,False
+facebook,facebook,kcore,k-core 最高,10,3,483,0.1195840554592721,155,False
+facebook,facebook,kcore,k-core 最高,10,4,545,0.1349343897004209,62,False
+facebook,facebook,kcore,k-core 最高,10,5,585,0.14483783114632334,40,False
+facebook,facebook,kcore,k-core 最高,10,6,670,0.16588264421886606,85,False
+facebook,facebook,kcore,k-core 最高,10,7,853,0.21119088883386977,183,False
+facebook,facebook,kcore,k-core 最高,10,8,986,0.24411983164149542,133,False
+facebook,facebook,kcore,k-core 最高,10,9,1109,0.27457291408764545,123,False
+facebook,facebook,kcore,k-core 最高,10,10,1233,0.3052735825699431,124,False
+facebook,facebook,kcore,k-core 最高,10,11,1332,0.3297846001485516,99,False
+facebook,facebook,kcore,k-core 最高,10,12,1386,0.3431542461005199,54,False
+facebook,facebook,kcore,k-core 最高,10,13,1417,0.35082941322109434,31,False
+facebook,facebook,kcore,k-core 最高,10,14,1430,0.3540480316910126,13,False
+facebook,facebook,kcore,k-core 最高,10,15,1431,0.3542956177271602,1,False
+facebook,facebook,kcore,k-core 最高,10,16,1432,0.3545432037633077,1,True
+facebook,facebook,cross_community,跨社区连接最高,10,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,10,1,262,0.06486754147066105,242,False
+facebook,facebook,cross_community,跨社区连接最高,10,2,812,0.20103986135181975,550,False
+facebook,facebook,cross_community,跨社区连接最高,10,3,1309,0.3240901213171577,497,False
+facebook,facebook,cross_community,跨社区连接最高,10,4,1613,0.39935627630601633,304,False
+facebook,facebook,cross_community,跨社区连接最高,10,5,1773,0.43897004208962614,160,False
+facebook,facebook,cross_community,跨社区连接最高,10,6,1839,0.4553107204753652,66,False
+facebook,facebook,cross_community,跨社区连接最高,10,7,1880,0.4654617479574152,41,False
+facebook,facebook,cross_community,跨社区连接最高,10,8,1886,0.46694726417430055,6,False
+facebook,facebook,cross_community,跨社区连接最高,10,9,1887,0.46719485021044815,1,True
+facebook,facebook,random,随机种子,10,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,10,1,66,0.016340678385739046,46,False
+facebook,facebook,random,随机种子,10,2,212,0.05248823966328299,146,False
+facebook,facebook,random,随机种子,10,3,617,0.15276058430304532,405,False
+facebook,facebook,random,随机种子,10,4,1125,0.27853429066600643,508,False
+facebook,facebook,random,随机种子,10,5,1536,0.3802921515226541,411,False
+facebook,facebook,random,随机种子,10,6,1801,0.44590245110175786,265,False
+facebook,facebook,random,随机种子,10,7,1997,0.49442931418667985,196,False
+facebook,facebook,random,随机种子,10,8,2110,0.5224065362713542,113,False
+facebook,facebook,random,随机种子,10,9,2174,0.5382520425847982,64,False
+facebook,facebook,random,随机种子,10,10,2203,0.5454320376330775,29,False
+facebook,facebook,random,随机种子,10,11,2217,0.5488982421391434,14,False
+facebook,facebook,random,随机种子,10,12,2222,0.5501361723198812,5,False
+facebook,facebook,random,随机种子,10,13,2224,0.5506313443921763,2,False
+facebook,facebook,random,随机种子,10,14,2225,0.5508789304283238,1,False
+facebook,facebook,random,随机种子,10,15,2226,0.5511265164644714,1,False
+facebook,facebook,random,随机种子,10,16,2227,0.5513741025006189,1,False
+facebook,facebook,random,随机种子,10,17,2228,0.5516216885367665,1,False
+facebook,facebook,random,随机种子,10,18,2229,0.5518692745729141,1,True
+facebook,facebook,degree,度数最高,11,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,11,1,320,0.07922753156721961,300,False
+facebook,facebook,degree,度数最高,11,2,895,0.22158950235206734,575,False
+facebook,facebook,degree,度数最高,11,3,1383,0.34241148799207727,488,False
+facebook,facebook,degree,度数最高,11,4,1785,0.44194107452339687,402,False
+facebook,facebook,degree,度数最高,11,5,1993,0.49343897004208964,208,False
+facebook,facebook,degree,度数最高,11,6,2088,0.5169596434761079,95,False
+facebook,facebook,degree,度数最高,11,7,2136,0.5288437732111909,48,False
+facebook,facebook,degree,度数最高,11,8,2159,0.5345382520425848,23,False
+facebook,facebook,degree,度数最高,11,9,2172,0.5377568705125031,13,False
+facebook,facebook,degree,度数最高,11,10,2177,0.5389948006932409,5,False
+facebook,facebook,degree,度数最高,11,11,2179,0.539489972765536,2,False
+facebook,facebook,degree,度数最高,11,12,2182,0.5402327308739787,3,True
+facebook,facebook,pagerank,PageRank 最高,11,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,11,1,267,0.06610547165139886,247,False
+facebook,facebook,pagerank,PageRank 最高,11,2,685,0.16959643476107947,418,False
+facebook,facebook,pagerank,PageRank 最高,11,3,1381,0.3419163159197821,696,False
+facebook,facebook,pagerank,PageRank 最高,11,4,1893,0.4686803664273335,512,False
+facebook,facebook,pagerank,PageRank 最高,11,5,2104,0.5209210200544689,211,False
+facebook,facebook,pagerank,PageRank 最高,11,6,2190,0.5422134191631592,86,False
+facebook,facebook,pagerank,PageRank 最高,11,7,2224,0.5506313443921763,34,False
+facebook,facebook,pagerank,PageRank 最高,11,8,2240,0.5545927209705372,16,False
+facebook,facebook,pagerank,PageRank 最高,11,9,2247,0.5563258232235702,7,False
+facebook,facebook,pagerank,PageRank 最高,11,10,2250,0.5570685813320129,3,False
+facebook,facebook,pagerank,PageRank 最高,11,11,2253,0.5578113394404556,3,False
+facebook,facebook,pagerank,PageRank 最高,11,12,2256,0.5585540975488983,3,True
+facebook,facebook,kcore,k-core 最高,11,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,11,1,164,0.04060410992820005,144,False
+facebook,facebook,kcore,k-core 最高,11,2,334,0.08269373607328546,170,False
+facebook,facebook,kcore,k-core 最高,11,3,456,0.11289923248328794,122,False
+facebook,facebook,kcore,k-core 最高,11,4,534,0.13221094330279773,78,False
+facebook,facebook,kcore,k-core 最高,11,5,631,0.15622678880911117,97,False
+facebook,facebook,kcore,k-core 最高,11,6,813,0.2012874473879673,182,False
+facebook,facebook,kcore,k-core 最高,11,7,962,0.23817776677395394,149,False
+facebook,facebook,kcore,k-core 最高,11,8,1066,0.2639267145333003,104,False
+facebook,facebook,kcore,k-core 最高,11,9,1211,0.29982668977469673,145,False
+facebook,facebook,kcore,k-core 最高,11,10,1381,0.3419163159197821,170,False
+facebook,facebook,kcore,k-core 最高,11,11,1489,0.36865560782371876,108,False
+facebook,facebook,kcore,k-core 最高,11,12,1575,0.389948006932409,86,False
+facebook,facebook,kcore,k-core 最高,11,13,1681,0.4161921267640505,106,False
+facebook,facebook,kcore,k-core 最高,11,14,1822,0.45110175786085666,141,False
+facebook,facebook,kcore,k-core 最高,11,15,1923,0.47610794751176033,101,False
+facebook,facebook,kcore,k-core 最高,11,16,2030,0.5025996533795494,107,False
+facebook,facebook,kcore,k-core 最高,11,17,2112,0.5229017083436495,82,False
+facebook,facebook,kcore,k-core 最高,11,18,2141,0.5300817033919287,29,False
+facebook,facebook,kcore,k-core 最高,11,19,2157,0.5340430799702897,16,False
+facebook,facebook,kcore,k-core 最高,11,20,2169,0.5370141124040604,12,False
+facebook,facebook,kcore,k-core 最高,11,21,2176,0.5387472146570933,7,False
+facebook,facebook,kcore,k-core 最高,11,22,2181,0.5399851448378311,5,False
+facebook,facebook,kcore,k-core 最高,11,23,2182,0.5402327308739787,1,True
+facebook,facebook,cross_community,跨社区连接最高,11,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,11,1,237,0.05867789056697202,217,False
+facebook,facebook,cross_community,跨社区连接最高,11,2,770,0.19064124783362218,533,False
+facebook,facebook,cross_community,跨社区连接最高,11,3,1326,0.32829908393166624,556,False
+facebook,facebook,cross_community,跨社区连接最高,11,4,1704,0.42188660559544444,378,False
+facebook,facebook,cross_community,跨社区连接最高,11,5,1870,0.4629858875959396,166,False
+facebook,facebook,cross_community,跨社区连接最高,11,6,1947,0.4820500123793018,77,False
+facebook,facebook,cross_community,跨社区连接最高,11,7,2021,0.5003713790542214,74,False
+facebook,facebook,cross_community,跨社区连接最高,11,8,2067,0.5117603367170092,46,False
+facebook,facebook,cross_community,跨社区连接最高,11,9,2091,0.5177024015845506,24,False
+facebook,facebook,cross_community,跨社区连接最高,11,10,2124,0.5258727407774202,33,False
+facebook,facebook,cross_community,跨社区连接最高,11,11,2142,0.5303292894280762,18,False
+facebook,facebook,cross_community,跨社区连接最高,11,12,2157,0.5340430799702897,15,False
+facebook,facebook,cross_community,跨社区连接最高,11,13,2169,0.5370141124040604,12,False
+facebook,facebook,cross_community,跨社区连接最高,11,14,2176,0.5387472146570933,7,False
+facebook,facebook,cross_community,跨社区连接最高,11,15,2181,0.5399851448378311,5,False
+facebook,facebook,cross_community,跨社区连接最高,11,16,2182,0.5402327308739787,1,True
+facebook,facebook,random,随机种子,11,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,11,1,62,0.015350334241148799,42,False
+facebook,facebook,random,随机种子,11,2,211,0.05224065362713543,149,False
+facebook,facebook,random,随机种子,11,3,534,0.13221094330279773,323,False
+facebook,facebook,random,随机种子,11,4,1061,0.26268878435256254,527,False
+facebook,facebook,random,随机种子,11,5,1568,0.3882149046793761,507,False
+facebook,facebook,random,随机种子,11,6,1873,0.46372864570438227,305,False
+facebook,facebook,random,随机种子,11,7,2083,0.5157217132953701,210,False
+facebook,facebook,random,随机种子,11,8,2195,0.543451349343897,112,False
+facebook,facebook,random,随机种子,11,9,2238,0.5540975488982421,43,False
+facebook,facebook,random,随机种子,11,10,2256,0.5585540975488983,18,False
+facebook,facebook,random,随机种子,11,11,2264,0.5605347858380787,8,False
+facebook,facebook,random,随机种子,11,12,2267,0.5612775439465214,3,False
+facebook,facebook,random,随机种子,11,13,2269,0.5617727160188165,2,True
+facebook,facebook,degree,度数最高,12,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,12,1,350,0.08665511265164645,330,False
+facebook,facebook,degree,度数最高,12,2,941,0.23297846001485517,591,False
+facebook,facebook,degree,度数最高,12,3,1403,0.34736320871502846,462,False
+facebook,facebook,degree,度数最高,12,4,1733,0.4290666006437237,330,False
+facebook,facebook,degree,度数最高,12,5,1926,0.47685070562020304,193,False
+facebook,facebook,degree,度数最高,12,6,2028,0.5021044813072543,102,False
+facebook,facebook,degree,度数最高,12,7,2076,0.5139886110423372,48,False
+facebook,facebook,degree,度数最高,12,8,2093,0.5181975736568457,17,False
+facebook,facebook,degree,度数最高,12,9,2097,0.519187917801436,4,False
+facebook,facebook,degree,度数最高,12,10,2101,0.5201782619460262,4,False
+facebook,facebook,degree,度数最高,12,11,2104,0.5209210200544689,3,False
+facebook,facebook,degree,度数最高,12,12,2105,0.5211686060906164,1,False
+facebook,facebook,degree,度数最高,12,13,2106,0.521416192126764,1,False
+facebook,facebook,degree,度数最高,12,14,2107,0.5216637781629117,1,False
+facebook,facebook,degree,度数最高,12,15,2108,0.5219113641990591,1,False
+facebook,facebook,degree,度数最高,12,16,2110,0.5224065362713542,2,False
+facebook,facebook,degree,度数最高,12,17,2112,0.5229017083436495,2,True
+facebook,facebook,pagerank,PageRank 最高,12,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,12,1,271,0.06709581579598911,251,False
+facebook,facebook,pagerank,PageRank 最高,12,2,703,0.17405298341173558,432,False
+facebook,facebook,pagerank,PageRank 最高,12,3,1377,0.3409259717751919,674,False
+facebook,facebook,pagerank,PageRank 最高,12,4,1831,0.4533300321861847,454,False
+facebook,facebook,pagerank,PageRank 最高,12,5,2029,0.5023520673434019,198,False
+facebook,facebook,pagerank,PageRank 最高,12,6,2113,0.523149294379797,84,False
+facebook,facebook,pagerank,PageRank 最高,12,7,2158,0.5342906660064373,45,False
+facebook,facebook,pagerank,PageRank 最高,12,8,2174,0.5382520425847982,16,False
+facebook,facebook,pagerank,PageRank 最高,12,9,2178,0.5392423867293885,4,False
+facebook,facebook,pagerank,PageRank 最高,12,10,2182,0.5402327308739787,4,False
+facebook,facebook,pagerank,PageRank 最高,12,11,2185,0.5409754889824214,3,False
+facebook,facebook,pagerank,PageRank 最高,12,12,2186,0.5412230750185689,1,False
+facebook,facebook,pagerank,PageRank 最高,12,13,2187,0.5414706610547165,1,False
+facebook,facebook,pagerank,PageRank 最高,12,14,2188,0.541718247090864,1,False
+facebook,facebook,pagerank,PageRank 最高,12,15,2189,0.5419658331270116,1,False
+facebook,facebook,pagerank,PageRank 最高,12,16,2191,0.5424610051993067,2,False
+facebook,facebook,pagerank,PageRank 最高,12,17,2193,0.5429561772716018,2,True
+facebook,facebook,kcore,k-core 最高,12,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,12,1,148,0.03664273334983907,128,False
+facebook,facebook,kcore,k-core 最高,12,2,317,0.07848477345877693,169,False
+facebook,facebook,kcore,k-core 最高,12,3,453,0.11215647437484526,136,False
+facebook,facebook,kcore,k-core 最高,12,4,523,0.12948749690517455,70,False
+facebook,facebook,kcore,k-core 最高,12,5,553,0.1369150779896014,30,False
+facebook,facebook,kcore,k-core 最高,12,6,621,0.15375092844763555,68,False
+facebook,facebook,kcore,k-core 最高,12,7,791,0.19584055459272098,170,False
+facebook,facebook,kcore,k-core 最高,12,8,1121,0.2775439465214162,330,False
+facebook,facebook,kcore,k-core 最高,12,9,1447,0.35825699430552116,326,False
+facebook,facebook,kcore,k-core 最高,12,10,1705,0.422134191631592,258,False
+facebook,facebook,kcore,k-core 最高,12,11,1840,0.45555830651151275,135,False
+facebook,facebook,kcore,k-core 最高,12,12,1903,0.4711562267888091,63,False
+facebook,facebook,kcore,k-core 最高,12,13,1930,0.47784104976479325,27,False
+facebook,facebook,kcore,k-core 最高,12,14,1940,0.48031691012626887,10,False
+facebook,facebook,kcore,k-core 最高,12,15,1945,0.4815548403070067,5,False
+facebook,facebook,kcore,k-core 最高,12,16,1947,0.4820500123793018,2,False
+facebook,facebook,kcore,k-core 最高,12,17,1948,0.4822975984154494,1,True
+facebook,facebook,cross_community,跨社区连接最高,12,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,12,1,272,0.06734340183213666,252,False
+facebook,facebook,cross_community,跨社区连接最高,12,2,783,0.1938598663035405,511,False
+facebook,facebook,cross_community,跨社区连接最高,12,3,1304,0.3228521911364199,521,False
+facebook,facebook,cross_community,跨社区连接最高,12,4,1639,0.40579351324585294,335,False
+facebook,facebook,cross_community,跨社区连接最高,12,5,1822,0.45110175786085666,183,False
+facebook,facebook,cross_community,跨社区连接最高,12,6,1942,0.48081208219856403,120,False
+facebook,facebook,cross_community,跨社区连接最高,12,7,2024,0.5011141371626641,82,False
+facebook,facebook,cross_community,跨社区连接最高,12,8,2059,0.5097796484278286,35,False
+facebook,facebook,cross_community,跨社区连接最高,12,9,2074,0.5134934389700421,15,False
+facebook,facebook,cross_community,跨社区连接最高,12,10,2084,0.5159692993315177,10,False
+facebook,facebook,cross_community,跨社区连接最高,12,11,2091,0.5177024015845506,7,False
+facebook,facebook,cross_community,跨社区连接最高,12,12,2097,0.519187917801436,6,False
+facebook,facebook,cross_community,跨社区连接最高,12,13,2100,0.5199306759098787,3,False
+facebook,facebook,cross_community,跨社区连接最高,12,14,2101,0.5201782619460262,1,False
+facebook,facebook,cross_community,跨社区连接最高,12,15,2103,0.5206734340183213,2,False
+facebook,facebook,cross_community,跨社区连接最高,12,16,2105,0.5211686060906164,2,False
+facebook,facebook,cross_community,跨社区连接最高,12,17,2106,0.521416192126764,1,False
+facebook,facebook,cross_community,跨社区连接最高,12,18,2107,0.5216637781629117,1,False
+facebook,facebook,cross_community,跨社区连接最高,12,19,2108,0.5219113641990591,1,False
+facebook,facebook,cross_community,跨社区连接最高,12,20,2109,0.5221589502352068,1,False
+facebook,facebook,cross_community,跨社区连接最高,12,21,2111,0.5226541223075019,2,False
+facebook,facebook,cross_community,跨社区连接最高,12,22,2113,0.523149294379797,2,True
+facebook,facebook,random,随机种子,12,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,12,1,76,0.018816538747214655,56,False
+facebook,facebook,random,随机种子,12,2,310,0.076751671205744,234,False
+facebook,facebook,random,随机种子,12,3,715,0.1770240158455063,405,False
+facebook,facebook,random,随机种子,12,4,1156,0.28620945778658086,441,False
+facebook,facebook,random,随机种子,12,5,1466,0.36296112899232486,310,False
+facebook,facebook,random,随机种子,12,6,1700,0.4208962614508542,234,False
+facebook,facebook,random,随机种子,12,7,1854,0.45902451101757863,154,False
+facebook,facebook,random,随机种子,12,8,1921,0.47561277543946523,67,False
+facebook,facebook,random,随机种子,12,9,1945,0.4815548403070067,24,False
+facebook,facebook,random,随机种子,12,10,1952,0.4832879425600396,7,False
+facebook,facebook,random,随机种子,12,11,1955,0.4840307006684823,3,False
+facebook,facebook,random,随机种子,12,12,1957,0.4845258727407774,2,False
+facebook,facebook,random,随机种子,12,13,1958,0.48477345877692496,1,True
+facebook,facebook,degree,度数最高,13,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,13,1,333,0.0824461500371379,313,False
+facebook,facebook,degree,度数最高,13,2,896,0.2218370883882149,563,False
+facebook,facebook,degree,度数最高,13,3,1380,0.34166872988363456,484,False
+facebook,facebook,degree,度数最高,13,4,1740,0.4307997028967566,360,False
+facebook,facebook,degree,度数最高,13,5,1948,0.4822975984154494,208,False
+facebook,facebook,degree,度数最高,13,6,2057,0.5092844763555335,109,False
+facebook,facebook,degree,度数最高,13,7,2119,0.5246348105966824,62,False
+facebook,facebook,degree,度数最高,13,8,2147,0.531567219608814,28,False
+facebook,facebook,degree,度数最高,13,9,2162,0.5352810101510275,15,False
+facebook,facebook,degree,度数最高,13,10,2166,0.5362713542956177,4,False
+facebook,facebook,degree,度数最高,13,11,2171,0.5375092844763555,5,False
+facebook,facebook,degree,度数最高,13,12,2174,0.5382520425847982,3,False
+facebook,facebook,degree,度数最高,13,13,2176,0.5387472146570933,2,True
+facebook,facebook,pagerank,PageRank 最高,13,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,13,1,258,0.0638771973260708,238,False
+facebook,facebook,pagerank,PageRank 最高,13,2,669,0.16563505818271848,411,False
+facebook,facebook,pagerank,PageRank 最高,13,3,1368,0.33869769744986383,699,False
+facebook,facebook,pagerank,PageRank 最高,13,4,1883,0.4662045060658579,515,False
+facebook,facebook,pagerank,PageRank 最高,13,5,2092,0.5179499876206982,209,False
+facebook,facebook,pagerank,PageRank 最高,13,6,2171,0.5375092844763555,79,False
+facebook,facebook,pagerank,PageRank 最高,13,7,2226,0.5511265164644714,55,False
+facebook,facebook,pagerank,PageRank 最高,13,8,2249,0.5568209952958653,23,False
+facebook,facebook,pagerank,PageRank 最高,13,9,2259,0.5592968556573409,10,False
+facebook,facebook,pagerank,PageRank 最高,13,10,2262,0.5600396137657836,3,False
+facebook,facebook,pagerank,PageRank 最高,13,11,2264,0.5605347858380787,2,True
+facebook,facebook,kcore,k-core 最高,13,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,13,1,155,0.038375835602872,135,False
+facebook,facebook,kcore,k-core 最高,13,2,306,0.07576132706115375,151,False
+facebook,facebook,kcore,k-core 最高,13,3,427,0.10571923743500866,121,False
+facebook,facebook,kcore,k-core 最高,13,4,506,0.12527853429066602,79,False
+facebook,facebook,kcore,k-core 最高,13,5,571,0.1413716266402575,65,False
+facebook,facebook,kcore,k-core 最高,13,6,651,0.1611785095320624,80,False
+facebook,facebook,kcore,k-core 最高,13,7,834,0.2064867541470661,183,False
+facebook,facebook,kcore,k-core 最高,13,8,1008,0.24956672443674177,174,False
+facebook,facebook,kcore,k-core 最高,13,9,1099,0.2720970537261698,91,False
+facebook,facebook,kcore,k-core 最高,13,10,1226,0.3035404803169101,127,False
+facebook,facebook,kcore,k-core 最高,13,11,1349,0.33399356276306014,123,False
+facebook,facebook,kcore,k-core 最高,13,12,1428,0.3535528596187175,79,False
+facebook,facebook,kcore,k-core 最高,13,13,1467,0.3632087150284724,39,False
+facebook,facebook,kcore,k-core 最高,13,14,1486,0.36791284971527605,19,False
+facebook,facebook,kcore,k-core 最高,13,15,1495,0.3701411240406041,9,False
+facebook,facebook,kcore,k-core 最高,13,16,1498,0.3708838821490468,3,False
+facebook,facebook,kcore,k-core 最高,13,17,1500,0.37137905422134193,2,False
+facebook,facebook,kcore,k-core 最高,13,18,1505,0.37261698440207974,5,False
+facebook,facebook,kcore,k-core 最高,13,19,1507,0.37311215647437485,2,False
+facebook,facebook,kcore,k-core 最高,13,20,1508,0.3733597425105224,1,True
+facebook,facebook,cross_community,跨社区连接最高,13,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,13,1,257,0.06362961128992325,237,False
+facebook,facebook,cross_community,跨社区连接最高,13,2,789,0.19534538252042585,532,False
+facebook,facebook,cross_community,跨社区连接最高,13,3,1350,0.33424114879920774,561,False
+facebook,facebook,cross_community,跨社区连接最高,13,4,1710,0.4233721218123298,360,False
+facebook,facebook,cross_community,跨社区连接最高,13,5,1872,0.4634810596682347,162,False
+facebook,facebook,cross_community,跨社区连接最高,13,6,1959,0.48502104481307257,87,False
+facebook,facebook,cross_community,跨社区连接最高,13,7,2013,0.49839069076504083,54,False
+facebook,facebook,cross_community,跨社区连接最高,13,8,2065,0.511265164644714,52,False
+facebook,facebook,cross_community,跨社区连接最高,13,9,2103,0.5206734340183213,38,False
+facebook,facebook,cross_community,跨社区连接最高,13,10,2123,0.5256251547412726,20,False
+facebook,facebook,cross_community,跨社区连接最高,13,11,2138,0.529338945283486,15,False
+facebook,facebook,cross_community,跨社区连接最高,13,12,2148,0.5318148056449616,10,False
+facebook,facebook,cross_community,跨社区连接最高,13,13,2157,0.5340430799702897,9,False
+facebook,facebook,cross_community,跨社区连接最高,13,14,2168,0.5367665263679129,11,False
+facebook,facebook,cross_community,跨社区连接最高,13,15,2174,0.5382520425847982,6,False
+facebook,facebook,cross_community,跨社区连接最高,13,16,2178,0.5392423867293885,4,False
+facebook,facebook,cross_community,跨社区连接最高,13,17,2180,0.5397375588016836,2,False
+facebook,facebook,cross_community,跨社区连接最高,13,18,2181,0.5399851448378311,1,True
+facebook,facebook,random,随机种子,13,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,13,1,55,0.01361723198811587,35,False
+facebook,facebook,random,随机种子,13,2,175,0.043327556325823226,120,False
+facebook,facebook,random,随机种子,13,3,585,0.14483783114632334,410,False
+facebook,facebook,random,随机种子,13,4,1217,0.3013122059915821,632,False
+facebook,facebook,random,随机种子,13,5,1623,0.40183213666749196,406,False
+facebook,facebook,random,随机种子,13,6,1849,0.4577865808368408,226,False
+facebook,facebook,random,随机种子,13,7,1979,0.48997276553602376,130,False
+facebook,facebook,random,随机种子,13,8,2065,0.511265164644714,86,False
+facebook,facebook,random,随机种子,13,9,2122,0.5253775687051251,57,False
+facebook,facebook,random,随机种子,13,10,2157,0.5340430799702897,35,False
+facebook,facebook,random,随机种子,13,11,2171,0.5375092844763555,14,False
+facebook,facebook,random,随机种子,13,12,2182,0.5402327308739787,11,False
+facebook,facebook,random,随机种子,13,13,2186,0.5412230750185689,4,False
+facebook,facebook,random,随机种子,13,14,2187,0.5414706610547165,1,True
+facebook,facebook,degree,度数最高,14,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,14,1,363,0.08987373112156474,343,False
+facebook,facebook,degree,度数最高,14,2,975,0.24139638524387225,612,False
+facebook,facebook,degree,度数最高,14,3,1493,0.36964595196830896,518,False
+facebook,facebook,degree,度数最高,14,4,1811,0.4483783114632335,318,False
+facebook,facebook,degree,度数最高,14,5,1961,0.48551621688536767,150,False
+facebook,facebook,degree,度数最高,14,6,2034,0.5035899975241397,73,False
+facebook,facebook,degree,度数最高,14,7,2066,0.5115127506808615,32,False
+facebook,facebook,degree,度数最高,14,8,2087,0.5167120574399604,21,False
+facebook,facebook,degree,度数最高,14,9,2106,0.521416192126764,19,False
+facebook,facebook,degree,度数最高,14,10,2115,0.5236444664520921,9,False
+facebook,facebook,degree,度数最高,14,11,2119,0.5246348105966824,4,False
+facebook,facebook,degree,度数最高,14,12,2120,0.5248823966328299,1,False
+facebook,facebook,degree,度数最高,14,13,2122,0.5253775687051251,2,True
+facebook,facebook,pagerank,PageRank 最高,14,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,14,1,291,0.07204753651894033,271,False
+facebook,facebook,pagerank,PageRank 最高,14,2,819,0.2027729636048527,528,False
+facebook,facebook,pagerank,PageRank 最高,14,3,1556,0.38524387224560536,737,False
+facebook,facebook,pagerank,PageRank 最高,14,4,1908,0.4723941569695469,352,False
+facebook,facebook,pagerank,PageRank 最高,14,5,2044,0.5060658578856152,136,False
+facebook,facebook,pagerank,PageRank 最高,14,6,2107,0.5216637781629117,63,False
+facebook,facebook,pagerank,PageRank 最高,14,7,2135,0.5285961871750433,28,False
+facebook,facebook,pagerank,PageRank 最高,14,8,2154,0.533300321861847,19,False
+facebook,facebook,pagerank,PageRank 最高,14,9,2172,0.5377568705125031,18,False
+facebook,facebook,pagerank,PageRank 最高,14,10,2181,0.5399851448378311,9,False
+facebook,facebook,pagerank,PageRank 最高,14,11,2185,0.5409754889824214,4,False
+facebook,facebook,pagerank,PageRank 最高,14,12,2186,0.5412230750185689,1,False
+facebook,facebook,pagerank,PageRank 最高,14,13,2188,0.541718247090864,2,True
+facebook,facebook,kcore,k-core 最高,14,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,14,1,155,0.038375835602872,135,False
+facebook,facebook,kcore,k-core 最高,14,2,323,0.07997028967566229,168,False
+facebook,facebook,kcore,k-core 最高,14,3,450,0.11141371626640258,127,False
+facebook,facebook,kcore,k-core 最高,14,4,511,0.1265164644714038,61,False
+facebook,facebook,kcore,k-core 最高,14,5,557,0.13790542213419163,46,False
+facebook,facebook,kcore,k-core 最高,14,6,633,0.1567219608814063,76,False
+facebook,facebook,kcore,k-core 最高,14,7,811,0.2007922753156722,178,False
+facebook,facebook,kcore,k-core 最高,14,8,966,0.2391681109185442,155,False
+facebook,facebook,kcore,k-core 最高,14,9,1086,0.26887843525625155,120,False
+facebook,facebook,kcore,k-core 最高,14,10,1301,0.32210943302797723,215,False
+facebook,facebook,kcore,k-core 最高,14,11,1542,0.3817776677395395,241,False
+facebook,facebook,kcore,k-core 最高,14,12,1757,0.43500866551126516,215,False
+facebook,facebook,kcore,k-core 最高,14,13,1873,0.46372864570438227,116,False
+facebook,facebook,kcore,k-core 最高,14,14,1920,0.4753651894033177,47,False
+facebook,facebook,kcore,k-core 最高,14,15,1943,0.4810596682347116,23,False
+facebook,facebook,kcore,k-core 最高,14,16,1951,0.48304035652389204,8,False
+facebook,facebook,kcore,k-core 最高,14,17,1954,0.48378311463233475,3,True
+facebook,facebook,cross_community,跨社区连接最高,14,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,14,1,272,0.06734340183213666,252,False
+facebook,facebook,cross_community,跨社区连接最高,14,2,863,0.2136667491953454,591,False
+facebook,facebook,cross_community,跨社区连接最高,14,3,1452,0.35949492448625897,589,False
+facebook,facebook,cross_community,跨社区连接最高,14,4,1732,0.42881901460757615,280,False
+facebook,facebook,cross_community,跨社区连接最高,14,5,1869,0.462738301559792,137,False
+facebook,facebook,cross_community,跨社区连接最高,14,6,1941,0.4805644961624164,72,False
+facebook,facebook,cross_community,跨社区连接最高,14,7,1990,0.49269621193364693,49,False
+facebook,facebook,cross_community,跨社区连接最高,14,8,2015,0.498885862837336,25,False
+facebook,facebook,cross_community,跨社区连接最高,14,9,2043,0.5058182718494677,28,False
+facebook,facebook,cross_community,跨社区连接最高,14,10,2088,0.5169596434761079,45,False
+facebook,facebook,cross_community,跨社区连接最高,14,11,2108,0.5219113641990591,20,False
+facebook,facebook,cross_community,跨社区连接最高,14,12,2117,0.5241396385243873,9,False
+facebook,facebook,cross_community,跨社区连接最高,14,13,2120,0.5248823966328299,3,False
+facebook,facebook,cross_community,跨社区连接最高,14,14,2122,0.5253775687051251,2,True
+facebook,facebook,random,随机种子,14,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,14,1,74,0.018321366674919536,54,False
+facebook,facebook,random,随机种子,14,2,293,0.07254270859123546,219,False
+facebook,facebook,random,随机种子,14,3,798,0.1975736568457539,505,False
+facebook,facebook,random,随机种子,14,4,1257,0.31121564743748453,459,False
+facebook,facebook,random,随机种子,14,5,1542,0.3817776677395395,285,False
+facebook,facebook,random,随机种子,14,6,1724,0.42683832631839563,182,False
+facebook,facebook,random,随机种子,14,7,1856,0.45951968308987373,132,False
+facebook,facebook,random,随机种子,14,8,1910,0.47288932904184205,54,False
+facebook,facebook,random,随机种子,14,9,1939,0.4800693240901213,29,False
+facebook,facebook,random,随机种子,14,10,1959,0.48502104481307257,20,False
+facebook,facebook,random,随机种子,14,11,1970,0.48774449121069574,11,False
+facebook,facebook,random,随机种子,14,12,1974,0.48873483535528595,4,False
+facebook,facebook,random,随机种子,14,13,1975,0.4889824213914335,1,True
+facebook,facebook,degree,度数最高,15,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,15,1,324,0.08021787571180986,304,False
+facebook,facebook,degree,度数最高,15,2,887,0.21960881406288685,563,False
+facebook,facebook,degree,度数最高,15,3,1366,0.33820252537756873,479,False
+facebook,facebook,degree,度数最高,15,4,1730,0.428323842535281,364,False
+facebook,facebook,degree,度数最高,15,5,1943,0.4810596682347116,213,False
+facebook,facebook,degree,度数最高,15,6,2046,0.5065610299579104,103,False
+facebook,facebook,degree,度数最高,15,7,2108,0.5219113641990591,62,False
+facebook,facebook,degree,度数最高,15,8,2136,0.5288437732111909,28,False
+facebook,facebook,degree,度数最高,15,9,2157,0.5340430799702897,21,False
+facebook,facebook,degree,度数最高,15,10,2164,0.5357761822233226,7,False
+facebook,facebook,degree,度数最高,15,11,2165,0.5360237682594702,1,False
+facebook,facebook,degree,度数最高,15,12,2167,0.5365189403317653,2,False
+facebook,facebook,degree,度数最高,15,13,2168,0.5367665263679129,1,False
+facebook,facebook,degree,度数最高,15,14,2172,0.5377568705125031,4,False
+facebook,facebook,degree,度数最高,15,15,2178,0.5392423867293885,6,False
+facebook,facebook,degree,度数最高,15,16,2179,0.539489972765536,1,False
+facebook,facebook,degree,度数最高,15,17,2180,0.5397375588016836,1,False
+facebook,facebook,degree,度数最高,15,18,2181,0.5399851448378311,1,False
+facebook,facebook,degree,度数最高,15,19,2183,0.5404803169101263,2,False
+facebook,facebook,degree,度数最高,15,20,2185,0.5409754889824214,2,False
+facebook,facebook,degree,度数最高,15,21,2186,0.5412230750185689,1,False
+facebook,facebook,degree,度数最高,15,22,2187,0.5414706610547165,1,False
+facebook,facebook,degree,度数最高,15,23,2188,0.541718247090864,1,True
+facebook,facebook,pagerank,PageRank 最高,15,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,15,1,269,0.06660064372369398,249,False
+facebook,facebook,pagerank,PageRank 最高,15,2,693,0.17157712305025996,424,False
+facebook,facebook,pagerank,PageRank 最高,15,3,1378,0.34117355781133946,685,False
+facebook,facebook,pagerank,PageRank 最高,15,4,1811,0.4483783114632335,433,False
+facebook,facebook,pagerank,PageRank 最高,15,5,2028,0.5021044813072543,217,False
+facebook,facebook,pagerank,PageRank 最高,15,6,2134,0.5283486011388958,106,False
+facebook,facebook,pagerank,PageRank 最高,15,7,2191,0.5424610051993067,57,False
+facebook,facebook,pagerank,PageRank 最高,15,8,2217,0.5488982421391434,26,False
+facebook,facebook,pagerank,PageRank 最高,15,9,2234,0.5531072047536519,17,False
+facebook,facebook,pagerank,PageRank 最高,15,10,2242,0.5550878930428323,8,False
+facebook,facebook,pagerank,PageRank 最高,15,11,2243,0.55533547907898,1,False
+facebook,facebook,pagerank,PageRank 最高,15,12,2245,0.5558306511512751,2,False
+facebook,facebook,pagerank,PageRank 最高,15,13,2246,0.5560782371874227,1,False
+facebook,facebook,pagerank,PageRank 最高,15,14,2250,0.5570685813320129,4,False
+facebook,facebook,pagerank,PageRank 最高,15,15,2256,0.5585540975488983,6,False
+facebook,facebook,pagerank,PageRank 最高,15,16,2257,0.5588016835850458,1,False
+facebook,facebook,pagerank,PageRank 最高,15,17,2258,0.5590492696211934,1,False
+facebook,facebook,pagerank,PageRank 最高,15,18,2259,0.5592968556573409,1,False
+facebook,facebook,pagerank,PageRank 最高,15,19,2261,0.5597920277296361,2,False
+facebook,facebook,pagerank,PageRank 最高,15,20,2263,0.5602871998019312,2,False
+facebook,facebook,pagerank,PageRank 最高,15,21,2264,0.5605347858380787,1,False
+facebook,facebook,pagerank,PageRank 最高,15,22,2265,0.5607823718742263,1,False
+facebook,facebook,pagerank,PageRank 最高,15,23,2266,0.5610299579103738,1,True
+facebook,facebook,kcore,k-core 最高,15,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,15,1,166,0.041099282000495174,146,False
+facebook,facebook,kcore,k-core 最高,15,2,333,0.0824461500371379,167,False
+facebook,facebook,kcore,k-core 最高,15,3,479,0.11859371131468185,146,False
+facebook,facebook,kcore,k-core 最高,15,4,561,0.1388957662787819,82,False
+facebook,facebook,kcore,k-core 最高,15,5,705,0.1745481554840307,144,False
+facebook,facebook,kcore,k-core 最高,15,6,913,0.22604605100272346,208,False
+facebook,facebook,kcore,k-core 最高,15,7,1075,0.26615498885862837,162,False
+facebook,facebook,kcore,k-core 最高,15,8,1223,0.30279772220846746,148,False
+facebook,facebook,kcore,k-core 最高,15,9,1352,0.33473632087150285,129,False
+facebook,facebook,kcore,k-core 最高,15,10,1485,0.3676652636791285,133,False
+facebook,facebook,kcore,k-core 最高,15,11,1566,0.387719732607081,81,False
+facebook,facebook,kcore,k-core 最高,15,12,1613,0.39935627630601633,47,False
+facebook,facebook,kcore,k-core 最高,15,13,1670,0.4134686803664273,57,False
+facebook,facebook,kcore,k-core 最高,15,14,1788,0.4426838326318396,118,False
+facebook,facebook,kcore,k-core 最高,15,15,1927,0.4770982916563506,139,False
+facebook,facebook,kcore,k-core 最高,15,16,2050,0.5075513741025006,123,False
+facebook,facebook,kcore,k-core 最高,15,17,2125,0.5261203268135677,75,False
+facebook,facebook,kcore,k-core 最高,15,18,2156,0.5337954939341422,31,False
+facebook,facebook,kcore,k-core 最高,15,19,2163,0.5355285961871751,7,False
+facebook,facebook,kcore,k-core 最高,15,20,2165,0.5360237682594702,2,False
+facebook,facebook,kcore,k-core 最高,15,21,2167,0.5365189403317653,2,False
+facebook,facebook,kcore,k-core 最高,15,22,2168,0.5367665263679129,1,False
+facebook,facebook,kcore,k-core 最高,15,23,2172,0.5377568705125031,4,False
+facebook,facebook,kcore,k-core 最高,15,24,2178,0.5392423867293885,6,False
+facebook,facebook,kcore,k-core 最高,15,25,2179,0.539489972765536,1,False
+facebook,facebook,kcore,k-core 最高,15,26,2180,0.5397375588016836,1,False
+facebook,facebook,kcore,k-core 最高,15,27,2181,0.5399851448378311,1,False
+facebook,facebook,kcore,k-core 最高,15,28,2183,0.5404803169101263,2,False
+facebook,facebook,kcore,k-core 最高,15,29,2185,0.5409754889824214,2,False
+facebook,facebook,kcore,k-core 最高,15,30,2186,0.5412230750185689,1,True
+facebook,facebook,cross_community,跨社区连接最高,15,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,15,1,243,0.06016340678385739,223,False
+facebook,facebook,cross_community,跨社区连接最高,15,2,742,0.18370883882149047,499,False
+facebook,facebook,cross_community,跨社区连接最高,15,3,1293,0.3201287447387967,551,False
+facebook,facebook,cross_community,跨社区连接最高,15,4,1680,0.41594454072790293,387,False
+facebook,facebook,cross_community,跨社区连接最高,15,5,1901,0.470661054716514,221,False
+facebook,facebook,cross_community,跨社区连接最高,15,6,2017,0.4993810349096311,116,False
+facebook,facebook,cross_community,跨社区连接最高,15,7,2088,0.5169596434761079,71,False
+facebook,facebook,cross_community,跨社区连接最高,15,8,2118,0.5243872245605348,30,False
+facebook,facebook,cross_community,跨社区连接最高,15,9,2138,0.529338945283486,20,False
+facebook,facebook,cross_community,跨社区连接最高,15,10,2149,0.5320623916811091,11,False
+facebook,facebook,cross_community,跨社区连接最高,15,11,2155,0.5335479078979946,6,False
+facebook,facebook,cross_community,跨社区连接最高,15,12,2161,0.53503342411488,6,False
+facebook,facebook,cross_community,跨社区连接最高,15,13,2164,0.5357761822233226,3,False
+facebook,facebook,cross_community,跨社区连接最高,15,14,2165,0.5360237682594702,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,15,2167,0.5365189403317653,2,False
+facebook,facebook,cross_community,跨社区连接最高,15,16,2168,0.5367665263679129,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,17,2172,0.5377568705125031,4,False
+facebook,facebook,cross_community,跨社区连接最高,15,18,2178,0.5392423867293885,6,False
+facebook,facebook,cross_community,跨社区连接最高,15,19,2179,0.539489972765536,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,20,2180,0.5397375588016836,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,21,2181,0.5399851448378311,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,22,2183,0.5404803169101263,2,False
+facebook,facebook,cross_community,跨社区连接最高,15,23,2185,0.5409754889824214,2,False
+facebook,facebook,cross_community,跨社区连接最高,15,24,2186,0.5412230750185689,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,25,2187,0.5414706610547165,1,False
+facebook,facebook,cross_community,跨社区连接最高,15,26,2188,0.541718247090864,1,True
+facebook,facebook,random,随机种子,15,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,15,1,56,0.01386481802426343,36,False
+facebook,facebook,random,随机种子,15,2,244,0.06041099282000495,188,False
+facebook,facebook,random,随机种子,15,3,659,0.16315919782124289,415,False
+facebook,facebook,random,随机种子,15,4,1189,0.2943797969794504,530,False
+facebook,facebook,random,随机种子,15,5,1675,0.4147066105471651,486,False
+facebook,facebook,random,随机种子,15,6,1945,0.4815548403070067,270,False
+facebook,facebook,random,随机种子,15,7,2070,0.5125030948254519,125,False
+facebook,facebook,random,随机种子,15,8,2133,0.5281010151027482,63,False
+facebook,facebook,random,随机种子,15,9,2164,0.5357761822233226,31,False
+facebook,facebook,random,随机种子,15,10,2177,0.5389948006932409,13,False
+facebook,facebook,random,随机种子,15,11,2182,0.5402327308739787,5,False
+facebook,facebook,random,随机种子,15,12,2183,0.5404803169101263,1,False
+facebook,facebook,random,随机种子,15,13,2185,0.5409754889824214,2,False
+facebook,facebook,random,随机种子,15,14,2186,0.5412230750185689,1,False
+facebook,facebook,random,随机种子,15,15,2190,0.5422134191631592,4,False
+facebook,facebook,random,随机种子,15,16,2196,0.5436989353800445,6,False
+facebook,facebook,random,随机种子,15,17,2197,0.5439465214161922,1,False
+facebook,facebook,random,随机种子,15,18,2198,0.5441941074523396,1,False
+facebook,facebook,random,随机种子,15,19,2199,0.5444416934884873,1,False
+facebook,facebook,random,随机种子,15,20,2201,0.5449368655607824,2,False
+facebook,facebook,random,随机种子,15,21,2203,0.5454320376330775,2,False
+facebook,facebook,random,随机种子,15,22,2204,0.5456796236692251,1,False
+facebook,facebook,random,随机种子,15,23,2205,0.5459272097053726,1,False
+facebook,facebook,random,随机种子,15,24,2206,0.5461747957415202,1,True
+facebook,facebook,degree,度数最高,16,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,16,1,354,0.0876454567962367,334,False
+facebook,facebook,degree,度数最高,16,2,937,0.2319881158702649,583,False
+facebook,facebook,degree,度数最高,16,3,1392,0.3446397623174053,455,False
+facebook,facebook,degree,度数最高,16,4,1697,0.42015350334241147,305,False
+facebook,facebook,degree,度数最高,16,5,1907,0.47214657093339935,210,False
+facebook,facebook,degree,度数最高,16,6,2013,0.49839069076504083,106,False
+facebook,facebook,degree,度数最高,16,7,2056,0.509036890319386,43,False
+facebook,facebook,degree,度数最高,16,8,2078,0.5144837831146324,22,False
+facebook,facebook,degree,度数最高,16,9,2091,0.5177024015845506,13,False
+facebook,facebook,degree,度数最高,16,10,2098,0.5194355038375835,7,False
+facebook,facebook,degree,度数最高,16,11,2107,0.5216637781629117,9,False
+facebook,facebook,degree,度数最高,16,12,2117,0.5241396385243873,10,False
+facebook,facebook,degree,度数最高,16,13,2126,0.5263679128497153,9,False
+facebook,facebook,degree,度数最高,16,14,2129,0.527110670958158,3,False
+facebook,facebook,degree,度数最高,16,15,2133,0.5281010151027482,4,False
+facebook,facebook,degree,度数最高,16,16,2138,0.529338945283486,5,False
+facebook,facebook,degree,度数最高,16,17,2139,0.5295865313196336,1,True
+facebook,facebook,pagerank,PageRank 最高,16,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,16,1,255,0.06313443921762812,235,False
+facebook,facebook,pagerank,PageRank 最高,16,2,680,0.16835850458034166,425,False
+facebook,facebook,pagerank,PageRank 最高,16,3,1336,0.33077494429314186,656,False
+facebook,facebook,pagerank,PageRank 最高,16,4,1743,0.43154246100519933,407,False
+facebook,facebook,pagerank,PageRank 最高,16,5,1977,0.48947759346372866,234,False
+facebook,facebook,pagerank,PageRank 最高,16,6,2086,0.5164644714038128,109,False
+facebook,facebook,pagerank,PageRank 最高,16,7,2131,0.5276058430304531,45,False
+facebook,facebook,pagerank,PageRank 最高,16,8,2153,0.5330527358256995,22,False
+facebook,facebook,pagerank,PageRank 最高,16,9,2165,0.5360237682594702,12,False
+facebook,facebook,pagerank,PageRank 最高,16,10,2173,0.5380044565486507,8,False
+facebook,facebook,pagerank,PageRank 最高,16,11,2183,0.5404803169101263,10,False
+facebook,facebook,pagerank,PageRank 最高,16,12,2194,0.5432037633077494,11,False
+facebook,facebook,pagerank,PageRank 最高,16,13,2203,0.5454320376330775,9,False
+facebook,facebook,pagerank,PageRank 最高,16,14,2206,0.5461747957415202,3,False
+facebook,facebook,pagerank,PageRank 最高,16,15,2210,0.5471651398861104,4,False
+facebook,facebook,pagerank,PageRank 最高,16,16,2215,0.5484030700668482,5,False
+facebook,facebook,pagerank,PageRank 最高,16,17,2216,0.5486506561029958,1,True
+facebook,facebook,kcore,k-core 最高,16,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,16,1,161,0.03986135181975736,141,False
+facebook,facebook,kcore,k-core 最高,16,2,322,0.07972270363951472,161,False
+facebook,facebook,kcore,k-core 最高,16,3,461,0.11413716266402575,139,False
+facebook,facebook,kcore,k-core 最高,16,4,543,0.13443921762812577,82,False
+facebook,facebook,kcore,k-core 最高,16,5,624,0.15449368655607823,81,False
+facebook,facebook,kcore,k-core 最高,16,6,796,0.19707848477345877,172,False
+facebook,facebook,kcore,k-core 最高,16,7,935,0.2314929437979698,139,False
+facebook,facebook,kcore,k-core 最高,16,8,1040,0.25748947759346374,105,False
+facebook,facebook,kcore,k-core 最高,16,9,1191,0.2948749690517455,151,False
+facebook,facebook,kcore,k-core 最高,16,10,1346,0.3332508046546175,155,False
+facebook,facebook,kcore,k-core 最高,16,11,1483,0.3671700916068334,137,False
+facebook,facebook,kcore,k-core 最高,16,12,1611,0.39886110423372123,128,False
+facebook,facebook,kcore,k-core 最高,16,13,1752,0.43377073533052735,141,False
+facebook,facebook,kcore,k-core 最高,16,14,1850,0.45803416687298837,98,False
+facebook,facebook,kcore,k-core 最高,16,15,1921,0.47561277543946523,71,False
+facebook,facebook,kcore,k-core 最高,16,16,1956,0.48427828670462986,35,False
+facebook,facebook,kcore,k-core 最高,16,17,1997,0.49442931418667985,41,False
+facebook,facebook,kcore,k-core 最高,16,18,2022,0.5006189650903689,25,False
+facebook,facebook,kcore,k-core 最高,16,19,2037,0.5043327556325823,15,False
+facebook,facebook,kcore,k-core 最高,16,20,2054,0.5085417182470908,17,False
+facebook,facebook,kcore,k-core 最高,16,21,2065,0.511265164644714,11,False
+facebook,facebook,kcore,k-core 最高,16,22,2069,0.5122555087893043,4,False
+facebook,facebook,kcore,k-core 最高,16,23,2071,0.5127506808615994,2,False
+facebook,facebook,kcore,k-core 最高,16,24,2073,0.5132458529338946,2,False
+facebook,facebook,kcore,k-core 最高,16,25,2076,0.5139886110423372,3,False
+facebook,facebook,kcore,k-core 最高,16,26,2082,0.5154741272592226,6,False
+facebook,facebook,kcore,k-core 最高,16,27,2091,0.5177024015845506,9,False
+facebook,facebook,kcore,k-core 最高,16,28,2101,0.5201782619460262,10,False
+facebook,facebook,kcore,k-core 最高,16,29,2110,0.5224065362713542,9,False
+facebook,facebook,kcore,k-core 最高,16,30,2113,0.523149294379797,3,True
+facebook,facebook,cross_community,跨社区连接最高,16,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,16,1,248,0.061401336964595196,228,False
+facebook,facebook,cross_community,跨社区连接最高,16,2,741,0.1834612527853429,493,False
+facebook,facebook,cross_community,跨社区连接最高,16,3,1259,0.31171081950977964,518,False
+facebook,facebook,cross_community,跨社区连接最高,16,4,1605,0.39737558801683587,346,False
+facebook,facebook,cross_community,跨社区连接最高,16,5,1826,0.4520921020054469,221,False
+facebook,facebook,cross_community,跨社区连接最高,16,6,1954,0.48378311463233475,128,False
+facebook,facebook,cross_community,跨社区连接最高,16,7,2007,0.49690517454815547,53,False
+facebook,facebook,cross_community,跨社区连接最高,16,8,2043,0.5058182718494677,36,False
+facebook,facebook,cross_community,跨社区连接最高,16,9,2064,0.5110175786085664,21,False
+facebook,facebook,cross_community,跨社区连接最高,16,10,2069,0.5122555087893043,5,False
+facebook,facebook,cross_community,跨社区连接最高,16,11,2071,0.5127506808615994,2,False
+facebook,facebook,cross_community,跨社区连接最高,16,12,2073,0.5132458529338946,2,False
+facebook,facebook,cross_community,跨社区连接最高,16,13,2076,0.5139886110423372,3,False
+facebook,facebook,cross_community,跨社区连接最高,16,14,2082,0.5154741272592226,6,False
+facebook,facebook,cross_community,跨社区连接最高,16,15,2091,0.5177024015845506,9,False
+facebook,facebook,cross_community,跨社区连接最高,16,16,2101,0.5201782619460262,10,False
+facebook,facebook,cross_community,跨社区连接最高,16,17,2110,0.5224065362713542,9,False
+facebook,facebook,cross_community,跨社区连接最高,16,18,2113,0.523149294379797,3,False
+facebook,facebook,cross_community,跨社区连接最高,16,19,2117,0.5241396385243873,4,False
+facebook,facebook,cross_community,跨社区连接最高,16,20,2122,0.5253775687051251,5,False
+facebook,facebook,cross_community,跨社区连接最高,16,21,2123,0.5256251547412726,1,True
+facebook,facebook,random,随机种子,16,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,16,1,50,0.012379301807378064,30,False
+facebook,facebook,random,随机种子,16,2,177,0.04382272839811835,127,False
+facebook,facebook,random,随机种子,16,3,516,0.1277543946521416,339,False
+facebook,facebook,random,随机种子,16,4,1014,0.25105224065362713,498,False
+facebook,facebook,random,随机种子,16,5,1448,0.3585045803416687,434,False
+facebook,facebook,random,随机种子,16,6,1700,0.4208962614508542,252,False
+facebook,facebook,random,随机种子,16,7,1872,0.4634810596682347,172,False
+facebook,facebook,random,随机种子,16,8,1966,0.4867541470661055,94,False
+facebook,facebook,random,随机种子,16,9,2021,0.5003713790542214,55,False
+facebook,facebook,random,随机种子,16,10,2052,0.5080465461747957,31,False
+facebook,facebook,random,随机种子,16,11,2066,0.5115127506808615,14,False
+facebook,facebook,random,随机种子,16,12,2078,0.5144837831146324,12,False
+facebook,facebook,random,随机种子,16,13,2084,0.5159692993315177,6,False
+facebook,facebook,random,随机种子,16,14,2090,0.5174548155484031,6,False
+facebook,facebook,random,随机种子,16,15,2099,0.5196830898737311,9,False
+facebook,facebook,random,随机种子,16,16,2109,0.5221589502352068,10,False
+facebook,facebook,random,随机种子,16,17,2118,0.5243872245605348,9,False
+facebook,facebook,random,随机种子,16,18,2121,0.5251299826689775,3,False
+facebook,facebook,random,随机种子,16,19,2125,0.5261203268135677,4,False
+facebook,facebook,random,随机种子,16,20,2130,0.5273582569943055,5,False
+facebook,facebook,random,随机种子,16,21,2131,0.5276058430304531,1,True
+facebook,facebook,degree,度数最高,17,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,17,1,363,0.08987373112156474,343,False
+facebook,facebook,degree,度数最高,17,2,984,0.2436246595692003,621,False
+facebook,facebook,degree,度数最高,17,3,1482,0.3669225055706858,498,False
+facebook,facebook,degree,度数最高,17,4,1832,0.4535776182223323,350,False
+facebook,facebook,degree,度数最高,17,5,2020,0.5001237930180737,188,False
+facebook,facebook,degree,度数最高,17,6,2106,0.521416192126764,86,False
+facebook,facebook,degree,度数最高,17,7,2145,0.5310720475365189,39,False
+facebook,facebook,degree,度数最高,17,8,2158,0.5342906660064373,13,False
+facebook,facebook,degree,度数最高,17,9,2165,0.5360237682594702,7,False
+facebook,facebook,degree,度数最高,17,10,2172,0.5377568705125031,7,False
+facebook,facebook,degree,度数最高,17,11,2174,0.5382520425847982,2,False
+facebook,facebook,degree,度数最高,17,12,2175,0.5384996286209458,1,True
+facebook,facebook,pagerank,PageRank 最高,17,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,17,1,282,0.06981926219361229,262,False
+facebook,facebook,pagerank,PageRank 最高,17,2,746,0.1846991829660807,464,False
+facebook,facebook,pagerank,PageRank 最高,17,3,1505,0.37261698440207974,759,False
+facebook,facebook,pagerank,PageRank 最高,17,4,1970,0.48774449121069574,465,False
+facebook,facebook,pagerank,PageRank 最高,17,5,2164,0.5357761822233226,194,False
+facebook,facebook,pagerank,PageRank 最高,17,6,2242,0.5550878930428323,78,False
+facebook,facebook,pagerank,PageRank 最高,17,7,2276,0.5635058182718494,34,False
+facebook,facebook,pagerank,PageRank 最高,17,8,2288,0.5664768507056201,12,False
+facebook,facebook,pagerank,PageRank 最高,17,9,2290,0.5669720227779154,2,False
+facebook,facebook,pagerank,PageRank 最高,17,10,2292,0.5674671948502105,2,True
+facebook,facebook,kcore,k-core 最高,17,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,17,1,163,0.040356523892052486,143,False
+facebook,facebook,kcore,k-core 最高,17,2,331,0.08195097796484278,168,False
+facebook,facebook,kcore,k-core 最高,17,3,467,0.11562267888091111,136,False
+facebook,facebook,kcore,k-core 最高,17,4,542,0.13419163159197822,75,False
+facebook,facebook,kcore,k-core 最高,17,5,602,0.14904679376083188,60,False
+facebook,facebook,kcore,k-core 最高,17,6,714,0.17677642980935876,112,False
+facebook,facebook,kcore,k-core 最高,17,7,902,0.22332260460510028,188,False
+facebook,facebook,kcore,k-core 最高,17,8,1065,0.26367912849715275,163,False
+facebook,facebook,kcore,k-core 最高,17,9,1198,0.2966080713047784,133,False
+facebook,facebook,kcore,k-core 最高,17,10,1334,0.33027977222084676,136,False
+facebook,facebook,kcore,k-core 最高,17,11,1426,0.35305768754642236,92,False
+facebook,facebook,kcore,k-core 最高,17,12,1493,0.36964595196830896,67,False
+facebook,facebook,kcore,k-core 最高,17,13,1536,0.3802921515226541,43,False
+facebook,facebook,kcore,k-core 最高,17,14,1549,0.38351076999257244,13,False
+facebook,facebook,kcore,k-core 最高,17,15,1552,0.3842535281010151,3,False
+facebook,facebook,kcore,k-core 最高,17,16,1554,0.3847487001733102,2,False
+facebook,facebook,kcore,k-core 最高,17,17,1555,0.3849962862094578,1,True
+facebook,facebook,cross_community,跨社区连接最高,17,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,17,1,287,0.07105719237435008,267,False
+facebook,facebook,cross_community,跨社区连接最高,17,2,842,0.2084674424362466,555,False
+facebook,facebook,cross_community,跨社区连接最高,17,3,1386,0.3431542461005199,544,False
+facebook,facebook,cross_community,跨社区连接最高,17,4,1731,0.42857142857142855,345,False
+facebook,facebook,cross_community,跨社区连接最高,17,5,1945,0.4815548403070067,214,False
+facebook,facebook,cross_community,跨社区连接最高,17,6,2054,0.5085417182470908,109,False
+facebook,facebook,cross_community,跨社区连接最高,17,7,2119,0.5246348105966824,65,False
+facebook,facebook,cross_community,跨社区连接最高,17,8,2154,0.533300321861847,35,False
+facebook,facebook,cross_community,跨社区连接最高,17,9,2173,0.5380044565486507,19,False
+facebook,facebook,cross_community,跨社区连接最高,17,10,2184,0.5407279029462738,11,False
+facebook,facebook,cross_community,跨社区连接最高,17,11,2187,0.5414706610547165,3,True
+facebook,facebook,random,随机种子,17,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,17,1,63,0.01559792027729636,43,False
+facebook,facebook,random,随机种子,17,2,289,0.07155236444664521,226,False
+facebook,facebook,random,随机种子,17,3,813,0.2012874473879673,524,False
+facebook,facebook,random,随机种子,17,4,1274,0.31542461005199307,461,False
+facebook,facebook,random,随机种子,17,5,1568,0.3882149046793761,294,False
+facebook,facebook,random,随机种子,17,6,1798,0.4451596929933152,230,False
+facebook,facebook,random,随机种子,17,7,1966,0.4867541470661055,168,False
+facebook,facebook,random,随机种子,17,8,2061,0.5102748205001237,95,False
+facebook,facebook,random,随机种子,17,9,2104,0.5209210200544689,43,False
+facebook,facebook,random,随机种子,17,10,2129,0.527110670958158,25,False
+facebook,facebook,random,随机种子,17,11,2152,0.5328051497895518,23,False
+facebook,facebook,random,随机种子,17,12,2172,0.5377568705125031,20,False
+facebook,facebook,random,随机种子,17,13,2184,0.5407279029462738,12,False
+facebook,facebook,random,随机种子,17,14,2189,0.5419658331270116,5,False
+facebook,facebook,random,随机种子,17,15,2190,0.5422134191631592,1,True
+facebook,facebook,degree,度数最高,18,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,18,1,344,0.08516959643476107,324,False
+facebook,facebook,degree,度数最高,18,2,902,0.22332260460510028,558,False
+facebook,facebook,degree,度数最高,18,3,1403,0.34736320871502846,501,False
+facebook,facebook,degree,度数最高,18,4,1719,0.4256003961376578,316,False
+facebook,facebook,degree,度数最高,18,5,1909,0.4726417430056945,190,False
+facebook,facebook,degree,度数最高,18,6,2000,0.49517207229512256,91,False
+facebook,facebook,degree,度数最高,18,7,2052,0.5080465461747957,52,False
+facebook,facebook,degree,度数最高,18,8,2079,0.5147313691507799,27,False
+facebook,facebook,degree,度数最高,18,9,2097,0.519187917801436,18,False
+facebook,facebook,degree,度数最高,18,10,2115,0.5236444664520921,18,False
+facebook,facebook,degree,度数最高,18,11,2135,0.5285961871750433,20,False
+facebook,facebook,degree,度数最高,18,12,2152,0.5328051497895518,17,False
+facebook,facebook,degree,度数最高,18,13,2161,0.53503342411488,9,False
+facebook,facebook,degree,度数最高,18,14,2165,0.5360237682594702,4,False
+facebook,facebook,degree,度数最高,18,15,2167,0.5365189403317653,2,True
+facebook,facebook,pagerank,PageRank 最高,18,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,18,1,294,0.07279029462738301,274,False
+facebook,facebook,pagerank,PageRank 最高,18,2,720,0.17826194602624412,426,False
+facebook,facebook,pagerank,PageRank 最高,18,3,1395,0.345382520425848,675,False
+facebook,facebook,pagerank,PageRank 最高,18,4,1782,0.4411983164149542,387,False
+facebook,facebook,pagerank,PageRank 最高,18,5,1984,0.49121069571676157,202,False
+facebook,facebook,pagerank,PageRank 最高,18,6,2078,0.5144837831146324,94,False
+facebook,facebook,pagerank,PageRank 最高,18,7,2145,0.5310720475365189,67,False
+facebook,facebook,pagerank,PageRank 最高,18,8,2183,0.5404803169101263,38,False
+facebook,facebook,pagerank,PageRank 最高,18,9,2203,0.5454320376330775,20,False
+facebook,facebook,pagerank,PageRank 最高,18,10,2220,0.549641000247586,17,False
+facebook,facebook,pagerank,PageRank 最高,18,11,2238,0.5540975488982421,18,False
+facebook,facebook,pagerank,PageRank 最高,18,12,2252,0.557563753404308,14,False
+facebook,facebook,pagerank,PageRank 最高,18,13,2260,0.5595444416934885,8,False
+facebook,facebook,pagerank,PageRank 最高,18,14,2264,0.5605347858380787,4,False
+facebook,facebook,pagerank,PageRank 最高,18,15,2266,0.5610299579103738,2,True
+facebook,facebook,kcore,k-core 最高,18,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,18,1,175,0.043327556325823226,155,False
+facebook,facebook,kcore,k-core 最高,18,2,317,0.07848477345877693,142,False
+facebook,facebook,kcore,k-core 最高,18,3,435,0.10769992572418915,118,False
+facebook,facebook,kcore,k-core 最高,18,4,490,0.12131715771230503,55,False
+facebook,facebook,kcore,k-core 最高,18,5,529,0.13097301312205992,39,False
+facebook,facebook,kcore,k-core 最高,18,6,665,0.16464471403812825,136,False
+facebook,facebook,kcore,k-core 最高,18,7,916,0.22678880911116614,251,False
+facebook,facebook,kcore,k-core 最高,18,8,1199,0.29685565734092595,283,False
+facebook,facebook,kcore,k-core 最高,18,9,1412,0.34959148304035653,213,False
+facebook,facebook,kcore,k-core 最高,18,10,1572,0.38920524882396634,160,False
+facebook,facebook,kcore,k-core 最高,18,11,1690,0.41842040108937856,118,False
+facebook,facebook,kcore,k-core 最高,18,12,1791,0.44342659074028223,101,False
+facebook,facebook,kcore,k-core 最高,18,13,1841,0.4558058925476603,50,False
+facebook,facebook,kcore,k-core 最高,18,14,1858,0.46001485516216883,17,False
+facebook,facebook,kcore,k-core 最高,18,15,1870,0.4629858875959396,12,False
+facebook,facebook,kcore,k-core 最高,18,16,1874,0.4639762317405298,4,False
+facebook,facebook,kcore,k-core 最高,18,17,1876,0.464471403812825,2,False
+facebook,facebook,kcore,k-core 最高,18,18,1877,0.46471898984897253,1,False
+facebook,facebook,kcore,k-core 最高,18,19,1878,0.4649665758851201,1,True
+facebook,facebook,cross_community,跨社区连接最高,18,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,18,1,271,0.06709581579598911,251,False
+facebook,facebook,cross_community,跨社区连接最高,18,2,776,0.19212676405050755,505,False
+facebook,facebook,cross_community,跨社区连接最高,18,3,1271,0.31468185194355036,495,False
+facebook,facebook,cross_community,跨社区连接最高,18,4,1558,0.38573904431790046,287,False
+facebook,facebook,cross_community,跨社区连接最高,18,5,1726,0.4273334983906908,168,False
+facebook,facebook,cross_community,跨社区连接最高,18,6,1805,0.4468927952463481,79,False
+facebook,facebook,cross_community,跨社区连接最高,18,7,1842,0.45605347858380785,37,False
+facebook,facebook,cross_community,跨社区连接最高,18,8,1861,0.46075761327061154,19,False
+facebook,facebook,cross_community,跨社区连接最高,18,9,1870,0.4629858875959396,9,False
+facebook,facebook,cross_community,跨社区连接最高,18,10,1879,0.46521416192126763,9,False
+facebook,facebook,cross_community,跨社区连接最高,18,11,1883,0.4662045060658579,4,False
+facebook,facebook,cross_community,跨社区连接最高,18,12,1885,0.466699678138153,2,True
+facebook,facebook,random,随机种子,18,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,18,1,45,0.011141371626640258,25,False
+facebook,facebook,random,随机种子,18,2,228,0.05644961624164397,183,False
+facebook,facebook,random,随机种子,18,3,636,0.15746471898984898,408,False
+facebook,facebook,random,随机种子,18,4,1143,0.2829908393166625,507,False
+facebook,facebook,random,随机种子,18,5,1466,0.36296112899232486,323,False
+facebook,facebook,random,随机种子,18,6,1642,0.4065362713542956,176,False
+facebook,facebook,random,随机种子,18,7,1753,0.4340183213666749,111,False
+facebook,facebook,random,随机种子,18,8,1827,0.45233968804159447,74,False
+facebook,facebook,random,随机种子,18,9,1855,0.4592720970537262,28,False
+facebook,facebook,random,随机种子,18,10,1871,0.46323347363208717,16,False
+facebook,facebook,random,随机种子,18,11,1882,0.46595692002971034,11,False
+facebook,facebook,random,随机种子,18,12,1888,0.4674424362465957,6,False
+facebook,facebook,random,随机种子,18,13,1890,0.4679376083188908,2,True
+facebook,facebook,degree,度数最高,19,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,19,1,345,0.08541718247090864,325,False
+facebook,facebook,degree,度数最高,19,2,940,0.2327308739787076,595,False
+facebook,facebook,degree,度数最高,19,3,1454,0.3599900965585541,514,False
+facebook,facebook,degree,度数最高,19,4,1764,0.43674176776429807,310,False
+facebook,facebook,degree,度数最高,19,5,1934,0.4788313939093835,170,False
+facebook,facebook,degree,度数最高,19,6,2046,0.5065610299579104,112,False
+facebook,facebook,degree,度数最高,19,7,2102,0.5204258479821738,56,False
+facebook,facebook,degree,度数最高,19,8,2134,0.5283486011388958,32,False
+facebook,facebook,degree,度数最高,19,9,2145,0.5310720475365189,11,False
+facebook,facebook,degree,度数最高,19,10,2151,0.5325575637534044,6,False
+facebook,facebook,degree,度数最高,19,11,2156,0.5337954939341422,5,False
+facebook,facebook,degree,度数最高,19,12,2159,0.5345382520425848,3,True
+facebook,facebook,pagerank,PageRank 最高,19,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,19,1,290,0.07179995048279277,270,False
+facebook,facebook,pagerank,PageRank 最高,19,2,761,0.18841297350829414,471,False
+facebook,facebook,pagerank,PageRank 最高,19,3,1455,0.3602376825947017,694,False
+facebook,facebook,pagerank,PageRank 最高,19,4,1870,0.4629858875959396,415,False
+facebook,facebook,pagerank,PageRank 最高,19,5,2057,0.5092844763555335,187,False
+facebook,facebook,pagerank,PageRank 最高,19,6,2159,0.5345382520425848,102,False
+facebook,facebook,pagerank,PageRank 最高,19,7,2199,0.5444416934884873,40,False
+facebook,facebook,pagerank,PageRank 最高,19,8,2215,0.5484030700668482,16,False
+facebook,facebook,pagerank,PageRank 最高,19,9,2223,0.5503837583560287,8,False
+facebook,facebook,pagerank,PageRank 最高,19,10,2225,0.5508789304283238,2,False
+facebook,facebook,pagerank,PageRank 最高,19,11,2227,0.5513741025006189,2,False
+facebook,facebook,pagerank,PageRank 最高,19,12,2229,0.5518692745729141,2,True
+facebook,facebook,kcore,k-core 最高,19,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,19,1,165,0.04085169596434761,145,False
+facebook,facebook,kcore,k-core 最高,19,2,319,0.07897994553107204,154,False
+facebook,facebook,kcore,k-core 最高,19,3,443,0.10968061401336965,124,False
+facebook,facebook,kcore,k-core 最高,19,4,519,0.1284971527605843,76,False
+facebook,facebook,kcore,k-core 最高,19,5,565,0.13988611042337212,46,False
+facebook,facebook,kcore,k-core 最高,19,6,616,0.15251299826689774,51,False
+facebook,facebook,kcore,k-core 最高,19,7,801,0.19831641495419658,185,False
+facebook,facebook,kcore,k-core 最高,19,8,1029,0.25476603119584057,228,False
+facebook,facebook,kcore,k-core 最高,19,9,1200,0.29710324337707356,171,False
+facebook,facebook,kcore,k-core 最高,19,10,1328,0.3287942560039614,128,False
+facebook,facebook,kcore,k-core 最高,19,11,1425,0.3528101015102748,97,False
+facebook,facebook,kcore,k-core 最高,19,12,1509,0.37360732854666995,84,False
+facebook,facebook,kcore,k-core 最高,19,13,1608,0.3981183461252785,99,False
+facebook,facebook,kcore,k-core 最高,19,14,1747,0.43253280514978953,139,False
+facebook,facebook,kcore,k-core 最高,19,15,1863,0.46125278534290665,116,False
+facebook,facebook,kcore,k-core 最高,19,16,1922,0.4758603614756128,59,False
+facebook,facebook,kcore,k-core 最高,19,17,1946,0.48180242634315423,24,False
+facebook,facebook,kcore,k-core 最高,19,18,1951,0.48304035652389204,5,True
+facebook,facebook,cross_community,跨社区连接最高,19,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,19,1,278,0.06882891804902204,258,False
+facebook,facebook,cross_community,跨社区连接最高,19,2,827,0.2047536518940332,549,False
+facebook,facebook,cross_community,跨社区连接最高,19,3,1360,0.3367170091606833,533,False
+facebook,facebook,cross_community,跨社区连接最高,19,4,1690,0.41842040108937856,330,False
+facebook,facebook,cross_community,跨社区连接最高,19,5,1839,0.4553107204753652,149,False
+facebook,facebook,cross_community,跨社区连接最高,19,6,1904,0.4714038128249567,65,False
+facebook,facebook,cross_community,跨社区连接最高,19,7,1928,0.47734587769249814,24,False
+facebook,facebook,cross_community,跨社区连接最高,19,8,1940,0.48031691012626887,12,False
+facebook,facebook,cross_community,跨社区连接最高,19,9,1947,0.4820500123793018,7,False
+facebook,facebook,cross_community,跨社区连接最高,19,10,1949,0.48254518445159694,2,False
+facebook,facebook,cross_community,跨社区连接最高,19,11,1951,0.48304035652389204,2,False
+facebook,facebook,cross_community,跨社区连接最高,19,12,1953,0.48353552859618715,2,False
+facebook,facebook,cross_community,跨社区连接最高,19,13,1954,0.48378311463233475,1,True
+facebook,facebook,random,随机种子,19,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,19,1,56,0.01386481802426343,36,False
+facebook,facebook,random,随机种子,19,2,223,0.055211686060906165,167,False
+facebook,facebook,random,随机种子,19,3,582,0.14409507303788066,359,False
+facebook,facebook,random,随机种子,19,4,912,0.22579846496657588,330,False
+facebook,facebook,random,随机种子,19,5,1271,0.31468185194355036,359,False
+facebook,facebook,random,随机种子,19,6,1613,0.39935627630601633,342,False
+facebook,facebook,random,随机种子,19,7,1881,0.4657093339935628,268,False
+facebook,facebook,random,随机种子,19,8,1976,0.4892300074275811,95,False
+facebook,facebook,random,随机种子,19,9,2040,0.505075513741025,64,False
+facebook,facebook,random,随机种子,19,10,2081,0.515226541223075,41,False
+facebook,facebook,random,随机种子,19,11,2102,0.5204258479821738,21,False
+facebook,facebook,random,随机种子,19,12,2137,0.5290913592473384,35,False
+facebook,facebook,random,随机种子,19,13,2162,0.5352810101510275,25,False
+facebook,facebook,random,随机种子,19,14,2173,0.5380044565486507,11,False
+facebook,facebook,random,随机种子,19,15,2177,0.5389948006932409,4,True
+facebook,facebook,degree,度数最高,20,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,20,1,348,0.08615994057935132,328,False
+facebook,facebook,degree,度数最高,20,2,903,0.22357019064124783,555,False
+facebook,facebook,degree,度数最高,20,3,1400,0.3466204506065858,497,False
+facebook,facebook,degree,度数最高,20,4,1750,0.43327556325823224,350,False
+facebook,facebook,degree,度数最高,20,5,1956,0.48427828670462986,206,False
+facebook,facebook,degree,度数最高,20,6,2046,0.5065610299579104,90,False
+facebook,facebook,degree,度数最高,20,7,2097,0.519187917801436,51,False
+facebook,facebook,degree,度数最高,20,8,2120,0.5248823966328299,23,False
+facebook,facebook,degree,度数最高,20,9,2131,0.5276058430304531,11,False
+facebook,facebook,degree,度数最高,20,10,2140,0.5298341173557811,9,False
+facebook,facebook,degree,度数最高,20,11,2142,0.5303292894280762,2,True
+facebook,facebook,pagerank,PageRank 最高,20,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,20,1,269,0.06660064372369398,249,False
+facebook,facebook,pagerank,PageRank 最高,20,2,698,0.17281505323099777,429,False
+facebook,facebook,pagerank,PageRank 最高,20,3,1411,0.349343897004209,713,False
+facebook,facebook,pagerank,PageRank 最高,20,4,1850,0.45803416687298837,439,False
+facebook,facebook,pagerank,PageRank 最高,20,5,2040,0.505075513741025,190,False
+facebook,facebook,pagerank,PageRank 最高,20,6,2120,0.5248823966328299,80,False
+facebook,facebook,pagerank,PageRank 最高,20,7,2158,0.5342906660064373,38,False
+facebook,facebook,pagerank,PageRank 最高,20,8,2173,0.5380044565486507,15,False
+facebook,facebook,pagerank,PageRank 最高,20,9,2183,0.5404803169101263,10,False
+facebook,facebook,pagerank,PageRank 最高,20,10,2191,0.5424610051993067,8,False
+facebook,facebook,pagerank,PageRank 最高,20,11,2193,0.5429561772716018,2,True
+facebook,facebook,kcore,k-core 最高,20,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,20,1,157,0.03887100767516712,137,False
+facebook,facebook,kcore,k-core 最高,20,2,327,0.08096063382025254,170,False
+facebook,facebook,kcore,k-core 最高,20,3,465,0.115127506808616,138,False
+facebook,facebook,kcore,k-core 最高,20,4,550,0.13617231988115872,85,False
+facebook,facebook,kcore,k-core 最高,20,5,572,0.14161921267640504,22,False
+facebook,facebook,kcore,k-core 最高,20,6,590,0.14607576132706115,18,False
+facebook,facebook,kcore,k-core 最高,20,7,603,0.14929437979697946,13,False
+facebook,facebook,kcore,k-core 最高,20,8,607,0.1502847239415697,4,False
+facebook,facebook,kcore,k-core 最高,20,9,612,0.1515226541223075,5,False
+facebook,facebook,kcore,k-core 最高,20,10,617,0.15276058430304532,5,False
+facebook,facebook,kcore,k-core 最高,20,11,621,0.15375092844763555,4,False
+facebook,facebook,kcore,k-core 最高,20,12,624,0.15449368655607823,3,False
+facebook,facebook,kcore,k-core 最高,20,13,628,0.1554840307006685,4,False
+facebook,facebook,kcore,k-core 最高,20,14,637,0.15771230502599654,9,False
+facebook,facebook,kcore,k-core 最高,20,15,645,0.15969299331517703,8,False
+facebook,facebook,kcore,k-core 最高,20,16,650,0.16093092349591484,5,False
+facebook,facebook,kcore,k-core 最高,20,17,655,0.16216885367665262,5,False
+facebook,facebook,kcore,k-core 最高,20,18,672,0.1663778162911612,17,False
+facebook,facebook,kcore,k-core 最高,20,19,683,0.16910126268878437,11,False
+facebook,facebook,kcore,k-core 最高,20,20,686,0.16984402079722705,3,True
+facebook,facebook,cross_community,跨社区连接最高,20,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,20,1,263,0.06511512750680862,243,False
+facebook,facebook,cross_community,跨社区连接最高,20,2,754,0.1866798712552612,491,False
+facebook,facebook,cross_community,跨社区连接最高,20,3,1287,0.31864322852191135,533,False
+facebook,facebook,cross_community,跨社区连接最高,20,4,1618,0.40059420648675415,331,False
+facebook,facebook,cross_community,跨社区连接最高,20,5,1805,0.4468927952463481,187,False
+facebook,facebook,cross_community,跨社区连接最高,20,6,1895,0.4691755384996286,90,False
+facebook,facebook,cross_community,跨社区连接最高,20,7,1933,0.47858380787323596,38,False
+facebook,facebook,cross_community,跨社区连接最高,20,8,1954,0.48378311463233475,21,False
+facebook,facebook,cross_community,跨社区连接最高,20,9,1969,0.48749690517454813,15,False
+facebook,facebook,cross_community,跨社区连接最高,20,10,1981,0.4904679376083189,12,False
+facebook,facebook,cross_community,跨社区连接最高,20,11,1988,0.49220103986135183,7,False
+facebook,facebook,cross_community,跨社区连接最高,20,12,1994,0.4936865560782372,6,False
+facebook,facebook,cross_community,跨社区连接最高,20,13,1996,0.4941817281505323,2,False
+facebook,facebook,cross_community,跨社区连接最高,20,14,1997,0.49442931418667985,1,True
+facebook,facebook,random,随机种子,20,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,20,1,77,0.019064124783362217,57,False
+facebook,facebook,random,随机种子,20,2,434,0.10745233968804159,357,False
+facebook,facebook,random,随机种子,20,3,994,0.24610051993067592,560,False
+facebook,facebook,random,随机种子,20,4,1368,0.33869769744986383,374,False
+facebook,facebook,random,随机种子,20,5,1642,0.4065362713542956,274,False
+facebook,facebook,random,随机种子,20,6,1840,0.45555830651151275,198,False
+facebook,facebook,random,随机种子,20,7,1929,0.4775934637286457,89,False
+facebook,facebook,random,随机种子,20,8,1968,0.4872493191384006,39,False
+facebook,facebook,random,随机种子,20,9,1992,0.4931913840059421,24,False
+facebook,facebook,random,随机种子,20,10,2000,0.49517207229512256,8,False
+facebook,facebook,random,随机种子,20,11,2003,0.49591483040356527,3,True
+facebook,facebook,degree,度数最高,21,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,21,1,309,0.07650408516959643,289,False
+facebook,facebook,degree,度数最高,21,2,869,0.21515226541223076,560,False
+facebook,facebook,degree,度数最高,21,3,1329,0.32904184204010894,460,False
+facebook,facebook,degree,度数最高,21,4,1672,0.41396385243872247,343,False
+facebook,facebook,degree,度数最高,21,5,1885,0.466699678138153,213,False
+facebook,facebook,degree,度数最高,21,6,2003,0.49591483040356527,118,False
+facebook,facebook,degree,度数最高,21,7,2060,0.5100272344639762,57,False
+facebook,facebook,degree,度数最高,21,8,2101,0.5201782619460262,41,False
+facebook,facebook,degree,度数最高,21,9,2126,0.5263679128497153,25,False
+facebook,facebook,degree,度数最高,21,10,2145,0.5310720475365189,19,False
+facebook,facebook,degree,度数最高,21,11,2161,0.53503342411488,16,False
+facebook,facebook,degree,度数最高,21,12,2167,0.5365189403317653,6,False
+facebook,facebook,degree,度数最高,21,13,2171,0.5375092844763555,4,True
+facebook,facebook,pagerank,PageRank 最高,21,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,21,1,247,0.06115375092844764,227,False
+facebook,facebook,pagerank,PageRank 最高,21,2,676,0.16736816043575142,429,False
+facebook,facebook,pagerank,PageRank 最高,21,3,1391,0.34439217628125773,715,False
+facebook,facebook,pagerank,PageRank 最高,21,4,1857,0.4597672691260213,466,False
+facebook,facebook,pagerank,PageRank 最高,21,5,2062,0.5105224065362713,205,False
+facebook,facebook,pagerank,PageRank 最高,21,6,2175,0.5384996286209458,113,False
+facebook,facebook,pagerank,PageRank 最高,21,7,2218,0.5491458281752909,43,False
+facebook,facebook,pagerank,PageRank 最高,21,8,2236,0.553602376825947,18,False
+facebook,facebook,pagerank,PageRank 最高,21,9,2244,0.5555830651151276,8,False
+facebook,facebook,pagerank,PageRank 最高,21,10,2247,0.5563258232235702,3,False
+facebook,facebook,pagerank,PageRank 最高,21,11,2248,0.5565734092597178,1,True
+facebook,facebook,kcore,k-core 最高,21,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,21,1,159,0.039366179747462246,139,False
+facebook,facebook,kcore,k-core 最高,21,2,310,0.076751671205744,151,False
+facebook,facebook,kcore,k-core 最高,21,3,438,0.10844268383263184,128,False
+facebook,facebook,kcore,k-core 最高,21,4,501,0.1240406041099282,63,False
+facebook,facebook,kcore,k-core 最高,21,5,570,0.14112404060410993,69,False
+facebook,facebook,kcore,k-core 最高,21,6,696,0.17231988115870264,126,False
+facebook,facebook,kcore,k-core 最高,21,7,952,0.23570190641247835,256,False
+facebook,facebook,kcore,k-core 最高,21,8,1142,0.282743253280515,190,False
+facebook,facebook,kcore,k-core 最高,21,9,1265,0.313196335726665,123,False
+facebook,facebook,kcore,k-core 最高,21,10,1357,0.33597425105224066,92,False
+facebook,facebook,kcore,k-core 最高,21,11,1433,0.35479078979945533,76,False
+facebook,facebook,kcore,k-core 最高,21,12,1509,0.37360732854666995,76,False
+facebook,facebook,kcore,k-core 最高,21,13,1633,0.4043079970289676,124,False
+facebook,facebook,kcore,k-core 最高,21,14,1770,0.43822728398118344,137,False
+facebook,facebook,kcore,k-core 最高,21,15,1844,0.456548650656103,74,False
+facebook,facebook,kcore,k-core 最高,21,16,1876,0.464471403812825,32,False
+facebook,facebook,kcore,k-core 最高,21,17,1885,0.466699678138153,9,False
+facebook,facebook,kcore,k-core 最高,21,18,1887,0.46719485021044815,2,False
+facebook,facebook,kcore,k-core 最高,21,19,1890,0.4679376083188908,3,False
+facebook,facebook,kcore,k-core 最高,21,20,1891,0.46818519435503836,1,False
+facebook,facebook,kcore,k-core 最高,21,21,1892,0.4684327803911859,1,True
+facebook,facebook,cross_community,跨社区连接最高,21,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,21,1,251,0.06214409507303788,231,False
+facebook,facebook,cross_community,跨社区连接最高,21,2,745,0.18445159692993315,494,False
+facebook,facebook,cross_community,跨社区连接最高,21,3,1258,0.3114632334736321,513,False
+facebook,facebook,cross_community,跨社区连接最高,21,4,1595,0.39489972765536024,337,False
+facebook,facebook,cross_community,跨社区连接最高,21,5,1774,0.4392176281257737,179,False
+facebook,facebook,cross_community,跨社区连接最高,21,6,1868,0.46249071552364446,94,False
+facebook,facebook,cross_community,跨社区连接最高,21,7,1910,0.47288932904184205,42,False
+facebook,facebook,cross_community,跨社区连接最高,21,8,1938,0.47982173805397377,28,False
+facebook,facebook,cross_community,跨社区连接最高,21,9,1972,0.48823966328299084,34,False
+facebook,facebook,cross_community,跨社区连接最高,21,10,1991,0.4929437979697945,19,False
+facebook,facebook,cross_community,跨社区连接最高,21,11,2014,0.49863827680118844,23,False
+facebook,facebook,cross_community,跨社区连接最高,21,12,2033,0.5033424114879921,19,False
+facebook,facebook,cross_community,跨社区连接最高,21,13,2047,0.5068086159940579,14,False
+facebook,facebook,cross_community,跨社区连接最高,21,14,2059,0.5097796484278286,12,False
+facebook,facebook,cross_community,跨社区连接最高,21,15,2069,0.5122555087893043,10,False
+facebook,facebook,cross_community,跨社区连接最高,21,16,2075,0.5137410250061897,6,False
+facebook,facebook,cross_community,跨社区连接最高,21,17,2078,0.5144837831146324,3,True
+facebook,facebook,random,随机种子,21,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,21,1,72,0.017826194602624412,52,False
+facebook,facebook,random,随机种子,21,2,346,0.0856647685070562,274,False
+facebook,facebook,random,随机种子,21,3,868,0.21490467937608318,522,False
+facebook,facebook,random,随机种子,21,4,1331,0.32953701411240405,463,False
+facebook,facebook,random,随机种子,21,5,1706,0.42238177766773954,375,False
+facebook,facebook,random,随机种子,21,6,1912,0.47338450111413716,206,False
+facebook,facebook,random,随机种子,21,7,1991,0.4929437979697945,79,False
+facebook,facebook,random,随机种子,21,8,2029,0.5023520673434019,38,False
+facebook,facebook,random,随机种子,21,9,2058,0.5095320623916811,29,False
+facebook,facebook,random,随机种子,21,10,2076,0.5139886110423372,18,False
+facebook,facebook,random,随机种子,21,11,2087,0.5167120574399604,11,False
+facebook,facebook,random,随机种子,21,12,2092,0.5179499876206982,5,False
+facebook,facebook,random,随机种子,21,13,2095,0.5186927457291409,3,True
+facebook,facebook,degree,度数最高,22,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,22,1,334,0.08269373607328546,314,False
+facebook,facebook,degree,度数最高,22,2,900,0.22282743253280515,566,False
+facebook,facebook,degree,度数最高,22,3,1373,0.33993562763060164,473,False
+facebook,facebook,degree,度数最高,22,4,1710,0.4233721218123298,337,False
+facebook,facebook,degree,度数最高,22,5,1936,0.4793265659816786,226,False
+facebook,facebook,degree,度数最高,22,6,2046,0.5065610299579104,110,False
+facebook,facebook,degree,度数最高,22,7,2083,0.5157217132953701,37,False
+facebook,facebook,degree,度数最高,22,8,2104,0.5209210200544689,21,False
+facebook,facebook,degree,度数最高,22,9,2122,0.5253775687051251,18,False
+facebook,facebook,degree,度数最高,22,10,2131,0.5276058430304531,9,False
+facebook,facebook,degree,度数最高,22,11,2136,0.5288437732111909,5,False
+facebook,facebook,degree,度数最高,22,12,2138,0.529338945283486,2,False
+facebook,facebook,degree,度数最高,22,13,2140,0.5298341173557811,2,False
+facebook,facebook,degree,度数最高,22,14,2141,0.5300817033919287,1,False
+facebook,facebook,degree,度数最高,22,15,2142,0.5303292894280762,1,True
+facebook,facebook,pagerank,PageRank 最高,22,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,22,1,269,0.06660064372369398,249,False
+facebook,facebook,pagerank,PageRank 最高,22,2,684,0.16934884872493192,415,False
+facebook,facebook,pagerank,PageRank 最高,22,3,1347,0.33349839069076503,663,False
+facebook,facebook,pagerank,PageRank 最高,22,4,1799,0.44540727902946275,452,False
+facebook,facebook,pagerank,PageRank 最高,22,5,2042,0.5055706858133201,243,False
+facebook,facebook,pagerank,PageRank 最高,22,6,2151,0.5325575637534044,109,False
+facebook,facebook,pagerank,PageRank 最高,22,7,2180,0.5397375588016836,29,False
+facebook,facebook,pagerank,PageRank 最高,22,8,2199,0.5444416934884873,19,False
+facebook,facebook,pagerank,PageRank 最高,22,9,2215,0.5484030700668482,16,False
+facebook,facebook,pagerank,PageRank 最高,22,10,2222,0.5501361723198812,7,False
+facebook,facebook,pagerank,PageRank 最高,22,11,2225,0.5508789304283238,3,True
+facebook,facebook,kcore,k-core 最高,22,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,22,1,163,0.040356523892052486,143,False
+facebook,facebook,kcore,k-core 最高,22,2,324,0.08021787571180986,161,False
+facebook,facebook,kcore,k-core 最高,22,3,464,0.11487992077246843,140,False
+facebook,facebook,kcore,k-core 最高,22,4,537,0.1329537014112404,73,False
+facebook,facebook,kcore,k-core 最高,22,5,616,0.15251299826689774,79,False
+facebook,facebook,kcore,k-core 最高,22,6,778,0.19262193612280268,162,False
+facebook,facebook,kcore,k-core 最高,22,7,927,0.22951225550878931,149,False
+facebook,facebook,kcore,k-core 最高,22,8,1027,0.2542708591235454,100,False
+facebook,facebook,kcore,k-core 最高,22,9,1147,0.2839811834612528,120,False
+facebook,facebook,kcore,k-core 最高,22,10,1289,0.3191384005942065,142,False
+facebook,facebook,kcore,k-core 最高,22,11,1407,0.3483535528596187,118,False
+facebook,facebook,kcore,k-core 最高,22,12,1519,0.37608318890814557,112,False
+facebook,facebook,kcore,k-core 最高,22,13,1696,0.4199059173062639,177,False
+facebook,facebook,kcore,k-core 最高,22,14,1842,0.45605347858380785,146,False
+facebook,facebook,kcore,k-core 最高,22,15,1921,0.47561277543946523,79,False
+facebook,facebook,kcore,k-core 最高,22,16,1961,0.48551621688536767,40,False
+facebook,facebook,kcore,k-core 最高,22,17,1991,0.4929437979697945,30,False
+facebook,facebook,kcore,k-core 最高,22,18,2008,0.497152760584303,17,False
+facebook,facebook,kcore,k-core 最高,22,19,2015,0.498885862837336,7,False
+facebook,facebook,kcore,k-core 最高,22,20,2027,0.5018568952711067,12,False
+facebook,facebook,kcore,k-core 最高,22,21,2038,0.5045803416687299,11,False
+facebook,facebook,kcore,k-core 最高,22,22,2045,0.5063134439217628,7,False
+facebook,facebook,kcore,k-core 最高,22,23,2048,0.5070562020302055,3,True
+facebook,facebook,cross_community,跨社区连接最高,22,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,22,1,243,0.06016340678385739,223,False
+facebook,facebook,cross_community,跨社区连接最高,22,2,764,0.18915573161673682,521,False
+facebook,facebook,cross_community,跨社区连接最高,22,3,1263,0.3127011636543699,499,False
+facebook,facebook,cross_community,跨社区连接最高,22,4,1568,0.3882149046793761,305,False
+facebook,facebook,cross_community,跨社区连接最高,22,5,1796,0.44466452092102005,228,False
+facebook,facebook,cross_community,跨社区连接最高,22,6,1905,0.47165139886110424,109,False
+facebook,facebook,cross_community,跨社区连接最高,22,7,1952,0.4832879425600396,47,False
+facebook,facebook,cross_community,跨社区连接最高,22,8,1983,0.490963109680614,31,False
+facebook,facebook,cross_community,跨社区连接最高,22,9,2005,0.49641000247586037,22,False
+facebook,facebook,cross_community,跨社区连接最高,22,10,2019,0.4998762069819262,14,False
+facebook,facebook,cross_community,跨社区连接最高,22,11,2028,0.5021044813072543,9,False
+facebook,facebook,cross_community,跨社区连接最高,22,12,2036,0.5040851695964348,8,False
+facebook,facebook,cross_community,跨社区连接最高,22,13,2041,0.5053230997771726,5,False
+facebook,facebook,cross_community,跨社区连接最高,22,14,2046,0.5065610299579104,5,False
+facebook,facebook,cross_community,跨社区连接最高,22,15,2047,0.5068086159940579,1,False
+facebook,facebook,cross_community,跨社区连接最高,22,16,2048,0.5070562020302055,1,True
+facebook,facebook,random,随机种子,22,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,22,1,86,0.02129239910869027,66,False
+facebook,facebook,random,随机种子,22,2,388,0.09606338202525377,302,False
+facebook,facebook,random,随机种子,22,3,880,0.21787571180985393,492,False
+facebook,facebook,random,随机种子,22,4,1240,0.307006684822976,360,False
+facebook,facebook,random,随机种子,22,5,1504,0.37236939836593214,264,False
+facebook,facebook,random,随机种子,22,6,1751,0.4335231492943798,247,False
+facebook,facebook,random,随机种子,22,7,1919,0.47511760336717007,168,False
+facebook,facebook,random,随机种子,22,8,2011,0.49789551869274573,92,False
+facebook,facebook,random,随机种子,22,9,2068,0.5120079227531568,57,False
+facebook,facebook,random,随机种子,22,10,2101,0.5201782619460262,33,False
+facebook,facebook,random,随机种子,22,11,2122,0.5253775687051251,21,False
+facebook,facebook,random,随机种子,22,12,2137,0.5290913592473384,15,False
+facebook,facebook,random,随机种子,22,13,2143,0.5305768754642238,6,False
+facebook,facebook,random,随机种子,22,14,2146,0.5313196335726665,3,False
+facebook,facebook,random,随机种子,22,15,2149,0.5320623916811091,3,False
+facebook,facebook,random,随机种子,22,16,2151,0.5325575637534044,2,False
+facebook,facebook,random,随机种子,22,17,2152,0.5328051497895518,1,False
+facebook,facebook,random,随机种子,22,18,2154,0.533300321861847,2,False
+facebook,facebook,random,随机种子,22,19,2155,0.5335479078979946,1,False
+facebook,facebook,random,随机种子,22,20,2156,0.5337954939341422,1,True
+facebook,facebook,degree,度数最高,23,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,23,1,361,0.08937855904926963,341,False
+facebook,facebook,degree,度数最高,23,2,982,0.24312948749690516,621,False
+facebook,facebook,degree,度数最高,23,3,1530,0.37880663530576875,548,False
+facebook,facebook,degree,度数最高,23,4,1858,0.46001485516216883,328,False
+facebook,facebook,degree,度数最高,23,5,2005,0.49641000247586037,147,False
+facebook,facebook,degree,度数最高,23,6,2078,0.5144837831146324,73,False
+facebook,facebook,degree,度数最高,23,7,2128,0.5268630849220104,50,False
+facebook,facebook,degree,度数最高,23,8,2154,0.533300321861847,26,False
+facebook,facebook,degree,度数最高,23,9,2180,0.5397375588016836,26,False
+facebook,facebook,degree,度数最高,23,10,2195,0.543451349343897,15,False
+facebook,facebook,degree,度数最高,23,11,2202,0.54518445159693,7,False
+facebook,facebook,degree,度数最高,23,12,2207,0.5464223817776678,5,False
+facebook,facebook,degree,度数最高,23,13,2212,0.5476603119584056,5,False
+facebook,facebook,degree,度数最高,23,14,2213,0.5479078979945531,1,True
+facebook,facebook,pagerank,PageRank 最高,23,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,23,1,302,0.0747709829165635,282,False
+facebook,facebook,pagerank,PageRank 最高,23,2,802,0.19856400099034416,500,False
+facebook,facebook,pagerank,PageRank 最高,23,3,1575,0.389948006932409,773,False
+facebook,facebook,pagerank,PageRank 最高,23,4,1952,0.4832879425600396,377,False
+facebook,facebook,pagerank,PageRank 最高,23,5,2077,0.5142361970784848,125,False
+facebook,facebook,pagerank,PageRank 最高,23,6,2135,0.5285961871750433,58,False
+facebook,facebook,pagerank,PageRank 最高,23,7,2177,0.5389948006932409,42,False
+facebook,facebook,pagerank,PageRank 最高,23,8,2202,0.54518445159693,25,False
+facebook,facebook,pagerank,PageRank 最高,23,9,2236,0.553602376825947,34,False
+facebook,facebook,pagerank,PageRank 最高,23,10,2257,0.5588016835850458,21,False
+facebook,facebook,pagerank,PageRank 最高,23,11,2268,0.561525129982669,11,False
+facebook,facebook,pagerank,PageRank 最高,23,12,2274,0.5630106461995543,6,False
+facebook,facebook,pagerank,PageRank 最高,23,13,2278,0.5640009903441446,4,False
+facebook,facebook,pagerank,PageRank 最高,23,14,2281,0.5647437484525872,3,True
+facebook,facebook,kcore,k-core 最高,23,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,23,1,163,0.040356523892052486,143,False
+facebook,facebook,kcore,k-core 最高,23,2,345,0.08541718247090864,182,False
+facebook,facebook,kcore,k-core 最高,23,3,467,0.11562267888091111,122,False
+facebook,facebook,kcore,k-core 最高,23,4,593,0.14681851943550384,126,False
+facebook,facebook,kcore,k-core 最高,23,5,789,0.19534538252042585,196,False
+facebook,facebook,kcore,k-core 最高,23,6,1061,0.26268878435256254,272,False
+facebook,facebook,kcore,k-core 最高,23,7,1226,0.3035404803169101,165,False
+facebook,facebook,kcore,k-core 最高,23,8,1321,0.3270611537509284,95,False
+facebook,facebook,kcore,k-core 最高,23,9,1405,0.3478583807873236,84,False
+facebook,facebook,kcore,k-core 最高,23,10,1479,0.36617974746224313,74,False
+facebook,facebook,kcore,k-core 最高,23,11,1552,0.3842535281010151,73,False
+facebook,facebook,kcore,k-core 最高,23,12,1677,0.4152017826194603,125,False
+facebook,facebook,kcore,k-core 最高,23,13,1775,0.43946521416192125,98,False
+facebook,facebook,kcore,k-core 最高,23,14,1889,0.46769002228274326,114,False
+facebook,facebook,kcore,k-core 最高,23,15,1984,0.49121069571676157,95,False
+facebook,facebook,kcore,k-core 最高,23,16,2018,0.49962862094577865,34,False
+facebook,facebook,kcore,k-core 最高,23,17,2039,0.5048279277048775,21,False
+facebook,facebook,kcore,k-core 最高,23,18,2051,0.5077989601386482,12,False
+facebook,facebook,kcore,k-core 最高,23,19,2061,0.5102748205001237,10,False
+facebook,facebook,kcore,k-core 最高,23,20,2071,0.5127506808615994,10,False
+facebook,facebook,kcore,k-core 最高,23,21,2078,0.5144837831146324,7,False
+facebook,facebook,kcore,k-core 最高,23,22,2091,0.5177024015845506,13,False
+facebook,facebook,kcore,k-core 最高,23,23,2099,0.5196830898737311,8,False
+facebook,facebook,kcore,k-core 最高,23,24,2102,0.5204258479821738,3,False
+facebook,facebook,kcore,k-core 最高,23,25,2105,0.5211686060906164,3,False
+facebook,facebook,kcore,k-core 最高,23,26,2107,0.5216637781629117,2,True
+facebook,facebook,cross_community,跨社区连接最高,23,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,23,1,272,0.06734340183213666,252,False
+facebook,facebook,cross_community,跨社区连接最高,23,2,813,0.2012874473879673,541,False
+facebook,facebook,cross_community,跨社区连接最高,23,3,1361,0.3369645951968309,548,False
+facebook,facebook,cross_community,跨社区连接最高,23,4,1665,0.41223075018568955,304,False
+facebook,facebook,cross_community,跨社区连接最高,23,5,1805,0.4468927952463481,140,False
+facebook,facebook,cross_community,跨社区连接最高,23,6,1882,0.46595692002971034,77,False
+facebook,facebook,cross_community,跨社区连接最高,23,7,1959,0.48502104481307257,77,False
+facebook,facebook,cross_community,跨社区连接最高,23,8,2000,0.49517207229512256,41,False
+facebook,facebook,cross_community,跨社区连接最高,23,9,2018,0.49962862094577865,18,False
+facebook,facebook,cross_community,跨社区连接最高,23,10,2033,0.5033424114879921,15,False
+facebook,facebook,cross_community,跨社区连接最高,23,11,2046,0.5065610299579104,13,False
+facebook,facebook,cross_community,跨社区连接最高,23,12,2057,0.5092844763555335,11,False
+facebook,facebook,cross_community,跨社区连接最高,23,13,2070,0.5125030948254519,13,False
+facebook,facebook,cross_community,跨社区连接最高,23,14,2078,0.5144837831146324,8,False
+facebook,facebook,cross_community,跨社区连接最高,23,15,2091,0.5177024015845506,13,False
+facebook,facebook,cross_community,跨社区连接最高,23,16,2099,0.5196830898737311,8,False
+facebook,facebook,cross_community,跨社区连接最高,23,17,2102,0.5204258479821738,3,False
+facebook,facebook,cross_community,跨社区连接最高,23,18,2105,0.5211686060906164,3,False
+facebook,facebook,cross_community,跨社区连接最高,23,19,2107,0.5216637781629117,2,True
+facebook,facebook,random,随机种子,23,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,23,1,49,0.012131715771230503,29,False
+facebook,facebook,random,随机种子,23,2,180,0.04456548650656103,131,False
+facebook,facebook,random,随机种子,23,3,514,0.1272592225798465,334,False
+facebook,facebook,random,随机种子,23,4,1014,0.25105224065362713,500,False
+facebook,facebook,random,随机种子,23,5,1392,0.3446397623174053,378,False
+facebook,facebook,random,随机种子,23,6,1731,0.42857142857142855,339,False
+facebook,facebook,random,随机种子,23,7,1969,0.48749690517454813,238,False
+facebook,facebook,random,随机种子,23,8,2076,0.5139886110423372,107,False
+facebook,facebook,random,随机种子,23,9,2130,0.5273582569943055,54,False
+facebook,facebook,random,随机种子,23,10,2153,0.5330527358256995,23,False
+facebook,facebook,random,随机种子,23,11,2172,0.5377568705125031,19,False
+facebook,facebook,random,随机种子,23,12,2187,0.5414706610547165,15,False
+facebook,facebook,random,随机种子,23,13,2198,0.5441941074523396,11,False
+facebook,facebook,random,随机种子,23,14,2214,0.5481554840307007,16,False
+facebook,facebook,random,随机种子,23,15,2225,0.5508789304283238,11,False
+facebook,facebook,random,随机种子,23,16,2229,0.5518692745729141,4,False
+facebook,facebook,random,随机种子,23,17,2232,0.5526120326813567,3,False
+facebook,facebook,random,随机种子,23,18,2234,0.5531072047536519,2,True
+facebook,facebook,degree,度数最高,24,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,24,1,366,0.09061648923000742,346,False
+facebook,facebook,degree,度数最高,24,2,935,0.2314929437979698,569,False
+facebook,facebook,degree,度数最高,24,3,1408,0.34860113889576627,473,False
+facebook,facebook,degree,度数最高,24,4,1752,0.43377073533052735,344,False
+facebook,facebook,degree,度数最高,24,5,1957,0.4845258727407774,205,False
+facebook,facebook,degree,度数最高,24,6,2064,0.5110175786085664,107,False
+facebook,facebook,degree,度数最高,24,7,2116,0.5238920524882397,52,False
+facebook,facebook,degree,度数最高,24,8,2145,0.5310720475365189,29,False
+facebook,facebook,degree,度数最高,24,9,2163,0.5355285961871751,18,False
+facebook,facebook,degree,度数最高,24,10,2172,0.5377568705125031,9,False
+facebook,facebook,degree,度数最高,24,11,2176,0.5387472146570933,4,False
+facebook,facebook,degree,度数最高,24,12,2177,0.5389948006932409,1,False
+facebook,facebook,degree,度数最高,24,13,2178,0.5392423867293885,1,True
+facebook,facebook,pagerank,PageRank 最高,24,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,24,1,304,0.07526615498885862,284,False
+facebook,facebook,pagerank,PageRank 最高,24,2,774,0.19163159197821242,470,False
+facebook,facebook,pagerank,PageRank 最高,24,3,1471,0.36419905917306267,697,False
+facebook,facebook,pagerank,PageRank 最高,24,4,1883,0.4662045060658579,412,False
+facebook,facebook,pagerank,PageRank 最高,24,5,2080,0.5149789551869275,197,False
+facebook,facebook,pagerank,PageRank 最高,24,6,2172,0.5377568705125031,92,False
+facebook,facebook,pagerank,PageRank 最高,24,7,2220,0.549641000247586,48,False
+facebook,facebook,pagerank,PageRank 最高,24,8,2242,0.5550878930428323,22,False
+facebook,facebook,pagerank,PageRank 最高,24,9,2254,0.5580589254766031,12,False
+facebook,facebook,pagerank,PageRank 最高,24,10,2260,0.5595444416934885,6,False
+facebook,facebook,pagerank,PageRank 最高,24,11,2262,0.5600396137657836,2,True
+facebook,facebook,kcore,k-core 最高,24,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,24,1,157,0.03887100767516712,137,False
+facebook,facebook,kcore,k-core 最高,24,2,309,0.07650408516959643,152,False
+facebook,facebook,kcore,k-core 最高,24,3,448,0.11091854419410745,139,False
+facebook,facebook,kcore,k-core 最高,24,4,532,0.1317157712305026,84,False
+facebook,facebook,kcore,k-core 最高,24,5,574,0.14211438474870017,42,False
+facebook,facebook,kcore,k-core 最高,24,6,596,0.14756127754394652,22,False
+facebook,facebook,kcore,k-core 最高,24,7,603,0.14929437979697946,7,False
+facebook,facebook,kcore,k-core 最高,24,8,613,0.15177024015845506,10,False
+facebook,facebook,kcore,k-core 最高,24,9,630,0.1559792027729636,17,False
+facebook,facebook,kcore,k-core 最高,24,10,647,0.16018816538747216,17,False
+facebook,facebook,kcore,k-core 最高,24,11,685,0.16959643476107947,38,False
+facebook,facebook,kcore,k-core 最高,24,12,756,0.18717504332755633,71,False
+facebook,facebook,kcore,k-core 最高,24,13,873,0.216142609556821,117,False
+facebook,facebook,kcore,k-core 最高,24,14,1111,0.2750680861599406,238,False
+facebook,facebook,kcore,k-core 最高,24,15,1273,0.3151770240158455,162,False
+facebook,facebook,kcore,k-core 最高,24,16,1388,0.3436494181728151,115,False
+facebook,facebook,kcore,k-core 最高,24,17,1474,0.3649418172815053,86,False
+facebook,facebook,kcore,k-core 最高,24,18,1521,0.37657836098044073,47,False
+facebook,facebook,kcore,k-core 最高,24,19,1579,0.39093835107699926,58,False
+facebook,facebook,kcore,k-core 最高,24,20,1617,0.4003466204506066,38,False
+facebook,facebook,kcore,k-core 最高,24,21,1661,0.4112404060410993,44,False
+facebook,facebook,kcore,k-core 最高,24,22,1691,0.4186679871255261,30,False
+facebook,facebook,kcore,k-core 最高,24,23,1714,0.42436246595692,23,False
+facebook,facebook,kcore,k-core 最高,24,24,1741,0.43104728893290417,27,False
+facebook,facebook,kcore,k-core 最高,24,25,1789,0.44293141866798713,48,False
+facebook,facebook,kcore,k-core 最高,24,26,1859,0.46026244119831644,70,False
+facebook,facebook,kcore,k-core 最高,24,27,1946,0.48180242634315423,87,False
+facebook,facebook,kcore,k-core 最高,24,28,2010,0.4976479326565982,64,False
+facebook,facebook,kcore,k-core 最高,24,29,2091,0.5177024015845506,81,False
+facebook,facebook,kcore,k-core 最高,24,30,2153,0.5330527358256995,62,True
+facebook,facebook,cross_community,跨社区连接最高,24,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,24,1,272,0.06734340183213666,252,False
+facebook,facebook,cross_community,跨社区连接最高,24,2,772,0.19113641990591732,500,False
+facebook,facebook,cross_community,跨社区连接最高,24,3,1270,0.3144342659074028,498,False
+facebook,facebook,cross_community,跨社区连接最高,24,4,1580,0.3911859371131468,310,False
+facebook,facebook,cross_community,跨社区连接最高,24,5,1757,0.43500866551126516,177,False
+facebook,facebook,cross_community,跨社区连接最高,24,6,1852,0.45852933894528347,95,False
+facebook,facebook,cross_community,跨社区连接最高,24,7,1945,0.4815548403070067,93,False
+facebook,facebook,cross_community,跨社区连接最高,24,8,2025,0.5013617231988116,80,False
+facebook,facebook,cross_community,跨社区连接最高,24,9,2081,0.515226541223075,56,False
+facebook,facebook,cross_community,跨社区连接最高,24,10,2119,0.5246348105966824,38,False
+facebook,facebook,cross_community,跨社区连接最高,24,11,2142,0.5303292894280762,23,False
+facebook,facebook,cross_community,跨社区连接最高,24,12,2152,0.5328051497895518,10,False
+facebook,facebook,cross_community,跨社区连接最高,24,13,2159,0.5345382520425848,7,False
+facebook,facebook,cross_community,跨社区连接最高,24,14,2163,0.5355285961871751,4,False
+facebook,facebook,cross_community,跨社区连接最高,24,15,2171,0.5375092844763555,8,False
+facebook,facebook,cross_community,跨社区连接最高,24,16,2174,0.5382520425847982,3,False
+facebook,facebook,cross_community,跨社区连接最高,24,17,2176,0.5387472146570933,2,False
+facebook,facebook,cross_community,跨社区连接最高,24,18,2177,0.5389948006932409,1,False
+facebook,facebook,cross_community,跨社区连接最高,24,19,2178,0.5392423867293885,1,True
+facebook,facebook,random,随机种子,24,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,24,1,52,0.012874473879673186,32,False
+facebook,facebook,random,随机种子,24,2,170,0.042089626145085414,118,False
+facebook,facebook,random,随机种子,24,3,521,0.12899232483287942,351,False
+facebook,facebook,random,随机种子,24,4,1094,0.270859123545432,573,False
+facebook,facebook,random,随机种子,24,5,1443,0.3572666501609309,349,False
+facebook,facebook,random,随机种子,24,6,1703,0.42163901955929683,260,False
+facebook,facebook,random,随机种子,24,7,1940,0.48031691012626887,237,False
+facebook,facebook,random,随机种子,24,8,2074,0.5134934389700421,134,False
+facebook,facebook,random,随机种子,24,9,2148,0.5318148056449616,74,False
+facebook,facebook,random,随机种子,24,10,2193,0.5429561772716018,45,False
+facebook,facebook,random,随机种子,24,11,2221,0.5498885862837336,28,False
+facebook,facebook,random,随机种子,24,12,2237,0.5538499628620945,16,False
+facebook,facebook,random,随机种子,24,13,2249,0.5568209952958653,12,False
+facebook,facebook,random,随机种子,24,14,2253,0.5578113394404556,4,False
+facebook,facebook,random,随机种子,24,15,2261,0.5597920277296361,8,False
+facebook,facebook,random,随机种子,24,16,2264,0.5605347858380787,3,False
+facebook,facebook,random,随机种子,24,17,2266,0.5610299579103738,2,False
+facebook,facebook,random,随机种子,24,18,2267,0.5612775439465214,1,False
+facebook,facebook,random,随机种子,24,19,2268,0.561525129982669,1,True
+facebook,facebook,degree,度数最高,25,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,25,1,356,0.08814062886853181,336,False
+facebook,facebook,degree,度数最高,25,2,940,0.2327308739787076,584,False
+facebook,facebook,degree,度数最高,25,3,1480,0.3664273334983907,540,False
+facebook,facebook,degree,度数最高,25,4,1825,0.4518445159692993,345,False
+facebook,facebook,degree,度数最高,25,5,1983,0.490963109680614,158,False
+facebook,facebook,degree,度数最高,25,6,2070,0.5125030948254519,87,False
+facebook,facebook,degree,度数最高,25,7,2114,0.5233968804159446,44,False
+facebook,facebook,degree,度数最高,25,8,2131,0.5276058430304531,17,False
+facebook,facebook,degree,度数最高,25,9,2138,0.529338945283486,7,False
+facebook,facebook,degree,度数最高,25,10,2141,0.5300817033919287,3,False
+facebook,facebook,degree,度数最高,25,11,2142,0.5303292894280762,1,True
+facebook,facebook,pagerank,PageRank 最高,25,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,25,1,294,0.07279029462738301,274,False
+facebook,facebook,pagerank,PageRank 最高,25,2,805,0.19930675909878684,511,False
+facebook,facebook,pagerank,PageRank 最高,25,3,1537,0.38053973755880166,732,False
+facebook,facebook,pagerank,PageRank 最高,25,4,1928,0.47734587769249814,391,False
+facebook,facebook,pagerank,PageRank 最高,25,5,2091,0.5177024015845506,163,False
+facebook,facebook,pagerank,PageRank 最高,25,6,2174,0.5382520425847982,83,False
+facebook,facebook,pagerank,PageRank 最高,25,7,2210,0.5471651398861104,36,False
+facebook,facebook,pagerank,PageRank 最高,25,8,2224,0.5506313443921763,14,False
+facebook,facebook,pagerank,PageRank 最高,25,9,2229,0.5518692745729141,5,False
+facebook,facebook,pagerank,PageRank 最高,25,10,2230,0.5521168606090616,1,True
+facebook,facebook,kcore,k-core 最高,25,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,25,1,151,0.03738549145828175,131,False
+facebook,facebook,kcore,k-core 最高,25,2,322,0.07972270363951472,171,False
+facebook,facebook,kcore,k-core 最高,25,3,446,0.11042337212181233,124,False
+facebook,facebook,kcore,k-core 最高,25,4,540,0.1336964595196831,94,False
+facebook,facebook,kcore,k-core 最高,25,5,596,0.14756127754394652,56,False
+facebook,facebook,kcore,k-core 最高,25,6,667,0.16513988611042338,71,False
+facebook,facebook,kcore,k-core 最高,25,7,880,0.21787571180985393,213,False
+facebook,facebook,kcore,k-core 最高,25,8,1054,0.2609556820995296,174,False
+facebook,facebook,kcore,k-core 最高,25,9,1220,0.30205496410002475,166,False
+facebook,facebook,kcore,k-core 最高,25,10,1370,0.33919286952215894,150,False
+facebook,facebook,kcore,k-core 最高,25,11,1471,0.36419905917306267,101,False
+facebook,facebook,kcore,k-core 最高,25,12,1514,0.37484525872740776,43,False
+facebook,facebook,kcore,k-core 最高,25,13,1578,0.3906907650408517,64,False
+facebook,facebook,kcore,k-core 最高,25,14,1648,0.40802178757118096,70,False
+facebook,facebook,kcore,k-core 最高,25,15,1769,0.4379796979450359,121,False
+facebook,facebook,kcore,k-core 最高,25,16,1875,0.46422381777667737,106,False
+facebook,facebook,kcore,k-core 最高,25,17,1934,0.4788313939093835,59,False
+facebook,facebook,kcore,k-core 最高,25,18,1961,0.48551621688536767,27,False
+facebook,facebook,kcore,k-core 最高,25,19,1970,0.48774449121069574,9,False
+facebook,facebook,kcore,k-core 最高,25,20,1971,0.4879920772468433,1,True
+facebook,facebook,cross_community,跨社区连接最高,25,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,25,1,269,0.06660064372369398,249,False
+facebook,facebook,cross_community,跨社区连接最高,25,2,828,0.20500123793018074,559,False
+facebook,facebook,cross_community,跨社区连接最高,25,3,1410,0.3490963109680614,582,False
+facebook,facebook,cross_community,跨社区连接最高,25,4,1737,0.43005694478831397,327,False
+facebook,facebook,cross_community,跨社区连接最高,25,5,1915,0.47412725922257987,178,False
+facebook,facebook,cross_community,跨社区连接最高,25,6,2003,0.49591483040356527,88,False
+facebook,facebook,cross_community,跨社区连接最高,25,7,2051,0.5077989601386482,48,False
+facebook,facebook,cross_community,跨社区连接最高,25,8,2086,0.5164644714038128,35,False
+facebook,facebook,cross_community,跨社区连接最高,25,9,2118,0.5243872245605348,32,False
+facebook,facebook,cross_community,跨社区连接最高,25,10,2133,0.5281010151027482,15,False
+facebook,facebook,cross_community,跨社区连接最高,25,11,2138,0.529338945283486,5,False
+facebook,facebook,cross_community,跨社区连接最高,25,12,2141,0.5300817033919287,3,False
+facebook,facebook,cross_community,跨社区连接最高,25,13,2142,0.5303292894280762,1,True
+facebook,facebook,random,随机种子,25,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,25,1,59,0.014607576132706116,39,False
+facebook,facebook,random,随机种子,25,2,281,0.06957167615746472,222,False
+facebook,facebook,random,随机种子,25,3,712,0.17628125773706363,431,False
+facebook,facebook,random,随机种子,25,4,1156,0.28620945778658086,444,False
+facebook,facebook,random,随机种子,25,5,1370,0.33919286952215894,214,False
+facebook,facebook,random,随机种子,25,6,1553,0.38450111413716265,183,False
+facebook,facebook,random,随机种子,25,7,1697,0.42015350334241147,144,False
+facebook,facebook,random,随机种子,25,8,1826,0.4520921020054469,129,False
+facebook,facebook,random,随机种子,25,9,1902,0.47090864075266153,76,False
+facebook,facebook,random,随机种子,25,10,1951,0.48304035652389204,49,False
+facebook,facebook,random,随机种子,25,11,1975,0.4889824213914335,24,False
+facebook,facebook,random,随机种子,25,12,1982,0.49071552364446647,7,False
+facebook,facebook,random,随机种子,25,13,1983,0.490963109680614,1,True
+facebook,facebook,degree,度数最高,26,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,26,1,346,0.0856647685070562,326,False
+facebook,facebook,degree,度数最高,26,2,956,0.23669225055706858,610,False
+facebook,facebook,degree,度数最高,26,3,1458,0.36098044070314433,502,False
+facebook,facebook,degree,度数最高,26,4,1800,0.4456548650656103,342,False
+facebook,facebook,degree,度数最高,26,5,2001,0.4954196583312701,201,False
+facebook,facebook,degree,度数最高,26,6,2112,0.5229017083436495,111,False
+facebook,facebook,degree,度数最高,26,7,2158,0.5342906660064373,46,False
+facebook,facebook,degree,度数最高,26,8,2176,0.5387472146570933,18,False
+facebook,facebook,degree,度数最高,26,9,2189,0.5419658331270116,13,False
+facebook,facebook,degree,度数最高,26,10,2195,0.543451349343897,6,False
+facebook,facebook,degree,度数最高,26,11,2197,0.5439465214161922,2,True
+facebook,facebook,pagerank,PageRank 最高,26,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,26,1,278,0.06882891804902204,258,False
+facebook,facebook,pagerank,PageRank 最高,26,2,772,0.19113641990591732,494,False
+facebook,facebook,pagerank,PageRank 最高,26,3,1508,0.3733597425105224,736,False
+facebook,facebook,pagerank,PageRank 最高,26,4,1931,0.47808863580094085,423,False
+facebook,facebook,pagerank,PageRank 最高,26,5,2115,0.5236444664520921,184,False
+facebook,facebook,pagerank,PageRank 最高,26,6,2211,0.547412725922258,96,False
+facebook,facebook,pagerank,PageRank 最高,26,7,2252,0.557563753404308,41,False
+facebook,facebook,pagerank,PageRank 最高,26,8,2266,0.5610299579103738,14,False
+facebook,facebook,pagerank,PageRank 最高,26,9,2275,0.5632582322357019,9,False
+facebook,facebook,pagerank,PageRank 最高,26,10,2276,0.5635058182718494,1,True
+facebook,facebook,kcore,k-core 最高,26,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,26,1,159,0.039366179747462246,139,False
+facebook,facebook,kcore,k-core 最高,26,2,328,0.0812082198564001,169,False
+facebook,facebook,kcore,k-core 最高,26,3,457,0.1131468185194355,129,False
+facebook,facebook,kcore,k-core 最高,26,4,519,0.1284971527605843,62,False
+facebook,facebook,kcore,k-core 最高,26,5,557,0.13790542213419163,38,False
+facebook,facebook,kcore,k-core 最高,26,6,630,0.1559792027729636,73,False
+facebook,facebook,kcore,k-core 最高,26,7,778,0.19262193612280268,148,False
+facebook,facebook,kcore,k-core 最高,26,8,998,0.24709086407526615,220,False
+facebook,facebook,kcore,k-core 最高,26,9,1135,0.28101015102748206,137,False
+facebook,facebook,kcore,k-core 最高,26,10,1246,0.30849220103986136,111,False
+facebook,facebook,kcore,k-core 最高,26,11,1360,0.3367170091606833,114,False
+facebook,facebook,kcore,k-core 最高,26,12,1456,0.36048526863084923,96,False
+facebook,facebook,kcore,k-core 最高,26,13,1505,0.37261698440207974,49,False
+facebook,facebook,kcore,k-core 最高,26,14,1594,0.3946521416192127,89,False
+facebook,facebook,kcore,k-core 最高,26,15,1705,0.422134191631592,111,False
+facebook,facebook,kcore,k-core 最高,26,16,1854,0.45902451101757863,149,False
+facebook,facebook,kcore,k-core 最高,26,17,1951,0.48304035652389204,97,False
+facebook,facebook,kcore,k-core 最高,26,18,1987,0.4919534538252043,36,False
+facebook,facebook,kcore,k-core 最高,26,19,2004,0.4961624164397128,17,False
+facebook,facebook,kcore,k-core 最高,26,20,2007,0.49690517454815547,3,True
+facebook,facebook,cross_community,跨社区连接最高,26,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,26,1,280,0.06932409012131716,260,False
+facebook,facebook,cross_community,跨社区连接最高,26,2,886,0.2193612280267393,606,False
+facebook,facebook,cross_community,跨社区连接最高,26,3,1461,0.36172319881158704,575,False
+facebook,facebook,cross_community,跨社区连接最高,26,4,1830,0.4530824461500371,369,False
+facebook,facebook,cross_community,跨社区连接最高,26,5,2012,0.4981431047288933,182,False
+facebook,facebook,cross_community,跨社区连接最高,26,6,2124,0.5258727407774202,112,False
+facebook,facebook,cross_community,跨社区连接最高,26,7,2174,0.5382520425847982,50,False
+facebook,facebook,cross_community,跨社区连接最高,26,8,2187,0.5414706610547165,13,False
+facebook,facebook,cross_community,跨社区连接最高,26,9,2195,0.543451349343897,8,False
+facebook,facebook,cross_community,跨社区连接最高,26,10,2196,0.5436989353800445,1,False
+facebook,facebook,cross_community,跨社区连接最高,26,11,2197,0.5439465214161922,1,True
+facebook,facebook,random,随机种子,26,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,26,1,73,0.018073780638771974,53,False
+facebook,facebook,random,随机种子,26,2,316,0.07823718742262936,243,False
+facebook,facebook,random,随机种子,26,3,910,0.22530329289428075,594,False
+facebook,facebook,random,随机种子,26,4,1378,0.34117355781133946,468,False
+facebook,facebook,random,随机种子,26,5,1696,0.4199059173062639,318,False
+facebook,facebook,random,随机种子,26,6,1973,0.4884872493191384,277,False
+facebook,facebook,random,随机种子,26,7,2148,0.5318148056449616,175,False
+facebook,facebook,random,随机种子,26,8,2237,0.5538499628620945,89,False
+facebook,facebook,random,随机种子,26,9,2270,0.5620203020549641,33,False
+facebook,facebook,random,随机种子,26,10,2279,0.5642485763802921,9,False
+facebook,facebook,random,随机种子,26,11,2282,0.5649913344887348,3,False
+facebook,facebook,random,随机种子,26,12,2285,0.5657340925971776,3,False
+facebook,facebook,random,随机种子,26,13,2286,0.565981678633325,1,True
+facebook,facebook,degree,度数最高,27,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,27,1,339,0.08393166625402328,319,False
+facebook,facebook,degree,度数最高,27,2,918,0.22728398118346124,579,False
+facebook,facebook,degree,度数最高,27,3,1393,0.34488734835355284,475,False
+facebook,facebook,degree,度数最高,27,4,1747,0.43253280514978953,354,False
+facebook,facebook,degree,度数最高,27,5,1951,0.48304035652389204,204,False
+facebook,facebook,degree,度数最高,27,6,2054,0.5085417182470908,103,False
+facebook,facebook,degree,度数最高,27,7,2103,0.5206734340183213,49,False
+facebook,facebook,degree,度数最高,27,8,2126,0.5263679128497153,23,False
+facebook,facebook,degree,度数最高,27,9,2142,0.5303292894280762,16,False
+facebook,facebook,degree,度数最高,27,10,2157,0.5340430799702897,15,False
+facebook,facebook,degree,度数最高,27,11,2167,0.5365189403317653,10,False
+facebook,facebook,degree,度数最高,27,12,2169,0.5370141124040604,2,False
+facebook,facebook,degree,度数最高,27,13,2170,0.537261698440208,1,True
+facebook,facebook,pagerank,PageRank 最高,27,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,27,1,277,0.06858133201287447,257,False
+facebook,facebook,pagerank,PageRank 最高,27,2,693,0.17157712305025996,416,False
+facebook,facebook,pagerank,PageRank 最高,27,3,1338,0.33127011636543696,645,False
+facebook,facebook,pagerank,PageRank 最高,27,4,1893,0.4686803664273335,555,False
+facebook,facebook,pagerank,PageRank 最高,27,5,2113,0.523149294379797,220,False
+facebook,facebook,pagerank,PageRank 最高,27,6,2201,0.5449368655607824,88,False
+facebook,facebook,pagerank,PageRank 最高,27,7,2236,0.553602376825947,35,False
+facebook,facebook,pagerank,PageRank 最高,27,8,2246,0.5560782371874227,10,False
+facebook,facebook,pagerank,PageRank 最高,27,9,2252,0.557563753404308,6,False
+facebook,facebook,pagerank,PageRank 最高,27,10,2263,0.5602871998019312,11,False
+facebook,facebook,pagerank,PageRank 最高,27,11,2267,0.5612775439465214,4,False
+facebook,facebook,pagerank,PageRank 最高,27,12,2269,0.5617727160188165,2,True
+facebook,facebook,kcore,k-core 最高,27,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,27,1,151,0.03738549145828175,131,False
+facebook,facebook,kcore,k-core 最高,27,2,326,0.08071304778410497,175,False
+facebook,facebook,kcore,k-core 最高,27,3,470,0.1163654369893538,144,False
+facebook,facebook,kcore,k-core 最高,27,4,551,0.13641990591730627,81,False
+facebook,facebook,kcore,k-core 最高,27,5,582,0.14409507303788066,31,False
+facebook,facebook,kcore,k-core 最高,27,6,609,0.15077989601386482,27,False
+facebook,facebook,kcore,k-core 最高,27,7,698,0.17281505323099777,89,False
+facebook,facebook,kcore,k-core 最高,27,8,868,0.21490467937608318,170,False
+facebook,facebook,kcore,k-core 最高,27,9,988,0.24461500371379055,120,False
+facebook,facebook,kcore,k-core 最高,27,10,1093,0.27061153750928446,105,False
+facebook,facebook,kcore,k-core 最高,27,11,1223,0.30279772220846746,130,False
+facebook,facebook,kcore,k-core 最高,27,12,1354,0.33523149294379795,131,False
+facebook,facebook,kcore,k-core 最高,27,13,1430,0.3540480316910126,76,False
+facebook,facebook,kcore,k-core 最高,27,14,1479,0.36617974746224313,49,False
+facebook,facebook,kcore,k-core 最高,27,15,1506,0.3728645704382273,27,False
+facebook,facebook,kcore,k-core 最高,27,16,1531,0.3790542213419163,25,False
+facebook,facebook,kcore,k-core 最高,27,17,1600,0.39613765783609806,69,False
+facebook,facebook,kcore,k-core 最高,27,18,1685,0.41718247090864075,85,False
+facebook,facebook,kcore,k-core 最高,27,19,1823,0.4513493438970042,138,False
+facebook,facebook,kcore,k-core 最高,27,20,1938,0.47982173805397377,115,False
+facebook,facebook,kcore,k-core 最高,27,21,1986,0.49170586778905667,48,False
+facebook,facebook,kcore,k-core 最高,27,22,2002,0.49566724436741766,16,False
+facebook,facebook,kcore,k-core 最高,27,23,2008,0.497152760584303,6,False
+facebook,facebook,kcore,k-core 最高,27,24,2011,0.49789551869274573,3,False
+facebook,facebook,kcore,k-core 最高,27,25,2016,0.49913344887348354,5,False
+facebook,facebook,kcore,k-core 最高,27,26,2018,0.49962862094577865,2,False
+facebook,facebook,kcore,k-core 最高,27,27,2019,0.4998762069819262,1,True
+facebook,facebook,cross_community,跨社区连接最高,27,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,27,1,256,0.06338202525377569,236,False
+facebook,facebook,cross_community,跨社区连接最高,27,2,807,0.19980193117108194,551,False
+facebook,facebook,cross_community,跨社区连接最高,27,3,1352,0.33473632087150285,545,False
+facebook,facebook,cross_community,跨社区连接最高,27,4,1711,0.42361970784847736,359,False
+facebook,facebook,cross_community,跨社区连接最高,27,5,1870,0.4629858875959396,159,False
+facebook,facebook,cross_community,跨社区连接最高,27,6,1945,0.4815548403070067,75,False
+facebook,facebook,cross_community,跨社区连接最高,27,7,1981,0.4904679376083189,36,False
+facebook,facebook,cross_community,跨社区连接最高,27,8,1996,0.4941817281505323,15,False
+facebook,facebook,cross_community,跨社区连接最高,27,9,2006,0.4966575885120079,10,False
+facebook,facebook,cross_community,跨社区连接最高,27,10,2016,0.49913344887348354,10,False
+facebook,facebook,cross_community,跨社区连接最高,27,11,2020,0.5001237930180737,4,False
+facebook,facebook,cross_community,跨社区连接最高,27,12,2021,0.5003713790542214,1,True
+facebook,facebook,random,随机种子,27,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,27,1,63,0.01559792027729636,43,False
+facebook,facebook,random,随机种子,27,2,262,0.06486754147066105,199,False
+facebook,facebook,random,随机种子,27,3,702,0.173805397375588,440,False
+facebook,facebook,random,随机种子,27,4,1328,0.3287942560039614,626,False
+facebook,facebook,random,随机种子,27,5,1715,0.4246100519930676,387,False
+facebook,facebook,random,随机种子,27,6,1905,0.47165139886110424,190,False
+facebook,facebook,random,随机种子,27,7,2016,0.49913344887348354,111,False
+facebook,facebook,random,随机种子,27,8,2087,0.5167120574399604,71,False
+facebook,facebook,random,随机种子,27,9,2131,0.5276058430304531,44,False
+facebook,facebook,random,随机种子,27,10,2153,0.5330527358256995,22,False
+facebook,facebook,random,随机种子,27,11,2159,0.5345382520425848,6,False
+facebook,facebook,random,随机种子,27,12,2166,0.5362713542956177,7,False
+facebook,facebook,random,随机种子,27,13,2169,0.5370141124040604,3,False
+facebook,facebook,random,随机种子,27,14,2171,0.5375092844763555,2,True
+facebook,facebook,degree,度数最高,28,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,28,1,338,0.08368408021787571,318,False
+facebook,facebook,degree,度数最高,28,2,912,0.22579846496657588,574,False
+facebook,facebook,degree,度数最高,28,3,1441,0.3567714780886358,529,False
+facebook,facebook,degree,度数最高,28,4,1827,0.45233968804159447,386,False
+facebook,facebook,degree,度数最高,28,5,2021,0.5003713790542214,194,False
+facebook,facebook,degree,度数最高,28,6,2107,0.5216637781629117,86,False
+facebook,facebook,degree,度数最高,28,7,2146,0.5313196335726665,39,False
+facebook,facebook,degree,度数最高,28,8,2161,0.53503342411488,15,False
+facebook,facebook,degree,度数最高,28,9,2166,0.5362713542956177,5,False
+facebook,facebook,degree,度数最高,28,10,2167,0.5365189403317653,1,False
+facebook,facebook,degree,度数最高,28,11,2168,0.5367665263679129,1,True
+facebook,facebook,pagerank,PageRank 最高,28,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,28,1,289,0.07155236444664521,269,False
+facebook,facebook,pagerank,PageRank 最高,28,2,740,0.18321366674919534,451,False
+facebook,facebook,pagerank,PageRank 最高,28,3,1459,0.3612280267392919,719,False
+facebook,facebook,pagerank,PageRank 最高,28,4,1901,0.470661054716514,442,False
+facebook,facebook,pagerank,PageRank 最高,28,5,2083,0.5157217132953701,182,False
+facebook,facebook,pagerank,PageRank 最高,28,6,2164,0.5357761822233226,81,False
+facebook,facebook,pagerank,PageRank 最高,28,7,2203,0.5454320376330775,39,False
+facebook,facebook,pagerank,PageRank 最高,28,8,2227,0.5513741025006189,24,False
+facebook,facebook,pagerank,PageRank 最高,28,9,2237,0.5538499628620945,10,False
+facebook,facebook,pagerank,PageRank 最高,28,10,2241,0.5548403070066849,4,True
+facebook,facebook,kcore,k-core 最高,28,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,28,1,153,0.037880663530576876,133,False
+facebook,facebook,kcore,k-core 最高,28,2,308,0.07625649913344887,155,False
+facebook,facebook,kcore,k-core 最高,28,3,451,0.11166130230255014,143,False
+facebook,facebook,kcore,k-core 最高,28,4,538,0.13320128744738796,87,False
+facebook,facebook,kcore,k-core 最高,28,5,583,0.1443426590740282,45,False
+facebook,facebook,kcore,k-core 最高,28,6,627,0.1552364446645209,44,False
+facebook,facebook,kcore,k-core 最高,28,7,650,0.16093092349591484,23,False
+facebook,facebook,kcore,k-core 最高,28,8,663,0.16414954196583312,13,False
+facebook,facebook,kcore,k-core 最高,28,9,674,0.1668729883634563,11,False
+facebook,facebook,kcore,k-core 最高,28,10,682,0.16885367665263679,8,False
+facebook,facebook,kcore,k-core 最高,28,11,686,0.16984402079722705,4,False
+facebook,facebook,kcore,k-core 最高,28,12,687,0.1700916068333746,1,True
+facebook,facebook,cross_community,跨社区连接最高,28,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,28,1,261,0.06461995543451349,241,False
+facebook,facebook,cross_community,跨社区连接最高,28,2,791,0.19584055459272098,530,False
+facebook,facebook,cross_community,跨社区连接最高,28,3,1353,0.3349839069076504,562,False
+facebook,facebook,cross_community,跨社区连接最高,28,4,1724,0.42683832631839563,371,False
+facebook,facebook,cross_community,跨社区连接最高,28,5,1921,0.47561277543946523,197,False
+facebook,facebook,cross_community,跨社区连接最高,28,6,2018,0.49962862094577865,97,False
+facebook,facebook,cross_community,跨社区连接最高,28,7,2094,0.5184451596929933,76,False
+facebook,facebook,cross_community,跨社区连接最高,28,8,2138,0.529338945283486,44,False
+facebook,facebook,cross_community,跨社区连接最高,28,9,2163,0.5355285961871751,25,False
+facebook,facebook,cross_community,跨社区连接最高,28,10,2174,0.5382520425847982,11,False
+facebook,facebook,cross_community,跨社区连接最高,28,11,2179,0.539489972765536,5,False
+facebook,facebook,cross_community,跨社区连接最高,28,12,2182,0.5402327308739787,3,False
+facebook,facebook,cross_community,跨社区连接最高,28,13,2185,0.5409754889824214,3,False
+facebook,facebook,cross_community,跨社区连接最高,28,14,2188,0.541718247090864,3,False
+facebook,facebook,cross_community,跨社区连接最高,28,15,2189,0.5419658331270116,1,True
+facebook,facebook,random,随机种子,28,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,28,1,52,0.012874473879673186,32,False
+facebook,facebook,random,随机种子,28,2,202,0.05001237930180738,150,False
+facebook,facebook,random,随机种子,28,3,603,0.14929437979697946,401,False
+facebook,facebook,random,随机种子,28,4,964,0.23867293884624907,361,False
+facebook,facebook,random,随机种子,28,5,1175,0.2909135924733845,211,False
+facebook,facebook,random,随机种子,28,6,1333,0.3300321861846992,158,False
+facebook,facebook,random,随机种子,28,7,1442,0.35701906412478335,109,False
+facebook,facebook,random,随机种子,28,8,1497,0.3706362961128992,55,False
+facebook,facebook,random,随机种子,28,9,1523,0.37707353305273583,26,False
+facebook,facebook,random,随机种子,28,10,1535,0.38004456548650656,12,False
+facebook,facebook,random,随机种子,28,11,1542,0.3817776677395395,7,False
+facebook,facebook,random,随机种子,28,12,1545,0.3825204258479822,3,False
+facebook,facebook,random,随机种子,28,13,1546,0.38276801188412973,1,True
+facebook,facebook,degree,度数最高,29,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,29,1,334,0.08269373607328546,314,False
+facebook,facebook,degree,度数最高,29,2,880,0.21787571180985393,546,False
+facebook,facebook,degree,度数最高,29,3,1366,0.33820252537756873,486,False
+facebook,facebook,degree,度数最高,29,4,1731,0.42857142857142855,365,False
+facebook,facebook,degree,度数最高,29,5,1949,0.48254518445159694,218,False
+facebook,facebook,degree,度数最高,29,6,2071,0.5127506808615994,122,False
+facebook,facebook,degree,度数最高,29,7,2123,0.5256251547412726,52,False
+facebook,facebook,degree,度数最高,29,8,2143,0.5305768754642238,20,False
+facebook,facebook,degree,度数最高,29,9,2152,0.5328051497895518,9,False
+facebook,facebook,degree,度数最高,29,10,2156,0.5337954939341422,4,False
+facebook,facebook,degree,度数最高,29,11,2157,0.5340430799702897,1,False
+facebook,facebook,degree,度数最高,29,12,2158,0.5342906660064373,1,True
+facebook,facebook,pagerank,PageRank 最高,29,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,29,1,257,0.06362961128992325,237,False
+facebook,facebook,pagerank,PageRank 最高,29,2,627,0.1552364446645209,370,False
+facebook,facebook,pagerank,PageRank 最高,29,3,1315,0.32557563753404306,688,False
+facebook,facebook,pagerank,PageRank 最高,29,4,1815,0.44936865560782374,500,False
+facebook,facebook,pagerank,PageRank 最高,29,5,2038,0.5045803416687299,223,False
+facebook,facebook,pagerank,PageRank 最高,29,6,2150,0.5323099777172567,112,False
+facebook,facebook,pagerank,PageRank 最高,29,7,2207,0.5464223817776678,57,False
+facebook,facebook,pagerank,PageRank 最高,29,8,2225,0.5508789304283238,18,False
+facebook,facebook,pagerank,PageRank 最高,29,9,2234,0.5531072047536519,9,False
+facebook,facebook,pagerank,PageRank 最高,29,10,2238,0.5540975488982421,4,False
+facebook,facebook,pagerank,PageRank 最高,29,11,2239,0.5543451349343897,1,False
+facebook,facebook,pagerank,PageRank 最高,29,12,2240,0.5545927209705372,1,True
+facebook,facebook,kcore,k-core 最高,29,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,29,1,143,0.03540480316910126,123,False
+facebook,facebook,kcore,k-core 最高,29,2,274,0.06783857390443179,131,False
+facebook,facebook,kcore,k-core 最高,29,3,403,0.0997771725674672,129,False
+facebook,facebook,kcore,k-core 最高,29,4,508,0.12577370636296112,105,False
+facebook,facebook,kcore,k-core 最高,29,5,609,0.15077989601386482,101,False
+facebook,facebook,kcore,k-core 最高,29,6,780,0.1931171081950978,171,False
+facebook,facebook,kcore,k-core 最高,29,7,944,0.23372121812329785,164,False
+facebook,facebook,kcore,k-core 最高,29,8,1079,0.26714533300321863,135,False
+facebook,facebook,kcore,k-core 最高,29,9,1291,0.3196335726665016,212,False
+facebook,facebook,kcore,k-core 最高,29,10,1548,0.38326318395642484,257,False
+facebook,facebook,kcore,k-core 最高,29,11,1714,0.42436246595692,166,False
+facebook,facebook,kcore,k-core 最高,29,12,1802,0.4461500371379054,88,False
+facebook,facebook,kcore,k-core 最高,29,13,1844,0.456548650656103,42,False
+facebook,facebook,kcore,k-core 最高,29,14,1856,0.45951968308987373,12,False
+facebook,facebook,kcore,k-core 最高,29,15,1861,0.46075761327061154,5,True
+facebook,facebook,cross_community,跨社区连接最高,29,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,29,1,249,0.06164892300074276,229,False
+facebook,facebook,cross_community,跨社区连接最高,29,2,722,0.17875711809853925,473,False
+facebook,facebook,cross_community,跨社区连接最高,29,3,1222,0.3025501361723199,500,False
+facebook,facebook,cross_community,跨社区连接最高,29,4,1565,0.3874721465709334,343,False
+facebook,facebook,cross_community,跨社区连接最高,29,5,1767,0.4374845258727408,202,False
+facebook,facebook,cross_community,跨社区连接最高,29,6,1905,0.47165139886110424,138,False
+facebook,facebook,cross_community,跨社区连接最高,29,7,1972,0.48823966328299084,67,False
+facebook,facebook,cross_community,跨社区连接最高,29,8,2011,0.49789551869274573,39,False
+facebook,facebook,cross_community,跨社区连接最高,29,9,2030,0.5025996533795494,19,False
+facebook,facebook,cross_community,跨社区连接最高,29,10,2040,0.505075513741025,10,False
+facebook,facebook,cross_community,跨社区连接最高,29,11,2053,0.5082941322109433,13,False
+facebook,facebook,cross_community,跨社区连接最高,29,12,2061,0.5102748205001237,8,False
+facebook,facebook,cross_community,跨社区连接最高,29,13,2068,0.5120079227531568,7,False
+facebook,facebook,cross_community,跨社区连接最高,29,14,2075,0.5137410250061897,7,False
+facebook,facebook,cross_community,跨社区连接最高,29,15,2079,0.5147313691507799,4,False
+facebook,facebook,cross_community,跨社区连接最高,29,16,2080,0.5149789551869275,1,False
+facebook,facebook,cross_community,跨社区连接最高,29,17,2081,0.515226541223075,1,True
+facebook,facebook,random,随机种子,29,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,29,1,49,0.012131715771230503,29,False
+facebook,facebook,random,随机种子,29,2,170,0.042089626145085414,121,False
+facebook,facebook,random,随机种子,29,3,471,0.11661302302550136,301,False
+facebook,facebook,random,随机种子,29,4,945,0.2339688041594454,474,False
+facebook,facebook,random,随机种子,29,5,1322,0.32730873978707603,377,False
+facebook,facebook,random,随机种子,29,6,1642,0.4065362713542956,320,False
+facebook,facebook,random,随机种子,29,7,1860,0.460510027234464,218,False
+facebook,facebook,random,随机种子,29,8,1962,0.4857638029215152,102,False
+facebook,facebook,random,随机种子,29,9,2003,0.49591483040356527,41,False
+facebook,facebook,random,随机种子,29,10,2040,0.505075513741025,37,False
+facebook,facebook,random,随机种子,29,11,2053,0.5082941322109433,13,False
+facebook,facebook,random,随机种子,29,12,2064,0.5110175786085664,11,False
+facebook,facebook,random,随机种子,29,13,2071,0.5127506808615994,7,False
+facebook,facebook,random,随机种子,29,14,2075,0.5137410250061897,4,False
+facebook,facebook,random,随机种子,29,15,2076,0.5139886110423372,1,False
+facebook,facebook,random,随机种子,29,16,2077,0.5142361970784848,1,True
+facebook,facebook,degree,度数最高,30,0,20,0.0049517207229512255,20,False
+facebook,facebook,degree,度数最高,30,1,350,0.08665511265164645,330,False
+facebook,facebook,degree,度数最高,30,2,949,0.23495914830403566,599,False
+facebook,facebook,degree,度数最高,30,3,1484,0.36741767764298094,535,False
+facebook,facebook,degree,度数最高,30,4,1796,0.44466452092102005,312,False
+facebook,facebook,degree,度数最高,30,5,1973,0.4884872493191384,177,False
+facebook,facebook,degree,度数最高,30,6,2056,0.509036890319386,83,False
+facebook,facebook,degree,度数最高,30,7,2096,0.5189403317652884,40,False
+facebook,facebook,degree,度数最高,30,8,2120,0.5248823966328299,24,False
+facebook,facebook,degree,度数最高,30,9,2134,0.5283486011388958,14,False
+facebook,facebook,degree,度数最高,30,10,2139,0.5295865313196336,5,False
+facebook,facebook,degree,度数最高,30,11,2144,0.5308244615003713,5,False
+facebook,facebook,degree,度数最高,30,12,2146,0.5313196335726665,2,False
+facebook,facebook,degree,度数最高,30,13,2149,0.5320623916811091,3,False
+facebook,facebook,degree,度数最高,30,14,2157,0.5340430799702897,8,False
+facebook,facebook,degree,度数最高,30,15,2168,0.5367665263679129,11,False
+facebook,facebook,degree,度数最高,30,16,2181,0.5399851448378311,13,False
+facebook,facebook,degree,度数最高,30,17,2189,0.5419658331270116,8,False
+facebook,facebook,degree,度数最高,30,18,2193,0.5429561772716018,4,True
+facebook,facebook,pagerank,PageRank 最高,30,0,20,0.0049517207229512255,20,False
+facebook,facebook,pagerank,PageRank 最高,30,1,309,0.07650408516959643,289,False
+facebook,facebook,pagerank,PageRank 最高,30,2,838,0.20747709829165636,529,False
+facebook,facebook,pagerank,PageRank 最高,30,3,1544,0.38227283981183463,706,False
+facebook,facebook,pagerank,PageRank 最高,30,4,1940,0.48031691012626887,396,False
+facebook,facebook,pagerank,PageRank 最高,30,5,2124,0.5258727407774202,184,False
+facebook,facebook,pagerank,PageRank 最高,30,6,2200,0.5446892795246349,76,False
+facebook,facebook,pagerank,PageRank 最高,30,7,2237,0.5538499628620945,37,False
+facebook,facebook,pagerank,PageRank 最高,30,8,2257,0.5588016835850458,20,False
+facebook,facebook,pagerank,PageRank 最高,30,9,2266,0.5610299579103738,9,False
+facebook,facebook,pagerank,PageRank 最高,30,10,2270,0.5620203020549641,4,False
+facebook,facebook,pagerank,PageRank 最高,30,11,2271,0.5622678880911116,1,True
+facebook,facebook,kcore,k-core 最高,30,0,20,0.0049517207229512255,20,False
+facebook,facebook,kcore,k-core 最高,30,1,166,0.041099282000495174,146,False
+facebook,facebook,kcore,k-core 最高,30,2,352,0.08715028472394157,186,False
+facebook,facebook,kcore,k-core 最高,30,3,518,0.12824956672443674,166,False
+facebook,facebook,kcore,k-core 最高,30,4,652,0.16142609556820994,134,False
+facebook,facebook,kcore,k-core 最高,30,5,757,0.18742262936370388,105,False
+facebook,facebook,kcore,k-core 最高,30,6,854,0.21143847487001732,97,False
+facebook,facebook,kcore,k-core 最高,30,7,984,0.2436246595692003,130,False
+facebook,facebook,kcore,k-core 最高,30,8,1214,0.3005694478831394,230,False
+facebook,facebook,kcore,k-core 最高,30,9,1399,0.34637286457043825,185,False
+facebook,facebook,kcore,k-core 最高,30,10,1456,0.36048526863084923,57,False
+facebook,facebook,kcore,k-core 最高,30,11,1479,0.36617974746224313,23,False
+facebook,facebook,kcore,k-core 最高,30,12,1485,0.3676652636791285,6,False
+facebook,facebook,kcore,k-core 最高,30,13,1489,0.36865560782371876,4,False
+facebook,facebook,kcore,k-core 最高,30,14,1497,0.3706362961128992,8,False
+facebook,facebook,kcore,k-core 最高,30,15,1508,0.3733597425105224,11,False
+facebook,facebook,kcore,k-core 最高,30,16,1521,0.37657836098044073,13,False
+facebook,facebook,kcore,k-core 最高,30,17,1529,0.3785590492696212,8,False
+facebook,facebook,kcore,k-core 最高,30,18,1533,0.37954939341421146,4,True
+facebook,facebook,cross_community,跨社区连接最高,30,0,20,0.0049517207229512255,20,False
+facebook,facebook,cross_community,跨社区连接最高,30,1,261,0.06461995543451349,241,False
+facebook,facebook,cross_community,跨社区连接最高,30,2,817,0.20227779153255757,556,False
+facebook,facebook,cross_community,跨社区连接最高,30,3,1363,0.337459767269126,546,False
+facebook,facebook,cross_community,跨社区连接最高,30,4,1690,0.41842040108937856,327,False
+facebook,facebook,cross_community,跨社区连接最高,30,5,1885,0.466699678138153,195,False
+facebook,facebook,cross_community,跨社区连接最高,30,6,1979,0.48997276553602376,94,False
+facebook,facebook,cross_community,跨社区连接最高,30,7,2052,0.5080465461747957,73,False
+facebook,facebook,cross_community,跨社区连接最高,30,8,2097,0.519187917801436,45,False
+facebook,facebook,cross_community,跨社区连接最高,30,9,2128,0.5268630849220104,31,False
+facebook,facebook,cross_community,跨社区连接最高,30,10,2141,0.5300817033919287,13,False
+facebook,facebook,cross_community,跨社区连接最高,30,11,2152,0.5328051497895518,11,False
+facebook,facebook,cross_community,跨社区连接最高,30,12,2162,0.5352810101510275,10,False
+facebook,facebook,cross_community,跨社区连接最高,30,13,2174,0.5382520425847982,12,False
+facebook,facebook,cross_community,跨社区连接最高,30,14,2188,0.541718247090864,14,False
+facebook,facebook,cross_community,跨社区连接最高,30,15,2196,0.5436989353800445,8,False
+facebook,facebook,cross_community,跨社区连接最高,30,16,2200,0.5446892795246349,4,True
+facebook,facebook,random,随机种子,30,0,20,0.0049517207229512255,20,False
+facebook,facebook,random,随机种子,30,1,55,0.01361723198811587,35,False
+facebook,facebook,random,随机种子,30,2,182,0.045060658578856154,127,False
+facebook,facebook,random,随机种子,30,3,564,0.13963852438722457,382,False
+facebook,facebook,random,随机种子,30,4,1180,0.2921515226541223,616,False
+facebook,facebook,random,随机种子,30,5,1654,0.4095073037880664,474,False
+facebook,facebook,random,随机种子,30,6,1866,0.46199554345134936,212,False
+facebook,facebook,random,随机种子,30,7,1972,0.48823966328299084,106,False
+facebook,facebook,random,随机种子,30,8,2032,0.5030948254518445,60,False
+facebook,facebook,random,随机种子,30,9,2069,0.5122555087893043,37,False
+facebook,facebook,random,随机种子,30,10,2097,0.519187917801436,28,False
+facebook,facebook,random,随机种子,30,11,2136,0.5288437732111909,39,False
+facebook,facebook,random,随机种子,30,12,2146,0.5313196335726665,10,False
+facebook,facebook,random,随机种子,30,13,2155,0.5335479078979946,9,False
+facebook,facebook,random,随机种子,30,14,2158,0.5342906660064373,3,False
+facebook,facebook,random,随机种子,30,15,2161,0.53503342411488,3,False
+facebook,facebook,random,随机种子,30,16,2169,0.5370141124040604,8,False
+facebook,facebook,random,随机种子,30,17,2180,0.5397375588016836,11,False
+facebook,facebook,random,随机种子,30,18,2193,0.5429561772716018,13,False
+facebook,facebook,random,随机种子,30,19,2201,0.5449368655607824,8,False
+facebook,facebook,random,随机种子,30,20,2205,0.5459272097053726,4,True
