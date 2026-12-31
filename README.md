@@ -162,6 +162,8 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `src/network_lab/bowtie.py` | 计算 LiveJournal 有向领结、区域统计、跨区域流向和节点归属 | 已跑通 `livejournal_e1` |
 | `src/network_lab/propagation.py` | 模块 3 独立级联模拟、五类种子、Jaccard 重叠与完整结果输出 | 已跑通 `facebook` / `livejournal_e1` |
 | `src/dashboard_pages/propagation.py` | 模块 3 大屏页面：传播曲线、最终覆盖、目标轮次、种子效率、重叠热图与重跑器 | 已实现 |
+| `src/network_lab/link_prediction.py` | 模块 5 拓扑留出关系预测：训练/验证拆分、负样本、五算法、AUC/P@K/Recall@K 与解释 | 已跑通 `facebook` / `livejournal_e1` |
+| `src/dashboard_pages/link_prediction.py` | 模块 5 页面：候选范围、评测表、分数分布和可解释推荐示例 | 已实现 |
 | `validate_network_results.py` | 校验模块 1—7 的统一结果信封以及模块 1、3 完整性 | 已跑通 |
 
 公共模块：
@@ -190,6 +192,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/A图视图与网络全景.md` | A 的图视图规则、生成命令、当前网络资产与页面边界 |
 | `docs/社交网络大屏改版操作手册.md` | 四人改版的统一口径、公共契约、职责边界与验收规则 |
 | `docs/七人并行开发操作手册.md` | 下一阶段模块 1—7 的七人分工、并行顺序、AI 协作规则、实现步骤和验收门禁 |
+| `docs/F链路预测实验.md` | 模块 5 的留出验证、五算法口径、真实结果、复现命令与限制 |
 
 ## 当前进度
 
@@ -207,6 +210,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] 全项目结果验收 16/16 PASS，pytest 全部通过
 - [x] 模块 1 有向领结：统一实验框架、真实 `livejournal_e1` 结果和领结大屏已接入
 - [x] 模块 3 信息传播模拟：五策略独立级联、30 次可复现实验、结果文件和传播大屏已接入
+- [x] 模块 5 链路预测：五算法共享训练图与候选集，双数据集真实结果、无泄漏测试、解释页面已接入
 - [ ] A/B/C 四个社交网络页面模块合并后，重拍新版五页签截图并完成整体验收
 - [ ] 正式报告与答辩材料（本轮不做）
 - [ ] Issue #7 亮点实验：本轮明确暂缓，不进入验收

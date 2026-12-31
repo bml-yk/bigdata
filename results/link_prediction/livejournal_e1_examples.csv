@@ -1,0 +1,51 @@
+﻿algorithm,algorithm_label,rank,candidate_id,src,dst,score,is_positive_validation_edge,hit,common_neighbors_count,common_neighbors,reason
+common_neighbors,共同好友/共同中介数,1,livejournal_e1:1439327:1371973,1439327,1371973,1.0,True,True,1,1439371,训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。
+common_neighbors,共同好友/共同中介数,2,livejournal_e1:1208:742294,1208,742294,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,3,livejournal_e1:2181:281891,2181,281891,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,4,livejournal_e1:4548:823897,4548,823897,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,5,livejournal_e1:8683:652296,8683,652296,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,6,livejournal_e1:9422:7381,9422,7381,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,7,livejournal_e1:9553:1623425,9553,1623425,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,8,livejournal_e1:11964:1770225,11964,1770225,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,9,livejournal_e1:12204:536395,12204,536395,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+common_neighbors,共同好友/共同中介数,10,livejournal_e1:15071:1860776,15071,1860776,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,1,livejournal_e1:1439327:1371973,1439327,1371973,0.083333333333,True,True,1,1439371,训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。
+jaccard,Jaccard,2,livejournal_e1:1208:742294,1208,742294,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,3,livejournal_e1:2181:281891,2181,281891,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,4,livejournal_e1:4548:823897,4548,823897,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,5,livejournal_e1:8683:652296,8683,652296,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,6,livejournal_e1:9422:7381,9422,7381,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,7,livejournal_e1:9553:1623425,9553,1623425,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,8,livejournal_e1:11964:1770225,11964,1770225,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,9,livejournal_e1:12204:536395,12204,536395,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+jaccard,Jaccard,10,livejournal_e1:15071:1860776,15071,1860776,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,1,livejournal_e1:1439327:1371973,1439327,1371973,0.62133493456,True,True,1,1439371,训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。
+adamic_adar,Adamic-Adar,2,livejournal_e1:1208:742294,1208,742294,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,3,livejournal_e1:2181:281891,2181,281891,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,4,livejournal_e1:4548:823897,4548,823897,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,5,livejournal_e1:8683:652296,8683,652296,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,6,livejournal_e1:9422:7381,9422,7381,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,7,livejournal_e1:9553:1623425,9553,1623425,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,8,livejournal_e1:11964:1770225,11964,1770225,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,9,livejournal_e1:12204:536395,12204,536395,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+adamic_adar,Adamic-Adar,10,livejournal_e1:15071:1860776,15071,1860776,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,1,livejournal_e1:1439327:1371973,1439327,1371973,0.2,True,True,1,1439371,训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。
+resource_allocation,资源分配,2,livejournal_e1:1208:742294,1208,742294,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,3,livejournal_e1:2181:281891,2181,281891,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,4,livejournal_e1:4548:823897,4548,823897,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,5,livejournal_e1:8683:652296,8683,652296,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,6,livejournal_e1:9422:7381,9422,7381,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,7,livejournal_e1:9553:1623425,9553,1623425,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,8,livejournal_e1:11964:1770225,11964,1770225,0.0,False,False,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,9,livejournal_e1:12204:536395,12204,536395,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+resource_allocation,资源分配,10,livejournal_e1:15071:1860776,15071,1860776,0.0,True,True,0,,训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。
+personalized_pagerank,Personalized PageRank,1,livejournal_e1:1650149:1650292,1650149,1650292,0.022504489351,True,True,0,,Personalized PageRank：从源节点 1650149 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,2,livejournal_e1:1439327:1371973,1439327,1371973,0.014743554603,True,True,1,1439371,Personalized PageRank：从源节点 1439327 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,3,livejournal_e1:442236:1568887,442236,1568887,0.003874097812,True,True,0,,Personalized PageRank：从源节点 442236 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,4,livejournal_e1:3035266:3035262,3035266,3035262,0.003081059636,True,True,0,,Personalized PageRank：从源节点 3035266 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,5,livejournal_e1:2636416:1672563,2636416,1672563,0.003027948985,True,True,0,,Personalized PageRank：从源节点 2636416 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,6,livejournal_e1:1649766:1649675,1649766,1649675,0.000332631563,True,True,0,,Personalized PageRank：从源节点 1649766 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,7,livejournal_e1:102457:562997,102457,562997,1.0508883e-05,True,True,0,,Personalized PageRank：从源节点 102457 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,8,livejournal_e1:2790863:1560112,2790863,1560112,6.451293e-06,True,True,0,,Personalized PageRank：从源节点 2790863 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,9,livejournal_e1:1829213:3225378,1829213,3225378,6.033048e-06,True,True,0,,Personalized PageRank：从源节点 1829213 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。
+personalized_pagerank,Personalized PageRank,10,livejournal_e1:712465:449014,712465,449014,5.106086e-06,True,True,0,,Personalized PageRank：从源节点 712465 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。

@@ -1,0 +1,1512 @@
+{
+  "schema_version": "1.0",
+  "module": "link_prediction",
+  "dataset": "livejournal",
+  "tag": "livejournal_e1",
+  "scope": {
+    "graph_scope": "sample",
+    "graph_type": "directed",
+    "sample_frac": 0.01,
+    "sample_mode": "edge"
+  },
+  "status": "success",
+  "parameters": {
+    "validation_fraction": 0.1,
+    "negative_ratio": 1.0,
+    "max_evaluated_positives": 500,
+    "k_values": [
+      10,
+      20,
+      50
+    ],
+    "example_k": 10,
+    "split_seed": 20261230,
+    "candidate_seed": 20261231,
+    "negative_seed": 20261232,
+    "ppr": {
+      "damping": 0.85,
+      "tolerance": 1e-08,
+      "max_iter": 30,
+      "personalization": "single_source",
+      "transition": "row_normalized_training_graph",
+      "dangling_policy": "return_to_personalization_source",
+      "convergence_metric": "l1_delta"
+    },
+    "rng": "numpy.random.Generator(PCG64)",
+    "tie_break": "src_ascending_then_dst_ascending",
+    "algorithms": [
+      "common_neighbors",
+      "jaccard",
+      "adamic_adar",
+      "resource_allocation",
+      "personalized_pagerank"
+    ],
+    "algorithm_labels": {
+      "common_neighbors": "共同好友/共同中介数",
+      "jaccard": "Jaccard",
+      "adamic_adar": "Adamic-Adar",
+      "resource_allocation": "资源分配",
+      "personalized_pagerank": "Personalized PageRank"
+    },
+    "algorithm_version": "link-prediction-v1",
+    "directed": true,
+    "local_features": "训练图邻居集合；无向图两侧均为无向邻居，有向图 src 用出邻居、dst 用入邻居",
+    "adamic_adar_degree": "中间节点在训练图无向投影中的唯一邻接点数；有向图取入邻居与出邻居并集大小",
+    "resource_allocation_degree": "与 Adamic-Adar 相同的训练图支撑度"
+  },
+  "input": {
+    "tag": "livejournal_e1",
+    "dataset": "livejournal",
+    "view": "directed",
+    "directed": true,
+    "graph_type": "directed",
+    "vertices": 853397,
+    "input_edge_rows": 689865,
+    "self_loops_removed": 5206,
+    "duplicate_edges_removed": 0,
+    "edges": 684659,
+    "missing_endpoint_nodes_added": 0,
+    "input_paths": [
+      "data/parquet/livejournal_e1/edges",
+      "data/parquet/livejournal_e1/vertices"
+    ],
+    "clean_edges": 684659,
+    "train_edges": 616193,
+    "validation_positive_edges_total": 68466,
+    "evaluated_positive_candidates": 500,
+    "negative_candidates": 500,
+    "candidate_total": 1000,
+    "ppr_sources_evaluated": 1000
+  },
+  "provenance": {
+    "script": "src/network_lab/link_prediction.py",
+    "generated_at_utc": "2026-12-31T07:08:59+00:00",
+    "python_version": "3.11.15"
+  },
+  "result": {
+    "label": "拓扑留出关系预测实验",
+    "not_future_prediction": true,
+    "evaluation_scope": "sampled_candidate_set",
+    "candidate_summary": {
+      "original_clean_edges": 684659,
+      "train_edges": 616193,
+      "validation_positive_edges_total": 68466,
+      "evaluated_positive_candidates": 500,
+      "negative_candidates": 500,
+      "candidate_total": 1000,
+      "positive_ratio_in_candidates": 0.5,
+      "negative_sampling": "从原图清洗边的补集中按固定种子均匀抽样；负样本不与训练边或验证正边重复。",
+      "candidate_limit": "验证正边候选最多 500 条，负样本数 = 候选正边数 × 1.0000。"
+    },
+    "algorithms": [
+      {
+        "algorithm": "common_neighbors",
+        "label": "共同好友/共同中介数",
+        "auc": 0.501,
+        "precision_at_k": {
+          "10": 0.7,
+          "20": 0.55,
+          "50": 0.58
+        },
+        "recall_at_k": {
+          "10": 0.014,
+          "20": 0.022,
+          "50": 0.058
+        },
+        "score_distribution": {
+          "min": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "max": 1.0,
+          "mean": 0.001,
+          "zero_count": 999
+        }
+      },
+      {
+        "algorithm": "jaccard",
+        "label": "Jaccard",
+        "auc": 0.501,
+        "precision_at_k": {
+          "10": 0.7,
+          "20": 0.55,
+          "50": 0.58
+        },
+        "recall_at_k": {
+          "10": 0.014,
+          "20": 0.022,
+          "50": 0.058
+        },
+        "score_distribution": {
+          "min": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "max": 0.083333333333,
+          "mean": 8.3333333e-05,
+          "zero_count": 999
+        }
+      },
+      {
+        "algorithm": "adamic_adar",
+        "label": "Adamic-Adar",
+        "auc": 0.501,
+        "precision_at_k": {
+          "10": 0.7,
+          "20": 0.55,
+          "50": 0.58
+        },
+        "recall_at_k": {
+          "10": 0.014,
+          "20": 0.022,
+          "50": 0.058
+        },
+        "score_distribution": {
+          "min": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "max": 0.62133493456,
+          "mean": 0.000621334935,
+          "zero_count": 999
+        }
+      },
+      {
+        "algorithm": "resource_allocation",
+        "label": "资源分配",
+        "auc": 0.501,
+        "precision_at_k": {
+          "10": 0.7,
+          "20": 0.55,
+          "50": 0.58
+        },
+        "recall_at_k": {
+          "10": 0.014,
+          "20": 0.022,
+          "50": 0.058
+        },
+        "score_distribution": {
+          "min": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "max": 0.2,
+          "mean": 0.0002,
+          "zero_count": 999
+        }
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "label": "Personalized PageRank",
+        "auc": 0.520018,
+        "precision_at_k": {
+          "10": 1.0,
+          "20": 0.95,
+          "50": 0.76
+        },
+        "recall_at_k": {
+          "10": 0.02,
+          "20": 0.038,
+          "50": 0.076
+        },
+        "score_distribution": {
+          "min": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "max": 0.022504489351,
+          "mean": 4.7597425e-05,
+          "zero_count": 978
+        }
+      }
+    ],
+    "examples": [
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 1,
+        "candidate_id": "livejournal_e1:1439327:1371973",
+        "src": 1439327,
+        "dst": 1371973,
+        "score": 1.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [
+          1439371
+        ],
+        "common_neighbors_count": 1,
+        "union_size": 12,
+        "local_feature_values": {
+          "common_neighbors": 1.0,
+          "jaccard": 0.08333333333333333,
+          "adamic_adar": 0.6213349345596119,
+          "resource_allocation": 0.2
+        },
+        "contributions": [
+          {
+            "intermediate": 1439371,
+            "training_support_degree": 5,
+            "common_neighbor_contribution": 1,
+            "adamic_adar_weight": 0.62133493456,
+            "resource_allocation_weight": 0.2
+          }
+        ],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 2,
+        "candidate_id": "livejournal_e1:1208:742294",
+        "src": 1208,
+        "dst": 742294,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 3,
+        "candidate_id": "livejournal_e1:2181:281891",
+        "src": 2181,
+        "dst": 281891,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 4,
+        "candidate_id": "livejournal_e1:4548:823897",
+        "src": 4548,
+        "dst": 823897,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 3,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 5,
+        "candidate_id": "livejournal_e1:8683:652296",
+        "src": 8683,
+        "dst": 652296,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 6,
+        "candidate_id": "livejournal_e1:9422:7381",
+        "src": 9422,
+        "dst": 7381,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 7,
+        "candidate_id": "livejournal_e1:9553:1623425",
+        "src": 9553,
+        "dst": 1623425,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 5,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 8,
+        "candidate_id": "livejournal_e1:11964:1770225",
+        "src": 11964,
+        "dst": 1770225,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 9,
+        "candidate_id": "livejournal_e1:12204:536395",
+        "src": 12204,
+        "dst": 536395,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 2,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "common_neighbors",
+        "algorithm_label": "共同好友/共同中介数",
+        "rank": 10,
+        "candidate_id": "livejournal_e1:15071:1860776",
+        "src": 15071,
+        "dst": 1860776,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 1,
+        "candidate_id": "livejournal_e1:1439327:1371973",
+        "src": 1439327,
+        "dst": 1371973,
+        "score": 0.083333333333,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [
+          1439371
+        ],
+        "common_neighbors_count": 1,
+        "union_size": 12,
+        "local_feature_values": {
+          "common_neighbors": 1.0,
+          "jaccard": 0.08333333333333333,
+          "adamic_adar": 0.6213349345596119,
+          "resource_allocation": 0.2
+        },
+        "contributions": [
+          {
+            "intermediate": 1439371,
+            "training_support_degree": 5,
+            "common_neighbor_contribution": 1,
+            "adamic_adar_weight": 0.62133493456,
+            "resource_allocation_weight": 0.2
+          }
+        ],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 2,
+        "candidate_id": "livejournal_e1:1208:742294",
+        "src": 1208,
+        "dst": 742294,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 3,
+        "candidate_id": "livejournal_e1:2181:281891",
+        "src": 2181,
+        "dst": 281891,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 4,
+        "candidate_id": "livejournal_e1:4548:823897",
+        "src": 4548,
+        "dst": 823897,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 3,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 5,
+        "candidate_id": "livejournal_e1:8683:652296",
+        "src": 8683,
+        "dst": 652296,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 6,
+        "candidate_id": "livejournal_e1:9422:7381",
+        "src": 9422,
+        "dst": 7381,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 7,
+        "candidate_id": "livejournal_e1:9553:1623425",
+        "src": 9553,
+        "dst": 1623425,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 5,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 8,
+        "candidate_id": "livejournal_e1:11964:1770225",
+        "src": 11964,
+        "dst": 1770225,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 9,
+        "candidate_id": "livejournal_e1:12204:536395",
+        "src": 12204,
+        "dst": 536395,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 2,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "jaccard",
+        "algorithm_label": "Jaccard",
+        "rank": 10,
+        "candidate_id": "livejournal_e1:15071:1860776",
+        "src": 15071,
+        "dst": 1860776,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 1,
+        "candidate_id": "livejournal_e1:1439327:1371973",
+        "src": 1439327,
+        "dst": 1371973,
+        "score": 0.62133493456,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [
+          1439371
+        ],
+        "common_neighbors_count": 1,
+        "union_size": 12,
+        "local_feature_values": {
+          "common_neighbors": 1.0,
+          "jaccard": 0.08333333333333333,
+          "adamic_adar": 0.6213349345596119,
+          "resource_allocation": 0.2
+        },
+        "contributions": [
+          {
+            "intermediate": 1439371,
+            "training_support_degree": 5,
+            "common_neighbor_contribution": 1,
+            "adamic_adar_weight": 0.62133493456,
+            "resource_allocation_weight": 0.2
+          }
+        ],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 2,
+        "candidate_id": "livejournal_e1:1208:742294",
+        "src": 1208,
+        "dst": 742294,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 3,
+        "candidate_id": "livejournal_e1:2181:281891",
+        "src": 2181,
+        "dst": 281891,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 4,
+        "candidate_id": "livejournal_e1:4548:823897",
+        "src": 4548,
+        "dst": 823897,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 3,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 5,
+        "candidate_id": "livejournal_e1:8683:652296",
+        "src": 8683,
+        "dst": 652296,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 6,
+        "candidate_id": "livejournal_e1:9422:7381",
+        "src": 9422,
+        "dst": 7381,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 7,
+        "candidate_id": "livejournal_e1:9553:1623425",
+        "src": 9553,
+        "dst": 1623425,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 5,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 8,
+        "candidate_id": "livejournal_e1:11964:1770225",
+        "src": 11964,
+        "dst": 1770225,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 9,
+        "candidate_id": "livejournal_e1:12204:536395",
+        "src": 12204,
+        "dst": 536395,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 2,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "adamic_adar",
+        "algorithm_label": "Adamic-Adar",
+        "rank": 10,
+        "candidate_id": "livejournal_e1:15071:1860776",
+        "src": 15071,
+        "dst": 1860776,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 1,
+        "candidate_id": "livejournal_e1:1439327:1371973",
+        "src": 1439327,
+        "dst": 1371973,
+        "score": 0.2,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [
+          1439371
+        ],
+        "common_neighbors_count": 1,
+        "union_size": 12,
+        "local_feature_values": {
+          "common_neighbors": 1.0,
+          "jaccard": 0.08333333333333333,
+          "adamic_adar": 0.6213349345596119,
+          "resource_allocation": 0.2
+        },
+        "contributions": [
+          {
+            "intermediate": 1439371,
+            "training_support_degree": 5,
+            "common_neighbor_contribution": 1,
+            "adamic_adar_weight": 0.62133493456,
+            "resource_allocation_weight": 0.2
+          }
+        ],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中有 1 个共同中介；每个中介按训练支撑度贡献 CN=1、AA=1/ln(deg)、RA=1/deg。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 2,
+        "candidate_id": "livejournal_e1:1208:742294",
+        "src": 1208,
+        "dst": 742294,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 3,
+        "candidate_id": "livejournal_e1:2181:281891",
+        "src": 2181,
+        "dst": 281891,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 4,
+        "candidate_id": "livejournal_e1:4548:823897",
+        "src": 4548,
+        "dst": 823897,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 3,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 5,
+        "candidate_id": "livejournal_e1:8683:652296",
+        "src": 8683,
+        "dst": 652296,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 6,
+        "candidate_id": "livejournal_e1:9422:7381",
+        "src": 9422,
+        "dst": 7381,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 7,
+        "candidate_id": "livejournal_e1:9553:1623425",
+        "src": 9553,
+        "dst": 1623425,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 5,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 8,
+        "candidate_id": "livejournal_e1:11964:1770225",
+        "src": 11964,
+        "dst": 1770225,
+        "score": 0.0,
+        "is_positive_validation_edge": false,
+        "hit": false,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 1,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 9,
+        "candidate_id": "livejournal_e1:12204:536395",
+        "src": 12204,
+        "dst": 536395,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 2,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "resource_allocation",
+        "algorithm_label": "资源分配",
+        "rank": 10,
+        "candidate_id": "livejournal_e1:15071:1860776",
+        "src": 15071,
+        "dst": 1860776,
+        "score": 0.0,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 0,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": null,
+        "ppr_converged": null,
+        "reason": "训练图中没有满足中间关系条件的共同中介，共同好友/共同中介数、Jaccard、AA、资源分配均为 0。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 1,
+        "candidate_id": "livejournal_e1:1650149:1650292",
+        "src": 1650149,
+        "dst": 1650292,
+        "score": 0.022504489351,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 2,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 1650149 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 2,
+        "candidate_id": "livejournal_e1:1439327:1371973",
+        "src": 1439327,
+        "dst": 1371973,
+        "score": 0.014743554603,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [
+          1439371
+        ],
+        "common_neighbors_count": 1,
+        "union_size": 12,
+        "local_feature_values": {
+          "common_neighbors": 1.0,
+          "jaccard": 0.08333333333333333,
+          "adamic_adar": 0.6213349345596119,
+          "resource_allocation": 0.2
+        },
+        "contributions": [
+          {
+            "intermediate": 1439371,
+            "training_support_degree": 5,
+            "common_neighbor_contribution": 1,
+            "adamic_adar_weight": 0.62133493456,
+            "resource_allocation_weight": 0.2
+          }
+        ],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 1439327 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 3,
+        "candidate_id": "livejournal_e1:442236:1568887",
+        "src": 442236,
+        "dst": 1568887,
+        "score": 0.003874097812,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 8,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 442236 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 4,
+        "candidate_id": "livejournal_e1:3035266:3035262",
+        "src": 3035266,
+        "dst": 3035262,
+        "score": 0.003081059636,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 3,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 3035266 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 5,
+        "candidate_id": "livejournal_e1:2636416:1672563",
+        "src": 2636416,
+        "dst": 1672563,
+        "score": 0.003027948985,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 7,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 2636416 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 6,
+        "candidate_id": "livejournal_e1:1649766:1649675",
+        "src": 1649766,
+        "dst": 1649675,
+        "score": 0.000332631563,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 8,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 1649766 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 7,
+        "candidate_id": "livejournal_e1:102457:562997",
+        "src": 102457,
+        "dst": 562997,
+        "score": 1.0508883e-05,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 8,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 102457 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 8,
+        "candidate_id": "livejournal_e1:2790863:1560112",
+        "src": 2790863,
+        "dst": 1560112,
+        "score": 6.451293e-06,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 3,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 2790863 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 9,
+        "candidate_id": "livejournal_e1:1829213:3225378",
+        "src": 1829213,
+        "dst": 3225378,
+        "score": 6.033048e-06,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 5,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 1829213 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      },
+      {
+        "algorithm": "personalized_pagerank",
+        "algorithm_label": "Personalized PageRank",
+        "rank": 10,
+        "candidate_id": "livejournal_e1:712465:449014",
+        "src": 712465,
+        "dst": 449014,
+        "score": 5.106086e-06,
+        "is_positive_validation_edge": true,
+        "hit": true,
+        "common_neighbors": [],
+        "common_neighbors_count": 0,
+        "union_size": 9,
+        "local_feature_values": {
+          "common_neighbors": 0.0,
+          "jaccard": 0.0,
+          "adamic_adar": 0.0,
+          "resource_allocation": 0.0
+        },
+        "contributions": [],
+        "ppr_iterations": 30,
+        "ppr_converged": false,
+        "reason": "Personalized PageRank：从源节点 712465 出发，沿训练图 src→dst 有向边随机游走；阻尼 0.85、L1 容差 1.0e-08、最多 30 轮。"
+      }
+    ],
+    "ppr_summary": {
+      "sources_evaluated": 1000,
+      "sources_converged": 535,
+      "all_sources_converged": false,
+      "mean_iterations_per_candidate_source": 14.755,
+      "max_iterations": 30,
+      "max_final_l1_delta": 0.01526151919,
+      "damping": 0.85,
+      "tolerance": 1e-08,
+      "max_iter": 30
+    },
+    "checks": {
+      "validation_edges_removed_from_training": true,
+      "negative_candidates_are_original_non_edges": true,
+      "negative_candidates_disjoint_from_positives": true,
+      "all_algorithms_same_candidates": true,
+      "all_scores_finite_non_negative": true,
+      "positive_and_negative_candidates_present": true,
+      "ppr_scores_normalized_per_source": true,
+      "no_future_prediction_claim": true
+    },
+    "files": {
+      "metrics": "results/link_prediction/livejournal_e1_metrics.csv",
+      "scores": "results/link_prediction/livejournal_e1_scores.csv",
+      "examples": "results/link_prediction/livejournal_e1_examples.csv",
+      "summary": "results/link_prediction/livejournal_e1_summary.json"
+    },
+    "runtime_seconds": 272.316
+  },
+  "limitations": [
+    "本结果是拓扑留出关系预测实验，不是对真实未来关系的预测。",
+    "AUC、Precision@K、Recall@K 与推荐示例都只在本次抽样候选集内计算，不能暗示已经枚举全图所有候选关系。",
+    "所有特征只从训练图计算；验证正边已从训练图中删除。",
+    "Personalized PageRank 使用单源个人化、固定阻尼和有限迭代规则；得分依赖所给训练图和参数。",
+    "LiveJournal 使用 1% 边抽样的有向关注图（livejournal_e1），结论不得外推到全量。",
+    "有向候选对按 src→dst 解释；共同中介 w 必须满足训练图存在 src→w 与 w→dst；PPR 仅沿训练图实际存在的有向边游走，不镜像反向关系。"
+  ]
+}

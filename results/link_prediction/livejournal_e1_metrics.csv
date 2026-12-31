@@ -1,0 +1,6 @@
+﻿algorithm,label,auc,candidate_total,positive_total,negative_total,precision_at_10,recall_at_10,precision_at_20,recall_at_20,precision_at_50,recall_at_50,score_min,score_p25,score_p50,score_p75,score_max,score_mean,score_zero_count
+common_neighbors,共同好友/共同中介数,0.501,1000,500,500,0.7,0.014,0.55,0.022,0.58,0.058,0.0,0.0,0.0,0.0,1.0,0.001,999
+jaccard,Jaccard,0.501,1000,500,500,0.7,0.014,0.55,0.022,0.58,0.058,0.0,0.0,0.0,0.0,0.083333333333,8.3333333e-05,999
+adamic_adar,Adamic-Adar,0.501,1000,500,500,0.7,0.014,0.55,0.022,0.58,0.058,0.0,0.0,0.0,0.0,0.62133493456,0.000621334935,999
+resource_allocation,资源分配,0.501,1000,500,500,0.7,0.014,0.55,0.022,0.58,0.058,0.0,0.0,0.0,0.0,0.2,0.0002,999
+personalized_pagerank,Personalized PageRank,0.520018,1000,500,500,1.0,0.02,0.95,0.038,0.76,0.076,0.0,0.0,0.0,0.0,0.022504489351,4.7597425e-05,978
