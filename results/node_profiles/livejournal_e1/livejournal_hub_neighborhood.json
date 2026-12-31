@@ -1,0 +1,4646 @@
+{
+  "schema_version": "1.0",
+  "module": "node_profile_overlay",
+  "dataset": "livejournal",
+  "tag": "livejournal_e1",
+  "view_id": "livejournal_hub_neighborhood",
+  "view_nodes_sha256": "9967e5a563f1a3fe990370a893fdbb50810dc85cfa08e2af16575b0189c13327",
+  "view_scope": {
+    "tag": "livejournal_e1",
+    "scope": "sample",
+    "visual_sample": true,
+    "selection": "在 livejournal_e1 最大弱连通分量中选取样度数最高的节点 10009，按邻居度数降序做确定性连通扩展；上限 220 节点、1500 边；保留入选节点间真实有向边",
+    "sample_frac": 0.01,
+    "sample_mode": "edge"
+  },
+  "provenance": {
+    "script": "src/build_node_profile_overlays.py",
+    "inputs": [
+      "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments",
+      "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa",
+      "data/parquet/livejournal_e1/ads/core_assignments"
+    ]
+  },
+  "nodes": {
+    "10009": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_10009",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "10102": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1015592": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1361586",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "101840": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1021889": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "102431": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_102431",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1024526": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_370557",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1026240": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1030329": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1038553": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "104124": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1041343": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1044389": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1044514": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1047510": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1049109": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1049345": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1053774": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1054510": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1057052": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1058564": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1059566": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "105973": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1055153",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1059978": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_569158",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "106015": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_106015",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "106372": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1066172": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "107333": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "110501": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "112255": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "112405": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_112294",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "113558": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "114543": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "115167": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_555323",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1199809": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1269017": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1331761": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1334296": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1361058": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1361058",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1362353": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1363275": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1365562": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1366050": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1366231": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1373688": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1373688",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1374710": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1374877": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1400995": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1401728": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1402281": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1411502": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1412209": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1412452": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1431631": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1477873": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1485542": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1524124": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1524300": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1581506": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1582010": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1583112": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1592327": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1697791": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1707715": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1715732": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "179631": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_179631",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1845888": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1850368": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1851611": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1854422": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1856777": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1856920": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1857087": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1857939": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1858226": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1858411": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1858617": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1858906": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1858940": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1870364": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1872851": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1875354": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1877486": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1877883": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1878287": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1880400": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1880845": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1881583": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1883451": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1883551": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1888275": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1891249": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1892373": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1892594": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1923671": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1945368": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1946629": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1947322": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1947612": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1947685": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1947830": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1948304": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1998129": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1998129",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1999627": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "1999831": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2035594": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2045932": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "205496": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_205496",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "206510": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_206510",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2090880": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2092507": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2104234": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2105977": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2109870": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2110121": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2113245": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2114953": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_2113408",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2118707": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2123004": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2127894": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2129366": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2187718": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2197191": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2198396": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2200621": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2201200": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2205716": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2228505": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2229278": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2239494": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2264211": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2285562": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_2285562",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2286449": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2286989": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2292992": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2302208": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2302241": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2316684": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2316721": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2316845": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2316850": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2342779": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2374048": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_255018",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2381513": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2387808": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2388031": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2389428": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2393255": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_602264",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2398303": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2403949": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2404397": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2408698": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "244345": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_2382787",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2452430": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2598878": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2622030": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2709593": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2788114": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2830212": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2830710": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2836166": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2836561": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2837108": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2837143": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2839786": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2840095": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2840683": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2845113": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2845767": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "2848406": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "370507": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_560715",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "37663": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_37663",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "37768": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "37804": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "444412": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "459144": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "476182": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_476182",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "552170": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_552170",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "555493": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "555660": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "557042": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_559863",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "557638": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_557638",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "557673": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "560947": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_618754",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "561068": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "563132": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "564553": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_564553",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "565536": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_565536",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "570312": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "571882": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "572770": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "597158": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_597132",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "597271": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "597851": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "602432": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "604934": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_604934",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "605468": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "605638": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "606839": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "611433": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "615622": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "616440": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "626676": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "629824": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "718526": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "718927": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "718974": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "817204": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_817204",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "854878": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "864487": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "893604": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "895879": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "896112": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "899304": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "910283": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "91424": {
+      "core_number": {
+        "value": 2,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_91424",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "918246": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "in",
+        "label": "IN 上游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "97682": {
+      "core_number": {
+        "value": 3,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_102380",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "core",
+        "label": "SCC 强连通核心",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "98140": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_98140",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    },
+    "99639": {
+      "core_number": {
+        "value": 1,
+        "scope": "undirected_projection",
+        "source": "data/parquet/livejournal_e1/ads/core_assignments"
+      },
+      "memberships": {
+        "lpa": {
+          "value": "lpa_1999627",
+          "algorithm": "lpa",
+          "tag": "livejournal_e1",
+          "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa"
+        }
+      },
+      "bowtie_region": {
+        "value": "out",
+        "label": "OUT 下游",
+        "tag": "livejournal_e1",
+        "source": "data/parquet/_derived/livejournal_e1/ads/bowtie_assignments"
+      }
+    }
+  }
+}

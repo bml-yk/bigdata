@@ -19,6 +19,7 @@ import streamlit as st
 
 from src import dashboard_graph as graph
 from src import dashboard_ui as ui
+from src.dashboard_pages._node_profile_panel import render_node_profile_panel
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -502,6 +503,13 @@ def render(dataset: str) -> None:
         st.metric("节点", selected.get("label", selected.get("source_id", selected["id"])))
         _render_selected_metrics(view, selected, ranks, total)
         st.caption("当前视图中该节点的 k-core 与度数来自 A 图视图中的正式分析属性。")
+
+    render_node_profile_panel(
+        dataset,
+        view,
+        selected_node_id,
+        key_prefix="g_influence",
+    )
 
     st.markdown("#### 指标对比：度数与 PageRank")
     plot_column, table_column = st.columns([1.35, 1], gap="large")
