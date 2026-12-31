@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bigdata.local/contracts/network-module-result-v1.schema.json",
+  "title": "Bigdata Network Experiment Result Envelope 1.0",
+  "description": "Common metadata envelope for results produced by modules 1 through 7.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "module",
+    "dataset",
+    "tag",
+    "scope",
+    "status",
+    "parameters",
+    "input",
+    "provenance",
+    "result",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "module": {
+      "enum": [
+        "bowtie",
+        "resilience",
+        "propagation",
+        "aggregation",
+        "link_prediction",
+        "spark_lab",
+        "incremental"
+      ]
+    },
+    "dataset": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph_scope",
+        "graph_type"
+      ],
+      "properties": {
+        "graph_scope": {
+          "enum": [
+            "full",
+            "sample"
+          ]
+        },
+        "graph_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_frac": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "sample_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "input": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "script",
+        "generated_at_utc",
+        "python_version"
+      ],
+      "properties": {
+        "script": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generated_at_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "python_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "integer",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "result": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

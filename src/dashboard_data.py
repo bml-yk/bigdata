@@ -267,6 +267,29 @@ def load_pagerank_results():
     return {"summary": summary, "sources": sources}
 
 
+def load_network_module_summary(module, tag):
+    """读取模块 1—7 的统一结果；缺失、损坏或接口错误时返回 None。"""
+    try:
+        from src.network_lab.framework import load_module_summary
+
+        payload = load_module_summary(module=module, tag=tag, root=RESULTS_DIR)
+    except (ImportError, OSError, TypeError, ValueError):
+        payload = None
+    return {
+        "summary": payload,
+        "source": f"results/{module}/{tag}_summary.json",
+    }
+
+
+def load_bowtie_results(dataset):
+    if dataset != "livejournal":
+        return {
+            "summary": None,
+            "source": "results/bowtie/livejournal_e1_summary.json",
+        }
+    return load_network_module_summary("bowtie", "livejournal_e1")
+
+
 def load_quality_status():
     """读取全项目最终质量门禁，页面不得自行拼造通过状态。"""
     filename = "final_acceptance.json"

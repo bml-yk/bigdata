@@ -20,6 +20,13 @@ def test_registry_keeps_official_order_and_marks_missing_owners_pending():
     assert [item.spec for item in registrations] == list(PAGE_SPECS)
     assert [(item.spec.id, item.spec.owner) for item in registrations] == [
         ("overview", "A"),
+        ("bowtie", "组长"),
+        ("resilience", "E"),
+        ("propagation", "C"),
+        ("aggregation", "B"),
+        ("link_prediction", "F"),
+        ("spark_lab", "D"),
+        ("incremental", "A"),
         ("influence", "C"),
         ("community", "B"),
         ("core", "B"),
@@ -27,6 +34,13 @@ def test_registry_keeps_official_order_and_marks_missing_owners_pending():
     ]
     assert [item.spec.id for item in registrations if item.pending] == [
         "overview",
+        "bowtie",
+        "resilience",
+        "propagation",
+        "aggregation",
+        "link_prediction",
+        "spark_lab",
+        "incremental",
         "influence",
         "community",
         "core",
