@@ -33,6 +33,7 @@ from itertools import combinations
 from pathlib import Path
 
 import networkx as nx
+import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
@@ -61,8 +62,10 @@ ALGORITHM_VERSION = "resilience-v1"
 FRACTIONS = (0.0, 0.01, 0.05, 0.10, 0.20)
 # 随机策略的独立种子（手册要求至少 3 个）
 RANDOM_SEEDS = (20261230, 20261231, 20270101)
-# PageRank 固定参数（与 C 模块节点指标层对齐前，在本模块内自算并标注来源）
-PAGERANK_PARAMS = {"alpha": 0.85, "tol": 1e-6, "max_iter": 100}
+# PageRank 与删除实验使用同一个无向投影图；收敛参数与 C 节点指标层一致。
+# 与 C（08_pagerank_influence.py）保持同一收敛口径：tol=1e-10；
+# Facebook 约 99 轮收敛，LiveJournal_e1 上限放宽到 200。
+PAGERANK_PARAMS = {"alpha": 0.85, "tol": 1e-10, "max_iter": 200}
 # 固定地标：在地标上使用与删除实验独立的固定种子抽样
 LANDMARK_SEED = 20261230
 LANDMARK_COUNT = 12
@@ -172,18 +175,126 @@ def load_undirected_graph(tag: str) -> tuple[nx.Graph, dict]:
 # 节点指标与社区标签
 # ---------------------------------------------------------------------------
 
+def pagerank_with_metadata(
+    graph: nx.Graph,
+    alpha: float = PAGERANK_PARAMS["alpha"],
+    tol: float = PAGERANK_PARAMS["tol"],
+    max_iter: int = PAGERANK_PARAMS["max_iter"],
+) -> tuple[dict[int, float], dict]:
+    """在传入的同一个图对象上做确定性 PageRank 幂迭代（纯 numpy，不依赖 scipy）。
+
+    实验图是无向简单投影：每条无向边产生双向转移；度为 0 的孤立节点为悬挂节点，
+    其质量每轮按均匀分布分摊到全部节点（与 C 08 脚本声明的策略一致）。
+    节点按 ID 升序建立紧凑下标，保证结果可复现；分数和归一化为 1。
+    """
+    n_nodes = graph.number_of_nodes()
+    if n_nodes == 0:
+        return {}, {
+            "implementation": "numpy_power_iteration",
+            "nodes": 0,
+            "iterations": 0,
+            "converged": True,
+            "final_l1_delta": 0.0,
+        }
+
+    nodes = sorted(graph.nodes)
+    index = {node: i for i, node in enumerate(nodes)}
+    source_idx: list[int] = []
+    target_idx: list[int] = []
+    for u, v in graph.edges:
+        i, j = index[u], index[v]
+        source_idx.extend((i, j))
+        target_idx.extend((j, i))
+    src = np.asarray(source_idx, dtype=np.int64)
+    dst = np.asarray(target_idx, dtype=np.int64)
+
+    out_degree = np.bincount(src, minlength=n_nodes).astype(np.float64)
+    dangling = np.flatnonzero(out_degree == 0)
+    dangling_index = dangling
+
+    rank = np.full(n_nodes, 1.0 / n_nodes, dtype=np.float64)
+    base = (1.0 - alpha) / n_nodes
+    final_delta = float("inf")
+    iterations = 0
+    converged = False
+    for iterations in range(1, max_iter + 1):
+        contributions = np.bincount(
+            dst,
+            weights=rank[src] / out_degree[src],
+            minlength=n_nodes,
+        ).astype(np.float64, copy=False)
+        if dangling.size:
+            contributions += rank[dangling_index].sum() / n_nodes
+        new_rank = base + alpha * contributions
+        final_delta = float(np.abs(new_rank - rank).sum())
+        rank = new_rank
+        if final_delta < tol:
+            converged = True
+            break
+
+    scores = {node: float(rank[i]) for i, node in enumerate(nodes)}
+    metadata = {
+        "implementation": "numpy_power_iteration_on_experiment_graph",
+        "graph_type": "undirected_simple_projection",
+        "transition_semantics": "无向边双向对称转移；悬挂节点质量均匀分摊到全部节点",
+        "alpha": alpha,
+        "tol": tol,
+        "max_iter": max_iter,
+        "iterations": iterations,
+        "converged": converged,
+        "final_l1_delta": final_delta,
+        "nodes": n_nodes,
+        "edges": graph.number_of_edges(),
+        "dangling_nodes": int(dangling.size),
+        "score_normalization": "sum_to_one",
+    }
+    return scores, metadata
+
+
 def compute_pagerank(graph: nx.Graph) -> dict[int, float]:
-    """固定参数的 PageRank（无向投影，weight=None 即无权）。"""
-    if graph.number_of_nodes() == 0:
-        return {}
-    scores = nx.pagerank(
-        graph,
-        alpha=PAGERANK_PARAMS["alpha"],
-        tol=PAGERANK_PARAMS["tol"],
-        max_iter=PAGERANK_PARAMS["max_iter"],
-        weight=None,
-    )
-    return {int(node): float(score) for node, score in scores.items()}
+    """固定参数的 PageRank（与删除实验同一图、同一无向投影口径）。"""
+    scores, _metadata = pagerank_with_metadata(graph)
+    return scores
+
+
+def c_pagerank_scope(tag: str) -> dict | None:
+    """读取 C 模块提交的 PageRank 摘要，用于口径一致性判断；缺失返回 None。"""
+    path = RESULTS_DIR / ("%s_pagerank_summary.json" % tag)
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def scope_matches_c_pagerank(c_summary: dict | None, graph: nx.Graph) -> tuple[bool, str]:
+    """判断 C 的 PageRank 图口径是否与本模块实验图一致。
+
+    必须同为无向、节点数与边数完全相同（同一无向简单投影），
+    否则有向关注图与无向投影之间的排名不可直接比较。
+    """
+    if c_summary is None:
+        return False, "缺少 C 的 pagerank_summary.json"
+    if c_summary.get("graph_type") != "undirected":
+        return (
+            False,
+            "C 的 PageRank 基于 %s 图（%s 节点/%s 边），本模块实验图为无向投影"
+            "（%s 节点/%s 边），口径不同，不做排名校验"
+            % (
+                c_summary.get("graph_type"),
+                c_summary.get("nodes"),
+                c_summary.get("edges"),
+                graph.number_of_nodes(),
+                graph.number_of_edges(),
+            ),
+        )
+    if (
+        c_summary.get("nodes") != graph.number_of_nodes()
+        or c_summary.get("edges") != graph.number_of_edges()
+    ):
+        return False, "C 与本模块图规模不一致（节点/边不同）"
+    return True, "同口径：无向图、同节点集与边集"
 
 
 def compare_top20(
@@ -205,46 +316,88 @@ def compare_top20(
     }
 
 
-def load_unified_pagerank(tag: str, graph: nx.Graph) -> tuple[dict[int, float], dict]:
-    """优先读取 C 统一节点指标层的 PageRank（data/parquet 分析层）。
+def load_unified_pagerank(
+    tag: str, graph: nx.Graph
+) -> tuple[dict[int, float], dict]:
+    """在实验图上计算 PageRank，并按口径一致性决定是否引用/校验 C 的产物。
 
-    本地未生成该 parquet 时按模块固定参数自算，并与 C 已提交的 Top20 CSV 校验，
-    校验结果随摘要落盘；缺失 C 产物时如实标记 available=False。
+    优先级：
+    1. C 的统一节点指标 parquet —— 仅当其摘要证明与实验图同口径（同无向投影、
+       同节点/边规模）时才采用；
+    2. 否则在本模块实验图上做确定性幂迭代（与删除实验严格同一图对象），
+       并仅在 C 的 Top20 同口径时做交叉校验；跨口径（如 e1 有向 PR）明确不比较。
     """
+    c_summary = c_pagerank_scope(tag)
+    same_scope, scope_reason = scope_matches_c_pagerank(c_summary, graph)
+
     parquet_dir = PARQUET_DIR / tag / "ads" / "pagerank_scores"
     files = sorted(parquet_dir.glob("*.parquet")) if parquet_dir.is_dir() else []
-    if files:
+    if files and same_scope:
         frame = pq.read_table(str(parquet_dir), columns=["node_id", "score"]).to_pandas()
         scores = {int(row.node_id): float(row.score) for row in frame.itertuples()}
         source = {
             "source": "C 统一节点指标层 PageRank（08_pagerank_influence）",
             "parquet_dir": "data/parquet/%s/ads/pagerank_scores" % tag,
             "node_count": len(scores),
+            "scope_check": {"same_scope": True, "reason": scope_reason},
         }
         return scores, source
 
-    scores = compute_pagerank(graph)
+    scores, metadata = pagerank_with_metadata(graph)
     source = {
-        "source": "模块 2 自算 PageRank（networkx，固定参数）",
-        "parameters": dict(PAGERANK_PARAMS),
-        "top20_verification": verify_pagerank_top20(tag, scores),
+        "source": "模块 2 在删除实验同一无向投影图上自算 PageRank（numpy 幂迭代）",
+        "experiment_graph": {
+            "graph_type": "undirected_simple_projection",
+            "nodes": graph.number_of_nodes(),
+            "edges": graph.number_of_edges(),
+        },
+        "parameters": {
+            "alpha": metadata["alpha"],
+            "tol": metadata["tol"],
+            "max_iter": metadata["max_iter"],
+        },
+        "convergence": {
+            "iterations": metadata["iterations"],
+            "converged": metadata["converged"],
+            "final_l1_delta": metadata["final_l1_delta"],
+            "dangling_nodes": metadata["dangling_nodes"],
+        },
+        "scope_check": {"same_scope": same_scope, "reason": scope_reason},
+        "top20_verification": verify_pagerank_top20(tag, scores, same_scope, scope_reason),
     }
     return scores, source
 
 
-def verify_pagerank_top20(tag: str, scores: dict[int, float]) -> dict:
-    """与 C 提交的 results/<tag>_pagerank_top20.csv 做排序交叉校验。"""
+def verify_pagerank_top20(
+    tag: str,
+    scores: dict[int, float],
+    same_scope: bool,
+    scope_reason: str,
+) -> dict:
+    """与 C 提交的 results/<tag>_pagerank_top20.csv 做排序交叉校验。
+
+    仅在同口径时比较；跨口径时返回 available=False 并说明原因，避免误导性重合率。
+    """
+    if not same_scope:
+        return {
+            "available": False,
+            "reason": scope_reason,
+            "reference_file": "results/%s_pagerank_top20.csv" % tag,
+        }
     ranking = sorted(scores, key=lambda node: (-scores[node], node))
     csv_path = RESULTS_DIR / ("%s_pagerank_top20.csv" % tag)
     if not csv_path.is_file():
         return {"available": False, "reason": "缺少 %s" % csv_path.name}
-    import pandas as _pd
 
-    expected = _pd.read_csv(csv_path, encoding="utf-8-sig")["node_id"].astype(int).tolist()
+    expected = (
+        pd.read_csv(csv_path, encoding="utf-8-sig")["node_id"]
+        .astype(int)
+        .tolist()
+    )
     result = compare_top20(ranking, expected)
     result["available"] = True
     result["reference_file"] = "results/%s_pagerank_top20.csv" % tag
-    result["note"] = "尾部少量差异通常来自收敛容差不同（本模块 tol=1e-6）"
+    result["note"] = "同口径（无向对称转移）；容差与迭代上限已与 C 对齐"
     return result
 
 
@@ -783,21 +936,33 @@ def run_dataset(tag: str) -> dict:
         "前后对比图是受节点/边上限约束的裁剪视图，只展示被删节点前缀及其邻居。",
     ]
     pr_verification = pagerank_source.get("top20_verification") or {}
-    if pr_verification.get("available"):
+    scope_check = pagerank_source.get("scope_check") or {}
+    convergence = pagerank_source.get("convergence") or {}
+    if "parquet_dir" in pagerank_source:
         limitations.append(
-            "PageRank 为本模块按固定参数在同一无向投影上自算，已与 C 提交的 "
-            "Top20 交叉校验：重合 %s/20、完全一致=%s（尾部差异来自收敛容差）。"
+            "PageRank 读取 C 统一节点指标层 parquet（%s），已确认与实验图同口径。"
+            % pagerank_source.get("parquet_dir")
+        )
+    elif pr_verification.get("available"):
+        limitations.append(
+            "PageRank 在删除实验的同一无向投影图上以确定性幂迭代计算"
+            "（%s 轮收敛、l1 残差 %.2e），并与同口径的 C Top20 交叉校验："
+            "重合 %s/20、完全一致=%s。"
             % (
+                convergence.get("iterations"),
+                convergence.get("final_l1_delta") or 0.0,
                 pr_verification.get("overlap"),
                 "是" if pr_verification.get("exact_match") else "否",
             )
         )
-    elif "parquet_dir" in pagerank_source:
-        limitations.append("PageRank 读取 C 统一节点指标层 parquet（%s）。"
-                           % pagerank_source.get("parquet_dir"))
     else:
         limitations.append(
-            "PageRank 为本模块按固定参数自算；未找到 C 的统一节点指标或 Top20 校验文件。"
+            "PageRank 与删除实验使用同一无向投影图（确定性幂迭代，%s 轮收敛）；"
+            "未与 C 的排名直接比较：%s。"
+            % (
+                convergence.get("iterations"),
+                scope_check.get("reason") or pr_verification.get("reason") or "口径未知",
+            )
         )
     if tag == "livejournal_e1":
         limitations.append(

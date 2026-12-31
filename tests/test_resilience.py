@@ -143,6 +143,37 @@ def test_page_rank_strategy_ranks_star_center_first():
     assert scores[0] > scores[1]
 
 
+def test_pagerank_is_normalized_and_isolated_nodes_get_uniform_mass():
+    graph = nx.Graph()
+    graph.add_nodes_from([0, 1, 2])  # 全为悬挂/孤立节点
+    scores, meta = r.pagerank_with_metadata(graph)
+    assert sum(scores.values()) == pytest.approx(1.0)
+    assert all(abs(value - 1 / 3) < 1e-12 for value in scores.values())
+    assert meta["dangling_nodes"] == 3
+    assert meta["converged"] is True
+    assert meta["implementation"] == "numpy_power_iteration_on_experiment_graph"
+
+
+def test_pagerank_empty_graph_returns_empty():
+    scores, meta = r.pagerank_with_metadata(nx.Graph())
+    assert scores == {}
+    assert meta["nodes"] == 0
+
+
+def test_c_pagerank_scope_gating_rejects_directed_graph():
+    graph = nx.Graph()
+    graph.add_edges_from([(0, 1), (1, 2)])
+    directed_summary = {"graph_type": "directed", "nodes": 3, "edges": 2}
+    same, reason = r.scope_matches_c_pagerank(directed_summary, graph)
+    assert same is False
+    assert "directed" in reason
+    undirected_summary = {"graph_type": "undirected", "nodes": 3, "edges": 2}
+    same, reason = r.scope_matches_c_pagerank(undirected_summary, graph)
+    assert same is True
+    missing = r.scope_matches_c_pagerank(None, graph)
+    assert missing[0] is False
+
+
 def test_four_strategies_remove_exactly_same_count():
     graph, labels = _two_cliques_bridge()
     count = r.removed_count(graph.number_of_nodes(), 0.2)

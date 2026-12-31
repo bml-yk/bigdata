@@ -438,13 +438,27 @@ def render(dataset: str) -> None:
     pr_source = (summary.get("result") or {}).get("pagerank_source") or {}
     if pr_source:
         verification = pr_source.get("top20_verification") or {}
+        scope_check = pr_source.get("scope_check") or {}
+        convergence = pr_source.get("convergence") or {}
         if verification.get("available"):
             st.caption(
-                "PageRank：%s；与 C 已提交 Top20 交叉校验重合 %s/20、完全一致=%s（尾部差异来自收敛容差）。"
+                "PageRank：%s；%s 轮收敛（l1 残差 %.1e）；与同口径 C Top20 交叉校验"
+                "重合 %s/20、完全一致=%s。"
                 % (
                     pr_source.get("source"),
+                    convergence.get("iterations"),
+                    convergence.get("final_l1_delta") or 0.0,
                     verification.get("overlap"),
                     "是" if verification.get("exact_match") else "否",
+                )
+            )
+        elif scope_check.get("same_scope") is False:
+            st.caption(
+                "PageRank：%s（%s 轮收敛）；未与 C 排名比较——%s。"
+                % (
+                    pr_source.get("source"),
+                    convergence.get("iterations"),
+                    scope_check.get("reason") or "图口径不同",
                 )
             )
         else:

@@ -26,8 +26,8 @@
     ],
     "pagerank": {
       "alpha": 0.85,
-      "tol": 1e-06,
-      "max_iter": 100
+      "tol": 1e-10,
+      "max_iter": 200
     },
     "bridge_formula": "bridge_score = cross_community_neighbors + distinct_other_communities + cross_community_neighbors / degree(degree>0 else 0)",
     "tie_breaker": "node_id_ascending",
@@ -59,13 +59,13 @@
     "duplicate_edges_removed": 2645,
     "nodes": 853397,
     "edges": 682014,
-    "load_seconds": 4.978,
+    "load_seconds": 4.594,
     "input_edges_path": "data/parquet/livejournal_e1/edges",
     "input_vertices_path": "data/parquet/livejournal_e1/vertices"
   },
   "provenance": {
     "script": "src/network_lab/resilience.py",
-    "generated_at_utc": "2026-12-31T04:44:13+00:00",
+    "generated_at_utc": "2026-12-31T05:33:01+00:00",
     "python_version": "3.11.9"
   },
   "result": {
@@ -82,7 +82,7 @@
       "landmark_pairs_reachable": 66,
       "reachable_pair_ratio": 1.0,
       "finite_path_mean": 20.7879,
-      "runtime_seconds": 27.939
+      "runtime_seconds": 27.751
     },
     "community_source": {
       "algorithm": "lpa",
@@ -91,23 +91,34 @@
       "available": true
     },
     "pagerank_source": {
-      "source": "模块 2 自算 PageRank（networkx，固定参数）",
+      "source": "模块 2 在删除实验同一无向投影图上自算 PageRank（numpy 幂迭代）",
+      "experiment_graph": {
+        "graph_type": "undirected_simple_projection",
+        "nodes": 853397,
+        "edges": 682014
+      },
       "parameters": {
         "alpha": 0.85,
-        "tol": 1e-06,
-        "max_iter": 100
+        "tol": 1e-10,
+        "max_iter": 200
+      },
+      "convergence": {
+        "iterations": 131,
+        "converged": true,
+        "final_l1_delta": 9.264475438226523e-11,
+        "dangling_nodes": 3154
+      },
+      "scope_check": {
+        "same_scope": false,
+        "reason": "C 的 PageRank 基于 directed 图（853397 节点/684659 边），本模块实验图为无向投影（853397 节点/682014 边），口径不同，不做排名校验"
       },
       "top20_verification": {
-        "compared": 20,
-        "exact_match": false,
-        "overlap": 11,
-        "first_mismatch_rank": 1,
-        "available": true,
-        "reference_file": "results/livejournal_e1_pagerank_top20.csv",
-        "note": "尾部少量差异通常来自收敛容差不同（本模块 tol=1e-6）"
+        "available": false,
+        "reason": "C 的 PageRank 基于 directed 图（853397 节点/684659 边），本模块实验图为无向投影（853397 节点/682014 边），口径不同，不做排名校验",
+        "reference_file": "results/livejournal_e1_pagerank_top20.csv"
       }
     },
-    "runtime_seconds_total": 578.54,
+    "runtime_seconds_total": 504.84,
     "files": {
       "summary": "results/resilience/livejournal_e1_summary.json",
       "experiments": "results/resilience/livejournal_e1_experiments.csv",
@@ -118,7 +129,7 @@
     "连通性实验在无向简单投影上进行，不能表述为有向强连通结论。",
     "最短路径为固定地标对的抽样近似，可连通比例与有限路径均值必须同时阅读。",
     "前后对比图是受节点/边上限约束的裁剪视图，只展示被删节点前缀及其邻居。",
-    "PageRank 为本模块按固定参数在同一无向投影上自算，已与 C 提交的 Top20 交叉校验：重合 11/20、完全一致=否（尾部差异来自收敛容差）。",
+    "PageRank 与删除实验使用同一无向投影图（确定性幂迭代，131 轮收敛）；未与 C 的排名直接比较：C 的 PageRank 基于 directed 图（853397 节点/684659 边），本模块实验图为无向投影（853397 节点/682014 边），口径不同，不做排名校验。",
     "本结果仅适用于 livejournal_e1 的 1% 边抽样，不代表 LiveJournal 全量。",
     "1% 边抽样的无向投影高度碎片化：基线最大连通分量仅占 30.2%（257979/853397 节点），地标对路径指标只反映主连通分量内部的韧性。"
   ]
