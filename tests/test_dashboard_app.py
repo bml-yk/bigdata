@@ -74,7 +74,8 @@ def test_formal_mode_hides_missing_results_and_debug_mode_shows_them(
     }
     info_text = [item.value for item in at.info]
     assert any("暂无结果" in item for item in info_text)
-    assert any("尚未接入" in item for item in info_text)
+    # A/B/C/D 模块均已合并，调试模式不再出现“尚未接入”占位。
+    assert all("尚未接入" not in item for item in info_text)
 
 
 def test_malformed_pagerank_and_missing_results_fail_closed(
