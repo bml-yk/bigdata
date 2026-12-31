@@ -93,9 +93,9 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 |---|---|---|---|
 | 网络全景 | A | `src/dashboard_pages/overview.py` | 已实现：真实网络视图、图例与口径、全局指标解释 |
 | 有向领结结构 | 组长 | `src/dashboard_pages/bowtie.py` | 已实现：LiveJournal 1% 边抽样领结、区域规模、互惠率与跨区域有向连接 |
-| 节点与影响力 | C | `src/dashboard_pages/influence.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
-| 圈层与社区 | B | `src/dashboard_pages/community.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
-| 连接与核心结构 | B | `src/dashboard_pages/core.py` | 合并后提供 `render(dataset)`，注册表自动出现 |
+| 节点与影响力 | C | `src/dashboard_pages/influence.py` | 已实现：重点节点一跳邻居图、度数/PageRank 对比、参数与范围标签 |
+| 圈层与社区 | B | `src/dashboard_pages/community.py` | 已实现：Louvain/LPA 社区对比、覆盖范围与结构指标 |
+| 连接与核心结构 | B | `src/dashboard_pages/core.py` | 已实现：连通分量、k-core 与全量/抽样口径 |
 | 数据与计算 | D | `src/dashboard_pages/data_ops.py` | 已实现：范围、质量、运行状态、规模性能 |
 
 `app.py` 只负责页面配置、侧栏、全局样式和页面注册；`src/dashboard_ui.py` 统一空结果、数字格式、范围标签、来源说明和错误提示；`src/dashboard_pages/__init__.py` 保持官方页面顺序并区分“模块尚未合并”和“模块依赖/接口错误”。正式展示模式只显示已接入或需要报错的页面；关闭后会列出未接入模块及“暂无结果”的缺失来源。
@@ -106,6 +106,17 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 - 质量门禁：`results/final_acceptance.json`；
 - 历史规模曲线：`results/<dataset>_scale_localall.csv`；
 - LiveJournal PageRank 实验：`results/livejournal_pagerank_scale_summary.json` 及对应规模、并行度、shuffle CSV。
+
+“节点与影响力”页当前读取：
+
+- C 的正式汇总：`results/facebook_pagerank_summary.json`、`results/livejournal_e1_pagerank_summary.json`；
+- A 的图视图：`results/graph_views/<dataset>/manifest.json` 及节点的 `attributes.pagerank`；
+- k-core：图视图合并后的节点 `attributes.core_number`；未提供时显示“暂无结果”。
+
+PageRank 的节点级 Parquet 位于 `data/parquet/<tag>/ads/pagerank_scores/`，不提交到 Git。
+LiveJournal 正式 PageRank 使用完整 1% 边抽样 DWD（853,397 节点、689,865 条原始边、
+684,659 条去重边，107 轮收敛，Top1 为节点 96832）；A 的 220 节点图是展示子集，
+页面会区分全范围统计与视图内排名，详见 `docs/C节点影响力.md`。
 
 口径说明：
 

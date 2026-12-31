@@ -24,7 +24,14 @@ def test_app_renders_public_shell_and_facebook_data_ops():
 
     assert not at.exception
     tab_labels = {tab.label for tab in at.tabs}
-    assert {"网络全景", "数据与计算"} <= tab_labels
+    assert {
+        "网络全景",
+        "有向领结结构",
+        "节点与影响力",
+        "圈层与社区",
+        "连接与核心结构",
+        "数据与计算",
+    } <= tab_labels
     values = _metric_map(at)
     assert values["节点数"] == "4,039"
     assert values["边数"] == "88,234"
@@ -32,7 +39,7 @@ def test_app_renders_public_shell_and_facebook_data_ops():
     assert values["验收状态"] == "PASS"
     assert values["通过项"] == "16"
     ready_text = values["已接入页面"].split("/")[0].strip()
-    assert int(ready_text) >= 2
+    assert int(ready_text) >= 6
 
 
 def test_app_switches_to_livejournal_directed_scope():
@@ -59,6 +66,10 @@ def test_formal_mode_hides_missing_results_and_debug_mode_shows_them(
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
     at.run()
     assert not at.exception
+    # 正式模式隐藏待接入模块，也不显示“暂无结果”占位；包含判断兼容后续 C 页面合并
+    assert {"网络全景", "圈层与社区", "连接与核心结构", "数据与计算"} <= {
+        tab.label for tab in at.tabs
+    }
     assert all("暂无结果" not in item.value for item in at.info)
 
     at.sidebar.checkbox[0].set_value(False)
@@ -161,7 +172,7 @@ def test_browser_page_and_module_errors_are_contained(monkeypatch):
     at.run()
 
     assert not at.exception
-    assert [tab.label for tab in at.tabs] == ["坏模块", "渲染失败"]
+    assert {"坏模块", "渲染失败"} <= {tab.label for tab in at.tabs}
     assert len(at.error) == 2
     captions = [item.value for item in at.caption]
     assert any("missing dependency" in item for item in captions)

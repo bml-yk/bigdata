@@ -50,7 +50,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004314569636490219
+      },
       "x": 0.260554,
       "y": -0.596316
     },
@@ -66,7 +68,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004953056493354695
+      },
       "x": 0.421623,
       "y": -0.345191
     },
@@ -82,7 +86,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004915421602545894
+      },
       "x": 0.280742,
       "y": 0.025078
     },
@@ -94,7 +100,9 @@
       "degree": 48,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00045117734550128517
+      },
       "x": 0.272628,
       "y": -0.211107
     },
@@ -110,7 +118,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00043977138230987667
+      },
       "x": 0.627857,
       "y": -0.002731
     },
@@ -126,7 +136,9 @@
           "circle3"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0001962212362614702
+      },
       "x": -1.0,
       "y": 1.0
     },
@@ -142,7 +154,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00048072689694435945
+      },
       "x": 0.369513,
       "y": 0.035137
     },
@@ -154,7 +168,9 @@
       "degree": 50,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005194029792927892
+      },
       "x": 0.729629,
       "y": -0.269149
     },
@@ -170,7 +186,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.000670007964458719
+      },
       "x": 0.255269,
       "y": -0.476612
     },
@@ -186,7 +204,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0002526618187535167
+      },
       "x": 1.0,
       "y": -1.0
     },
@@ -202,7 +222,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005787543419981509
+      },
       "x": 0.324271,
       "y": -0.759878
     },
@@ -218,7 +240,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004403166172406419
+      },
       "x": 0.735204,
       "y": -0.57901
     },
@@ -234,7 +258,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004566189305009388
+      },
       "x": 0.623017,
       "y": -0.629909
     },
@@ -246,7 +272,9 @@
       "degree": 52,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00044672070406368366
+      },
       "x": 0.642725,
       "y": -0.956006
     },
@@ -258,7 +286,9 @@
       "degree": 57,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.000619211603595348
+      },
       "x": 0.660686,
       "y": 0.161387
     },
@@ -274,7 +304,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005006397934903302
+      },
       "x": 0.243996,
       "y": -0.73597
     },
@@ -290,7 +322,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.000459044220240212
+      },
       "x": 0.34759,
       "y": 0.436575
     },
@@ -302,7 +336,9 @@
       "degree": 44,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00042952612201401137
+      },
       "x": 0.898197,
       "y": -0.284919
     },
@@ -318,7 +354,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0006838640928893163
+      },
       "x": 0.470547,
       "y": -0.099401
     },
@@ -334,7 +372,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00048504287324863826
+      },
       "x": 0.539207,
       "y": -0.891993
     },
@@ -350,7 +390,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005298433554205899
+      },
       "x": 0.833954,
       "y": -0.184015
     },
@@ -366,7 +408,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005636248031531217
+      },
       "x": 0.194742,
       "y": -0.48022
     },
@@ -382,7 +426,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00055329833483004
+      },
       "x": 0.583404,
       "y": -0.308771
     },
@@ -398,7 +444,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005067081709637119
+      },
       "x": 0.498679,
       "y": -0.7661
     },
@@ -410,7 +458,9 @@
       "degree": 55,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005150515090525422
+      },
       "x": 0.260346,
       "y": -0.344771
     },
@@ -426,7 +476,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00044971942694588333
+      },
       "x": 0.543436,
       "y": 0.141824
     },
@@ -442,7 +494,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0006711543715119336
+      },
       "x": 0.444561,
       "y": 0.070522
     },
@@ -458,7 +512,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00051343575780948
+      },
       "x": 0.706276,
       "y": -0.378654
     },
@@ -474,7 +530,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004508003794524046
+      },
       "x": 0.453064,
       "y": -0.584682
     },
@@ -490,7 +548,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004566532486949266
+      },
       "x": 0.336376,
       "y": -0.912406
     },
@@ -506,7 +566,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004949849979212185
+      },
       "x": 0.246118,
       "y": 0.160586
     },
@@ -522,7 +584,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004698303301977722
+      },
       "x": 0.81279,
       "y": -0.61291
     },
@@ -538,7 +602,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00044574418993567356
+      },
       "x": 0.844811,
       "y": -0.463734
     },
@@ -554,7 +620,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005400155327955602
+      },
       "x": 0.505761,
       "y": -0.499211
     },
@@ -570,7 +638,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0006464974240938853
+      },
       "x": 0.333691,
       "y": -0.077595
     },
@@ -586,7 +656,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.000583518604667508
+      },
       "x": 0.735213,
       "y": 0.176854
     },
@@ -598,7 +670,9 @@
       "degree": 38,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00045571858536953147
+      },
       "x": 0.085658,
       "y": -0.100217
     },
@@ -614,7 +688,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005126391639742596
+      },
       "x": 0.651221,
       "y": -0.726858
     },
@@ -630,7 +706,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005457272708159302
+      },
       "x": 0.496671,
       "y": -0.262278
     },
@@ -646,7 +724,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005235808873478926
+      },
       "x": 0.376954,
       "y": 0.206952
     },
@@ -662,7 +742,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005525475306293855
+      },
       "x": 0.392,
       "y": -0.510404
     },
@@ -678,7 +760,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005145987412467955
+      },
       "x": 0.702983,
       "y": 0.030407
     },
@@ -690,7 +774,9 @@
       "degree": 52,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004214533432736222
+      },
       "x": 0.728567,
       "y": -0.818576
     },
@@ -706,7 +792,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0006797643199855129
+      },
       "x": 0.512585,
       "y": 0.235206
     },
@@ -718,7 +806,9 @@
       "degree": 51,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005255795218382115
+      },
       "x": 0.408111,
       "y": -0.759761
     },
@@ -734,7 +824,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005279449672591414
+      },
       "x": 0.232058,
       "y": -0.08596
     },
@@ -750,7 +842,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0006759996175403594
+      },
       "x": 0.535544,
       "y": -0.161679
     },
@@ -766,7 +860,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00044882414013945414
+      },
       "x": 0.495101,
       "y": 0.345185
     },
@@ -782,7 +878,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005777475830423246
+      },
       "x": 0.672855,
       "y": -0.503632
     },
@@ -794,7 +892,9 @@
       "degree": 53,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0006292322287696402
+      },
       "x": 0.315485,
       "y": -0.401312
     },
@@ -810,7 +910,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00043930409150459834
+      },
       "x": 0.767532,
       "y": -0.429462
     },
@@ -826,7 +928,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0007141917063867516
+      },
       "x": 0.201019,
       "y": -0.187681
     },
@@ -838,7 +942,9 @@
       "degree": 52,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005576411201892246
+      },
       "x": 0.386229,
       "y": -0.15432
     },
@@ -854,7 +960,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.000489533985607224
+      },
       "x": 0.615606,
       "y": 0.40836
     },
@@ -870,7 +978,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005985726753013404
+      },
       "x": 0.69425,
       "y": -0.059554
     },
@@ -886,7 +996,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005440785764766724
+      },
       "x": 0.779928,
       "y": -0.072435
     },
@@ -902,7 +1014,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0005565009258074191
+      },
       "x": 0.425133,
       "y": -0.68174
     },
@@ -914,7 +1028,9 @@
       "degree": 51,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.00047904606745015484
+      },
       "x": 0.556415,
       "y": -0.695236
     },
@@ -926,7 +1042,9 @@
       "degree": 54,
       "is_focus": false,
       "memberships": {},
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0004290074432052373
+      },
       "x": 0.52197,
       "y": 0.013932
     },
@@ -942,7 +1060,9 @@
           "circle6"
         ]
       },
-      "attributes": {},
+      "attributes": {
+        "pagerank": 0.0007287057341563772
+      },
       "x": 0.745378,
       "y": -0.18531
     }
