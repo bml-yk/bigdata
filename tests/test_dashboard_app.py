@@ -66,6 +66,13 @@ def test_formal_mode_hides_missing_results_and_debug_mode_shows_them(
     assert not at.exception
     assert [tab.label for tab in at.tabs] == [
         "网络全景",
+        "有向领结结构",
+        "网络韧性实验",
+        "信息传播模拟",
+        "社交关系聚集特征",
+        "链路预测实验",
+        "Spark 优化实验室",
+        "增量图更新与故障恢复",
         "节点与影响力",
         "圈层与社区",
         "连接与核心结构",

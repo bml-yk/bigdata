@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """大屏页面模块注册表。
 
-A/B/C 的页面模块只实现 ``render(dataset)``，由 app.py 通过本注册表接入。
+页面模块只实现 ``render(dataset)``，由 app.py 通过本注册表接入。
 模块文件尚未合并时标记为 pending，不伪造页面内容或业务数字。
 """
 from __future__ import annotations
@@ -42,6 +42,13 @@ class PageRegistration:
 
 PAGE_SPECS = (
     PageSpec("overview", "网络全景", "A", "src.dashboard_pages.overview"),
+    PageSpec("bowtie", "有向领结结构", "组长", "src.dashboard_pages.bowtie"),
+    PageSpec("resilience", "网络韧性实验", "E", "src.dashboard_pages.resilience"),
+    PageSpec("propagation", "信息传播模拟", "C", "src.dashboard_pages.propagation"),
+    PageSpec("aggregation", "社交关系聚集特征", "B", "src.dashboard_pages.aggregation"),
+    PageSpec("link_prediction", "链路预测实验", "F", "src.dashboard_pages.link_prediction"),
+    PageSpec("spark_lab", "Spark 优化实验室", "D", "src.dashboard_pages.spark_lab"),
+    PageSpec("incremental", "增量图更新与故障恢复", "A", "src.dashboard_pages.incremental"),
     PageSpec("influence", "节点与影响力", "C", "src.dashboard_pages.influence"),
     PageSpec("community", "圈层与社区", "B", "src.dashboard_pages.community"),
     PageSpec("core", "连接与核心结构", "B", "src.dashboard_pages.core"),
