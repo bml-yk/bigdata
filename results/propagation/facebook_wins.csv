@@ -1,0 +1,6 @@
+﻿dataset,tag,strategy,strategy_label,wins,win_rate,top_finishes,repeats
+facebook,facebook,degree,度数最高,0.0,0.0,0,30
+facebook,facebook,pagerank,PageRank 最高,26.0,0.8666666666666667,26,30
+facebook,facebook,kcore,k-core 最高,0.0,0.0,0,30
+facebook,facebook,cross_community,跨社区连接最高,0.0,0.0,0,30
+facebook,facebook,random,随机种子,4.0,0.13333333333333333,4,30

@@ -1,0 +1,515 @@
+﻿dataset,tag,strategy,strategy_label,replicate,round,cumulative_nodes,cumulative_coverage,new_nodes,stopped
+livejournal,livejournal_e1,degree,度数最高,1,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,1,1,123,0.00014412987156036406,103,False
+livejournal,livejournal_e1,degree,度数最高,1,2,136,0.0001593631100179635,13,False
+livejournal,livejournal_e1,degree,度数最高,1,3,137,0.000160534897591625,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,1,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,1,1,28,3.2810052062521895e-05,8,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,1,2,29,3.3981839636183394e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,1,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,1,1,35,4.1012565078152374e-05,15,False
+livejournal,livejournal_e1,kcore,k-core 最高,1,2,41,4.804329052012135e-05,6,False
+livejournal,livejournal_e1,kcore,k-core 最高,1,3,45,5.2730440814767337e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,1,4,47,5.507401596209033e-05,2,False
+livejournal,livejournal_e1,kcore,k-core 最高,1,5,48,5.6245803535751827e-05,1,False
+livejournal,livejournal_e1,kcore,k-core 最高,1,6,49,5.741759110941332e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,1,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,1,1,123,0.00014412987156036406,103,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,1,2,136,0.0001593631100179635,13,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,1,3,137,0.000160534897591625,1,True
+livejournal,livejournal_e1,random,随机种子,1,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,1,1,24,2.8122901767875913e-05,4,True
+livejournal,livejournal_e1,degree,度数最高,2,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,2,1,126,0.00014764523428134854,106,False
+livejournal,livejournal_e1,degree,度数最高,2,2,134,0.0001570195348706405,8,False
+livejournal,livejournal_e1,degree,度数最高,2,3,135,0.00015819132244430202,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,2,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,2,1,25,2.929468934153741e-05,5,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,2,2,27,3.16382644888604e-05,2,True
+livejournal,livejournal_e1,kcore,k-core 最高,2,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,2,1,32,3.7497202357167884e-05,12,False
+livejournal,livejournal_e1,kcore,k-core 最高,2,2,39,4.5699715372798356e-05,7,False
+livejournal,livejournal_e1,kcore,k-core 最高,2,3,40,4.6871502946459855e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,2,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,2,1,126,0.00014764523428134854,106,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,2,2,134,0.0001570195348706405,8,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,2,3,135,0.00015819132244430202,1,True
+livejournal,livejournal_e1,random,随机种子,2,0,20,2.3435751473229928e-05,20,True
+livejournal,livejournal_e1,degree,度数最高,3,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,3,1,147,0.00017225277332823998,127,False
+livejournal,livejournal_e1,degree,度数最高,3,2,166,0.0001945167372278084,19,False
+livejournal,livejournal_e1,degree,度数最高,3,3,172,0.00020154746266977738,6,False
+livejournal,livejournal_e1,degree,度数最高,3,4,176,0.00020623461296442335,4,False
+livejournal,livejournal_e1,degree,度数最高,3,5,178,0.00020857818811174635,2,False
+livejournal,livejournal_e1,degree,度数最高,3,6,179,0.00020974997568540783,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,3,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,3,1,27,3.16382644888604e-05,7,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,3,2,31,3.6325414783506385e-05,4,True
+livejournal,livejournal_e1,kcore,k-core 最高,3,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,3,1,33,3.8668989930829376e-05,13,False
+livejournal,livejournal_e1,kcore,k-core 最高,3,2,38,4.4527927799136864e-05,5,False
+livejournal,livejournal_e1,kcore,k-core 最高,3,3,41,4.804329052012135e-05,3,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,1,147,0.00017225277332823998,127,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,2,166,0.0001945167372278084,19,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,3,172,0.00020154746266977738,6,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,4,176,0.00020623461296442335,4,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,5,178,0.00020857818811174635,2,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,3,6,179,0.00020974997568540783,1,True
+livejournal,livejournal_e1,random,随机种子,3,0,20,2.3435751473229928e-05,20,True
+livejournal,livejournal_e1,degree,度数最高,4,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,4,1,137,0.000160534897591625,117,False
+livejournal,livejournal_e1,degree,度数最高,4,2,143,0.00016756562303359398,6,False
+livejournal,livejournal_e1,degree,度数最高,4,3,145,0.00016990919818091698,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,4,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,4,1,26,3.0466476915198904e-05,6,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,4,2,28,3.2810052062521895e-05,2,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,4,3,30,3.515362720984489e-05,2,True
+livejournal,livejournal_e1,kcore,k-core 最高,4,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,4,1,34,3.9840777504490875e-05,14,False
+livejournal,livejournal_e1,kcore,k-core 最高,4,2,38,4.4527927799136864e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,4,3,42,4.9215078093782846e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,4,4,43,5.0386865667444345e-05,1,False
+livejournal,livejournal_e1,kcore,k-core 最高,4,5,44,5.155865324110584e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,4,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,4,1,137,0.000160534897591625,117,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,4,2,143,0.00016756562303359398,6,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,4,3,145,0.00016990919818091698,2,True
+livejournal,livejournal_e1,random,随机种子,4,0,20,2.3435751473229928e-05,20,True
+livejournal,livejournal_e1,degree,度数最高,5,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,5,1,140,0.0001640502603126095,120,False
+livejournal,livejournal_e1,degree,度数最高,5,2,152,0.00017811171119654746,12,False
+livejournal,livejournal_e1,degree,度数最高,5,3,154,0.00018045528634387043,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,5,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,5,1,28,3.2810052062521895e-05,8,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,5,2,30,3.515362720984489e-05,2,True
+livejournal,livejournal_e1,kcore,k-core 最高,5,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,5,1,32,3.7497202357167884e-05,12,False
+livejournal,livejournal_e1,kcore,k-core 最高,5,2,34,3.9840777504490875e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,5,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,5,1,140,0.0001640502603126095,120,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,5,2,152,0.00017811171119654746,12,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,5,3,154,0.00018045528634387043,2,True
+livejournal,livejournal_e1,random,随机种子,5,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,5,1,24,2.8122901767875913e-05,4,False
+livejournal,livejournal_e1,random,随机种子,5,2,25,2.929468934153741e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,6,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,6,1,136,0.0001593631100179635,116,False
+livejournal,livejournal_e1,degree,度数最高,6,2,156,0.00018279886149119343,20,False
+livejournal,livejournal_e1,degree,度数最高,6,3,159,0.0001863142242121779,3,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,6,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,6,1,26,3.0466476915198904e-05,6,True
+livejournal,livejournal_e1,kcore,k-core 最高,6,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,6,1,26,3.0466476915198904e-05,6,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,6,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,6,1,136,0.0001593631100179635,116,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,6,2,156,0.00018279886149119343,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,6,3,159,0.0001863142242121779,3,True
+livejournal,livejournal_e1,random,随机种子,6,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,6,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,7,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,7,1,119,0.00013944272126571806,99,False
+livejournal,livejournal_e1,degree,度数最高,7,2,135,0.00015819132244430202,16,False
+livejournal,livejournal_e1,degree,度数最高,7,3,139,0.00016287847273894798,4,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,7,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,7,1,29,3.3981839636183394e-05,9,True
+livejournal,livejournal_e1,kcore,k-core 最高,7,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,7,1,28,3.2810052062521895e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,7,2,31,3.6325414783506385e-05,3,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,7,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,7,1,119,0.00013944272126571806,99,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,7,2,135,0.00015819132244430202,16,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,7,3,139,0.00016287847273894798,4,True
+livejournal,livejournal_e1,random,随机种子,7,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,7,1,23,2.6951114194214418e-05,3,False
+livejournal,livejournal_e1,random,随机种子,7,2,24,2.8122901767875913e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,8,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,8,1,138,0.0001617066851652865,118,False
+livejournal,livejournal_e1,degree,度数最高,8,2,153,0.00017928349877020894,15,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,8,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,8,1,31,3.6325414783506385e-05,11,True
+livejournal,livejournal_e1,kcore,k-core 最高,8,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,8,1,30,3.515362720984489e-05,10,False
+livejournal,livejournal_e1,kcore,k-core 最高,8,2,33,3.8668989930829376e-05,3,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,8,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,8,1,138,0.0001617066851652865,118,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,8,2,153,0.00017928349877020894,15,True
+livejournal,livejournal_e1,random,随机种子,8,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,8,1,23,2.6951114194214418e-05,3,True
+livejournal,livejournal_e1,degree,度数最高,9,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,9,1,134,0.0001570195348706405,114,False
+livejournal,livejournal_e1,degree,度数最高,9,2,146,0.00017108098575457846,12,False
+livejournal,livejournal_e1,degree,度数最高,9,3,151,0.00017693992362288594,5,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,9,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,9,1,28,3.2810052062521895e-05,8,True
+livejournal,livejournal_e1,kcore,k-core 最高,9,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,9,1,29,3.3981839636183394e-05,9,False
+livejournal,livejournal_e1,kcore,k-core 最高,9,2,31,3.6325414783506385e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,9,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,9,1,134,0.0001570195348706405,114,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,9,2,146,0.00017108098575457846,12,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,9,3,151,0.00017693992362288594,5,True
+livejournal,livejournal_e1,random,随机种子,9,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,9,1,22,2.577932662055292e-05,2,True
+livejournal,livejournal_e1,degree,度数最高,10,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,10,1,152,0.00017811171119654746,132,False
+livejournal,livejournal_e1,degree,度数最高,10,2,169,0.00019803209994879287,17,False
+livejournal,livejournal_e1,degree,度数最高,10,3,172,0.00020154746266977738,3,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,10,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,10,1,23,2.6951114194214418e-05,3,True
+livejournal,livejournal_e1,kcore,k-core 最高,10,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,10,1,31,3.6325414783506385e-05,11,False
+livejournal,livejournal_e1,kcore,k-core 最高,10,2,35,4.1012565078152374e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,10,3,36,4.2184352651813866e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,10,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,10,1,152,0.00017811171119654746,132,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,10,2,169,0.00019803209994879287,17,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,10,3,172,0.00020154746266977738,3,True
+livejournal,livejournal_e1,random,随机种子,10,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,10,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,11,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,11,1,151,0.00017693992362288594,131,False
+livejournal,livejournal_e1,degree,度数最高,11,2,158,0.00018514243663851642,7,False
+livejournal,livejournal_e1,degree,度数最高,11,3,159,0.0001863142242121779,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,11,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,11,1,26,3.0466476915198904e-05,6,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,11,2,27,3.16382644888604e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,11,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,11,1,34,3.9840777504490875e-05,14,False
+livejournal,livejournal_e1,kcore,k-core 最高,11,2,43,5.0386865667444345e-05,9,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,11,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,11,1,151,0.00017693992362288594,131,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,11,2,158,0.00018514243663851642,7,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,11,3,159,0.0001863142242121779,1,True
+livejournal,livejournal_e1,random,随机种子,11,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,11,1,22,2.577932662055292e-05,2,False
+livejournal,livejournal_e1,random,随机种子,11,2,23,2.6951114194214418e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,12,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,12,1,130,0.00015233238457599454,110,False
+livejournal,livejournal_e1,degree,度数最高,12,2,139,0.00016287847273894798,9,False
+livejournal,livejournal_e1,degree,度数最高,12,3,141,0.00016522204788627098,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,12,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,12,1,27,3.16382644888604e-05,7,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,12,2,28,3.2810052062521895e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,12,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,12,1,29,3.3981839636183394e-05,9,False
+livejournal,livejournal_e1,kcore,k-core 最高,12,2,33,3.8668989930829376e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,12,3,36,4.2184352651813866e-05,3,False
+livejournal,livejournal_e1,kcore,k-core 最高,12,4,37,4.3356140225475365e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,12,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,12,1,130,0.00015233238457599454,110,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,12,2,139,0.00016287847273894798,9,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,12,3,141,0.00016522204788627098,2,True
+livejournal,livejournal_e1,random,随机种子,12,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,12,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,13,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,13,1,140,0.0001640502603126095,120,False
+livejournal,livejournal_e1,degree,度数最高,13,2,152,0.00017811171119654746,12,False
+livejournal,livejournal_e1,degree,度数最高,13,3,157,0.00018397064906485494,5,False
+livejournal,livejournal_e1,degree,度数最高,13,4,158,0.00018514243663851642,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,13,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,13,1,23,2.6951114194214418e-05,3,True
+livejournal,livejournal_e1,kcore,k-core 最高,13,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,13,1,30,3.515362720984489e-05,10,False
+livejournal,livejournal_e1,kcore,k-core 最高,13,2,32,3.7497202357167884e-05,2,False
+livejournal,livejournal_e1,kcore,k-core 最高,13,3,33,3.8668989930829376e-05,1,False
+livejournal,livejournal_e1,kcore,k-core 最高,13,4,34,3.9840777504490875e-05,1,False
+livejournal,livejournal_e1,kcore,k-core 最高,13,5,35,4.1012565078152374e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,13,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,13,1,140,0.0001640502603126095,120,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,13,2,152,0.00017811171119654746,12,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,13,3,157,0.00018397064906485494,5,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,13,4,158,0.00018514243663851642,1,True
+livejournal,livejournal_e1,random,随机种子,13,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,13,1,22,2.577932662055292e-05,2,True
+livejournal,livejournal_e1,degree,度数最高,14,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,14,1,135,0.00015819132244430202,115,False
+livejournal,livejournal_e1,degree,度数最高,14,2,150,0.00017576813604922446,15,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,14,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,14,1,25,2.929468934153741e-05,5,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,14,2,27,3.16382644888604e-05,2,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,14,3,28,3.2810052062521895e-05,1,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,14,4,29,3.3981839636183394e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,14,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,14,1,32,3.7497202357167884e-05,12,False
+livejournal,livejournal_e1,kcore,k-core 最高,14,2,37,4.3356140225475365e-05,5,False
+livejournal,livejournal_e1,kcore,k-core 最高,14,3,38,4.4527927799136864e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,14,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,14,1,135,0.00015819132244430202,115,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,14,2,150,0.00017576813604922446,15,True
+livejournal,livejournal_e1,random,随机种子,14,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,14,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,15,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,15,1,117,0.00013709914611839506,97,False
+livejournal,livejournal_e1,degree,度数最高,15,2,130,0.00015233238457599454,13,False
+livejournal,livejournal_e1,degree,度数最高,15,3,131,0.00015350417214965602,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,15,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,15,1,25,2.929468934153741e-05,5,True
+livejournal,livejournal_e1,kcore,k-core 最高,15,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,15,1,28,3.2810052062521895e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,15,2,36,4.2184352651813866e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,15,3,41,4.804329052012135e-05,5,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,15,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,15,1,117,0.00013709914611839506,97,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,15,2,130,0.00015233238457599454,13,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,15,3,131,0.00015350417214965602,1,True
+livejournal,livejournal_e1,random,随机种子,15,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,15,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,16,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,16,1,144,0.00016873741060725547,124,False
+livejournal,livejournal_e1,degree,度数最高,16,2,156,0.00018279886149119343,12,False
+livejournal,livejournal_e1,degree,度数最高,16,3,159,0.0001863142242121779,3,False
+livejournal,livejournal_e1,degree,度数最高,16,4,160,0.00018748601178583942,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,16,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,16,1,30,3.515362720984489e-05,10,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,16,2,31,3.6325414783506385e-05,1,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,16,3,32,3.7497202357167884e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,16,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,16,1,33,3.8668989930829376e-05,13,False
+livejournal,livejournal_e1,kcore,k-core 最高,16,2,37,4.3356140225475365e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,16,3,39,4.5699715372798356e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,16,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,16,1,144,0.00016873741060725547,124,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,16,2,156,0.00018279886149119343,12,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,16,3,159,0.0001863142242121779,3,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,16,4,160,0.00018748601178583942,1,True
+livejournal,livejournal_e1,random,随机种子,16,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,16,1,22,2.577932662055292e-05,2,True
+livejournal,livejournal_e1,degree,度数最高,17,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,17,1,136,0.0001593631100179635,116,False
+livejournal,livejournal_e1,degree,度数最高,17,2,145,0.00016990919818091698,9,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,17,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,17,1,27,3.16382644888604e-05,7,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,17,2,28,3.2810052062521895e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,17,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,17,1,32,3.7497202357167884e-05,12,False
+livejournal,livejournal_e1,kcore,k-core 最高,17,2,36,4.2184352651813866e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,17,3,38,4.4527927799136864e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,17,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,17,1,136,0.0001593631100179635,116,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,17,2,145,0.00016990919818091698,9,True
+livejournal,livejournal_e1,random,随机种子,17,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,17,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,18,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,18,1,137,0.000160534897591625,117,False
+livejournal,livejournal_e1,degree,度数最高,18,2,146,0.00017108098575457846,9,False
+livejournal,livejournal_e1,degree,度数最高,18,3,152,0.00017811171119654746,6,False
+livejournal,livejournal_e1,degree,度数最高,18,4,154,0.00018045528634387043,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,18,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,18,1,26,3.0466476915198904e-05,6,True
+livejournal,livejournal_e1,kcore,k-core 最高,18,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,18,1,29,3.3981839636183394e-05,9,False
+livejournal,livejournal_e1,kcore,k-core 最高,18,2,33,3.8668989930829376e-05,4,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,18,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,18,1,137,0.000160534897591625,117,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,18,2,146,0.00017108098575457846,9,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,18,3,152,0.00017811171119654746,6,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,18,4,154,0.00018045528634387043,2,True
+livejournal,livejournal_e1,random,随机种子,18,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,18,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,19,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,19,1,124,0.00014530165913402554,104,False
+livejournal,livejournal_e1,degree,度数最高,19,2,139,0.00016287847273894798,15,False
+livejournal,livejournal_e1,degree,度数最高,19,3,141,0.00016522204788627098,2,False
+livejournal,livejournal_e1,degree,度数最高,19,4,142,0.00016639383545993247,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,19,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,19,1,25,2.929468934153741e-05,5,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,19,2,27,3.16382644888604e-05,2,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,19,3,28,3.2810052062521895e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,19,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,19,1,28,3.2810052062521895e-05,8,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,19,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,19,1,124,0.00014530165913402554,104,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,19,2,139,0.00016287847273894798,15,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,19,3,141,0.00016522204788627098,2,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,19,4,142,0.00016639383545993247,1,True
+livejournal,livejournal_e1,random,随机种子,19,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,19,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,20,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,20,1,129,0.00015116059700233302,109,False
+livejournal,livejournal_e1,degree,度数最高,20,2,140,0.0001640502603126095,11,False
+livejournal,livejournal_e1,degree,度数最高,20,3,142,0.00016639383545993247,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,20,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,20,1,24,2.8122901767875913e-05,4,True
+livejournal,livejournal_e1,kcore,k-core 最高,20,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,20,1,28,3.2810052062521895e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,20,2,29,3.3981839636183394e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,20,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,20,1,129,0.00015116059700233302,109,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,20,2,140,0.0001640502603126095,11,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,20,3,142,0.00016639383545993247,2,True
+livejournal,livejournal_e1,random,随机种子,20,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,20,1,24,2.8122901767875913e-05,4,True
+livejournal,livejournal_e1,degree,度数最高,21,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,21,1,150,0.00017576813604922446,130,False
+livejournal,livejournal_e1,degree,度数最高,21,2,167,0.0001956885248014699,17,False
+livejournal,livejournal_e1,degree,度数最高,21,3,172,0.00020154746266977738,5,False
+livejournal,livejournal_e1,degree,度数最高,21,4,174,0.00020389103781710035,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,21,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,21,1,26,3.0466476915198904e-05,6,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,21,2,27,3.16382644888604e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,21,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,21,1,28,3.2810052062521895e-05,8,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,21,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,21,1,150,0.00017576813604922446,130,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,21,2,167,0.0001956885248014699,17,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,21,3,172,0.00020154746266977738,5,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,21,4,174,0.00020389103781710035,2,True
+livejournal,livejournal_e1,random,随机种子,21,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,21,1,21,2.4607539046891423e-05,1,False
+livejournal,livejournal_e1,random,随机种子,21,2,22,2.577932662055292e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,22,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,22,1,135,0.00015819132244430202,115,False
+livejournal,livejournal_e1,degree,度数最高,22,2,148,0.00017342456090190146,13,False
+livejournal,livejournal_e1,degree,度数最高,22,3,150,0.00017576813604922446,2,False
+livejournal,livejournal_e1,degree,度数最高,22,4,151,0.00017693992362288594,1,False
+livejournal,livejournal_e1,degree,度数最高,22,5,152,0.00017811171119654746,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,22,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,22,1,26,3.0466476915198904e-05,6,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,22,2,27,3.16382644888604e-05,1,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,22,3,28,3.2810052062521895e-05,1,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,22,4,29,3.3981839636183394e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,22,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,22,1,33,3.8668989930829376e-05,13,False
+livejournal,livejournal_e1,kcore,k-core 最高,22,2,41,4.804329052012135e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,22,3,45,5.2730440814767337e-05,4,False
+livejournal,livejournal_e1,kcore,k-core 最高,22,4,46,5.3902228388428835e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,22,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,22,1,135,0.00015819132244430202,115,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,22,2,148,0.00017342456090190146,13,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,22,3,150,0.00017576813604922446,2,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,22,4,151,0.00017693992362288594,1,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,22,5,152,0.00017811171119654746,1,True
+livejournal,livejournal_e1,random,随机种子,22,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,22,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,23,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,23,1,128,0.00014998880942867154,108,False
+livejournal,livejournal_e1,degree,度数最高,23,2,138,0.0001617066851652865,10,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,23,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,23,1,26,3.0466476915198904e-05,6,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,23,2,27,3.16382644888604e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,23,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,23,1,32,3.7497202357167884e-05,12,False
+livejournal,livejournal_e1,kcore,k-core 最高,23,2,35,4.1012565078152374e-05,3,False
+livejournal,livejournal_e1,kcore,k-core 最高,23,3,38,4.4527927799136864e-05,3,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,23,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,23,1,128,0.00014998880942867154,108,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,23,2,138,0.0001617066851652865,10,True
+livejournal,livejournal_e1,random,随机种子,23,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,23,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,24,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,24,1,146,0.00017108098575457846,126,False
+livejournal,livejournal_e1,degree,度数最高,24,2,154,0.00018045528634387043,8,False
+livejournal,livejournal_e1,degree,度数最高,24,3,156,0.00018279886149119343,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,24,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,24,1,23,2.6951114194214418e-05,3,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,24,2,24,2.8122901767875913e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,24,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,24,1,30,3.515362720984489e-05,10,False
+livejournal,livejournal_e1,kcore,k-core 最高,24,2,32,3.7497202357167884e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,24,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,24,1,146,0.00017108098575457846,126,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,24,2,154,0.00018045528634387043,8,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,24,3,156,0.00018279886149119343,2,True
+livejournal,livejournal_e1,random,随机种子,24,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,24,1,23,2.6951114194214418e-05,3,True
+livejournal,livejournal_e1,degree,度数最高,25,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,25,1,122,0.00014295808398670254,102,False
+livejournal,livejournal_e1,degree,度数最高,25,2,135,0.00015819132244430202,13,False
+livejournal,livejournal_e1,degree,度数最高,25,3,138,0.0001617066851652865,3,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,25,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,25,1,24,2.8122901767875913e-05,4,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,25,2,25,2.929468934153741e-05,1,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,25,3,27,3.16382644888604e-05,2,True
+livejournal,livejournal_e1,kcore,k-core 最高,25,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,25,1,33,3.8668989930829376e-05,13,False
+livejournal,livejournal_e1,kcore,k-core 最高,25,2,40,4.6871502946459855e-05,7,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,25,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,25,1,122,0.00014295808398670254,102,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,25,2,135,0.00015819132244430202,13,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,25,3,138,0.0001617066851652865,3,True
+livejournal,livejournal_e1,random,随机种子,25,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,25,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,26,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,26,1,132,0.0001546759597233175,112,False
+livejournal,livejournal_e1,degree,度数最高,26,2,145,0.00016990919818091698,13,False
+livejournal,livejournal_e1,degree,度数最高,26,3,148,0.00017342456090190146,3,False
+livejournal,livejournal_e1,degree,度数最高,26,4,149,0.00017459634847556295,1,False
+livejournal,livejournal_e1,degree,度数最高,26,5,150,0.00017576813604922446,1,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,26,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,26,1,26,3.0466476915198904e-05,6,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,26,2,28,3.2810052062521895e-05,2,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,26,3,29,3.3981839636183394e-05,1,True
+livejournal,livejournal_e1,kcore,k-core 最高,26,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,26,1,29,3.3981839636183394e-05,9,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,26,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,26,1,132,0.0001546759597233175,112,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,26,2,145,0.00016990919818091698,13,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,26,3,148,0.00017342456090190146,3,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,26,4,149,0.00017459634847556295,1,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,26,5,150,0.00017576813604922446,1,True
+livejournal,livejournal_e1,random,随机种子,26,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,26,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,27,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,27,1,133,0.00015584774729697902,113,False
+livejournal,livejournal_e1,degree,度数最高,27,2,151,0.00017693992362288594,18,False
+livejournal,livejournal_e1,degree,度数最高,27,3,153,0.00017928349877020894,2,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,27,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,27,1,28,3.2810052062521895e-05,8,True
+livejournal,livejournal_e1,kcore,k-core 最高,27,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,27,1,28,3.2810052062521895e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,27,2,29,3.3981839636183394e-05,1,False
+livejournal,livejournal_e1,kcore,k-core 最高,27,3,30,3.515362720984489e-05,1,False
+livejournal,livejournal_e1,kcore,k-core 最高,27,4,32,3.7497202357167884e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,27,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,27,1,133,0.00015584774729697902,113,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,27,2,151,0.00017693992362288594,18,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,27,3,153,0.00017928349877020894,2,True
+livejournal,livejournal_e1,random,随机种子,27,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,27,1,21,2.4607539046891423e-05,1,True
+livejournal,livejournal_e1,degree,度数最高,28,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,28,1,131,0.00015350417214965602,111,False
+livejournal,livejournal_e1,degree,度数最高,28,2,134,0.0001570195348706405,3,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,28,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,28,1,25,2.929468934153741e-05,5,True
+livejournal,livejournal_e1,kcore,k-core 最高,28,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,28,1,30,3.515362720984489e-05,10,False
+livejournal,livejournal_e1,kcore,k-core 最高,28,2,32,3.7497202357167884e-05,2,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,28,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,28,1,131,0.00015350417214965602,111,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,28,2,134,0.0001570195348706405,3,True
+livejournal,livejournal_e1,random,随机种子,28,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,28,1,22,2.577932662055292e-05,2,True
+livejournal,livejournal_e1,degree,度数最高,29,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,29,1,122,0.00014295808398670254,102,False
+livejournal,livejournal_e1,degree,度数最高,29,2,133,0.00015584774729697902,11,False
+livejournal,livejournal_e1,degree,度数最高,29,3,137,0.000160534897591625,4,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,29,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,29,1,25,2.929468934153741e-05,5,True
+livejournal,livejournal_e1,kcore,k-core 最高,29,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,29,1,30,3.515362720984489e-05,10,False
+livejournal,livejournal_e1,kcore,k-core 最高,29,2,36,4.2184352651813866e-05,6,False
+livejournal,livejournal_e1,kcore,k-core 最高,29,3,37,4.3356140225475365e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,29,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,29,1,122,0.00014295808398670254,102,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,29,2,133,0.00015584774729697902,11,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,29,3,137,0.000160534897591625,4,True
+livejournal,livejournal_e1,random,随机种子,29,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,29,1,22,2.577932662055292e-05,2,True
+livejournal,livejournal_e1,degree,度数最高,30,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,degree,度数最高,30,1,148,0.00017342456090190146,128,False
+livejournal,livejournal_e1,degree,度数最高,30,2,162,0.00018982958693316242,14,False
+livejournal,livejournal_e1,degree,度数最高,30,3,165,0.0001933449496541469,3,True
+livejournal,livejournal_e1,pagerank,PageRank 最高,30,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,pagerank,PageRank 最高,30,1,25,2.929468934153741e-05,5,True
+livejournal,livejournal_e1,kcore,k-core 最高,30,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,kcore,k-core 最高,30,1,34,3.9840777504490875e-05,14,False
+livejournal,livejournal_e1,kcore,k-core 最高,30,2,42,4.9215078093782846e-05,8,False
+livejournal,livejournal_e1,kcore,k-core 最高,30,3,44,5.155865324110584e-05,2,False
+livejournal,livejournal_e1,kcore,k-core 最高,30,4,45,5.2730440814767337e-05,1,True
+livejournal,livejournal_e1,cross_community,跨社区连接最高,30,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,30,1,148,0.00017342456090190146,128,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,30,2,162,0.00018982958693316242,14,False
+livejournal,livejournal_e1,cross_community,跨社区连接最高,30,3,165,0.0001933449496541469,3,True
+livejournal,livejournal_e1,random,随机种子,30,0,20,2.3435751473229928e-05,20,False
+livejournal,livejournal_e1,random,随机种子,30,1,21,2.4607539046891423e-05,1,True

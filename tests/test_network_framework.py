@@ -76,3 +76,86 @@ def test_result_loader_fails_closed_for_broken_or_wrong_module(tmp_path):
         tag="livejournal_e1",
         root=tmp_path,
     ) is None
+
+
+def _write_test_graph(root, tag, vertices, edges):
+    import pandas as pd
+
+    parquet_root = root / "data" / "parquet"
+    edges_dir = parquet_root / tag / "edges"
+    vertices_dir = parquet_root / tag / "vertices"
+    edges_dir.mkdir(parents=True)
+    vertices_dir.mkdir(parents=True)
+    pd.DataFrame(edges, columns=["src", "dst"]).astype("int64").to_parquet(
+        edges_dir / "part-00000.parquet", index=False
+    )
+    pd.DataFrame({"id": list(vertices)}).astype("int64").to_parquet(
+        vertices_dir / "part-00000.parquet", index=False
+    )
+    return parquet_root
+
+
+def test_public_graph_reader_directed_view_cleans_and_records_counts(tmp_path):
+    parquet_root = _write_test_graph(
+        tmp_path,
+        "livejournal_e1",
+        [1, 2, 3, 4],
+        [(1, 2), (1, 2), (2, 2), (2, 1), (3, 3), (3, 4)],
+    )
+    graph = framework.load_directed_graph("livejournal_e1", parquet_root=parquet_root)
+
+    assert graph.view == framework.GRAPH_VIEW_DIRECTED
+    assert graph.directed is True
+    assert graph.nodes.tolist() == [1, 2, 3, 4]
+    assert set(map(tuple, graph.edges[["src", "dst"]].to_numpy())) == {
+        (1, 2),
+        (2, 1),
+        (3, 4),
+    }
+    info = graph.input_info
+    assert info["input_edge_rows"] == 6
+    assert info["self_loops_removed"] == 2
+    assert info["duplicate_edges_removed"] == 1
+    assert info["edges"] == 3
+    assert info["vertices"] == 4
+    assert info["input_paths"] == [
+        "data/parquet/livejournal_e1/edges",
+        "data/parquet/livejournal_e1/vertices",
+    ]
+
+
+def test_public_graph_reader_undirected_projection_canonicalizes_pairs(tmp_path):
+    parquet_root = _write_test_graph(
+        tmp_path,
+        "facebook",
+        [1, 2, 3, 4],
+        [(2, 1), (1, 2), (2, 3), (3, 2), (4, 4)],
+    )
+    graph = framework.load_undirected_projection("facebook", parquet_root=parquet_root)
+
+    assert graph.view == framework.GRAPH_VIEW_UNDIRECTED_PROJECTION
+    assert graph.directed is False
+    assert set(map(tuple, graph.edges[["src", "dst"]].to_numpy())) == {
+        (1, 2),
+        (2, 3),
+    }
+    assert all(graph.edges["src"] < graph.edges["dst"])
+    assert graph.input_info["self_loops_removed"] == 1
+    assert graph.input_info["duplicate_edges_removed"] == 2
+    assert graph.input_info["edges"] == 2
+
+
+def test_public_graph_reader_adds_missing_endpoints_and_requires_explicit_view(tmp_path):
+    parquet_root = _write_test_graph(
+        tmp_path, "livejournal_e1", [1, 2], [(2, 3)]
+    )
+    graph = framework.load_graph(
+        "livejournal_e1",
+        view=framework.GRAPH_VIEW_DIRECTED,
+        parquet_root=parquet_root,
+    )
+    assert graph.nodes.tolist() == [1, 2, 3]
+    assert graph.input_info["missing_endpoint_nodes_added"] == 1
+
+    with pytest.raises(ValueError, match="view"):
+        framework.load_graph("livejournal_e1", view="bad", parquet_root=parquet_root)

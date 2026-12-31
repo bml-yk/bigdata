@@ -1,0 +1,16 @@
+﻿dataset,tag,strategy,strategy_label,target_percent,target_coverage,repeats,reached_runs,reached_rate,mean_rounds,median_rounds,min_round,max_round,status
+facebook,facebook,degree,度数最高,10,0.1,30,30,1.0,2.0,2.0,2,2,reached
+facebook,facebook,degree,度数最高,20,0.2,30,30,1.0,2.0,2.0,2,2,reached
+facebook,facebook,degree,度数最高,30,0.3,30,30,1.0,3.0,3.0,3,3,reached
+facebook,facebook,pagerank,PageRank 最高,10,0.1,30,30,1.0,2.0,2.0,2,2,reached
+facebook,facebook,pagerank,PageRank 最高,20,0.2,30,30,1.0,2.9,3.0,2,3,reached
+facebook,facebook,pagerank,PageRank 最高,30,0.3,30,30,1.0,3.0,3.0,3,3,reached
+facebook,facebook,kcore,k-core 最高,10,0.1,30,30,1.0,3.033333333333333,3.0,3,4,reached
+facebook,facebook,kcore,k-core 最高,20,0.2,30,27,0.9,7.185185185185185,7.0,6,13,reached
+facebook,facebook,kcore,k-core 最高,30,0.3,30,27,0.9,9.481481481481481,9.0,7,15,reached
+facebook,facebook,cross_community,跨社区连接最高,10,0.1,30,30,1.0,2.0,2.0,2,2,reached
+facebook,facebook,cross_community,跨社区连接最高,20,0.2,30,30,1.0,2.7,3.0,2,3,reached
+facebook,facebook,cross_community,跨社区连接最高,30,0.3,30,30,1.0,3.0,3.0,3,3,reached
+facebook,facebook,random,随机种子,10,0.1,30,30,1.0,2.966666666666667,3.0,2,3,reached
+facebook,facebook,random,随机种子,20,0.2,30,30,1.0,3.8,4.0,3,4,reached
+facebook,facebook,random,随机种子,30,0.3,30,30,1.0,4.733333333333333,5.0,4,6,reached

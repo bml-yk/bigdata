@@ -1,0 +1,16 @@
+﻿dataset,tag,strategy,strategy_label,target_percent,target_coverage,repeats,reached_runs,reached_rate,mean_rounds,median_rounds,min_round,max_round,status
+livejournal,livejournal_e1,degree,度数最高,10,0.1,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,degree,度数最高,20,0.2,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,degree,度数最高,30,0.3,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,pagerank,PageRank 最高,10,0.1,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,pagerank,PageRank 最高,20,0.2,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,pagerank,PageRank 最高,30,0.3,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,kcore,k-core 最高,10,0.1,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,kcore,k-core 最高,20,0.2,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,kcore,k-core 最高,30,0.3,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,cross_community,跨社区连接最高,10,0.1,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,cross_community,跨社区连接最高,20,0.2,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,cross_community,跨社区连接最高,30,0.3,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,random,随机种子,10,0.1,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,random,随机种子,20,0.2,30,0,0.0,,,,,not_reached
+livejournal,livejournal_e1,random,随机种子,30,0.3,30,0,0.0,,,,,not_reached

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -112,8 +114,254 @@ def validate_bowtie_result(payload: dict, results_root: Path) -> list[str]:
     return errors
 
 
+PROPAGATION_STRATEGIES = {
+    "degree",
+    "pagerank",
+    "kcore",
+    "cross_community",
+    "random",
+}
+PROPAGATION_FILES = (
+    "strategies",
+    "curves",
+    "runs",
+    "run_curves",
+    "targets",
+    "overlap",
+    "wins",
+    "seeds",
+)
+PROPAGATION_REQUIRED_CHECKS = (
+    "five_strategies_present",
+    "seed_count_equal_across_strategies",
+    "repeats_match_for_all_strategies",
+    "all_runs_saved",
+    "random_seed_sets_at_least_three",
+    "curves_monotonic",
+    "coverage_in_range",
+    "overlap_diagonal_one",
+    "overlap_in_range",
+    "wins_sum_to_repeats",
+    "direction_matches_dataset",
+    "node_metrics_aligned",
+)
+
+
+def _read_csv(path: Path) -> list[dict]:
+    with open(path, "r", encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _safe_result_path(value, results_root: Path) -> Path | None:
+    if not isinstance(value, str) or not value:
+        return None
+    relative = Path(value)
+    if relative.is_absolute() or ".." in relative.parts:
+        return None
+    return Path(results_root).parent / relative
+
+
+def validate_propagation_result(payload: dict, results_root: Path) -> list[str]:
+    errors: list[str] = []
+    params = payload.get("parameters") or {}
+    result = payload.get("result") or {}
+    checks = result.get("checks") or {}
+    strategies = result.get("strategies")
+    files = result.get("files") or {}
+
+    try:
+        probability = float(params.get("probability"))
+        seed_count = int(params.get("seed_count"))
+        repeats = int(params.get("repeats"))
+        max_rounds = int(params.get("max_rounds"))
+        base_seed = int(params.get("base_seed"))
+    except (TypeError, ValueError):
+        errors.append("propagation: parameters 缺少合法的 probability/seed_count/repeats/max_rounds/base_seed")
+        return errors
+
+    if not _finite_number(probability) or not 0.0 <= probability <= 1.0:
+        errors.append("propagation: probability 必须在 [0, 1]")
+    if seed_count < 1:
+        errors.append("propagation: seed_count 必须大于 0")
+    if repeats < 3:
+        errors.append("propagation: repeats 至少为 3（随机策略至少三组种子）")
+    if max_rounds < 1:
+        errors.append("propagation: max_rounds 必须大于 0")
+    if base_seed < 0:
+        errors.append("propagation: base_seed 不能为负数")
+    if params.get("run_kind") != "official" or params.get("official_result") is not True:
+        errors.append("propagation: 正式结果必须标记 run_kind=official、official_result=true")
+    if params.get("persistence") != "results/propagation/":
+        errors.append("propagation: 正式结果 persistence 必须为 results/propagation/")
+    expected_view = "undirected_projection" if payload.get("dataset") == "facebook" else "directed"
+    if params.get("graph_view") != expected_view:
+        errors.append("propagation: graph_view 必须为 %s" % expected_view)
+    input_info = payload.get("input") or {}
+    if not input_info.get("input_paths"):
+        errors.append("propagation: input.input_paths 缺失")
+    if input_info.get("graph_view") != expected_view:
+        errors.append("propagation: input.graph_view 与图口径不一致")
+    metric_sources = input_info.get("node_metric_sources") or {}
+    for source_name in (
+        "degree",
+        "pagerank",
+        "core_number",
+        "community_assignments",
+        "cross_community",
+    ):
+        if not isinstance(metric_sources.get(source_name), str) or not metric_sources.get(source_name):
+            errors.append("propagation: node_metric_sources.%s 缺失" % source_name)
+
+    if result.get("run_kind") != "official" or result.get("official_result") is not True:
+        errors.append("propagation: result 必须标记 run_kind=official、official_result=true")
+    if not isinstance(strategies, list) or len(strategies) != 5:
+        errors.append("propagation: result.strategies 必须是 5 个策略")
+    else:
+        names = [item.get("strategy") for item in strategies]
+        if set(names) != PROPAGATION_STRATEGIES or len(names) != len(set(names)):
+            errors.append("propagation: 策略集合缺失、重复或名称非法")
+        for item in strategies:
+            mean = item.get("final_coverage_mean")
+            if not _finite_number(mean) or not 0.0 <= float(mean) <= 1.0:
+                errors.append("propagation: %s final_coverage_mean 非法" % item.get("strategy"))
+            targets = item.get("target_rounds")
+            if not isinstance(targets, dict):
+                errors.append("propagation: %s 缺少 target_rounds" % item.get("strategy"))
+                continue
+            for target in ("10", "20", "30"):
+                entry = targets.get(target)
+                if not isinstance(entry, dict):
+                    errors.append("propagation: %s 缺少目标 %s 的结果" % (item.get("strategy"), target))
+                    continue
+                reached = entry.get("reached_runs")
+                rate = entry.get("reached_rate")
+                if not isinstance(reached, int) or reached < 0 or reached > repeats:
+                    errors.append("propagation: %s 目标 %s reached_runs 非法" % (item.get("strategy"), target))
+                if not _finite_number(rate) or not 0.0 <= float(rate) <= 1.0:
+                    errors.append("propagation: %s 目标 %s reached_rate 非法" % (item.get("strategy"), target))
+
+    for name in PROPAGATION_REQUIRED_CHECKS:
+        if checks.get(name) is not True:
+            errors.append("propagation: checks.%s 必须为 true" % name)
+
+    resolved: dict[str, Path] = {}
+    for name in PROPAGATION_FILES:
+        value = files.get(name)
+        path = _safe_result_path(value, results_root)
+        if path is None:
+            errors.append("propagation: files.%s 缺失或不是安全相对路径" % name)
+            continue
+        if not path.is_file():
+            errors.append("propagation: 结果文件不存在：%s" % value)
+            continue
+        resolved[name] = path
+
+    runs_path = resolved.get("runs")
+    if runs_path is not None:
+        rows = _read_csv(runs_path)
+        required = {
+            "dataset", "tag", "strategy", "replicate", "seed_count",
+            "probability", "final_covered", "final_coverage",
+            "unit_new_coverage",
+        }
+        if not rows or not required.issubset(rows[0]):
+            errors.append("propagation: runs CSV 缺少必要字段或为空")
+        else:
+            if len(rows) != 5 * repeats:
+                errors.append("propagation: runs 行数 %d != 5 × repeats %d" % (len(rows), 5 * repeats))
+            counts = Counter(row.get("strategy") for row in rows)
+            for strategy in PROPAGATION_STRATEGIES:
+                if counts.get(strategy, 0) != repeats:
+                    errors.append("propagation: %s 的 runs 次数不等于 repeats" % strategy)
+            try:
+                for row in rows:
+                    if int(row["seed_count"]) != seed_count:
+                        errors.append("propagation: runs 存在不一致的 seed_count")
+                        break
+                    if abs(float(row["probability"]) - probability) > 1e-12:
+                        errors.append("propagation: runs 存在不一致的 probability")
+                        break
+                    coverage = float(row["final_coverage"])
+                    if not 0.0 <= coverage <= 1.0:
+                        errors.append("propagation: runs 存在越界覆盖率")
+                        break
+            except (TypeError, ValueError):
+                errors.append("propagation: runs 含无法解析的数值")
+
+    curves_path = resolved.get("run_curves")
+    if curves_path is not None:
+        rows = _read_csv(curves_path)
+        grouped: dict[tuple[str, str], list[dict]] = {}
+        for row in rows:
+            grouped.setdefault((row.get("strategy"), row.get("replicate")), []).append(row)
+        expected_groups = 5 * repeats
+        if len(grouped) != expected_groups:
+            errors.append("propagation: run_curves 分组数 %d != %d" % (len(grouped), expected_groups))
+        for key, group in grouped.items():
+            ordered = sorted(group, key=lambda item: int(item["round"]))
+            previous = -1
+            if int(ordered[0]["round"]) != 0 or int(ordered[0]["cumulative_nodes"]) != seed_count:
+                errors.append("propagation: 曲线 %s 起始轮次或种子覆盖错误" % (key,))
+                break
+            try:
+                for row in ordered:
+                    current = int(row["cumulative_nodes"])
+                    if current < previous:
+                        errors.append("propagation: 曲线 %s 累计覆盖倒退" % (key,))
+                        raise StopIteration
+                    previous = current
+            except (TypeError, ValueError):
+                errors.append("propagation: 曲线 %s 含非法累计覆盖" % (key,))
+                break
+            except StopIteration:
+                break
+
+    seeds_path = resolved.get("seeds")
+    if seeds_path is not None:
+        rows = _read_csv(seeds_path)
+        fixed_counts = Counter(
+            row.get("strategy") for row in rows if row.get("seed_set") == "fixed"
+        )
+        for strategy in PROPAGATION_STRATEGIES - {"random"}:
+            if fixed_counts.get(strategy) != seed_count:
+                errors.append("propagation: %s 固定种子数不等于 seed_count" % strategy)
+        random_sets = {
+            row.get("seed_set") for row in rows if row.get("strategy") == "random"
+        }
+        if len(random_sets) != repeats:
+            errors.append("propagation: 随机种子组数 %d != repeats %d" % (len(random_sets), repeats))
+
+    overlap_path = resolved.get("overlap")
+    if overlap_path is not None:
+        rows = _read_csv(overlap_path)
+        if len(rows) != 25:
+            errors.append("propagation: overlap 必须包含 5 × 5 个策略组合")
+        for row in rows:
+            if row.get("strategy_a") == row.get("strategy_b"):
+                try:
+                    value = float(row.get("mean_jaccard"))
+                except (TypeError, ValueError):
+                    errors.append("propagation: overlap 对角线无法解析")
+                    break
+                if not _finite_number(value) or abs(value - 1.0) > 1e-9:
+                    errors.append("propagation: overlap 对角线必须为 1")
+                    break
+
+    wins_path = resolved.get("wins")
+    if wins_path is not None:
+        rows = _read_csv(wins_path)
+        try:
+            total_wins = sum(float(row["wins"]) for row in rows)
+        except (KeyError, TypeError, ValueError):
+            errors.append("propagation: wins CSV 含非法胜出次数")
+        else:
+            if abs(total_wins - repeats) > 1e-9:
+                errors.append("propagation: wins 合计 %.4f != repeats %d" % (total_wins, repeats))
+    return errors
+
 MODULE_VALIDATORS = {
     "bowtie": validate_bowtie_result,
+    "propagation": validate_propagation_result,
 }
 
 

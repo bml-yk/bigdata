@@ -1,0 +1,26 @@
+﻿dataset,tag,strategy_a,strategy_a_label,strategy_b,strategy_b_label,mean_jaccard,std_jaccard,min_jaccard,max_jaccard,replicates
+livejournal,livejournal_e1,degree,度数最高,degree,度数最高,1.0,0.0,1.0,1.0,30
+livejournal,livejournal_e1,degree,度数最高,pagerank,PageRank 最高,0.0007682237839327546,0.0032523147634172123,0.0,0.01694915254237288,30
+livejournal,livejournal_e1,degree,度数最高,kcore,k-core 最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,degree,度数最高,cross_community,跨社区连接最高,1.0,0.0,1.0,1.0,30
+livejournal,livejournal_e1,degree,度数最高,random,随机种子,0.00020576131687242798,0.0011270011471299713,0.0,0.006172839506172839,30
+livejournal,livejournal_e1,pagerank,PageRank 最高,degree,度数最高,0.0007682237839327546,0.0032523147634172123,0.0,0.01694915254237288,30
+livejournal,livejournal_e1,pagerank,PageRank 最高,pagerank,PageRank 最高,1.0,0.0,1.0,1.0,30
+livejournal,livejournal_e1,pagerank,PageRank 最高,kcore,k-core 最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,pagerank,PageRank 最高,cross_community,跨社区连接最高,0.0007682237839327546,0.0032523147634172123,0.0,0.01694915254237288,30
+livejournal,livejournal_e1,pagerank,PageRank 最高,random,随机种子,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,kcore,k-core 最高,degree,度数最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,kcore,k-core 最高,pagerank,PageRank 最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,kcore,k-core 最高,kcore,k-core 最高,1.0,0.0,1.0,1.0,30
+livejournal,livejournal_e1,kcore,k-core 最高,cross_community,跨社区连接最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,kcore,k-core 最高,random,随机种子,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,cross_community,跨社区连接最高,degree,度数最高,1.0,0.0,1.0,1.0,30
+livejournal,livejournal_e1,cross_community,跨社区连接最高,pagerank,PageRank 最高,0.0007682237839327546,0.0032523147634172123,0.0,0.01694915254237288,30
+livejournal,livejournal_e1,cross_community,跨社区连接最高,kcore,k-core 最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,cross_community,跨社区连接最高,cross_community,跨社区连接最高,1.0,0.0,1.0,1.0,30
+livejournal,livejournal_e1,cross_community,跨社区连接最高,random,随机种子,0.00020576131687242798,0.0011270011471299713,0.0,0.006172839506172839,30
+livejournal,livejournal_e1,random,随机种子,degree,度数最高,0.00020576131687242798,0.0011270011471299713,0.0,0.006172839506172839,30
+livejournal,livejournal_e1,random,随机种子,pagerank,PageRank 最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,random,随机种子,kcore,k-core 最高,0.0,0.0,0.0,0.0,30
+livejournal,livejournal_e1,random,随机种子,cross_community,跨社区连接最高,0.00020576131687242798,0.0011270011471299713,0.0,0.006172839506172839,30
+livejournal,livejournal_e1,random,随机种子,random,随机种子,1.0,0.0,1.0,1.0,30
