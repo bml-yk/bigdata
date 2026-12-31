@@ -275,25 +275,51 @@ def _render_single_profile(profile):
         )
 
 
-def _comparison_value(profile):
-    fields = profile["fields"]
-    pagerank = fields["pagerank"]
-    return {
-        "基础连接": _connection_text(fields["connection"]["value"])
-        if fields["connection"]["status"] == profiles.STATUS_AVAILABLE
-        else ui.MISSING_TEXT,
-        "PageRank": _pagerank_text(pagerank["value"])
-        if pagerank["status"] == profiles.STATUS_AVAILABLE
-        else ui.MISSING_TEXT,
-        "k-core（无向投影）": ui.format_integer(
-            fields["core_number"]["value"]
+def _comparison_rows(comparison):
+    first_fields = comparison["first"]["fields"]
+    second_fields = comparison["second"]["fields"]
+    specs = (
+        ("基础连接", "connection", _connection_text),
+        ("PageRank", "pagerank", _pagerank_text),
+        (
+            "k-core（无向投影）",
+            "core_number",
+            lambda value: ui.format_integer(value),
+        ),
+        (
+            "领结区域",
+            "bowtie_region",
+            lambda value: value["label"],
+        ),
+    )
+    rows = []
+    for label, key, formatter in specs:
+        first = first_fields[key]
+        second = second_fields[key]
+        both_available = (
+            first["status"] == profiles.STATUS_AVAILABLE
+            and second["status"] == profiles.STATUS_AVAILABLE
         )
-        if fields["core_number"]["status"] == profiles.STATUS_AVAILABLE
-        else ui.MISSING_TEXT,
-        "领结区域": fields["bowtie_region"]["value"]["label"]
-        if fields["bowtie_region"]["status"] == profiles.STATUS_AVAILABLE
-        else ui.MISSING_TEXT,
-    }
+        if both_available:
+            rows.append({
+                "字段": label,
+                "节点 A": formatter(first["value"]),
+                "节点 B": formatter(second["value"]),
+            })
+        elif not ui.is_formal_mode():
+            reasons = []
+            for field in (first, second):
+                if field["status"] != profiles.STATUS_AVAILABLE:
+                    reason = field.get("reason") or field["status"]
+                    if reason not in reasons:
+                        reasons.append(reason)
+            rows.append({
+                "字段": label,
+                "节点 A": "不可比较",
+                "节点 B": "不可比较",
+                "原因": "；".join(reasons),
+            })
+    return rows
 
 
 def _comparison_reason(field):
@@ -346,19 +372,12 @@ def _render_comparison(dataset, view, selected_node, overlay, key_prefix):
         overlay,
     )
     if comparison["status"] != profiles.STATUS_AVAILABLE:
-        st.warning("不可比较：" + str(comparison.get("reason")))
+        if not ui.is_formal_mode():
+            st.caption("不可比较：" + str(comparison.get("reason")))
         return
-    first_values = _comparison_value(comparison["first"])
-    second_values = _comparison_value(comparison["second"])
-    rows = [
-        {
-            "字段": key,
-            "节点 A": first_values[key],
-            "节点 B": second_values[key],
-        }
-        for key in first_values
-    ]
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    rows = _comparison_rows(comparison)
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
     neighbor = comparison["common_neighbors"]
     if neighbor["mode"] == "directed":
@@ -383,7 +402,8 @@ def _render_comparison(dataset, view, selected_node, overlay, key_prefix):
         )
     similarity = comparison["connection_similarity"]
     if similarity["similarity"] is None:
-        st.caption("连接模式相似度：不可比较（至少一方没有邻居关系）。")
+        if not ui.is_formal_mode():
+            st.caption("连接模式相似度：不可比较（至少一方没有邻居关系）。")
     else:
         st.markdown(
             "**连接模式相似度：** %.4f（共同关系 %s / 并集关系 %s）。"
@@ -407,7 +427,10 @@ def _render_comparison(dataset, view, selected_node, overlay, key_prefix):
             )
         )
     else:
-        st.caption("互斥社区：不可比较（%s）。" % _comparison_reason(community))
+        if not ui.is_formal_mode():
+            st.caption(
+                "互斥社区：不可比较（%s）。" % _comparison_reason(community)
+            )
 
     circles = comparison["circle_comparison"]
     if circles["status"] == profiles.STATUS_AVAILABLE:
@@ -421,7 +444,10 @@ def _render_comparison(dataset, view, selected_node, overlay, key_prefix):
             )
         )
     else:
-        st.caption("人工圈子：不可比较（%s）。" % _comparison_reason(circles))
+        if not ui.is_formal_mode():
+            st.caption(
+                "人工圈子：不可比较（%s）。" % _comparison_reason(circles)
+            )
 
     bowtie = comparison["bowtie_comparison"]
     if bowtie["status"] == profiles.STATUS_AVAILABLE:
@@ -435,7 +461,10 @@ def _render_comparison(dataset, view, selected_node, overlay, key_prefix):
             )
         )
     else:
-        st.caption("领结区域：不可比较（%s）。" % _comparison_reason(bowtie))
+        if not ui.is_formal_mode():
+            st.caption(
+                "领结区域：不可比较（%s）。" % _comparison_reason(bowtie)
+            )
 
 
 def render_node_profile_panel(

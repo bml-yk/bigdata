@@ -155,6 +155,27 @@ def _run(view, overlay=None):
     return AppTest.from_string(script, default_timeout=60).run()
 
 
+def _rendered_text(at):
+    parts = []
+    for collection in (
+        at.markdown,
+        at.caption,
+        at.info,
+        at.warning,
+        at.dataframe,
+    ):
+        parts.extend(str(item.value) for item in collection)
+    return "\n".join(parts)
+
+
+def _view_without_cross_module_fields():
+    view = _view()
+    for node in view["nodes"]:
+        node["attributes"].pop("core_number", None)
+        node["memberships"] = {}
+    return view
+
+
 def test_missing_overlay_formal_mode_keeps_base_profile_and_hides_warning(
     tmp_path, monkeypatch
 ):
@@ -203,6 +224,40 @@ def test_valid_overlay_renders_profile_and_same_view_comparison():
     captions = " ".join(item.value for item in at.caption)
     assert "共同邻居" not in captions
     assert "互斥社区" in captions
+    rendered = _rendered_text(at)
+    assert "不可比较" not in rendered
+    assert "领结区域" not in rendered
+
+
+def test_formal_mode_hides_missing_cross_module_fields_in_comparison(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(panel, "RESULTS_DIR", tmp_path)
+    ui.set_formal_mode(True)
+    at = _run(_view_without_cross_module_fields())
+    assert not at.exception
+    rendered = _rendered_text(at)
+    assert "暂无结果" not in rendered
+    assert "不可比较" not in rendered
+    assert "k-core（无向投影）" not in rendered
+    assert "领结区域" not in rendered
+    captions = " ".join(item.value for item in at.caption)
+    assert "共同邻居" in " ".join(item.value for item in at.markdown)
+
+
+def test_debug_mode_keeps_missing_comparison_reasons(tmp_path, monkeypatch):
+    monkeypatch.setattr(panel, "RESULTS_DIR", tmp_path)
+    ui.set_formal_mode(False)
+    at = _run(_view_without_cross_module_fields())
+    assert not at.exception
+    rendered = _rendered_text(at)
+    assert "不可比较" in rendered
+    assert "k-core（无向投影）" in rendered
+    assert "领结区域" in rendered
+    captions = " ".join(item.value for item in at.caption)
+    assert "互斥社区：不可比较" in captions
+    assert "领结区域：不可比较" in captions
+    ui.set_formal_mode(True)
 
 
 def test_loader_rejects_path_traversal_without_touching_files(tmp_path):
@@ -230,3 +285,5 @@ def test_profile_panel_is_embedded_in_real_influence_page(dataset):
     at = AppTest.from_string(script, default_timeout=60).run()
     assert not at.exception
     assert any("节点档案与跨模块对比" in item.label for item in at.expander)
+    rendered = _rendered_text(at)
+    assert "不可比较" not in rendered
