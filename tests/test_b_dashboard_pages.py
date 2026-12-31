@@ -145,7 +145,9 @@ def _run_page(page, dataset):
         "from src.dashboard_pages import community, core\n"
         "(community if %r == 'community' else core).render(%r)\n"
     ) % (str(ROOT), page, dataset)
-    return AppTest.from_string(script).run()
+    # 3s 是 Streamlit AppTest 默认值；Windows 冷启动（streamlit/plotly/pandas 导入）
+    # 在本机即超过 3s，放宽等待上限但不改变任何断言。
+    return AppTest.from_string(script, default_timeout=30).run()
 
 
 @pytest.mark.parametrize("page,dataset", [
@@ -220,17 +222,18 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # A/B/C/D 与领结模块合入后，正式模式显示六个已接入页面。
+    # A/B/C/D/E 与领结模块合入后，正式模式显示七个已接入页面。
     assert {
         "网络全景",
         "有向领结结构",
+        "网络韧性实验",
         "节点与影响力",
         "圈层与社区",
         "连接与核心结构",
         "数据与计算",
     } <= {tab.label for tab in at.tabs}
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["已接入页面"] == "6 / 12"
+    assert metrics["已接入页面"] == "7 / 12"
     assert metrics["全图节点"] == "4,039"
     assert metrics["全图边"] == "88,234"
     assert metrics["最大 core"] == "115"
