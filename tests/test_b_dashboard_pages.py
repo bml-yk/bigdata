@@ -237,7 +237,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
         "数据与计算",
     } <= {tab.label for tab in at.tabs}
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["已接入页面"] == "10 / 12"
+    assert metrics["已接入页面"] == "11 / 12"
     assert metrics["全图节点"] == "4,039"
     assert metrics["全图边"] == "88,234"
     assert metrics["最大 core"] == "115"
