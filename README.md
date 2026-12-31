@@ -97,6 +97,7 @@ IntelliJ IDEA 用户可以直接使用项目自带的 `Start Dashboard` 运行�
 | 节点与影响力 | C | `src/dashboard_pages/influence.py` | 已实现：重点节点一跳邻居图、度数/PageRank 对比、参数与范围标签 |
 | 圈层与社区 | B | `src/dashboard_pages/community.py` | 已实现：Louvain/LPA 社区对比、覆盖范围与结构指标 |
 | 连接与核心结构 | B | `src/dashboard_pages/core.py` | 已实现：连通分量、k-core 与全量/抽样口径 |
+| Spark 优化实验室 | D | `src/dashboard_pages/spark_lab.py` | 已实现：七因素受控矩阵、Event Log 证据、失败/超时与解释 |
 | 数据与计算 | D | `src/dashboard_pages/data_ops.py` | 已实现：范围、质量、运行状态、规模性能 |
 
 `app.py` 只负责页面配置、侧栏、全局样式和页面注册；`src/dashboard_ui.py` 统一空结果、数字格式、范围标签、来源说明和错误提示；`src/dashboard_pages/__init__.py` 保持官方页面顺序并区分“模块尚未合并”和“模块依赖/接口错误”。正式展示模式只显示已接入或需要报错的页面；关闭后会列出未接入模块及“暂无结果”的缺失来源。
@@ -126,6 +127,12 @@ LiveJournal 正式 PageRank 使用完整 1% 边抽样 DWD（853,397 节点、689
 - 页面明确标注“独立级联传播模拟”，不表示平台真实历史转发；
 - 页面交互重跑只在会话内存中计算并标记为 `run_kind=interactive` / `official_result=false`，不写入或覆盖 `results/propagation/` 正式结果；页面可展开查看参数、输入来源和生成时间等溯源信息；
 - 正式结果为 Facebook `p=0.05` 与 LiveJournal 1% 边抽样 `p=0.10`，每个数据集内五种策略共用同一 `p`，`K=20`、30 次重复、最大 30 轮、基础种子 42。
+
+“Spark 优化实验室”页读取 `results/spark_lab/facebook_summary.json`、`facebook_runs.csv`、
+`facebook_aggregates.csv` 和 `facebook_comparisons.csv`。正式实验包含 7 个因素组、16 个配置，
+每档预热 1 次并正式运行 3 次；图基准的业务输入/输出签名一致，合成倾斜组最终输出一致。
+Event Log 的 Shuffle、Spill、GC、任务分位数和最慢阶段均有逐次证据；详见
+`docs/DSpark优化实验室.md`。
 
 口径说明：
 
@@ -164,7 +171,9 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `src/dashboard_pages/propagation.py` | 模块 3 大屏页面：传播曲线、最终覆盖、目标轮次、种子效率、重叠热图与重跑器 | 已实现 |
 | `src/network_lab/link_prediction.py` | 模块 5 拓扑留出关系预测：训练/验证拆分、负样本、五算法、AUC/P@K/Recall@K 与解释 | 已跑通 `facebook` / `livejournal_e1` |
 | `src/dashboard_pages/link_prediction.py` | 模块 5 页面：候选范围、评测表、分数分布和可解释推荐示例 | 已实现 |
-| `validate_network_results.py` | 校验模块 1—7 的统一结果信封以及模块 1、3 完整性 | 已跑通 |
+| `src/network_lab/spark_experiments.py` | 模块 6 七因素受控 Spark 矩阵、Event Log 解析与正式结果 | 已跑通，16 配置 ×（1 预热 + 3 正式） |
+| `src/dashboard_pages/spark_lab.py` | 模块 6 实验室页面：配置对比、Shuffle/Spill/GC、任务分位数和原因解释 | 已实现 |
+| `validate_network_results.py` | 校验模块 1—7 的统一结果信封及已实现模块的完整性 | 已跑通 |
 
 公共模块：
 
@@ -188,6 +197,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 | `docs/RDD与结果验收.md` | RDD Top10、双实现对照和技术说明 |
 | `docs/最终验收报告.md` | 7号交给1号的关键数字与未解决项 |
 | `docs/D公共框架与验收.md` | D 的公共导航、页面注册、数据与计算、截图和演示顺序 |
+| `docs/DSpark优化实验室.md` | 模块 6 的七因素矩阵、Event Log 口径、正式结果、复现命令与限制 |
 | `docs/C信息传播模拟.md` | 模块 3 独立级联传播的参数口径、正式结果、复现命令与限制 |
 | `docs/A图视图与网络全景.md` | A 的图视图规则、生成命令、当前网络资产与页面边界 |
 | `docs/社交网络大屏改版操作手册.md` | 四人改版的统一口径、公共契约、职责边界与验收规则 |
@@ -211,6 +221,7 @@ Windows 上 Spark 的三个坑（winutils、worker 解释器、checkpoint）都�
 - [x] 模块 1 有向领结：统一实验框架、真实 `livejournal_e1` 结果和领结大屏已接入
 - [x] 模块 3 信息传播模拟：五策略独立级联、30 次可复现实验、结果文件和传播大屏已接入
 - [x] 模块 5 链路预测：五算法共享训练图与候选集，双数据集真实结果、无泄漏测试、解释页面已接入
+- [x] 模块 6 Spark 优化实验室：7 因素 16 配置、48 次正式运行 + 16 次预热、Event Log 证据与页面
 - [ ] A/B/C 四个社交网络页面模块合并后，重拍新版五页签截图并完成整体验收
 - [ ] 正式报告与答辩材料（本轮不做）
 - [ ] Issue #7 亮点实验：本轮明确暂缓，不进入验收
