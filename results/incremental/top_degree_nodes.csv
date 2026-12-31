@@ -1,0 +1,11 @@
+dataset,tag,scope,node_id,community_id,in_degree,out_degree,total_degree
+livejournal_e1,livejournal_e1,sample,10009,lpa_10009,0,216,216
+livejournal_e1,livejournal_e1,sample,87,lpa_87,0,130,130
+livejournal_e1,livejournal_e1,sample,8859,lpa_8859,0,40,40
+livejournal_e1,livejournal_e1,sample,2588,lpa_2588,2,14,16
+livejournal_e1,livejournal_e1,sample,1814,lpa_1814,0,15,15
+livejournal_e1,livejournal_e1,sample,11791,lpa_11791,1,14,15
+livejournal_e1,livejournal_e1,sample,576,lpa_576,0,14,14
+livejournal_e1,livejournal_e1,sample,6679,lpa_6679,0,13,13
+livejournal_e1,livejournal_e1,sample,10119,lpa_10119,0,13,13
+livejournal_e1,livejournal_e1,sample,13722,lpa_13722,0,13,13

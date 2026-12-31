@@ -222,7 +222,8 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # A/B/C/D/E、领结、传播、Spark 实验室与聚集模块合入后，正式模式显示十个已接入页面。
+    # A/B/C/D/E、领结、传播、Spark 实验室、聚集与增量图模块合入后，
+    # 正式模式至少显示十一个已接入页面；用包含判断和下限避免后续合并反复修改测试。
     assert {
         "网络全景",
         "有向领结结构",
@@ -233,10 +234,15 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
         "节点与影响力",
         "圈层与社区",
         "连接与核心结构",
+        "增量图更新与故障恢复",
         "数据与计算",
     } <= {tab.label for tab in at.tabs}
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["已接入页面"] == "10 / 12"
+    ready_count, total_pages = (
+        part.strip() for part in metrics["已接入页面"].split("/")
+    )
+    assert total_pages == "12"
+    assert int(ready_count) >= 11
     assert metrics["全图节点"] == "4,039"
     assert metrics["全图边"] == "88,234"
     assert metrics["最大 core"] == "115"
@@ -255,7 +261,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     assert metrics["最大 core 节点数"] == "259（0.03%）"
     assert all("暂无结果" not in item.value for item in at.info)
 
-    # 调试模式：显示全部 12 个页签；其余两个规划模块显示待接入说明。
+    # 调试模式：显示全部 12 个页签；尚未合并的规划模块显示待接入说明。
     at.sidebar.checkbox[0].set_value(False)
     at.run()
     assert not at.exception
@@ -265,6 +271,7 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
         "节点与影响力",
         "圈层与社区",
         "连接与核心结构",
+        "增量图更新与故障恢复",
         "数据与计算",
     } <= {tab.label for tab in at.tabs}
     info_text = [item.value for item in at.info]

@@ -1,0 +1,228 @@
+{
+  "batch_metrics": {
+    "accepted_adds": 6,
+    "accepted_deletes": 5,
+    "accepted_events": 11,
+    "active_edges": 11485,
+    "base_active_edges": 11483,
+    "community_cross_edges": 11460,
+    "community_internal_edges": 25,
+    "community_status": "available",
+    "duplicate_events": 2,
+    "in_degree_sum": 11485,
+    "invalid_by_reason": {
+      "INVALID_EVENT_TIME": 1,
+      "INVALID_OPERATION": 1,
+      "INVALID_SRC": 2,
+      "INVALID_VERSION": 1,
+      "IS_SYNTHETIC_MUST_BE_TRUE": 1,
+      "MISSING_FIELD:event_id": 1,
+      "MISSING_FIELD:is_synthetic": 1,
+      "MISSING_FIELD:version": 1,
+      "SELF_LOOP": 1,
+      "UNSUPPORTED_DATASET": 1
+    },
+    "invalid_events": 11,
+    "node_count": 16972,
+    "out_degree_sum": 11485,
+    "reciprocal_edges": 14,
+    "reciprocal_pairs": 7,
+    "recorded_relations": 11489,
+    "stale_events": 3,
+    "state_digest": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+    "tombstone_count": 4,
+    "total_events": 28,
+    "valid_events": 17,
+    "version_conflict_events": 1
+  },
+  "batch_source": "batch_replay_same_event_sequence",
+  "checks": [
+    {
+      "name": "local_checkpoint_stop_restart",
+      "status": "PASS",
+      "total_differences": 0,
+      "verified": true
+    },
+    {
+      "name": "spark_streaming_stop_restart",
+      "source": "kafka",
+      "status": "PASS",
+      "total_differences": 0,
+      "verified": true
+    },
+    {
+      "expected": 28,
+      "matched": 28,
+      "name": "spark_outcome_sequence_match",
+      "status": "PASS"
+    },
+    {
+      "end_offsets": {
+        "0": 7,
+        "1": 7,
+        "2": 10,
+        "3": 4
+      },
+      "from_offsets": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "name": "kafka_offset_replay",
+      "records": 28,
+      "replay_metrics_match_batch": true,
+      "replay_state_digest_matches_batch": true,
+      "status": "PASS",
+      "transport": "kafka"
+    },
+    {
+      "name": "fault_scenario_expected_outcomes",
+      "status": "PASS",
+      "total_events": 28
+    }
+  ],
+  "completeness": "complete",
+  "dataset": "livejournal",
+  "different_fields": 0,
+  "generated_at": "2026-12-31T08:24:21Z",
+  "items": [
+    {
+      "batch": 11485,
+      "difference": 0,
+      "field": "active_edges",
+      "label": "有效边数",
+      "status": "PASS",
+      "stream": 11485
+    },
+    {
+      "batch": 16972,
+      "difference": 0,
+      "field": "node_count",
+      "label": "节点数",
+      "status": "PASS",
+      "stream": 16972
+    },
+    {
+      "batch": 11485,
+      "difference": 0,
+      "field": "in_degree_sum",
+      "label": "入度总和",
+      "status": "PASS",
+      "stream": 11485
+    },
+    {
+      "batch": 11485,
+      "difference": 0,
+      "field": "out_degree_sum",
+      "label": "出度总和",
+      "status": "PASS",
+      "stream": 11485
+    },
+    {
+      "batch": 7,
+      "difference": 0,
+      "field": "reciprocal_pairs",
+      "label": "互惠关系数",
+      "status": "PASS",
+      "stream": 7
+    },
+    {
+      "batch": 25,
+      "difference": 0,
+      "field": "community_internal_edges",
+      "label": "社区内部边数",
+      "status": "PASS",
+      "stream": 25
+    },
+    {
+      "batch": 11460,
+      "difference": 0,
+      "field": "community_cross_edges",
+      "label": "跨社区边数",
+      "status": "PASS",
+      "stream": 11460
+    },
+    {
+      "batch": 2,
+      "difference": 0,
+      "field": "duplicate_events",
+      "label": "重复事件计数",
+      "status": "PASS",
+      "stream": 2
+    },
+    {
+      "batch": 3,
+      "difference": 0,
+      "field": "stale_events",
+      "label": "过期事件计数",
+      "status": "PASS",
+      "stream": 3
+    },
+    {
+      "batch": 11,
+      "difference": 0,
+      "field": "invalid_events",
+      "label": "非法事件计数",
+      "status": "PASS",
+      "stream": 11
+    },
+    {
+      "batch": 1,
+      "difference": 0,
+      "field": "version_conflict_events",
+      "label": "版本冲突计数",
+      "status": "PASS",
+      "stream": 1
+    },
+    {
+      "batch": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+      "difference": 0,
+      "field": "edge_state_digest",
+      "label": "边状态摘要一致",
+      "status": "PASS",
+      "stream": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea"
+    }
+  ],
+  "module": "module_7_incremental_graph",
+  "run_id": "module7-20261231T082421Z",
+  "schema_version": "1.0",
+  "status": "PASS",
+  "stream_metrics": {
+    "accepted_adds": 6,
+    "accepted_deletes": 5,
+    "accepted_events": 11,
+    "active_edges": 11485,
+    "base_active_edges": 11483,
+    "community_cross_edges": 11460,
+    "community_internal_edges": 25,
+    "community_status": "available",
+    "duplicate_events": 2,
+    "in_degree_sum": 11485,
+    "invalid_by_reason": {
+      "INVALID_EVENT_ID": 1,
+      "INVALID_EVENT_TIME": 1,
+      "INVALID_OPERATION": 1,
+      "INVALID_SRC": 2,
+      "INVALID_VERSION": 2,
+      "IS_SYNTHETIC_MUST_BE_TRUE": 2,
+      "SELF_LOOP": 1,
+      "UNSUPPORTED_DATASET": 1
+    },
+    "invalid_events": 11,
+    "node_count": 16972,
+    "out_degree_sum": 11485,
+    "reciprocal_edges": 14,
+    "reciprocal_pairs": 7,
+    "recorded_relations": 11489,
+    "stale_events": 3,
+    "state_digest": "434d78b8ea0b7ee9ba2c8df473e3d93d90033ae8adfd2c36327e69141d3d39ea",
+    "tombstone_count": 4,
+    "total_events": 28,
+    "valid_events": 17,
+    "version_conflict_events": 1
+  },
+  "stream_source": "spark_structured_streaming_stop_restart",
+  "tag": "livejournal_e1",
+  "total_differences": 0
+}
