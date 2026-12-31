@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0",
+  "module": "spark_lab",
+  "dataset": "facebook",
+  "tag": "facebook",
+  "scope": {
+    "graph_scope": "full",
+    "graph_type": "undirected",
+    "sample_frac": 1.0,
+    "sample_mode": null
+  },
+  "status": "success",
+  "parameters": {
+    "matrix_version": "1.0",
+    "repeats": 3,
+    "warmup_runs": 1,
+    "timeout_seconds": 240,
+    "groups": [
+      "shuffle_partitions",
+      "aqe",
+      "join_strategy",
+      "cache",
+      "checkpoint",
+      "skew",
+      "parallelism"
+    ],
+    "exclusive_resources": true,
+    "run_kind": "official"
+  },
+  "input": {
+    "tag": "facebook",
+    "dataset": "facebook",
+    "view": "undirected_projection",
+    "directed": false,
+    "graph_type": "undirected_projection",
+    "vertices": 4039,
+    "input_edge_rows": 88234,
+    "self_loops_removed": 0,
+    "duplicate_edges_removed": 0,
+    "edges": 88234,
+    "missing_endpoint_nodes_added": 0,
+    "input_paths": [
+      "data/parquet/facebook/edges",
+      "data/parquet/facebook/vertices"
+    ],
+    "graph_input_signature": "707cd4aace18a688b52728a1dd158e120369f795d720758bc78cdaa2a644fc06",
+    "workload": "facebook_relation_degree_join",
+    "synthetic_control": {
+      "workload": "same_total_key_skew_aggregation",
+      "rows": 120000,
+      "keys": 64,
+      "distributions": [
+        "balanced",
+        "hot_key"
+      ],
+      "hot_key_rule": "90% 行的 key=0，其余键均匀分布"
+    }
+  },
+  "provenance": {
+    "script": "src/network_lab/spark_experiments.py",
+    "generated_at_utc": "2026-12-31T06:25:33+00:00",
+    "python_version": "3.11.9"
+  },
+  "result": {
+    "environment": {
+      "spark_version": "3.5.1",
+      "java_version": "17.0.20.1",
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "logical_cpu_count": 24,
+      "config_master": "local[4]",
+      "applied_master": "local[4]",
+      "driver_memory": "2g",
+      "executor_memory": "同 driver 进程",
+      "experiment_runner": "isolated Spark application per configuration",
+      "repeats": 3,
+      "warmup_runs": 1,
+      "timeout_seconds": 240,
+      "exclusive_resource_policy": "性能实验逐配置串行运行；不得与模块 2、3 的性能敏感任务并行"
+    },
+    "experiment_groups": [
+      {
+        "group": "shuffle_partitions",
+        "factor": "shuffle.partitions",
+        "description": "改变 shuffle.partitions，比较分区数过少或过多时的 Shuffle、任务开销与耗时",
+        "baseline_config": "shuffle_8",
+        "configs": [
+          "shuffle_8",
+          "shuffle_64",
+          "shuffle_400"
+        ],
+        "levels": [
+          "8",
+          "64",
+          "400"
+        ]
+      },
+      {
+        "group": "aqe",
+        "factor": "spark.sql.adaptive.enabled",
+        "description": "比较 Adaptive Query Execution 开启与关闭对执行计划和耗时的影响",
+        "baseline_config": "aqe_on",
+        "configs": [
+          "aqe_on",
+          "aqe_off"
+        ],
+        "levels": [
+          "on",
+          "off"
+        ]
+      },
+      {
+        "group": "join_strategy",
+        "factor": "join_strategy",
+        "description": "在相同关系作业上比较显式 Broadcast Join 与 Sort Merge Join",
+        "baseline_config": "join_broadcast",
+        "configs": [
+          "join_broadcast",
+          "join_sort_merge"
+        ],
+        "levels": [
+          "broadcast",
+          "sort_merge"
+        ]
+      },
+      {
+        "group": "cache",
+        "factor": "cache_enabled",
+        "description": "enriched 关系被两个动作重复使用时，比较缓存与不缓存",
+        "baseline_config": "cache_off",
+        "configs": [
+          "cache_off",
+          "cache_on"
+        ],
+        "levels": [
+          "off",
+          "on"
+        ]
+      },
+      {
+        "group": "checkpoint",
+        "factor": "checkpoint_enabled",
+        "description": "比较 eager checkpoint 物化后复用与直接沿血缘重算",
+        "baseline_config": "checkpoint_off",
+        "configs": [
+          "checkpoint_off",
+          "checkpoint_on"
+        ],
+        "levels": [
+          "off",
+          "on"
+        ]
+      },
+      {
+        "group": "skew",
+        "factor": "synthetic_key_distribution",
+        "description": "固定行数、键数和最终聚合总值，比较均匀键分布与合成倾斜键分布",
+        "baseline_config": "skew_balanced",
+        "configs": [
+          "skew_balanced",
+          "skew_hot_key"
+        ],
+        "levels": [
+          "balanced",
+          "hot_key"
+        ]
+      },
+      {
+        "group": "parallelism",
+        "factor": "spark.master",
+        "description": "比较 local[1]、local[4] 与真实两 Worker 的 local-cluster[2,1,1024]",
+        "baseline_config": "parallel_local1",
+        "configs": [
+          "parallel_local1",
+          "parallel_local4",
+          "parallel_2workers"
+        ],
+        "levels": [
+          "local[1]",
+          "local[4]",
+          "local-cluster[2,1,1024]"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "group": "shuffle_partitions",
+        "factor": "shuffle.partitions",
+        "baseline_config": "shuffle_8",
+        "comparison_config": "shuffle_64",
+        "baseline_label": "8 个 Shuffle 分区（基线）",
+        "comparison_label": "64 个 Shuffle 分区",
+        "baseline_median_seconds": 0.6788161000004038,
+        "comparison_median_seconds": 0.9320211999583989,
+        "delta_seconds": 0.3730098622555424,
+        "delta_percent": 37.30098622555424,
+        "baseline_shuffle_write_bytes": 4029164.0,
+        "comparison_shuffle_write_bytes": 4764428.0,
+        "baseline_shuffle_read_bytes": 4029517.0,
+        "comparison_shuffle_read_bytes": 4764921.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 14.0,
+        "comparison_gc_time_ms": 10.0,
+        "baseline_task_p95_ms": 43.0,
+        "comparison_task_p95_ms": 114.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:356",
+        "comparison_slowest_stage": "collect at spark_experiments.py:347",
+        "result_consistent": true,
+        "explanation": "64 个 Shuffle 分区 的中位耗时相对 8 个 Shuffle 分区（基线）慢 37.3%（0.68 → 0.93 秒）。 最慢代表阶段为“collect at spark_experiments.py:347”，耗时 122 ms（约占阶段累计耗时 9.5%）。 变化最明显的 Event Log 指标是 任务 P95：43.00 → 114.00 ms（+165.1%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "shuffle_partitions",
+        "factor": "shuffle.partitions",
+        "baseline_config": "shuffle_8",
+        "comparison_config": "shuffle_400",
+        "baseline_label": "8 个 Shuffle 分区（基线）",
+        "comparison_label": "400 个 Shuffle 分区",
+        "baseline_median_seconds": 0.6788161000004038,
+        "comparison_median_seconds": 0.7203313000500202,
+        "delta_seconds": 0.06115824307878334,
+        "delta_percent": 6.115824307878334,
+        "baseline_shuffle_write_bytes": 4029164.0,
+        "comparison_shuffle_write_bytes": 5585777.0,
+        "baseline_shuffle_read_bytes": 4029517.0,
+        "comparison_shuffle_read_bytes": 5586317.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 14.0,
+        "comparison_gc_time_ms": 22.0,
+        "baseline_task_p95_ms": 43.0,
+        "comparison_task_p95_ms": 57.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:356",
+        "comparison_slowest_stage": "collect at spark_experiments.py:356",
+        "result_consistent": true,
+        "explanation": "400 个 Shuffle 分区 的中位耗时相对 8 个 Shuffle 分区（基线）慢 6.1%（0.68 → 0.72 秒）。 最慢代表阶段为“collect at spark_experiments.py:356”，耗时 66 ms（约占阶段累计耗时 9.3%）。 变化最明显的 Event Log 指标是 GC：14.00 → 22.00 ms（+57.1%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "aqe",
+        "factor": "spark.sql.adaptive.enabled",
+        "baseline_config": "aqe_on",
+        "comparison_config": "aqe_off",
+        "baseline_label": "AQE 开启（基线）",
+        "comparison_label": "AQE 关闭",
+        "baseline_median_seconds": 0.7739169000415131,
+        "comparison_median_seconds": 3.167472400004044,
+        "delta_seconds": 3.092781020590376,
+        "delta_percent": 309.2781020590376,
+        "baseline_shuffle_write_bytes": 4496041.0,
+        "comparison_shuffle_write_bytes": 6154845.0,
+        "baseline_shuffle_read_bytes": 4496535.0,
+        "comparison_shuffle_read_bytes": 6170491.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 18.0,
+        "comparison_gc_time_ms": 141.0,
+        "baseline_task_p95_ms": 74.0,
+        "comparison_task_p95_ms": 61.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:356",
+        "comparison_slowest_stage": "collect at spark_experiments.py:356",
+        "result_consistent": true,
+        "explanation": "AQE 关闭 的中位耗时相对 AQE 开启（基线）慢 309.3%（0.77 → 3.17 秒）。 最慢代表阶段为“collect at spark_experiments.py:356”，耗时 1014 ms（约占阶段累计耗时 23.5%）。 变化最明显的 Event Log 指标是 GC：18.00 → 141.00 ms（+683.3%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "join_strategy",
+        "factor": "join_strategy",
+        "baseline_config": "join_broadcast",
+        "comparison_config": "join_sort_merge",
+        "baseline_label": "Broadcast Join（基线）",
+        "comparison_label": "Sort Merge Join",
+        "baseline_median_seconds": 0.8741092999698594,
+        "comparison_median_seconds": 0.9800398000515997,
+        "delta_seconds": 0.12118678989617541,
+        "delta_percent": 12.11867898961754,
+        "baseline_shuffle_write_bytes": 4496040.0,
+        "comparison_shuffle_write_bytes": 7203139.0,
+        "baseline_shuffle_read_bytes": 4496533.0,
+        "comparison_shuffle_read_bytes": 7203633.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 4.0,
+        "comparison_gc_time_ms": 12.0,
+        "baseline_task_p95_ms": 77.0,
+        "comparison_task_p95_ms": 81.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:356",
+        "comparison_slowest_stage": "collect at spark_experiments.py:347",
+        "result_consistent": true,
+        "explanation": "Sort Merge Join 的中位耗时相对 Broadcast Join（基线）慢 12.1%（0.87 → 0.98 秒）。 最慢代表阶段为“collect at spark_experiments.py:347”，耗时 90 ms（约占阶段累计耗时 7.2%）。 变化最明显的 Event Log 指标是 GC：4.00 → 12.00 ms（+200.0%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "cache",
+        "factor": "cache_enabled",
+        "baseline_config": "cache_off",
+        "comparison_config": "cache_on",
+        "baseline_label": "不缓存（基线）",
+        "comparison_label": "缓存 enriched",
+        "baseline_median_seconds": 0.8127494999207556,
+        "comparison_median_seconds": 1.0259743999922648,
+        "delta_seconds": 0.26235008461069365,
+        "delta_percent": 26.235008461069363,
+        "baseline_shuffle_write_bytes": 4496041.0,
+        "comparison_shuffle_write_bytes": 2266813.0,
+        "baseline_shuffle_read_bytes": 4496535.0,
+        "comparison_shuffle_read_bytes": 2282438.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 9.0,
+        "comparison_gc_time_ms": 59.0,
+        "baseline_task_p95_ms": 82.0,
+        "comparison_task_p95_ms": 36.949999999999974,
+        "baseline_slowest_stage": "collect at spark_experiments.py:356",
+        "comparison_slowest_stage": "collect at spark_experiments.py:356",
+        "result_consistent": true,
+        "explanation": "缓存 enriched 的中位耗时相对 不缓存（基线）慢 26.2%（0.81 → 1.03 秒）。 最慢代表阶段为“collect at spark_experiments.py:356”，耗时 223 ms（约占阶段累计耗时 22.8%）。 变化最明显的 Event Log 指标是 GC：9.00 → 59.00 ms（+555.6%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "checkpoint",
+        "factor": "checkpoint_enabled",
+        "baseline_config": "checkpoint_off",
+        "comparison_config": "checkpoint_on",
+        "baseline_label": "不 checkpoint（基线）",
+        "comparison_label": "eager checkpoint",
+        "baseline_median_seconds": 0.7648654000367969,
+        "comparison_median_seconds": 0.721992600010708,
+        "delta_seconds": -0.05605273819946148,
+        "delta_percent": -5.605273819946148,
+        "baseline_shuffle_write_bytes": 4496041.0,
+        "comparison_shuffle_write_bytes": 2248638.0,
+        "baseline_shuffle_read_bytes": 4496535.0,
+        "comparison_shuffle_read_bytes": 2249132.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 1.0,
+        "comparison_gc_time_ms": 0.0,
+        "baseline_task_p95_ms": 81.0,
+        "comparison_task_p95_ms": 82.6,
+        "baseline_slowest_stage": "collect at spark_experiments.py:356",
+        "comparison_slowest_stage": "checkpoint at NativeMethodAccessorImpl.java:0",
+        "result_consistent": true,
+        "explanation": "eager checkpoint 的中位耗时相对 不 checkpoint（基线）快 5.6%（0.76 → 0.72 秒）。 最慢代表阶段为“checkpoint at NativeMethodAccessorImpl.java:0”，耗时 88 ms（约占阶段累计耗时 13.5%）。 变化最明显的 Event Log 指标是 GC：1.00 → 0.00 ms（-100.0%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "skew",
+        "factor": "synthetic_key_distribution",
+        "baseline_config": "skew_balanced",
+        "comparison_config": "skew_hot_key",
+        "baseline_label": "均匀键分布（基线）",
+        "comparison_label": "90% 热点键倾斜",
+        "baseline_median_seconds": 0.1809726000064984,
+        "comparison_median_seconds": 0.22149860009085387,
+        "delta_seconds": 0.22393445241379226,
+        "delta_percent": 22.393445241379226,
+        "baseline_shuffle_write_bytes": 9122.0,
+        "comparison_shuffle_write_bytes": 8391.0,
+        "baseline_shuffle_read_bytes": 9122.0,
+        "comparison_shuffle_read_bytes": 8391.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 8.0,
+        "comparison_gc_time_ms": 0.0,
+        "baseline_task_p95_ms": 61.5,
+        "comparison_task_p95_ms": 62.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:409",
+        "comparison_slowest_stage": "collect at spark_experiments.py:409",
+        "result_consistent": true,
+        "explanation": "90% 热点键倾斜 的中位耗时相对 均匀键分布（基线）慢 22.4%（0.18 → 0.22 秒）。 最慢代表阶段为“collect at spark_experiments.py:409”，耗时 67 ms（约占阶段累计耗时 70.5%）。 变化最明显的 Event Log 指标是 GC：8.00 → 0.00 ms（-100.0%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "parallelism",
+        "factor": "spark.master",
+        "baseline_config": "parallel_local1",
+        "comparison_config": "parallel_local4",
+        "baseline_label": "local[1]（基线）",
+        "comparison_label": "local[4]",
+        "baseline_median_seconds": 1.01178730011452,
+        "comparison_median_seconds": 0.8874274999834597,
+        "delta_seconds": -0.1229110111551948,
+        "delta_percent": -12.29110111551948,
+        "baseline_shuffle_write_bytes": 4496041.0,
+        "comparison_shuffle_write_bytes": 4496041.0,
+        "baseline_shuffle_read_bytes": 4496535.0,
+        "comparison_shuffle_read_bytes": 4496535.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 2.0,
+        "comparison_gc_time_ms": 12.0,
+        "baseline_task_p95_ms": 57.0,
+        "comparison_task_p95_ms": 85.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:347",
+        "comparison_slowest_stage": "collect at spark_experiments.py:347",
+        "result_consistent": true,
+        "explanation": "local[4] 的中位耗时相对 local[1]（基线）快 12.3%（1.01 → 0.89 秒）。 最慢代表阶段为“collect at spark_experiments.py:347”，耗时 90 ms（约占阶段累计耗时 9.0%）。 变化最明显的 Event Log 指标是 GC：2.00 → 12.00 ms（+500.0%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      },
+      {
+        "group": "parallelism",
+        "factor": "spark.master",
+        "baseline_config": "parallel_local1",
+        "comparison_config": "parallel_2workers",
+        "baseline_label": "local[1]（基线）",
+        "comparison_label": "local-cluster 两 Worker",
+        "baseline_median_seconds": 1.01178730011452,
+        "comparison_median_seconds": 1.1149396999971941,
+        "delta_seconds": 0.10195067666000436,
+        "delta_percent": 10.195067666000437,
+        "baseline_shuffle_write_bytes": 4496041.0,
+        "comparison_shuffle_write_bytes": 4496041.0,
+        "baseline_shuffle_read_bytes": 4496535.0,
+        "comparison_shuffle_read_bytes": 4496535.0,
+        "baseline_memory_spill_bytes": 0.0,
+        "comparison_memory_spill_bytes": 0.0,
+        "baseline_disk_spill_bytes": 0.0,
+        "comparison_disk_spill_bytes": 0.0,
+        "baseline_gc_time_ms": 2.0,
+        "comparison_gc_time_ms": 7.0,
+        "baseline_task_p95_ms": 57.0,
+        "comparison_task_p95_ms": 105.0,
+        "baseline_slowest_stage": "collect at spark_experiments.py:347",
+        "comparison_slowest_stage": "collect at spark_experiments.py:356",
+        "result_consistent": true,
+        "explanation": "local-cluster 两 Worker 的中位耗时相对 local[1]（基线）慢 10.2%（1.01 → 1.11 秒）。 最慢代表阶段为“collect at spark_experiments.py:356”，耗时 207 ms（约占阶段累计耗时 12.9%）。 变化最明显的 Event Log 指标是 GC：2.00 → 7.00 ms（+250.0%）。 两组业务输出校验一致；耗时仅代表本机受控环境。"
+      }
+    ],
+    "checks": {
+      "seven_factor_groups_present": true,
+      "warmup_runs_recorded": true,
+      "each_config_has_three_formal_runs": true,
+      "all_required_runs_successful": true,
+      "graph_input_signature_consistent": true,
+      "graph_output_signature_consistent": true,
+      "skew_output_signature_consistent": true,
+      "event_log_metrics_complete": true,
+      "comparisons_cover_every_nonbaseline_config": true,
+      "exclusive_resources_declared": true
+    },
+    "files": {
+      "summary": "results/spark_lab/facebook_summary.json",
+      "runs": "results/spark_lab/facebook_runs.csv",
+      "aggregates": "results/spark_lab/facebook_aggregates.csv",
+      "comparisons": "results/spark_lab/facebook_comparisons.csv"
+    }
+  },
+  "limitations": [
+    "耗时只代表本机受控环境，不能外推为集群性能或社交结构结论。",
+    "倾斜组是明确标注的合成键分布对照，不是真实用户行为。",
+    "local-cluster[2,1,1024] 是本机多 JVM Worker，不等同于独立分布式集群。",
+    "原始 Event Log 位于忽略目录，版本库保存逐次解析后的证据与日志 SHA-256。",
+    "不同配置的图基准业务输出必须一致；性能差异不能解释为算法结果变化。"
+  ]
+}

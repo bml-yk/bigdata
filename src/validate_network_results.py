@@ -359,9 +359,186 @@ def validate_propagation_result(payload: dict, results_root: Path) -> list[str]:
                 errors.append("propagation: wins 合计 %.4f != repeats %d" % (total_wins, repeats))
     return errors
 
+
+SPARK_LAB_GROUPS = {
+    "shuffle_partitions",
+    "aqe",
+    "join_strategy",
+    "cache",
+    "checkpoint",
+    "skew",
+    "parallelism",
+}
+SPARK_LAB_CHECKS = (
+    "seven_factor_groups_present",
+    "warmup_runs_recorded",
+    "each_config_has_three_formal_runs",
+    "all_required_runs_successful",
+    "graph_input_signature_consistent",
+    "graph_output_signature_consistent",
+    "skew_output_signature_consistent",
+    "event_log_metrics_complete",
+    "comparisons_cover_every_nonbaseline_config",
+    "exclusive_resources_declared",
+)
+SPARK_LAB_RUN_COLUMNS = {
+    "module",
+    "group",
+    "factor",
+    "config_id",
+    "config_label",
+    "is_baseline",
+    "workload",
+    "phase",
+    "repeat",
+    "status",
+    "timeout",
+    "runtime_seconds",
+    "master",
+    "shuffle_partitions",
+    "aqe_enabled",
+    "join_strategy",
+    "cache_enabled",
+    "checkpoint_enabled",
+    "data_distribution",
+    "input_signature",
+    "output_signature",
+    "event_log_file",
+    "event_log_sha256",
+    "shuffle_read_bytes",
+    "shuffle_write_bytes",
+    "memory_spill_bytes",
+    "disk_spill_bytes",
+    "gc_time_ms",
+    "task_p50_ms",
+    "task_p95_ms",
+    "task_max_ms",
+    "stage_work_ms",
+    "slowest_stage_name",
+    "slowest_stage_duration_ms",
+    "broadcast_join_count",
+    "sort_merge_join_count",
+}
+
+
+def validate_spark_lab_result(payload: dict, results_root: Path) -> list[str]:
+    errors: list[str] = []
+    params = payload.get("parameters") or {}
+    result = payload.get("result") or {}
+    checks = result.get("checks") or {}
+    files = result.get("files") or {}
+    try:
+        repeats = int(params.get("repeats"))
+        warmup = int(params.get("warmup_runs"))
+    except (TypeError, ValueError):
+        errors.append("spark_lab: parameters 缺少合法 repeats/warmup_runs")
+        return errors
+    if repeats < 3:
+        errors.append("spark_lab: repeats 至少为 3")
+    if warmup < 1:
+        errors.append("spark_lab: warmup_runs 至少为 1")
+    if params.get("run_kind") != "official" or params.get("exclusive_resources") is not True:
+        errors.append("spark_lab: 必须标记 official 且独占资源运行")
+    for name in SPARK_LAB_CHECKS:
+        if checks.get(name) is not True:
+            errors.append(f"spark_lab: checks.{name} 必须为 true")
+    groups = result.get("experiment_groups") or []
+    if {item.get("group") for item in groups} != SPARK_LAB_GROUPS or len(groups) != 7:
+        errors.append("spark_lab: experiment_groups 必须覆盖七个因素组")
+    comparisons_summary = result.get("comparisons") or []
+    resolved: dict[str, Path] = {}
+    for name in ("runs", "aggregates", "comparisons"):
+        path = _safe_result_path(files.get(name), results_root)
+        if path is None or not path.is_file():
+            errors.append(f"spark_lab: files.{name} 缺失或不存在")
+        else:
+            resolved[name] = path
+    runs_path = resolved.get("runs")
+    if runs_path is None:
+        return errors
+    rows = _read_csv(runs_path)
+    if not rows or not SPARK_LAB_RUN_COLUMNS.issubset(rows[0]):
+        errors.append("spark_lab: runs CSV 为空或缺少必要列")
+        return errors
+    formal = [row for row in rows if row.get("phase") == "formal"]
+    warm = [row for row in rows if row.get("phase") == "warmup"]
+    by_config: dict[str, list[dict]] = {}
+    for row in formal:
+        by_config.setdefault(row.get("config_id", ""), []).append(row)
+    if len(by_config) != 16:
+        errors.append(f"spark_lab: 配置数 {len(by_config)} != 16")
+    for config_id, config_rows in by_config.items():
+        if len(config_rows) != repeats:
+            errors.append(f"spark_lab: {config_id} 正式运行数 {len(config_rows)} != {repeats}")
+        if sum(row.get("status") == "success" for row in config_rows) != repeats:
+            errors.append(f"spark_lab: {config_id} 存在失败、超时或非成功运行")
+        if sum(row.get("config_id") == config_id for row in warm) != warmup:
+            errors.append(f"spark_lab: {config_id} 预热次数不足 {warmup}")
+        for row in config_rows:
+            try:
+                runtime = float(row.get("runtime_seconds"))
+                task_count = int(row.get("task_count"))
+                stage_work = float(row.get("stage_work_ms"))
+            except (TypeError, ValueError):
+                errors.append(f"spark_lab: {config_id} 含无法解析的耗时或任务证据")
+                break
+            if not _finite_number(runtime) or runtime <= 0:
+                errors.append(f"spark_lab: {config_id} runtime_seconds 非正")
+                break
+            if task_count <= 0 or stage_work <= 0:
+                errors.append(f"spark_lab: {config_id} 缺少真实 Event Log 任务证据")
+                break
+            digest = row.get("event_log_sha256") or ""
+            if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                errors.append(f"spark_lab: {config_id} event_log_sha256 非法")
+                break
+    graph_rows = [row for row in formal if row.get("status") == "success" and row.get("workload") == "facebook_relation_degree_join"]
+    skew_rows = [row for row in formal if row.get("status") == "success" and row.get("workload") == "same_total_key_skew_aggregation"]
+    if len({row.get("input_signature") for row in graph_rows}) != 1:
+        errors.append("spark_lab: 图基准输入校验值不一致")
+    if len({row.get("output_signature") for row in graph_rows}) != 1:
+        errors.append("spark_lab: 图基准输出校验值不一致")
+    if len({row.get("output_signature") for row in skew_rows}) != 1:
+        errors.append("spark_lab: 倾斜对照最终输出校验值不一致")
+    if len({row.get("input_signature") for row in skew_rows}) != 2:
+        errors.append("spark_lab: 倾斜与平衡输入应能区分")
+    join_rows = [row for row in graph_rows if row.get("group") == "join_strategy"]
+    broadcast_rows = [row for row in join_rows if row.get("join_strategy") == "broadcast"]
+    sort_merge_rows = [row for row in join_rows if row.get("join_strategy") == "sort_merge"]
+    if not broadcast_rows or not any(int(float(row["broadcast_join_count"])) > 0 for row in broadcast_rows):
+        errors.append("spark_lab: Broadcast 配置的物理计划未发现 Broadcast Join")
+    if not sort_merge_rows or not any(int(float(row["sort_merge_join_count"])) > 0 for row in sort_merge_rows):
+        errors.append("spark_lab: Sort Merge 配置的物理计划未发现 SortMergeJoin")
+    parallel_masters = {
+        row.get("master") for row in graph_rows if row.get("group") == "parallelism"
+    }
+    if not {"local[1]", "local[4]"}.issubset(parallel_masters) or not any(
+        str(master).startswith("local-cluster[") for master in parallel_masters
+    ):
+        errors.append("spark_lab: 并行度组必须包含 local[1]、local[4] 与 local-cluster")
+    if not comparisons_summary or len(comparisons_summary) != 9:
+        errors.append("spark_lab: 应有 9 组相对基线的配置比较")
+    comparisons_path = resolved.get("comparisons")
+    if comparisons_path is not None:
+        compare_rows = _read_csv(comparisons_path)
+        if len(compare_rows) != 9:
+            errors.append("spark_lab: comparisons CSV 行数不是 9")
+        if any(row.get("result_consistent") not in {"True", "true", "1"} for row in compare_rows):
+            errors.append("spark_lab: 存在业务输出校验不一致的配置比较")
+    aggregates_path = resolved.get("aggregates")
+    if aggregates_path is not None:
+        aggregate_rows = _read_csv(aggregates_path)
+        if len(aggregate_rows) != 16:
+            errors.append("spark_lab: aggregates CSV 行数不是 16")
+        if any(row.get("all_success") not in {"True", "true", "1"} for row in aggregate_rows):
+            errors.append("spark_lab: aggregates 中存在非全成功配置")
+    return errors
+
+
 MODULE_VALIDATORS = {
     "bowtie": validate_bowtie_result,
     "propagation": validate_propagation_result,
+    "spark_lab": validate_spark_lab_result,
 }
 
 
