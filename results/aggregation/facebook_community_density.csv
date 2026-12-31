@@ -1,0 +1,17 @@
+﻿community_id,node_count,undirected_internal_edges,undirected_possible_edges,undirected_density,directed_internal_edges,directed_possible_edges,directed_density,dataset,tag,scope
+community0,548,5356,149878,0.035736,,,,facebook,facebook,full
+community1,535,8691,142845,0.060842,,,,facebook,facebook,full
+community2,464,6229,107416,0.057989,,,,facebook,facebook,full
+community3,430,16740,92235,0.181493,,,,facebook,facebook,full
+community4,423,11422,89253,0.127973,,,,facebook,facebook,full
+community5,341,2823,57970,0.048698,,,,facebook,facebook,full
+community6,305,6057,46360,0.130651,,,,facebook,facebook,full
+community7,237,16543,27966,0.59154,,,,facebook,facebook,full
+community8,226,5600,25425,0.220256,,,,facebook,facebook,full
+community9,206,1983,21115,0.093914,,,,facebook,facebook,full
+community10,128,1074,8128,0.132136,,,,facebook,facebook,full
+community11,73,1486,2628,0.565449,,,,facebook,facebook,full
+community12,60,205,1770,0.115819,,,,facebook,facebook,full
+community13,25,260,300,0.866667,,,,facebook,facebook,full
+community14,19,129,171,0.754386,,,,facebook,facebook,full
+community15,19,136,171,0.795322,,,,facebook,facebook,full

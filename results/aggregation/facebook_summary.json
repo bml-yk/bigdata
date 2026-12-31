@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "module": "aggregation",
+  "dataset": "facebook",
+  "tag": "facebook",
+  "scope": {
+    "graph_scope": "full",
+    "graph_type": "undirected",
+    "sample_frac": 1.0,
+    "sample_mode": null
+  },
+  "status": "success",
+  "parameters": {
+    "algorithm_version": "aggregation-v1",
+    "triangle_mode": "exact_full",
+    "clustering_mode": "exact_full",
+    "degree_assortativity_livejournal": "undirected_degree at edge endpoints",
+    "landmark_count": 24,
+    "landmark_seed": 20261230,
+    "louvain_seed": 1,
+    "top_communities": 100,
+    "top_cross_edge_pairs": 100,
+    "randomized_sampling": "固定种子地标来源；Facebook Louvain seed=1"
+  },
+  "input": {
+    "graph_scope_label": "全量无向 Facebook 好友图",
+    "nodes": 4039,
+    "projection_edges": 88234,
+    "directed_edges": null,
+    "undirected_edges": 88234,
+    "community_labels": {
+      "available": true,
+      "algorithm": "louvain",
+      "implementation": "precomputed_parquet",
+      "seed": 1,
+      "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain",
+      "verification": {
+        "available": true,
+        "communities_match": true,
+        "largest_match": true
+      }
+    },
+    "undirected_clean_input": {
+      "tag": "facebook",
+      "dataset": "facebook",
+      "view": "undirected_projection",
+      "directed": false,
+      "graph_type": "undirected_projection",
+      "vertices": 4039,
+      "input_edge_rows": 88234,
+      "self_loops_removed": 0,
+      "duplicate_edges_removed": 0,
+      "edges": 88234,
+      "missing_endpoint_nodes_added": 0,
+      "input_paths": [
+        "data/parquet/facebook/edges",
+        "data/parquet/facebook/vertices"
+      ]
+    }
+  },
+  "provenance": {
+    "script": "src/network_lab/aggregation.py",
+    "generated_at_utc": "2026-12-31T07:18:30+00:00",
+    "python_version": "3.11.9"
+  },
+  "result": {
+    "metrics": {
+      "triangles": {
+        "status": "available",
+        "value": {
+          "triangle_count": 1612010,
+          "measurement_mode": "exact_full"
+        },
+        "scope": "全量无向 Facebook 好友图",
+        "formula": "triangle_count = 无向三角形总数；sum(triangle_participation)/3",
+        "explanation": "三角形是三个节点两两相连的结构；Facebook 为全量精确值，LiveJournal 为 1% 样本无向投影内精确值，不是全图估计",
+        "social_meaning": "三角形代表三人关系闭合，是 friends-of-friends 关系重叠最直接的证据",
+        "method": "networkx.triangles"
+      },
+      "clustering": {
+        "status": "available",
+        "value": {
+          "average_local_clustering": 0.605547,
+          "global_transitivity": 0.519174,
+          "max_local_clustering": 1.0,
+          "nodes_with_triangles": 3963,
+          "connected_triples": 9314849
+        },
+        "scope": "全量无向 Facebook 好友图",
+        "formula": "C(v)=2*T(v)/(d(v)*(d(v)-1))；平均值为所有节点的算术平均，度<2记为0",
+        "explanation": "局部聚类系数衡量一个节点的邻居之间互相连接的比例；全局传递率衡量连通三元组中形成三角形的比例",
+        "social_meaning": "数值高表示好友关系更容易形成紧密小圈子；不能据此断言社区一定稳定",
+        "method": "networkx.triangles + 固定公式"
+      },
+      "degree_assortativity": {
+        "status": "available",
+        "value": {
+          "value": 0.114743,
+          "edge_observations": 88234,
+          "definition": "Facebook 无向度在每条无向边两端的 Pearson 相关"
+        },
+        "scope": "全量无向 Facebook 好友图",
+        "formula": "边端点度数的 Pearson 相关；LiveJournal 主指标使用总度数=入度+出度，补充指标使用 out_degree(src) 与 in_degree(dst)",
+        "explanation": "正相关表示高度节点倾向连接高度节点，负相关表示高度节点倾向连接低度节点，0 表示线性不相关",
+        "social_meaning": "它描述连接发生在相似度数节点之间还是高低度节点之间，不表示个体性格相似",
+        "method": "边端点 Pearson correlation"
+      },
+      "reciprocity": {
+        "status": "not_applicable",
+        "value": null,
+        "scope": "全量无向 Facebook 好友图",
+        "formula": "无向图没有方向，不能定义 u→v 与 v→u",
+        "explanation": "Facebook 好友关系是无向边，因此不计算互惠率",
+        "social_meaning": "不适用",
+        "method": "not_applicable"
+      },
+      "community_connections": {
+        "status": "available",
+        "value": {
+          "communities": 16,
+          "covered_nodes": 4039,
+          "coverage": 1.0,
+          "singleton_communities": 0,
+          "singleton_ratio": 0.0,
+          "undirected_internal_edges": 84734,
+          "undirected_total_edges": 88234,
+          "undirected_cross_community_edges": 3500,
+          "undirected_cross_community_share": 0.039667,
+          "overall_undirected_density": 0.109528,
+          "directed_internal_edges": null,
+          "directed_total_edges": null,
+          "directed_cross_community_edges": null,
+          "directed_cross_community_share": null,
+          "overall_directed_density": null,
+          "algorithm": "louvain",
+          "algorithm_source": {
+            "available": true,
+            "algorithm": "louvain",
+            "implementation": "precomputed_parquet",
+            "seed": 1,
+            "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain",
+            "verification": {
+              "available": true,
+              "communities_match": true,
+              "largest_match": true
+            }
+          },
+          "top_communities": 16
+        },
+        "scope": "全量无向 Facebook 好友图",
+        "formula": "community_density = 社区内部边数 / 对应最大可能边数；cross_share = 两端社区不同的边 / 可确定归属的全部边",
+        "explanation": "无向密度分母为 n(n-1)/2；有向密度分母为 n(n-1)。跨社区比例保留 LiveJournal 有向边，同时另存无向投影口径",
+        "social_meaning": "社区内密度描述圈子内部连接紧密程度，跨社区比例描述关系跨圈子的程度",
+        "method": "Louvain/Facebook；LPA/LiveJournal 1% 样本"
+      },
+      "shortest_paths": {
+        "status": "available",
+        "value": {
+          "landmarks": 24,
+          "landmark_ids": [
+            434,
+            673,
+            785,
+            795,
+            925,
+            1021,
+            1364,
+            1872,
+            2227,
+            2250,
+            2278,
+            2288,
+            2321,
+            2786,
+            2842,
+            2908,
+            3006,
+            3185,
+            3224,
+            3377,
+            3429,
+            3494,
+            3622,
+            4006
+          ],
+          "landmark_seed": 20261230,
+          "source_component": "最大连通分量",
+          "source_component_nodes": 4039,
+          "source_component_share": 1.0,
+          "mean_reachable_fraction": 1.0,
+          "finite_pairs": 96912,
+          "mean_finite_distance": 3.819455,
+          "max_finite_distance": 8,
+          "method": "在最大连通分量内按固定种子抽取地标；每个地标做完整 BFS；可达比例分母为全图节点，有限路径均值只统计实际可达的非自身节点"
+        },
+        "scope": "全量无向 Facebook 好友图",
+        "formula": "固定种子从最大分量选地标；对每个地标做 BFS；reachable_fraction = 可达节点数/全图节点数；finite_path_mean 只统计实际可达的非自身节点",
+        "explanation": "断图上的不可达路径不参与平均，并单独报告不可达节点和可连通比例",
+        "social_meaning": "反映关系链从一个节点向外延伸能覆盖多远；它受抽样、方向和图连通性影响",
+        "method": "固定地标 BFS"
+      }
+    },
+    "checks": {
+      "node_count_matches": true,
+      "community_size_sum_matches_nodes": true,
+      "triangle_total_consistent": true,
+      "community_edges_partition_all_edges": true,
+      "local_clustering_in_unit_interval": true,
+      "all_passed": true
+    },
+    "community_source": {
+      "available": true,
+      "algorithm": "louvain",
+      "implementation": "precomputed_parquet",
+      "seed": 1,
+      "source": "data/parquet/facebook/ads/community_assignments/algorithm=louvain",
+      "verification": {
+        "available": true,
+        "communities_match": true,
+        "largest_match": true
+      }
+    },
+    "files": {
+      "summary": "results/aggregation/facebook_summary.json",
+      "community_density_top": "results/aggregation/facebook_community_density.csv",
+      "cross_community_edges_top": "results/aggregation/facebook_cross_community_edges.csv",
+      "path_samples": "results/aggregation/facebook_path_samples.csv",
+      "clustering_by_degree": "results/aggregation/facebook_clustering_by_degree.csv",
+      "node_metrics_parquet": "data/parquet/_derived/facebook/ads/aggregation_node_metrics/part-00000.parquet"
+    },
+    "runtime_seconds": 1.625
+  },
+  "limitations": [
+    "Facebook 三角形、聚类、同配和社区连接均为全量无向图精确计算。",
+    "聚类系数高只表示邻居之间连接更密，不代表社区划分一定稳定或具有真实兴趣含义。",
+    "最短路径基于固定地标抽样，不是全节点全源最短路径；不可达节点不进入路径均值。"
+  ]
+}
