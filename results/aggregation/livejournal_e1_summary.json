@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "module": "aggregation",
+  "dataset": "livejournal",
+  "tag": "livejournal_e1",
+  "scope": {
+    "graph_scope": "sample",
+    "graph_type": "directed_and_undirected_projection",
+    "sample_frac": 0.01,
+    "sample_mode": "edge"
+  },
+  "status": "success",
+  "parameters": {
+    "algorithm_version": "aggregation-v1",
+    "triangle_mode": "exact_within_1pct_edge_sample_not_full_estimate",
+    "clustering_mode": "exact_within_1pct_edge_sample_not_full_estimate",
+    "degree_assortativity_livejournal": "in_degree + out_degree at edge endpoints",
+    "landmark_count": 24,
+    "landmark_seed": 20261230,
+    "louvain_seed": 1,
+    "top_communities": 100,
+    "top_cross_edge_pairs": 100,
+    "randomized_sampling": "landmark_seed=20261230；DWD 1% 边样本由固定 Spark 哈希规则生成"
+  },
+  "input": {
+    "graph_scope_label": "LiveJournal 1% 边抽样（livejournal_e1）",
+    "nodes": 853397,
+    "projection_edges": 682014,
+    "directed_edges": 684659,
+    "undirected_edges": 682014,
+    "community_labels": {
+      "available": true,
+      "algorithm": "lpa",
+      "implementation": "graphframes_label_propagation",
+      "max_iter": 10,
+      "shuffle_partitions": 64,
+      "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa",
+      "verification": {
+        "available": true,
+        "communities_match": true,
+        "largest_match": true
+      }
+    },
+    "directed_clean_input": {
+      "tag": "livejournal_e1",
+      "dataset": "livejournal",
+      "view": "directed",
+      "directed": true,
+      "graph_type": "directed",
+      "vertices": 853397,
+      "input_edge_rows": 689865,
+      "self_loops_removed": 5206,
+      "duplicate_edges_removed": 0,
+      "edges": 684659,
+      "missing_endpoint_nodes_added": 0,
+      "input_paths": [
+        "data/parquet/livejournal_e1/edges",
+        "data/parquet/livejournal_e1/vertices"
+      ]
+    },
+    "undirected_projection_input": {
+      "tag": "livejournal_e1",
+      "dataset": "livejournal",
+      "view": "undirected_projection",
+      "directed": false,
+      "graph_type": "undirected_projection",
+      "vertices": 853397,
+      "input_edge_rows": 689865,
+      "self_loops_removed": 5206,
+      "duplicate_edges_removed": 2645,
+      "edges": 682014,
+      "missing_endpoint_nodes_added": 0,
+      "input_paths": [
+        "data/parquet/livejournal_e1/edges",
+        "data/parquet/livejournal_e1/vertices"
+      ]
+    }
+  },
+  "provenance": {
+    "script": "src/network_lab/aggregation.py",
+    "generated_at_utc": "2026-12-31T07:10:57+00:00",
+    "python_version": "3.11.9"
+  },
+  "result": {
+    "metrics": {
+      "triangles": {
+        "status": "available",
+        "value": {
+          "triangle_count": 1082,
+          "measurement_mode": "exact_within_1pct_edge_sample_not_full_estimate"
+        },
+        "scope": "LiveJournal 1% 边抽样（livejournal_e1），不代表全图",
+        "formula": "triangle_count = 无向三角形总数；sum(triangle_participation)/3",
+        "explanation": "三角形是三个节点两两相连的结构；Facebook 为全量精确值，LiveJournal 为 1% 样本无向投影内精确值，不是全图估计",
+        "social_meaning": "三角形代表三人关系闭合，是 friends-of-friends 关系重叠最直接的证据",
+        "method": "networkx.triangles"
+      },
+      "clustering": {
+        "status": "available",
+        "value": {
+          "average_local_clustering": 0.00106,
+          "global_transitivity": 0.002266,
+          "max_local_clustering": 1.0,
+          "nodes_with_triangles": 3017,
+          "connected_triples": 1432308
+        },
+        "scope": "LiveJournal 1% 边抽样（livejournal_e1），不代表全图",
+        "formula": "C(v)=2*T(v)/(d(v)*(d(v)-1))；平均值为所有节点的算术平均，度<2记为0",
+        "explanation": "局部聚类系数衡量一个节点的邻居之间互相连接的比例；全局传递率衡量连通三元组中形成三角形的比例",
+        "social_meaning": "数值高表示好友关系更容易形成紧密小圈子；不能据此断言社区一定稳定",
+        "method": "networkx.triangles + 固定公式"
+      },
+      "degree_assortativity": {
+        "status": "available",
+        "value": {
+          "value": 0.053267,
+          "out_in_value": 0.019657,
+          "edge_observations": 684659,
+          "definition": "总度数=入度+出度；主指标为每条有向边两端总度数的 Pearson 相关，补充指标为 out_degree(src) 与 in_degree(dst) 的相关"
+        },
+        "scope": "LiveJournal 1% 边抽样（livejournal_e1），不代表全图",
+        "formula": "边端点度数的 Pearson 相关；LiveJournal 主指标使用总度数=入度+出度，补充指标使用 out_degree(src) 与 in_degree(dst)",
+        "explanation": "正相关表示高度节点倾向连接高度节点，负相关表示高度节点倾向连接低度节点，0 表示线性不相关",
+        "social_meaning": "它描述连接发生在相似度数节点之间还是高低度节点之间，不表示个体性格相似",
+        "method": "边端点 Pearson correlation"
+      },
+      "reciprocity": {
+        "status": "available",
+        "value": {
+          "directed_edges": 684659,
+          "reciprocal_ordered_edges": 5290,
+          "reciprocal_pairs": 2645,
+          "unique_unordered_pairs": 682014,
+          "rate": 0.007726474054967509,
+          "pair_share": 0.0038782195086904375,
+          "formula": "reciprocity_rate = 存在反向边的有序有向边数 / 全部有序有向边数；自环已删除，重复边已去重"
+        },
+        "scope": "LiveJournal 1% 边抽样（livejournal_e1），不代表全图",
+        "formula": "reciprocity_rate = 存在反向边的有序有向边数 / 全部有序有向边数；自环已删除，重复边已去重",
+        "explanation": "互惠率表示有多少有向关注关系同时存在反向关系；pair_share 的分母是去重后的无序节点对",
+        "social_meaning": "互惠关系表示双向关注，与单向关注的效果不同",
+        "method": "有序有向边集合反向匹配"
+      },
+      "community_connections": {
+        "status": "available",
+        "value": {
+          "communities": 535279,
+          "covered_nodes": 853397,
+          "coverage": 1.0,
+          "singleton_communities": 391566,
+          "singleton_ratio": 0.731518,
+          "undirected_internal_edges": 9703,
+          "undirected_total_edges": 682014,
+          "undirected_cross_community_edges": 672311,
+          "undirected_cross_community_share": 0.985773,
+          "overall_undirected_density": 0.004053,
+          "directed_internal_edges": 9733,
+          "directed_total_edges": 684659,
+          "directed_cross_community_edges": 674926,
+          "directed_cross_community_share": 0.985784,
+          "overall_directed_density": 0.002033,
+          "algorithm": "lpa",
+          "algorithm_source": {
+            "available": true,
+            "algorithm": "lpa",
+            "implementation": "graphframes_label_propagation",
+            "max_iter": 10,
+            "shuffle_partitions": 64,
+            "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa",
+            "verification": {
+              "available": true,
+              "communities_match": true,
+              "largest_match": true
+            }
+          },
+          "top_communities": 100
+        },
+        "scope": "LiveJournal 1% 边抽样（livejournal_e1），不代表全图",
+        "formula": "community_density = 社区内部边数 / 对应最大可能边数；cross_share = 两端社区不同的边 / 可确定归属的全部边",
+        "explanation": "无向密度分母为 n(n-1)/2；有向密度分母为 n(n-1)。跨社区比例保留 LiveJournal 有向边，同时另存无向投影口径",
+        "social_meaning": "社区内密度描述圈子内部连接紧密程度，跨社区比例描述关系跨圈子的程度",
+        "method": "Louvain/Facebook；LPA/LiveJournal 1% 样本"
+      },
+      "shortest_paths": {
+        "status": "available",
+        "value": {
+          "landmarks": 24,
+          "landmark_ids": [
+            107273,
+            179163,
+            208666,
+            212736,
+            264092,
+            298853,
+            461073,
+            625083,
+            784522,
+            797202,
+            818828,
+            825363,
+            850246,
+            1096768,
+            1147057,
+            1208603,
+            1328448,
+            1483397,
+            1550557,
+            1713492,
+            1819105,
+            1882175,
+            2112837,
+            3982836
+          ],
+          "landmark_seed": 20261230,
+          "source_component": "最大弱连通分量",
+          "source_component_nodes": 257979,
+          "source_component_share": 0.302297,
+          "mean_reachable_fraction": 0.007678,
+          "finite_pairs": 157241,
+          "mean_finite_distance": 20.682964,
+          "max_finite_distance": 74,
+          "method": "在最大弱连通分量内按固定种子抽取地标；每个地标做完整 BFS；可达比例分母为全图节点，有限路径均值只统计实际可达的非自身节点"
+        },
+        "scope": "LiveJournal 1% 边抽样（livejournal_e1），不代表全图",
+        "formula": "固定种子从最大分量选地标；对每个地标做 BFS；reachable_fraction = 可达节点数/全图节点数；finite_path_mean 只统计实际可达的非自身节点",
+        "explanation": "断图上的不可达路径不参与平均，并单独报告不可达节点和可连通比例",
+        "social_meaning": "反映关系链从一个节点向外延伸能覆盖多远；它受抽样、方向和图连通性影响",
+        "method": "固定地标 BFS"
+      }
+    },
+    "checks": {
+      "node_count_matches": true,
+      "community_size_sum_matches_nodes": true,
+      "triangle_total_consistent": true,
+      "community_edges_partition_all_edges": true,
+      "local_clustering_in_unit_interval": true,
+      "all_passed": true
+    },
+    "community_source": {
+      "available": true,
+      "algorithm": "lpa",
+      "implementation": "graphframes_label_propagation",
+      "max_iter": 10,
+      "shuffle_partitions": 64,
+      "source": "data/parquet/livejournal_e1/ads/community_assignments/algorithm=lpa",
+      "verification": {
+        "available": true,
+        "communities_match": true,
+        "largest_match": true
+      }
+    },
+    "files": {
+      "summary": "results/aggregation/livejournal_e1_summary.json",
+      "community_density_top": "results/aggregation/livejournal_e1_community_density.csv",
+      "cross_community_edges_top": "results/aggregation/livejournal_e1_cross_community_edges.csv",
+      "path_samples": "results/aggregation/livejournal_e1_path_samples.csv",
+      "clustering_by_degree": "results/aggregation/livejournal_e1_clustering_by_degree.csv",
+      "node_metrics_parquet": "data/parquet/_derived/livejournal_e1/ads/aggregation_node_metrics/part-00000.parquet"
+    },
+    "runtime_seconds": 51.746
+  },
+  "limitations": [
+    "LiveJournal 结果仅来自 1% 边抽样（livejournal_e1）；三角形与聚类是该样本无向投影内精确值，不能外推为全图估计。",
+    "LiveJournal 互惠率与同配性使用有向边；社区密度同时保存有向和无向投影口径。",
+    "社区连接边统计使用公共清理后的边表：已删除 5,206 条自环，有向边分母为 684,659；旧 LPA 汇总若使用 689,865 条原始边作分母，两者不能直接混写。",
+    "聚类系数高只表示邻居之间连接更密，不代表社区划分一定稳定或具有真实兴趣含义。",
+    "最短路径基于固定地标抽样，不是全节点全源最短路径；不可达节点不进入路径均值。"
+  ]
+}

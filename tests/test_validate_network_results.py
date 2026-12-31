@@ -19,6 +19,10 @@ def test_real_bowtie_result_passes_unified_validator():
         item["module"] == "bowtie" and item["tag"] == "livejournal_e1"
         for item in payloads
     )
+    assert any(
+        item["module"] == "aggregation" and item["tag"] == "livejournal_e1"
+        for item in payloads
+    )
 
 
 def test_bowtie_validator_rejects_missing_region_and_bad_flow_sum(tmp_path):
@@ -39,3 +43,29 @@ def test_bowtie_validator_rejects_missing_region_and_bad_flow_sum(tmp_path):
     broken["result"]["flows"][0]["edge_count"] += 1
     errors = validator.validate_bowtie_result(broken, ROOT / "results")
     assert any("流向矩阵合计" in error for error in errors)
+
+
+def test_aggregation_validator_rejects_bad_reciprocity_and_scope():
+    payload = json.loads(
+        (
+            ROOT
+            / "results"
+            / "aggregation"
+            / "livejournal_e1_summary.json"
+        ).read_text(encoding="utf-8")
+    )
+    broken = copy.deepcopy(payload)
+    broken["result"]["metrics"]["reciprocity"]["value"][
+        "reciprocal_ordered_edges"
+    ] += 1
+    errors = validator.validate_aggregation_result(
+        broken, ROOT / "results"
+    )
+    assert any("互惠率" in error for error in errors)
+
+    broken = copy.deepcopy(payload)
+    broken["scope"]["graph_scope"] = "full"
+    errors = validator.validate_aggregation_result(
+        broken, ROOT / "results"
+    )
+    assert any("1% 样本口径" in error for error in errors)

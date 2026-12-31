@@ -222,13 +222,14 @@ def test_public_app_entry_renders_b_pages_in_formal_and_debug_mode():
     ui.set_formal_mode(True)
     at = _run_public_app()
     assert not at.exception
-    # A/B/C/D/E/F、领结、传播、Spark 实验室与链路预测合入后，正式模式显示十个已接入页面。
+    # A/B/C/D/E/F、领结、传播、Spark 实验室、链路预测与聚集模块均已合入。
     assert {
         "网络全景",
         "有向领结结构",
         "网络韧性实验",
         "信息传播模拟",
         "Spark 优化实验室",
+        "社交关系聚集特征",
         "节点与影响力",
         "圈层与社区",
         "连接与核心结构",
